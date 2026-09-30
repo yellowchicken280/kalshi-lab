@@ -134,6 +134,85 @@ Status values: `research` (being built) · `armed` (watching for trigger) ·
   9/30 morning 35FEB01-T5.5 mid 12.5 vs 37FEB01-T5.5 mid 13.5 — consistent,
   no trigger. Expect rare but clean triggers.
 
+## T-008 — NFL moneyline vs sportsbook consensus (Week 5)
+- **Status:** armed
+- **Hypothesis:** Kalshi's NFL moneylines are quoted by a tight MM (1–2¢),
+  but the *level* can deviate from the devigged multi-book consensus — and
+  with 4–5 days to resolution, the test scores fast.
+- **Edge source:** `odds_compare.py` — devigged Pinnacle/DK/FanDuel consensus
+  vs executable Kalshi quotes. Series KXNFLGAME: all 14 Week 5 games
+  (Oct 4–5), all 28 legs quoted 1–2¢ on 9/30 ~5pm PT with depth from hundreds
+  to 100k+ contracts (e.g. NO 56/57, ATL 43/44; DET 64/65, CAR 35/36;
+  KC 64/66, LV 34/36; BAL 85/86, TEN 14/15). Rules: "If [team] wins the ...
+  game originally scheduled for Oct 4, 2026, then the market resolves to Yes"
+  — pure moneyline. NOTE: tie-game resolution not specified in rule text;
+  re-read before any trigger.
+- **Entry trigger:** |consensus-implied prob − Kalshi mid| ≥ 6¢ on either leg
+  of a Week 5 game, Kalshi spread ≤ 3¢, game not started.
+- **Size:** ≤10 contracts per game, ≤2 games per weekend.
+- **Invalidation:** sportsbook line moves to close the gap before fill; key
+  injury news breaks (re-run consensus); game starts.
+- **Expected resolution:** Oct 4–5, 2026 (4–5 days).
+- **Notes:** this is T-004 with a live book. Depth means fills are not a
+  constraint. Repeats weekly — the fastest feedback loop on the board.
+
+## T-009 — October CPI ladder vs Cleveland Fed nowcast
+- **Status:** armed
+- **Hypothesis:** the 12-leg October CPI ladder should track the Cleveland
+  Fed's daily m/m nowcast; legs far from the nowcast-implied distribution are
+  mispriced, and any executable monotonicity inversion is mechanical.
+- **Edge source:** Cleveland Fed Inflation Nowcasting (daily, public) mapped
+  to P(CPI m/m > X%) via the nowcast's historical error distribution;
+  secondary screen: within-ladder monotonicity on executable quotes. Series
+  KXCPI-26OCT: "Will CPI rise more than X% in October 2026?" (m/m,
+  single-decimal), X = −0.1 to 1.0; all 12 legs quoted 9/30 ~5pm PT,
+  spreads 1–7¢ (T0.2 74/78, T0.3 40/43, T0.4 4/11, tails 1–2¢ with 6k–15k
+  depth). Resolves on the October CPI print (~Nov 10).
+- **Entry trigger (either):** (a) |nowcast-implied P − leg mid| ≥ 8¢ on any leg
+  with spread ≤ 5¢; (b) executable mid-inversion ≥ 2¢ between adjacent legs
+  with ≥50 contracts depth on both sides of both legs.
+- **Size:** ≤5 contracts per leg, ≤2 legs.
+- **Invalidation:** nowcast revises to close the gap; spreads widen beyond
+  trigger; BLS methodology note changes the leg's meaning (re-read rules).
+- **Expected resolution:** ~Nov 10, 2026 (~41 days; scorable on price
+  convergence well before).
+- **Notes:** 9/30 ladder internally consistent except a 1¢ T0.6/T0.7
+  mid-inversion — no trigger. Watch T0.2 and T0.3, the nowcast-sensitive
+  middle.
+
+## T-010 — October FOMC: Kalshi vs Fed funds futures
+- **Status:** armed
+- **Hypothesis:** Kalshi's October decision legs should track CME
+  FedWatch-implied probabilities; the hike/maintain margin is the contested
+  question (dot plot pencils in one more hike, meeting unspecified).
+- **Edge source:** CME FedWatch October-meeting probabilities vs
+  KXFEDDECISION-26OCT-H0 (64/65 on 9/30 ~5pm PT) and -H25 (34/35); cut legs
+  ~0–1¢. Legs sum ~99¢ (mutually exclusive, consistent). Rules: "If the
+  Federal Reserve does a Hike of 0bps on October 28, 2026." Context: Fed
+  hiked Sept 16 to 3.75–4.00%, median dot 4.1% end-2026.
+- **Entry trigger:** |FedWatch-implied P − Kalshi mid| ≥ 8¢ on H0 or H25.
+  (9/30: FedWatch ~37% hike vs Kalshi 34.5¢ — 2.5¢ gap, no trigger.)
+- **Size:** ≤10 contracts, single leg.
+- **Invalidation:** Fed speaker reprices the meeting; CPI/PPI prints shift
+  hike odds; spread widens beyond 3¢.
+- **Expected resolution:** Oct 28, 2026 (28 days).
+
+## T-011 — NYC high-temp daily vs NWS forecast
+- **Status:** armed
+- **Hypothesis:** the NYC temp ladder's 1–2¢ quotes can deviate from the NWS
+  point forecast's implied bucket probabilities on the eve of resolution.
+- **Edge source:** NWS NYC point forecast (high temp) → Gaussian error model
+  over the six buckets; compare vs executable mids. Series KXHIGHNY-26OCT01
+  (resolves Oct 1 per The Weather Company's recorded max temp at CLINYC):
+  5 of 6 legs quoted 1–2¢ on 9/30 ~5pm PT (e.g. <75° at 32/33).
+- **Entry trigger:** |forecast-implied P − leg mid| ≥ 10¢ on any leg with
+  spread ≤ 3¢.
+- **Size:** ≤5 contracts.
+- **Invalidation:** forecast update closes the gap; obs already recorded.
+- **Expected resolution:** Oct 1, 2026 obs (closes Oct 2) — 1-day test.
+- **Notes:** leg resolves per The Weather Company's obs, not NWS; they should
+  agree to the degree, but verify on any trigger.
+
 ---
 
 ## Closed / dead
