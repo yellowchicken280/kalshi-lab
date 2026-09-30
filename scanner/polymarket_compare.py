@@ -16,7 +16,7 @@ Outputs: results/poly-compare-<ts>.json and results/poly-summary-<ts>.txt
 
 Read-only. No auth, no orders, no API keys.
 """
-import json, sys, time, urllib.request, urllib.parse
+import json, os, sys, time, urllib.request, urllib.parse
 from datetime import datetime, timezone
 
 KALSHI = "https://api.elections.kalshi.com/trade-api/v2"
@@ -208,12 +208,15 @@ def discover():
 
 
 def main():
+    # cwd-safe: resolve results dir from this file's location, not cwd
+    results_dir = os.path.join(os.path.dirname(os.path.abspath(__file__)), "results")
+    os.makedirs(results_dir, exist_ok=True)
     ts = datetime.now(timezone.utc).strftime("%Y%m%d-%H%M%S")
     out = {"timestamp": ts, "pairs": compare_pairs()}
     if "--discover" in sys.argv:
         out["discovery"] = discover()
 
-    with open(f"results/poly-compare-{ts}.json", "w") as f:
+    with open(os.path.join(results_dir, f"poly-compare-{ts}.json"), "w") as f:
         json.dump(out, f, indent=2)
 
     flagged = [p for p in out["pairs"] if p.get("flagged")]
@@ -239,7 +242,7 @@ def main():
         for st, info in sorted(disc.items(), key=lambda x: -x[1]["events"])[:25]:
             lines.append(f"  {st}: {info['events']} events e.g. {info['title'][:70]}")
     summary = "\n".join(lines)
-    with open(f"results/poly-summary-{ts}.txt", "w") as f:
+    with open(os.path.join(results_dir, f"poly-summary-{ts}.txt"), "w") as f:
         f.write(summary + "\n")
     print(summary)
 
