@@ -1,0 +1,253 @@
+#!/usr/bin/env python3
+"""
+senate_model.py — Senate control consistency model (v0).
+
+Question: given per-race Democratic win probabilities, what is the IMPLIED
+probability Democrats control the Senate after the 2026 election? Compare it
+against the market's own control price to find relative mispricing between
+the parts (race markets) and the whole (control market).
+
+Method — after Nate Silver's FLIPR/538 architecture (see notes below):
+- Each race's win prob is a MARGINAL. Joint outcomes come from a Gaussian
+  copula: draw correlated latent normals u_r; race r goes blue iff
+  Phi(u_r) < p_r. Marginals are preserved exactly; correlation fattens tails.
+- Single-factor correlation: u_r = sqrt(rho)*b + sqrt(1-rho)*e_r, so pairwise
+  latent correlation = rho. Default rho=0.65 (see calibration note).
+- The #1 modeling mistake is independent coin flips: 35 near-independent
+  races concentrate hard around their mean, massively understating the chance
+  of a correlated wave (Dems need NET +4). Real polling misses are correlated
+  ("when the polls miss in Ohio they miss the same way in Iowa"), which is
+  exactly Vinny's Talarico/blue-wave intuition, formalized.
+
+Facts (verified 2026-09-30):
+- Senate is 53R-47D. 35 seats up: 33 Class 2 + specials in FL (Rubio seat)
+  and OH (Vance seat). Of the 35, 22 are R-held and 13 D-held.
+- 65 seats not up: 31 R, 34 D (fixed).
+- VP JD Vance (R) breaks 50-50 ties, so Democrats need >= 51 seats.
+
+Methodology notes (why Silver is the right reference):
+- Silver's FLIPR runs Lite (polls) / Classic (+fundamentals) / Deluxe
+  (+expert ratings); late-Sept 2026 Deluxe had Dems ~60-65% for the Senate.
+- His election-day error model: theta_r = theta_{r,T} + b_national + kappa_r,
+  b_national ~ N(0, 0.065^2) [3.3 pts], kappa ~ MVN(0, 0.079^2 * C) [4.0 pts],
+  total ~5.1 pts of margin for the Senate. Most error variance is
+  shared/correlated -> pairwise latent rho ~0.6-0.7 is well-motivated.
+  (Via open reimplementations documenting the Silver Bulletin structure.)
+- We do NOT need his polls: Kalshi/Polymarket race prices stand in for the
+  race-level means. Our value-add is the correlation aggregation.
+
+Usage:
+  python senate_model.py           # live run: Kalshi race quotes + control comps
+  python senate_model.py --demo   # synthetic-prob mechanics demo (LABELED)
+
+Read-only, no auth, no orders.
+"""
+import json
+import math
+import random
+import statistics
+import sys
+import urllib.request
+
+NORM = statistics.NormalDist()
+UA = {"User-Agent": "kalshi-lab/0.1"}
+KALSHI = "https://api.elections.kalshi.com/trade-api/v2"
+GAMMA = "https://gamma-api.polymarket.com"
+
+# state abbrev -> party currently holding the seat (R/D)
+SEATS_UP = {
+    # 33 Class 2
+    "AL": "R", "AK": "R", "AR": "R", "CO": "D", "DE": "D", "GA": "D",
+    "ID": "R", "IL": "D", "IA": "R", "KS": "R", "KY": "R", "LA": "R",
+    "ME": "R", "MA": "D", "MI": "D", "MN": "D", "MS": "R", "MT": "R",
+    "NE": "R", "NH": "D", "NJ": "D", "NM": "D", "NC": "R", "OK": "R",
+    "OR": "D", "RI": "D", "SC": "R", "SD": "R", "TN": "R", "TX": "R",
+    "VA": "D", "WV": "R", "WY": "R",
+    # 2 specials
+    "FLs": "R", "OHs": "R",
+}
+FIXED_D = 34  # D seats not up for election
+CONTROL_NEED = 51  # VP (R) breaks ties -> Dems need 51+
+
+# Races where holder-party priors are NOT credible (need real market data)
+COMPETITIVE = {"AK", "IA", "ME", "MI", "OHs", "TX", "GA", "NC",
+               "MN", "NH", "VA", "CO", "NM", "FLs"}
+
+SAFE_PRIOR = {"R": 0.03, "D": 0.97}  # P(Dem wins) for safe seats, labeled prior
+MAX_SPREAD_C = 30
+N_SIMS = 40000
+
+
+def get_json(url, timeout=30):
+    req = urllib.request.Request(url, headers=UA)
+    return json.load(urllib.request.urlopen(req, timeout=timeout))
+
+
+def kalshi_race_probs():
+    """Per-state P(Dem wins) from Kalshi SENATE<ST>-26-D executable mids."""
+    probs, detail = {}, {}
+    for st in SEATS_UP:
+        series = "SENATE" + st.replace("s", "S")  # FLs->SENATEFLS, OHs->SENATEOHS
+        try:
+            d = get_json(f"{KALSHI}/markets?series_ticker={series}&limit=10")
+        except Exception as e:
+            detail[st] = f"fetch error: {e}"
+            continue
+        dem_mids = []
+        for m in d.get("markets", []):
+            t = m.get("ticker", "")
+            if not (t.endswith("-26-D") or t.endswith("-26s-D")):
+                continue
+            b, a = m.get("yes_bid"), m.get("yes_ask")
+            if b is None or a is None or (a - b) > MAX_SPREAD_C:
+                continue
+            dem_mids.append((b + a) / 200)
+        if dem_mids:
+            probs[st] = sum(dem_mids) / len(dem_mids)
+            detail[st] = f"kalshi mid {probs[st]:.3f}"
+        else:
+            detail[st] = "no quotable -26-D leg"
+    return probs, detail
+
+
+def kalshi_control_mid():
+    """Kalshi CONTROLS-2026-D executable mid (Dems win Senate), if quotable."""
+    try:
+        d = get_json(f"{KALSHI}/markets?series_ticker=CONTROLS&limit=10")
+        for m in d.get("markets", []):
+            if m.get("ticker") == "CONTROLS-2026-D":
+                b, a = m.get("yes_bid"), m.get("yes_ask")
+                if b is not None and a is not None and (a - b) <= MAX_SPREAD_C:
+                    return (b + a) / 200, "quotable"
+                return None, "no quotes"
+    except Exception as e:
+        return None, f"fetch error: {e}"
+    return None, "market not found"
+
+
+def polymarket_control():
+    """Polymarket 'Which party will win the Senate in 2026?' Dem mid."""
+    try:
+        req = urllib.request.Request(
+            GAMMA + "/public-search?q=" +
+            "Which%20party%20will%20win%20the%20Senate%20in%202026%3F",
+            headers={"User-Agent": "Mozilla/5.0"})
+        d = json.load(urllib.request.urlopen(req, timeout=30))
+        evs = d if isinstance(d, list) else d.get("events", [])
+        for e in evs:
+            if "Senate in 2026" not in e.get("title", ""):
+                continue
+            for m in e.get("markets", []):
+                if m.get("groupItemTitle") != "Democratic Party":
+                    continue
+                bb, ba = m.get("bestBid"), m.get("bestAsk")
+                if bb is not None and ba is not None:
+                    return (float(bb) + float(ba)) / 2, "quotable"
+            return None, "Dem leg not quotable"
+        return None, "not found"
+    except Exception as e:
+        return None, f"fetch error: {e}"
+
+
+def simulate(probs, rho, n_sims=N_SIMS, seed=7):
+    """Gaussian-copula seat simulation. Returns list of Dem seat totals."""
+    rng = random.Random(seed)
+    states = list(probs.keys())
+    thr = [NORM.inv_cdf(min(max(p, 1e-6), 1 - 1e-6)) for p in
+           (probs[s] for s in states)]
+    sq, sq1 = math.sqrt(rho), math.sqrt(1 - rho)
+    totals = []
+    for _ in range(n_sims):
+        b = rng.gauss(0, 1)
+        seats = FIXED_D
+        for t in thr:
+            if sq * b + sq1 * rng.gauss(0, 1) < t:
+                seats += 1
+        totals.append(seats)
+    return totals
+
+
+def implied_control(probs, rho):
+    totals = simulate(probs, rho)
+    return sum(1 for s in totals if s >= CONTROL_NEED) / len(totals), totals
+
+
+def assemble_probs():
+    """Market probs where quotable, holder-priors elsewhere. Returns
+    (probs, detail, missing_competitive)."""
+    mkt, detail = kalshi_race_probs()
+    probs, missing = {}, []
+    for st, holder in SEATS_UP.items():
+        if st in mkt:
+            probs[st] = mkt[st]
+        else:
+            probs[st] = SAFE_PRIOR[holder]
+            if st in COMPETITIVE:
+                missing.append(st)
+    return probs, detail, missing
+
+
+def report(probs, label, rhos=(0.0, 0.5, 0.65, 0.8)):
+    print(f"--- {label} ---")
+    lines = []
+    for rho in rhos:
+        p, totals = implied_control(probs, rho)
+        mean_seats = sum(totals) / len(totals)
+        p52 = sum(1 for s in totals if s >= 52) / len(totals)
+        lines.append(f"  rho={rho:<4} P(Dem control)={p:6.1%}  "
+                     f"mean Dem seats={mean_seats:5.1f}  P(52+)={p52:6.1%}")
+    print("\n".join(lines))
+    return lines
+
+
+def demo():
+    print("DEMO — SYNTHETIC race probs (illustrative only, NOT market data)\n")
+    synth = {st: SAFE_PRIOR[h] for st, h in SEATS_UP.items()}
+    synth.update({"TX": 0.35, "NC": 0.42, "GA": 0.52, "MI": 0.48,
+                  "ME": 0.45, "AK": 0.30, "IA": 0.35, "OHs": 0.40,
+                  "MN": 0.75, "NH": 0.70, "VA": 0.80, "CO": 0.78,
+                  "NM": 0.72, "FLs": 0.15})
+    report(synth, "implied control vs latent correlation")
+    print("\nVinny's question: how much does TX (Talarico) move the needle?")
+    print("P(Dem control) as P(Talarico wins TX) varies, rho=0.65:")
+    for ptx in (0.10, 0.20, 0.35, 0.50, 0.65):
+        s2 = dict(synth)
+        s2["TX"] = ptx
+        p, _ = implied_control(s2, 0.65)
+        print(f"  P(TX dem)={ptx:4.0%} -> P(Dem control)={p:6.1%}")
+    print("\nSame, but races INDEPENDENT (rho=0) — the mistake to avoid:")
+    for ptx in (0.10, 0.35, 0.65):
+        s2 = dict(synth)
+        s2["TX"] = ptx
+        p, _ = implied_control(s2, 0.0)
+        print(f"  P(TX dem)={ptx:4.0%} -> P(Dem control)={p:6.1%}")
+
+
+def main():
+    if "--demo" in sys.argv:
+        demo()
+        return
+    probs, detail, missing = assemble_probs()
+    n_mkt = sum(1 for st in SEATS_UP if "kalshi mid" in detail.get(st, ""))
+    print(f"Race inputs: {n_mkt}/{len(SEATS_UP)} from Kalshi quotes, "
+          f"rest holder-party priors.")
+    if missing:
+        print(f"WARNING: {len(missing)} COMPETITIVE races lack market data "
+              f"and use priors: {sorted(missing)}")
+        print("Implied number below is prior-assisted, not a trading signal.")
+    for st in sorted(probs):
+        flag = " *MKT*" if "kalshi mid" in detail.get(st, "") else " (prior)"
+        print(f"  {st:>4}: p_D={probs[st]:.3f}{flag}")
+    print()
+    report(probs, "implied control vs latent correlation")
+    kc, knote = kalshi_control_mid()
+    pc, pnote = polymarket_control()
+    print(f"\nKalshi CONTROLS-2026-D: "
+          f"{f'{kc:.1%}' if kc else knote}")
+    print(f"Polymarket Senate-2026 Dem: "
+          f"{f'{pc:.1%}' if pc else pnote}")
+    print("\n(Silver Bulletin FLIPR Deluxe sanity benchmark, late Sept: ~60-65%.)")
+
+
+if __name__ == "__main__":
+    main()
