@@ -131,10 +131,30 @@ def cmd_positions(c):
               f"avg px {p.get('average_price_cents') or p.get('avg_price')}c")
 
 
+def top_of_book(c, ticker):
+    """Executable top-of-book from the live orderbook (cents).
+
+    The /markets summary's yes_bid/yes_ask fields are frequently empty even
+    when the book is deep, so never use them for executability. orderbook_fp
+    holds yes_dollars (resting YES bids) and no_dollars (resting NO bids);
+    YES ask is implied as 100 - best NO bid.
+    Returns (yes_bid, yes_ask) in cents, either possibly None.
+    """
+    ob = c.get_orderbook(ticker, depth=5).get("orderbook_fp", {})
+    def best(side):
+        lvls = ob.get(side) or []
+        px = [float(p) for p, _ in lvls if p is not None]
+        return round(max(px) * 100) if px else None
+    yb, nb = best("yes_dollars"), best("no_dollars")
+    ya = 100 - nb if nb is not None else None
+    return yb, ya
+
+
 def cmd_quote(c, ticker):
+    yb, ya = top_of_book(c, ticker)
     m = c.get_market(ticker)["market"]
-    print(f"{ticker}: bid {m.get('yes_bid')} / ask {m.get('yes_ask')}  "
-          f"(last {m.get('last_price')}, vol24h {m.get('volume_24h')})")
+    print(f"{ticker}: YES bid {yb} / ask {ya}  "
+          f"(spread {ya - yb if yb is not None and ya is not None else '?'}c)")
 
 
 def place(c, ticker, side, action, count, price_c, thesis, live):
@@ -177,8 +197,9 @@ def cmd_close(c, ticker, thesis, live):
         die(f"no position on {ticker}")
     n = abs(int(pos["position"]))
     m = c.get_market(ticker)["market"]
-    # exit at the executable price: sell into the bid
-    bid = m.get("yes_bid")
+    # exit at the executable price: sell into the live orderbook bid
+    # (never the /markets summary fields — they're often empty on live books)
+    bid, _ = top_of_book(c, ticker)
     if bid is None:
         die(f"no bid on {ticker} — cannot exit cleanly")
     action = "sell" if int(pos["position"]) > 0 else "buy"

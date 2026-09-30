@@ -46,6 +46,12 @@ MAX_MARKETS = 120     # total markets to scan (orderbook + trades each)
 MAX_SPORTS = 70       # cap on sports markets within the sample
 NON_SPORTS_TARGET = 50
 
+# Liquid short-duration series that must ALWAYS be in the scan universe.
+# (Random sampling kept missing them, which once led to the false conclusion
+# that Kalshi's near-term board was illiquid. These are the highest-volume
+# recurring markets: monthly Fed decisions, monthly CPI prints, BTC dailies.)
+CORE_SERIES = ["KXFEDDECISION", "KXCPI", "KXBTCD", "KXETHD"]
+
 SPORTS_KW = ("NFL", "NBA", "MLB", "NHL", "UFC", "GAME", "POINTS", "TOUCHDOWN",
              "MVP", "PLAYOFF", "SUPER BOWL", "WORLD SERIES", "CHAMPIONSHIP",
              "SOCCER", "GOLF", "TENNIS", "KNOCKOUT", "TITLE FIGHT", "MMA")
@@ -256,6 +262,21 @@ def main():
     sports_tickers = {m["ticker"] for m in sports_markets}
     print(f"  {len(sports_markets)} sports markets selected")
 
+    # --- core liquid short-duration series (always included) ---
+    core_markets = []
+    for series in CORE_SERIES:
+        try:
+            d = get("/trade-api/v2/markets",
+                    {"series_ticker": series, "status": "open", "limit": 200})
+            ms = sorted(d.get("markets", []), key=lambda m: m["ticker"])
+            for m in ms[:8]:  # nearest-term legs (event date is in the ticker)
+                if m["ticker"] not in sports_tickers:
+                    core_markets.append(m)
+                    sports_tickers.add(m["ticker"])
+        except Exception as ex:
+            print(f"  warn: core series {series}: {ex}")
+    print(f"  {len(core_markets)} core short-duration markets selected")
+
     # --- random sample of non-sports markets via paged /markets ---
     others, cursor, pages = [], None, 0
     while len(others) < NON_SPORTS_TARGET and pages < 20:
@@ -278,7 +299,7 @@ def main():
             break
     print(f"  {len(others)} non-sports markets sampled ({pages} pages)")
 
-    targets = sports_markets + others
+    targets = (core_markets + sports_markets + others)[:MAX_MARKETS]
     print(f"scanning {len(targets)} markets (orderbook + trades each)...")
     records = []
     for i, m in enumerate(targets, 1):
