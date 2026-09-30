@@ -1,0 +1,114 @@
+"""Minimal signed Kalshi API client (demo + prod).
+
+Auth: Kalshi requires every request to be signed. Message = timestamp_ms + METHOD + path,
+signed with RSA-PSS (SHA256, MGF1-SHA256, max salt) and base64-encoded into headers.
+Docs: https://docs.kalshi.com
+"""
+import base64
+import json
+import time
+from pathlib import Path
+
+import requests
+from cryptography.hazmat.primitives import hashes, serialization
+from cryptography.hazmat.primitives.asymmetric import padding
+
+HOSTS = {
+    "demo": "https://demo-api.kalshi.co",
+    "prod": "https://api.elections.kalshi.com",
+}
+
+KEY_DIR = Path.home() / ".kalshi"
+
+
+class KalshiClient:
+    def __init__(self, env="demo", key_id=None, key_path=None):
+        if env not in HOSTS:
+            raise ValueError(f"env must be one of {list(HOSTS)}")
+        self.env = env
+        self.base = HOSTS[env]
+        self.key_id = key_id or self._load_key_id(env)
+        key_path = Path(key_path or KEY_DIR / f"{env}-key.pem")
+        with open(key_path, "rb") as f:
+            self.private_key = serialization.load_pem_private_key(f.read(), password=None)
+        self.session = requests.Session()
+        self.session.headers.update({"Content-Type": "application/json"})
+
+    @staticmethod
+    def _load_key_id(env):
+        cfg = Path(__file__).parent / "config.json"
+        if cfg.exists():
+            return json.loads(cfg.read_text())["key_ids"][env]
+        raise ValueError("no key id: pass key_id or create config.json")
+
+    def _auth_headers(self, method, path):
+        ts = str(int(time.time() * 1000))
+        message = (ts + method.upper() + path).encode("utf-8")
+        signature = self.private_key.sign(
+            message,
+            padding.PSS(mgf=padding.MGF1(hashes.SHA256()),
+                        salt_length=padding.PSS.MAX_LENGTH),
+            hashes.SHA256(),
+        )
+        return {
+            "KALSHI-ACCESS-KEY": self.key_id,
+            "KALSHI-ACCESS-TIMESTAMP": ts,
+            "KALSHI-ACCESS-SIGNATURE": base64.b64encode(signature).decode("utf-8"),
+        }
+
+    def _request(self, method, path, params=None, body=None):
+        # NOTE: Kalshi signs the path; query params are passed via `params`
+        # and are NOT part of the signed path for these read endpoints.
+        headers = self._auth_headers(method, path)
+        resp = self.session.request(method, self.base + path, headers=headers,
+                                    params=params,
+                                    data=json.dumps(body) if body is not None else None,
+                                    timeout=20)
+        try:
+            data = resp.json()
+        except Exception:
+            data = {"_raw": resp.text}
+        if resp.status_code >= 400:
+            raise RuntimeError(f"{method} {path} -> {resp.status_code}: {data}")
+        return data
+
+    # ---- public (no auth needed, but harmless to sign) ----
+    def exchange_status(self):
+        r = requests.get(self.base + "/trade-api/v2/exchange/status", timeout=20)
+        r.raise_for_status()
+        return r.json()
+
+    # ---- authed reads ----
+    def get_balance(self):
+        return self._request("GET", "/trade-api/v2/portfolio/balance")
+
+    def get_positions(self, **params):
+        return self._request("GET", "/trade-api/v2/portfolio/positions", params=params)
+
+    def list_events(self, **params):
+        return self._request("GET", "/trade-api/v2/events", params=params)
+
+    def list_markets(self, **params):
+        return self._request("GET", "/trade-api/v2/markets", params=params)
+
+    def get_market(self, ticker):
+        return self._request("GET", f"/trade-api/v2/markets/{ticker}")
+
+    def get_orderbook(self, ticker, depth=10):
+        return self._request("GET", f"/trade-api/v2/markets/{ticker}/orderbook",
+                             params={"depth": depth})
+
+    # ---- authed writes (NOT used until explicitly enabled) ----
+    def create_order(self, ticker, side, action, count, type="limit",
+                     yes_price=None, no_price=None, **kw):
+        body = {"ticker": ticker, "side": side, "action": action, "count": count,
+                "type": type}
+        if yes_price is not None:
+            body["yes_price"] = yes_price
+        if no_price is not None:
+            body["no_price"] = no_price
+        body.update(kw)
+        return self._request("POST", "/trade-api/v2/portfolio/orders", body=body)
+
+    def cancel_order(self, order_id):
+        return self._request("DELETE", f"/trade-api/v2/portfolio/orders/{order_id}")
