@@ -172,6 +172,14 @@ def implied_control(probs, rho):
     return sum(1 for s in totals if s >= CONTROL_NEED) / len(totals), totals
 
 
+def seat_distribution(probs, rho, n_sims=N_SIMS, seed=7):
+    """P(Dem seats = k) for k in 40..60 — for T-002 ladder comparison."""
+    from collections import Counter
+    totals = simulate(probs, rho, n_sims=n_sims, seed=seed)
+    n = len(totals)
+    return {k: Counter(totals)[k] / n for k in range(40, 61)}
+
+
 def assemble_probs():
     """Market probs where quotable, holder-priors elsewhere. Returns
     (probs, detail, missing_competitive)."""
@@ -226,6 +234,20 @@ def demo():
 def main():
     if "--demo" in sys.argv:
         demo()
+        return
+    if "--dist" in sys.argv:
+        # T-002: print model-implied P(Dem seats = k); compare vs RSENATESEATS legs
+        probs, detail, missing = assemble_probs()
+        n_mkt = sum(1 for st in SEATS_UP if "kalshi mid" in detail.get(st, ""))
+        print(f"# coverage: {n_mkt}/{len(SEATS_UP)} Kalshi quotes "
+              f"(missing competitive: {sorted(missing)})")
+        for rho in (0.5, 0.65, 0.8):
+            d = seat_distribution(probs, rho)
+            print(f"# rho={rho} -> P(R seats=k) [R = 100 - D]:")
+            for k in range(40, 61):
+                rk = 100 - k
+                if 44 <= rk <= 58:
+                    print(f"  R={rk}: {d[k]:6.2%}")
         return
     probs, detail, missing = assemble_probs()
     n_mkt = sum(1 for st in SEATS_UP if "kalshi mid" in detail.get(st, ""))

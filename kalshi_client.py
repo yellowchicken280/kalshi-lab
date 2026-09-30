@@ -98,17 +98,34 @@ class KalshiClient:
         return self._request("GET", f"/trade-api/v2/markets/{ticker}/orderbook",
                              params={"depth": depth})
 
-    # ---- authed writes (NOT used until explicitly enabled) ----
+    # ---- authed writes (demo paper-trading only; see paper_trade.py limits) ----
     def create_order(self, ticker, side, action, count, type="limit",
                      yes_price=None, no_price=None, **kw):
-        body = {"ticker": ticker, "side": side, "action": action, "count": count,
-                "type": type}
-        if yes_price is not None:
-            body["yes_price"] = yes_price
-        if no_price is not None:
-            body["no_price"] = no_price
+        """V2 order endpoint. side=yes|no, action=buy|sell.
+        V2 quotes everything from the YES leg: bid=buy YES, ask=sell YES."""
+        if side == "yes":
+            v2_side = "bid" if action == "buy" else "ask"
+            price_c = yes_price
+        else:
+            # buy NO @ p  == sell YES @ (100-p); sell NO @ p == buy YES @ (100-p)
+            v2_side = "ask" if action == "buy" else "bid"
+            if no_price is None:
+                raise ValueError("no_price required for side=no")
+            price_c = 100 - no_price
+        if price_c is None or not (1 <= price_c <= 99):
+            raise ValueError(f"bad limit price: {price_c}")
+        body = {
+            "ticker": ticker,
+            "side": v2_side,
+            "count": f"{count:.2f}",
+            "price": f"{price_c / 100:.4f}",
+            "time_in_force": "good_till_canceled",
+            "self_trade_prevention_type": "taker_at_cross",
+        }
         body.update(kw)
-        return self._request("POST", "/trade-api/v2/portfolio/orders", body=body)
+        return self._request("POST", "/trade-api/v2/portfolio/events/orders",
+                             body=body)
 
     def cancel_order(self, order_id):
-        return self._request("DELETE", f"/trade-api/v2/portfolio/orders/{order_id}")
+        return self._request(
+            "DELETE", f"/trade-api/v2/portfolio/events/orders/{order_id}")
