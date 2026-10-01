@@ -18,6 +18,10 @@ Usage (run with cwd = scanner/):
 Files:
   results/clv_snapshots.jsonl  append-only snapshots
   results/clv_games.json       per-game settle state + scores
+
+Two bands are scored: >=6c (the T-008 trade trigger) and >=3c (a learning
+band that answers "would a 3-4c edge have been profitable?" without risking
+the trade trigger on noise).
 """
 import json
 import sys
@@ -35,7 +39,9 @@ KALSHI = "https://api.elections.kalshi.com/trade-api/v2"
 ODDS = "https://api.the-odds-api.com/v4"
 KEY = (Path.home() / ".kalshi" / "odds_api_key").read_text().strip()
 
-FLAG_DEV_C = 6.0   # T-008 trigger: |consensus - kalshi_mid| >= 6c
+FLAG_DEV_C = 6.0   # T-008 trade trigger: |consensus - kalshi_mid| >= 6c
+WATCH_DEV_C = 3.0  # learning band: log looser deviations to answer
+                   # "would a 3-4c edge have been profitable?" (measurement only)
 MAX_SPREAD_C = 3.0  # T-008 trigger: kalshi spread <= 3c
 LOOKAHEAD_DAYS = 7
 
@@ -195,6 +201,7 @@ def cmd_snapshot():
                     "consensus_p": round(cp, 4), "dev_c": round(dev, 2),
                     "n_books": n_books,
                     "flag": bool(abs(dev) >= FLAG_DEV_C and spread <= MAX_SPREAD_C),
+                    "watch": bool(abs(dev) >= WATCH_DEV_C and spread <= MAX_SPREAD_C),
                 }) + "\n")
                 n += 1
     print(f"snapshot {ts}: {n} legs logged (1 Odds API credit)")
@@ -232,15 +239,10 @@ def cmd_settle():
         closing = {}
         for s in pre:
             closing[s["code"]] = s["consensus_p"]
-        scored = []
+        scored = {"flag": [], "watch": []}
         for s in ss_sorted:
-            if not s["flag"]:
-                continue
             res = results[s["ticker"]]
             won = (res == "yes")
-            # Hypothetical: buy the cheap leg at kalshi mid (long YES if dev>0,
-            # i.e. consensus above kalshi; long NO i.e. short YES if dev<0).
-            # P&L per contract in cents vs settlement, minus ~1.5c taker fee.
             entry = s["kalshi_mid"]
             if s["dev_c"] > 0:
                 pnl = (100 if won else 0) - entry - 1.5
@@ -248,20 +250,36 @@ def cmd_settle():
                 pnl = entry - (100 if won else 0) - 1.5
             close_p = closing.get(s["code"], s["consensus_p"])
             clv = (close_p * 100 - entry) * (1 if s["dev_c"] > 0 else -1)
-            scored.append({"ts": s["ts"], "team": s["team"], "dev_c": s["dev_c"],
-                           "entry": entry, "won": won, "pnl_c": round(pnl, 1),
-                           "clv_c": round(clv, 1)})
+            trade = {"ts": s["ts"], "team": s["team"], "dev_c": s["dev_c"],
+                     "entry": entry, "won": won, "pnl_c": round(pnl, 1),
+                     "clv_c": round(clv, 1)}
+            if s.get("watch"):
+                scored["watch"].append(trade)
+            if s["flag"]:
+                scored["flag"].append(trade)
+
+        def band_stats(trades):
+            n = len(trades)
+            return {
+                "n": n,
+                "trades": trades,
+                "total_pnl_c": round(sum(t["pnl_c"] for t in trades), 1),
+                "win_rate": round(sum(1 for t in trades if t["won"]) / n, 3) if n else 0,
+                "mean_clv_c": round(sum(t["clv_c"] for t in trades) / n, 2) if n else 0,
+            }
+
         state[game] = {
             "settled": True,
             "results": results,
             "n_snapshots": len(ss_sorted),
-            "n_flags": len(scored),
-            "trades": scored,
-            "total_pnl_c": round(sum(t["pnl_c"] for t in scored), 1),
-            "mean_clv_c": round(sum(t["clv_c"] for t in scored) / len(scored), 2) if scored else 0,
+            "flag": band_stats(scored["flag"]),    # >=6c: the T-008 strategy
+            "watch": band_stats(scored["watch"]),  # >=3c: the learning band
         }
-        print(f"settled {game}: {len(scored)} flagged snapshots, "
-              f"hypo P&L {state[game]['total_pnl_c']}c, mean CLV {state[game]['mean_clv_c']}c")
+        print(f"settled {game}: flag {state[game]['flag']['n']} snaps "
+              f"(P&L {state[game]['flag']['total_pnl_c']}c) | "
+              f"watch {state[game]['watch']['n']} snaps "
+              f"(P&L {state[game]['watch']['total_pnl_c']}c, "
+              f"mean CLV {state[game]['watch']['mean_clv_c']}c)")
     GAME_PATH.write_text(json.dumps(state, indent=1))
 
 
@@ -272,21 +290,22 @@ def cmd_report():
         snaps = [json.loads(l) for l in open(SNAP_PATH)] if SNAP_PATH.exists() else []
         games = sorted({s["game"] for s in snaps})
         flags = sum(1 for s in snaps if s["flag"])
+        watches = sum(1 for s in snaps if s.get("watch"))
         print(f"no settled games yet. {len(snaps)} snapshots across {len(games)} games, "
-              f"{flags} flagged (>=6c dev, <=3c spread).")
+              f"{flags} flagged (>=6c), {watches} in learning band (>=3c).")
         for s in sorted(snaps, key=lambda x: -abs(x["dev_c"]))[:5]:
             print(f"  {s['game']} {s['code']}: kalshi {s['kalshi_mid']}c vs "
                   f"consensus {s['consensus_p']*100:.1f}% (dev {s['dev_c']:+.1f}c)")
         return
-    tpnl = sum(g["total_pnl_c"] for g in settled)
-    tflags = sum(g["n_flags"] for g in settled)
-    wins = sum(1 for g in settled for t in g["trades"] if t["won"])
-    mean_clv = sum(g["mean_clv_c"] * g["n_flags"] for g in settled) / tflags if tflags else 0
-    print(f"settled games: {len(settled)} | flagged snapshots: {tflags} | "
-          f"win rate: {wins}/{tflags}")
-    print(f"hypothetical P&L trading every flag: {tpnl}c")
-    print(f"mean closing-line value per flag: {mean_clv:.2f}c "
-          f"({'edge' if mean_clv > 0 else 'no edge'})")
+    for band in ("flag", "watch"):
+        n = sum(g[band]["n"] for g in settled)
+        tpnl = sum(g[band]["total_pnl_c"] for g in settled)
+        wins = sum(1 for g in settled for t in g[band]["trades"] if t["won"])
+        mclv = sum(g[band]["mean_clv_c"] * g[band]["n"] for g in settled) / n if n else 0
+        label = ">=6c (T-008 strategy)" if band == "flag" else ">=3c (learning band)"
+        print(f"{label}: {len(settled)} games, {n} snapshots, "
+              f"win rate {wins}/{n}, hypo P&L {tpnl}c, mean CLV {mclv:.2f}c "
+              f"({'edge' if mclv > 0 else 'no edge'})")
 
 
 if __name__ == "__main__":
