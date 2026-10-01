@@ -53,7 +53,7 @@ NON_SPORTS_TARGET = 50
 # KXITFMATCH/KXITFWMATCH added 2026-10-01: per-match ITF tennis, listed
 # intraday, wide books — the less-efficient venue worth watching.
 CORE_SERIES = ["KXFEDDECISION", "KXCPI", "KXBTCD", "KXETHD",
-               "KXITFMATCH", "KXITFWMATCH"]
+               "KXITFMATCH", "KXITFWMATCH", "KXATPMATCH", "KXWTAMATCH"]
 
 SPORTS_KW = ("NFL", "NBA", "MLB", "NHL", "UFC", "GAME", "POINTS", "TOUCHDOWN",
              "MVP", "PLAYOFF", "SUPER BOWL", "WORLD SERIES", "CHAMPIONSHIP",
