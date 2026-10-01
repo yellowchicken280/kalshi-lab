@@ -83,46 +83,51 @@ def get_json(url, timeout=30):
     return json.load(urllib.request.urlopen(req, timeout=timeout))
 
 
+def orderbook_mid(ticker):
+    """Best YES bid / implied YES ask from the live orderbook (cents).
+
+    Kalshi's market-summary yes_bid/yes_ask fields come back blank; the
+    orderbook endpoint is the authoritative quote source (lesson 2026-09-30).
+    Returns (bid_c, ask_c) or (None, None).
+    """
+    try:
+        d = get_json(f"{KALSHI}/markets/{ticker}/orderbook?depth=5")
+    except Exception:
+        return None, None
+    fp = d.get("orderbook_fp", {}) or {}
+    def best(side):
+        lvls = fp.get(side) or []
+        px = [float(p) for p, _ in lvls if p is not None]
+        return round(max(px) * 100) if px else None
+    yb, nb = best("yes_dollars"), best("no_dollars")
+    if yb is None or nb is None:
+        return None, None
+    return yb, 100 - nb
+
+
 def kalshi_race_probs():
     """Per-state P(Dem wins) from Kalshi SENATE<ST>-26-D executable mids."""
     probs, detail = {}, {}
     for st in SEATS_UP:
         series = "SENATE" + st.replace("s", "S")  # FLs->SENATEFLS, OHs->SENATEOHS
-        try:
-            d = get_json(f"{KALSHI}/markets?series_ticker={series}&limit=10")
-        except Exception as e:
-            detail[st] = f"fetch error: {e}"
-            continue
-        dem_mids = []
-        for m in d.get("markets", []):
-            t = m.get("ticker", "")
-            if not (t.endswith("-26-D") or t.endswith("-26s-D")):
-                continue
-            b, a = m.get("yes_bid"), m.get("yes_ask")
-            if b is None or a is None or (a - b) > MAX_SPREAD_C:
-                continue
-            dem_mids.append((b + a) / 200)
-        if dem_mids:
-            probs[st] = sum(dem_mids) / len(dem_mids)
-            detail[st] = f"kalshi mid {probs[st]:.3f}"
-        else:
+        ticker = f"{series}-26-D"
+        b, a = orderbook_mid(ticker)
+        if b is None or a is None or (a - b) > MAX_SPREAD_C:
             detail[st] = "no quotable -26-D leg"
+            continue
+        probs[st] = (b + a) / 200
+        detail[st] = f"kalshi mid {probs[st]:.3f}"
     return probs, detail
 
 
 def kalshi_control_mid():
     """Kalshi CONTROLS-2026-D executable mid (Dems win Senate), if quotable."""
-    try:
-        d = get_json(f"{KALSHI}/markets?series_ticker=CONTROLS&limit=10")
-        for m in d.get("markets", []):
-            if m.get("ticker") == "CONTROLS-2026-D":
-                b, a = m.get("yes_bid"), m.get("yes_ask")
-                if b is not None and a is not None and (a - b) <= MAX_SPREAD_C:
-                    return (b + a) / 200, "quotable"
-                return None, "no quotes"
-    except Exception as e:
-        return None, f"fetch error: {e}"
-    return None, "market not found"
+    b, a = orderbook_mid("CONTROLS-2026-D")
+    if b is None or a is None:
+        return None, "no quotes"
+    if (a - b) <= MAX_SPREAD_C:
+        return (b + a) / 200, "quotable"
+    return None, "spread too wide"
 
 
 def polymarket_control():
