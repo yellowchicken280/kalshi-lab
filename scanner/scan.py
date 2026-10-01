@@ -50,7 +50,10 @@ NON_SPORTS_TARGET = 50
 # (Random sampling kept missing them, which once led to the false conclusion
 # that Kalshi's near-term board was illiquid. These are the highest-volume
 # recurring markets: monthly Fed decisions, monthly CPI prints, BTC dailies.)
-CORE_SERIES = ["KXFEDDECISION", "KXCPI", "KXBTCD", "KXETHD"]
+# KXITFMATCH/KXITFWMATCH added 2026-10-01: per-match ITF tennis, listed
+# intraday, wide books — the less-efficient venue worth watching.
+CORE_SERIES = ["KXFEDDECISION", "KXCPI", "KXBTCD", "KXETHD",
+               "KXITFMATCH", "KXITFWMATCH"]
 
 SPORTS_KW = ("NFL", "NBA", "MLB", "NHL", "UFC", "GAME", "POINTS", "TOUCHDOWN",
              "MVP", "PLAYOFF", "SUPER BOWL", "WORLD SERIES", "CHAMPIONSHIP",
