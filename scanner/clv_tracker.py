@@ -14,9 +14,17 @@ Usage (run with cwd = scanner/):
   ../.venv/bin/python clv_tracker.py snapshot   # log one snapshot (1 credit)
   ../.venv/bin/python clv_tracker.py settle     # mark settled games, score them (free)
   ../.venv/bin/python clv_tracker.py report     # print the learning summary
+  ../.venv/bin/python clv_tracker.py live --game PITCLE --interval 300 \
+      --start-at 2026-10-02T00:10:00Z --until 2026-10-02T03:30:00Z
+      # in-play loop: every <interval>s, snapshot Kalshi live orderbooks vs
+      # live book consensus (1 Odds API credit per iteration). Use to test
+      # whether Kalshi/books diverge MORE during a match than pre-game.
+  ../.venv/bin/python clv_tracker.py live_report --game PITCLE
+      # divergence distribution: pre-kickoff vs in-play (free)
 
 Files:
   results/clv_snapshots.jsonl  append-only snapshots
+  results/clv_live.jsonl       append-only IN-PLAY snapshots
   results/clv_games.json       per-game settle state + scores
 
 Two bands are scored: >=6c (the T-008 trade trigger) and >=3c (a learning
@@ -34,6 +42,7 @@ HERE = Path(__file__).parent
 RESULTS = HERE / "results"
 SNAP_PATH = RESULTS / "clv_snapshots.jsonl"
 GAME_PATH = RESULTS / "clv_games.json"
+LIVE_PATH = RESULTS / "clv_live.jsonl"
 
 KALSHI = "https://api.elections.kalshi.com/trade-api/v2"
 ODDS = "https://api.the-odds-api.com/v4"
@@ -308,6 +317,130 @@ def cmd_report():
               f"({'edge' if mclv > 0 else 'no edge'})")
 
 
+def cmd_live():
+    """In-play divergence loop for one game.
+
+    Flags: --game PITCLE --interval 300 --start-at <UTC ISO> --until <UTC ISO>
+    Each iteration: Kalshi live orderbooks (free) + one Odds API /odds call
+    (1 credit). Logs to results/clv_live.jsonl with book freshness stamps so
+    we can verify the books were actually updating in-play.
+    """
+    import argparse
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--game", required=True,
+                    help="substring of the Kalshi game key, e.g. PITCLE")
+    ap.add_argument("--interval", type=int, default=300)
+    ap.add_argument("--start-at", default=None, help="UTC ISO, wait until then")
+    ap.add_argument("--until", required=True, help="UTC ISO, stop after then")
+    args = ap.parse_args(sys.argv[2:])
+
+    until = datetime.fromisoformat(args.until.replace("Z", "+00:00"))
+    if args.start_at:
+        start = datetime.fromisoformat(args.start_at.replace("Z", "+00:00"))
+        wait = (start - datetime.now(timezone.utc)).total_seconds()
+        if wait > 0:
+            print(f"live: waiting {wait/60:.0f} min until {args.start_at} "
+                  f"(no credits spent waiting)")
+            time.sleep(wait)
+
+    # Validate the game exists before burning credits in the loop.
+    legs = kalshi_legs()
+    gkey = next((k for k in legs if args.game.upper() in k.upper()), None)
+    if not gkey:
+        print(f"live: no KXNFLGAME game matching '{args.game}'")
+        return
+    tickers = legs[gkey]
+    codes = set(tickers)
+    name_to_code = {v: k for k, v in TEAMS.items()}
+
+    RESULTS.mkdir(exist_ok=True)
+    n = 0
+    while datetime.now(timezone.utc) < until:
+        ts = datetime.now(timezone.utc).isoformat()
+        try:
+            odds = get_json(
+                f"{ODDS}/sports/americanfootball_nfl/odds"
+                f"?apiKey={KEY}&regions=us&markets=h2h&oddsFormat=american"
+            )
+        except Exception as e:
+            print(f"live {ts}: odds api error: {str(e)[:80]}")
+            time.sleep(args.interval)
+            continue
+        ev = next(
+            (e for e in odds
+             if name_to_code.get(e["away_team"]) in codes
+             and name_to_code.get(e["home_team"]) in codes),
+            None)
+        if ev is None:
+            print(f"live {ts}: game not in odds feed (maybe final)")
+            time.sleep(args.interval)
+            continue
+        consensus, n_books = devig_consensus(ev.get("bookmakers"))
+        # Freshness: are the books actually updating in-play?
+        updates = [bm.get("last_update") for bm in ev.get("bookmakers", [])
+                   if bm.get("last_update")]
+        with open(LIVE_PATH, "a") as f:
+            for code, ticker in tickers.items():
+                team = TEAMS[code]
+                cp = consensus.get(team)
+                if cp is None:
+                    continue
+                bid, ask = orderbook_mid(ticker)
+                time.sleep(0.15)
+                if bid is None:
+                    continue
+                mid = (bid + ask) / 2
+                f.write(json.dumps({
+                    "ts": ts, "game": gkey, "team": team, "code": code,
+                    "ticker": ticker,
+                    "kalshi_bid": bid, "kalshi_ask": ask,
+                    "kalshi_mid": round(mid, 2), "spread": ask - bid,
+                    "consensus_p": round(cp, 4),
+                    "dev_c": round(cp * 100 - mid, 2),
+                    "n_books": n_books,
+                    "book_updates": updates,
+                }) + "\n")
+                n += 1
+        print(f"live {ts}: {gkey} logged ({n_books} books, "
+              f"latest book update {max(updates) if updates else '?'})")
+        time.sleep(args.interval)
+    print(f"live loop done: {n} leg-snapshots for {gkey}")
+
+
+def cmd_live_report():
+    """Divergence distribution: pre-kickoff vs in-play, for one game."""
+    import argparse
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--game", required=True)
+    args = ap.parse_args(sys.argv[2:])
+
+    pre = [json.loads(l) for l in open(SNAP_PATH)] if SNAP_PATH.exists() else []
+    live = [json.loads(l) for l in open(LIVE_PATH)] if LIVE_PATH.exists() else []
+    pre = [s for s in pre if args.game.upper() in s["game"].upper()]
+    live = [s for s in live if args.game.upper() in s["game"].upper()]
+    if not live:
+        print(f"no live snapshots for '{args.game}' yet")
+        return
+
+    def dist(snaps, label):
+        devs = [abs(s["dev_c"]) for s in snaps]
+        devs.sort()
+        nn = len(devs)
+        print(f"{label}: n={nn} | mean|dev| {sum(devs)/nn:.2f}c | "
+              f"max {devs[-1]:.1f}c | >=3c {sum(1 for d in devs if d >= 3)/nn:.0%} | "
+              f">=4c {sum(1 for d in devs if d >= 4)/nn:.0%} | "
+              f">=6c {sum(1 for d in devs if d >= 6)/nn:.0%}")
+
+    dist(pre, "pre-kickoff ")
+    dist(live, "in-play     ")
+    # Book freshness check: were books updating during the game?
+    ups = [u for s in live for u in s.get("book_updates", [])]
+    if ups:
+        print(f"book updates seen: {len(set(ups))} distinct timestamps "
+              f"(latest {max(ups)})")
+
+
 if __name__ == "__main__":
     cmd = sys.argv[1] if len(sys.argv) > 1 else "snapshot"
-    {"snapshot": cmd_snapshot, "settle": cmd_settle, "report": cmd_report}[cmd]()
+    {"snapshot": cmd_snapshot, "settle": cmd_settle, "report": cmd_report,
+     "live": cmd_live, "live_report": cmd_live_report}[cmd]()
