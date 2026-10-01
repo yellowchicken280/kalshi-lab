@@ -15,6 +15,10 @@ Any market counts — sports, awards, weather, Fed, crypto, anything Kalshi list
 4. **One verdict each.** CONFIRMED / REJECTED / INCONCLUSIVE — with the numbers.
    A rejected hypothesis is a win; it cost us measurement, not money.
 5. **No hypothesis trades real money.** Paper only until the ledger earns it.
+6. **Upcoming-anchored.** Every hypothesis names its next scheduled catalyst
+   within roughly 1–4 weeks (a match, a meeting, a release, a data print, a
+   festival). The test window starts at a date on the calendar, not "sometime."
+   If there is no upcoming event to test against, it is not today's hypothesis.
 
 ## Format
 
@@ -69,9 +73,12 @@ Any market counts — sports, awards, weather, Fed, crypto, anything Kalshi list
 - **Mechanism:** critics/industry voters move first on festival buzz; the
   public-release wave brings contrarian/recreational money the other way.
   Two-phase drift, not one.
-- **Test:** identify 2026 festival premieres with Kalshi awards markets;
-  record YES prices at (a) festival debut, (b) wide release, (c) +14d.
-  Need ~10 films for a read. Free (Kalshi only).
+- **Test:** anchor on the 70th BFI London Film Festival, Oct 7–18 2026.
+  Identify awards-contender films premiering there; record their Kalshi
+  Best Picture (or relevant category) YES prices at (a) Oct 7 festival open,
+  (b) Oct 18 festival close, (c) wide release date, (d) +14d. Two-phase read:
+  does buzz shorten them (a)->(b), and does the public-release wave give some
+  back (c)->(d)? Need ~8-10 films for a read. Free (Kalshi only).
 - **Result:** —
 - **Verdict:** pending series confirmation.
 
