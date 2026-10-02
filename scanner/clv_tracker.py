@@ -69,6 +69,18 @@ TEAMS = {
     "TEN": "Tennessee Titans", "WSH": "Washington Commanders",
 }
 
+# College codes (subset, extended as needed)
+CFB_TEAMS = {
+    "MIA": "Miami Hurricanes", "CLEM": "Clemson Tigers",
+}
+
+LEAGUES = {
+    "nfl": {"series": "KXNFLGAME", "sport": "americanfootball_nfl",
+            "teams": TEAMS},
+    "cfb": {"series": "KXNCAAFGAME", "sport": "americanfootball_ncaaf",
+            "teams": CFB_TEAMS},
+}
+
 
 def get_json(url, timeout=30):
     req = urllib.request.Request(url, headers={"User-Agent": "kalshi-lab/0.1"})
@@ -101,15 +113,15 @@ def devig_consensus(bookmakers):
     return {t: sum(b[t] for b in per_book) / len(per_book) for t in teams}, len(per_book)
 
 
-def kalshi_legs():
-    """All KXNFLGAME legs -> {game_key: {team_code: ticker}}.
+def kalshi_legs(series="KXNFLGAME", teams=TEAMS):
+    """All legs of a game series -> {game_key: {team_code: ticker}}.
 
     game_key = '26OCT01PITCLE' (date+away+home as Kalshi codes it).
     """
     out = {}
     cursor = None
     while True:
-        url = f"{KALSHI}/markets?series_ticker=KXNFLGAME&limit=200"
+        url = f"{KALSHI}/markets?series_ticker={series}&limit=200"
         if cursor:
             url += f"&cursor={cursor}"
         d = get_json(url)
@@ -118,7 +130,7 @@ def kalshi_legs():
             if len(parts) != 3 or m.get("status") not in ("active", "open"):
                 continue
             game_key, leg = parts[1], parts[2]
-            if leg not in TEAMS:
+            if leg not in teams:
                 continue
             out.setdefault(game_key, {})[leg] = m["ticker"]
         cursor = d.get("cursor")
@@ -329,10 +341,14 @@ def cmd_live():
     ap = argparse.ArgumentParser()
     ap.add_argument("--game", required=True,
                     help="substring of the Kalshi game key, e.g. PITCLE")
+    ap.add_argument("--league", default="nfl", choices=list(LEAGUES),
+                    help="nfl (KXNFLGAME) or cfb (KXNCAAFGAME)")
     ap.add_argument("--interval", type=int, default=300)
     ap.add_argument("--start-at", default=None, help="UTC ISO, wait until then")
     ap.add_argument("--until", required=True, help="UTC ISO, stop after then")
     args = ap.parse_args(sys.argv[2:])
+    lg = LEAGUES[args.league]
+    series, sport, teams = lg["series"], lg["sport"], lg["teams"]
 
     until = datetime.fromisoformat(args.until.replace("Z", "+00:00"))
     if args.start_at:
@@ -344,14 +360,14 @@ def cmd_live():
             time.sleep(wait)
 
     # Validate the game exists before burning credits in the loop.
-    legs = kalshi_legs()
+    legs = kalshi_legs(series=series, teams=teams)
     gkey = next((k for k in legs if args.game.upper() in k.upper()), None)
     if not gkey:
-        print(f"live: no KXNFLGAME game matching '{args.game}'")
+        print(f"live: no {series} game matching '{args.game}'")
         return
     tickers = legs[gkey]
     codes = set(tickers)
-    name_to_code = {v: k for k, v in TEAMS.items()}
+    name_to_code = {v: k for k, v in teams.items()}
 
     RESULTS.mkdir(exist_ok=True)
     n = 0
@@ -359,50 +375,55 @@ def cmd_live():
         ts = datetime.now(timezone.utc).isoformat()
         try:
             odds = get_json(
-                f"{ODDS}/sports/americanfootball_nfl/odds"
+                f"{ODDS}/sports/{sport}/odds"
                 f"?apiKey={KEY}&regions=us&markets=h2h&oddsFormat=american"
             )
         except Exception as e:
             print(f"live {ts}: odds api error: {str(e)[:80]}")
             time.sleep(args.interval)
             continue
-        ev = next(
-            (e for e in odds
-             if name_to_code.get(e["away_team"]) in codes
-             and name_to_code.get(e["home_team"]) in codes),
-            None)
-        if ev is None:
-            print(f"live {ts}: game not in odds feed (maybe final)")
-            time.sleep(args.interval)
-            continue
-        consensus, n_books = devig_consensus(ev.get("bookmakers"))
-        # Freshness: are the books actually updating in-play?
-        updates = [bm.get("last_update") for bm in ev.get("bookmakers", [])
-                   if bm.get("last_update")]
-        with open(LIVE_PATH, "a") as f:
-            for code, ticker in tickers.items():
-                team = TEAMS[code]
-                cp = consensus.get(team)
-                if cp is None:
-                    continue
-                bid, ask = orderbook_mid(ticker)
-                time.sleep(0.15)
-                if bid is None:
-                    continue
-                mid = (bid + ask) / 2
-                f.write(json.dumps({
-                    "ts": ts, "game": gkey, "team": team, "code": code,
-                    "ticker": ticker,
-                    "kalshi_bid": bid, "kalshi_ask": ask,
-                    "kalshi_mid": round(mid, 2), "spread": ask - bid,
-                    "consensus_p": round(cp, 4),
-                    "dev_c": round(cp * 100 - mid, 2),
-                    "n_books": n_books,
-                    "book_updates": updates,
-                }) + "\n")
-                n += 1
-        print(f"live {ts}: {gkey} logged ({n_books} books, "
-              f"latest book update {max(updates) if updates else '?'})")
+        try:
+            ev = next(
+                (e for e in odds
+                 if name_to_code.get(e["away_team"]) in codes
+                 and name_to_code.get(e["home_team"]) in codes),
+                None)
+            if ev is None:
+                print(f"live {ts}: game not in odds feed (maybe final)")
+                time.sleep(args.interval)
+                continue
+            consensus, n_books = devig_consensus(ev.get("bookmakers"))
+            # Freshness: are the books actually updating in-play?
+            updates = [bm.get("last_update") for bm in ev.get("bookmakers", [])
+                       if bm.get("last_update")]
+            with open(LIVE_PATH, "a") as f:
+                for code, ticker in tickers.items():
+                    team = teams[code]
+                    cp = consensus.get(team)
+                    if cp is None:
+                        continue
+                    bid, ask = orderbook_mid(ticker)
+                    time.sleep(0.15)
+                    if bid is None:
+                        continue
+                    mid = (bid + ask) / 2
+                    f.write(json.dumps({
+                        "ts": ts, "game": gkey, "team": team, "code": code,
+                        "ticker": ticker, "league": args.league,
+                        "kalshi_bid": bid, "kalshi_ask": ask,
+                        "kalshi_mid": round(mid, 2), "spread": ask - bid,
+                        "consensus_p": round(cp, 4),
+                        "dev_c": round(cp * 100 - mid, 2),
+                        "n_books": n_books,
+                        "book_updates": updates,
+                    }) + "\n")
+                    n += 1
+            print(f"live {ts}: {gkey} logged ({n_books} books, "
+                  f"latest book update {max(updates) if updates else '?'})",
+                  flush=True)
+        except Exception as e:
+            print(f"live {ts}: iteration error (continuing): {str(e)[:120]}",
+                  flush=True)
         time.sleep(args.interval)
     print(f"live loop done: {n} leg-snapshots for {gkey}")
 
