@@ -9,16 +9,16 @@ via web search. Hypotheses in hypotheses.md must name a catalyst from here
 
 Run `../.venv/bin/python catalysts.py` for the full list. Headliners:
 
-- NFL Week 5: Sun Oct 4 – Mon Oct 5 (14 games incl. tonight PIT@CLE Oct 1)
+- NFL Week 5: in progress (PIT@CLE played Oct 1); remaining 14 games Sun Oct 4 – Mon Oct 5
 - NFL Week 6: Fri Oct 9 – Mon Oct 12
-- ATP China Open / Japan Open: in progress, finals weekend ~Oct 4-5
-- WTA China Open: in progress
+- ATP China Open / Japan Open: finals weekend ~Oct 4-5
+- WTA China Open: finals weekend ~Oct 4-5
 
 ## Econ / Fed (curated, verified 2026-10-01)
 
-- Oct 7: FOMC minutes release (Sept meeting)
-- ~Oct 13: September CPI (TBC — lands before Oct FOMC per Fed watchers)
-- Oct 27–28: FOMC meeting, decision Oct 28 2pm ET (baseline 3.75–4.00% after Sept 25bp hike)
+- Oct 7: FOMC minutes release (Sept 15–16 meeting, 2pm ET; per federalreserve.gov calendar)
+- Oct 14: September CPI (CONFIRMED — BLS release calendar, 8:30am ET; KXCPI-26SEP = 14 active threshold legs T-0.4…T0.9 as of 2026-10-02; H-005 anchor)
+- Oct 27–28: FOMC meeting, decision Oct 28 2pm ET + press conference (per federalreserve.gov)
 - Dec 8–9: FOMC meeting + SEP
 
 ## Awards / film (curated, verified 2026-10-01)

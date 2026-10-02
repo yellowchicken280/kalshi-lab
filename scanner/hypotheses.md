@@ -45,8 +45,11 @@ Any market counts — sports, awards, weather, Fed, crypto, anything Kalshi list
 - **Test:** tennis_clv.py snapshots every 2h; compare dev_c (consensus minus
   Kalshi mid) at >4h vs <2h before commence, per underdog leg. Need ~30
   underdog-leg snapshots. ~3 Odds API credits/snapshot while tournaments active.
-- **Result:** first snapshot 2026-10-01: 16 legs, mean |dev| 1.22c, max 2.5c.
-  Too early for a verdict.
+- **Result:** 2026-10-02: 16 legs total in tennis_snapshots.jsonl (one snapshot,
+  2026-10-01), of which 4 underdog legs (consensus < 0.40); mean |dev| 1.22c,
+  max 2.5c. Need ~30 underdog-leg snapshots for a verdict — still thin.
+  Snapshots continue every 2h via thesis-watch cron; China Open finals
+  ~Oct 4-5 should add match volume.
 - **Verdict:** pending.
 
 ### H-002 — Books and Kalshi diverge more in-play than pre-game
@@ -60,7 +63,10 @@ Any market counts — sports, awards, weather, Fed, crypto, anything Kalshi list
 - **Test:** clv_tracker.py live mode on PIT@CLE 2026-10-01 (5-min snapshots
   17:10–20:30 PT, ~40 credits); live_report compares pre-kickoff vs in-play
   divergence distributions.
-- **Result:** pending (game tonight).
+- **Result:** no clv_live.jsonl exists — the Oct 1 live capture (PIT@CLE,
+  17:10–20:30 PT) produced no in-play data, so the intended game window is
+  missed. Retargeting the same design to a Week 5 live window (Sun Oct 4 /
+  Mon Oct 5 game); needs a live-run owner.
 - **Verdict:** pending.
 
 ### H-003 — Festival-to-release drift in awards markets
@@ -99,3 +105,25 @@ Any market counts — sports, awards, weather, Fed, crypto, anything Kalshi list
   Free (Kalshi + NWS).
 - **Result:** —
 - **Verdict:** —
+
+### H-005 — September CPI ladder overprices the high tail
+- **Proposed:** 2026-10-02
+- **Status:** PROPOSED
+- **Market(s):** KXCPI (event KXCPI-26SEP; 14 active threshold legs T-0.4…T0.9,
+  verified 2026-10-02; Kalshi summary bid/ask fields are blank — read the
+  order-book endpoint, not the summary)
+- **Hypothesis:** high-tail threshold legs (monthly CPI well above consensus)
+  trade at a systematic premium to the distribution implied by the ladder's
+  interior legs.
+- **Mechanism:** retail buyers overpay small-probability lottery tickets on
+  inflation scares; market makers shade tail asks up and harvest the premium.
+  If the bias is pure lottery preference, low tails overprice too; if it's
+  inflation-fear, only the high tail does — that split falsifies.
+- **Test:** anchor Sept CPI print, Oct 14 8:30am ET (BLS confirmed). Daily
+  ~9am PT Oct 2–13: read the order book for all 14 legs, fit a normal CDF to
+  interior legs (25th–75th percentile of the fitted distribution), compute
+  residual = observed mid − fitted value on tail legs outside the IQR.
+  Metric: mean residual on high-tail vs low-tail legs, ~12 days × ~3-4 tail
+  legs each. Predicts positive high-tail residual. Free (Kalshi only).
+- **Result:** —
+- **Verdict:** pending.
