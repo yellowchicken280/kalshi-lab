@@ -66,7 +66,9 @@ Any market counts — sports, awards, weather, Fed, crypto, anything Kalshi list
 ### H-003 — Festival-to-release drift in awards markets
 - **Proposed:** 2026-10-01 (Vinny's example)
 - **Status:** PROPOSED
-- **Market(s):** TBC — awards series ticker to confirm from series census
+- **Market(s):** Kalshi Best Picture winner, series **KXOSCARPIC**
+  (event KXOSCARPIC-27 = 99th Oscars; 41 open legs as of 2026-10-01.
+  Pattern: KXOSCAR+PIC/ACTO/ANIMATED/... found via kalshi.com market page.)
 - **Hypothesis:** Best Picture favorites that premiere well at festivals
   systematically shorten between festival debut and wide release, then give
   some back after public release.
@@ -80,7 +82,8 @@ Any market counts — sports, awards, weather, Fed, crypto, anything Kalshi list
   does buzz shorten them (a)->(b), and does the public-release wave give some
   back (c)->(d)? Need ~8-10 films for a read. Free (Kalshi only).
 - **Result:** —
-- **Verdict:** pending series confirmation.
+- **Verdict:** pending. Series confirmed 2026-10-01; LFF lineup mapping is the
+  next step (daily cron).
 
 ### H-004 — Daily weather ladders overprice warmth
 - **Proposed:** 2026-10-01
