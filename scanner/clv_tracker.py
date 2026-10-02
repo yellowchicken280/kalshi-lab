@@ -429,15 +429,21 @@ def cmd_live():
 
 
 def cmd_live_report():
-    """Divergence distribution: pre-kickoff vs in-play, for one game."""
+    """Divergence distribution: pre-kickoff vs in-play, for one game.
+
+    --kickoff <UTC ISO> splits the live rows themselves (for games whose
+    pregame baseline came from the live loop's early rows, e.g. CFB where
+    the 2h snapshot cron only covers NFL). Without it, pregame comes from
+    clv_snapshots.jsonl as before.
+    """
     import argparse
     ap = argparse.ArgumentParser()
     ap.add_argument("--game", required=True)
+    ap.add_argument("--kickoff", default=None,
+                    help="UTC ISO; split live rows into pre/in-play at kickoff")
     args = ap.parse_args(sys.argv[2:])
 
-    pre = [json.loads(l) for l in open(SNAP_PATH)] if SNAP_PATH.exists() else []
     live = [json.loads(l) for l in open(LIVE_PATH)] if LIVE_PATH.exists() else []
-    pre = [s for s in pre if args.game.upper() in s["game"].upper()]
     live = [s for s in live if args.game.upper() in s["game"].upper()]
     if not live:
         print(f"no live snapshots for '{args.game}' yet")
@@ -452,8 +458,21 @@ def cmd_live_report():
               f">=4c {sum(1 for d in devs if d >= 4)/nn:.0%} | "
               f">=6c {sum(1 for d in devs if d >= 6)/nn:.0%}")
 
-    dist(pre, "pre-kickoff ")
-    dist(live, "in-play     ")
+    if args.kickoff:
+        ko = datetime.fromisoformat(args.kickoff.replace("Z", "+00:00"))
+        pre_l = [s for s in live
+                 if datetime.fromisoformat(s["ts"]) < ko]
+        in_l = [s for s in live
+                if datetime.fromisoformat(s["ts"]) >= ko]
+        print("--- split at kickoff ---")
+        if pre_l:
+            dist(pre_l, "pre-kickoff ")
+        else:
+            print("pre-kickoff : n=0 (loop started after kickoff?)")
+        dist(in_l, "in-play     ")
+    else:
+        dist(pre, "pre-kickoff ")
+        dist(live, "in-play     ")
     # Book freshness check: were books updating during the game?
     ups = [u for s in live for u in s.get("book_updates", [])]
     if ups:
