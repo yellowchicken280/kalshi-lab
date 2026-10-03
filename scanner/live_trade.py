@@ -114,15 +114,25 @@ def journal_read():
 
 
 def live_armed():
-    """Thesis ids listed under the LIVE-ARMED section of theses.md."""
+    """Thesis ids listed under the LIVE-ARMED section of theses.md.
+
+    Only bullet lines count; a bullet mentioning PAIR (manual execution)
+    does not arm its thesis.
+    """
     if not THESES.exists():
         return set()
     txt = THESES.read_text()
-    m = re.search(r"^#+\s*LIVE-ARMED.*?\n((?:[-*].*\n?)+)", txt,
-                  re.MULTILINE | re.IGNORECASE)
+    m = re.search(r"^#+\s*LIVE-ARMED.*?$", txt, re.MULTILINE | re.IGNORECASE)
     if not m:
         return set()
-    return set(re.findall(r"T-\d{3}", m.group(1)))
+    rest = txt[m.end():]
+    end = re.search(r"^(?:#+\s|\s*---\s*$)", rest, re.MULTILINE)
+    section = rest[:end.start()] if end else rest
+    armed = set()
+    for line in section.splitlines():
+        if re.match(r"\s*[-*]\s", line) and "pair" not in line.lower():
+            armed.update(re.findall(r"T-\d{3}", line))
+    return armed
 
 
 def check_thesis(tid):
@@ -177,12 +187,12 @@ def top_of_book(c, ticker):
 
     def best(side):
         lvls = ob.get(side) or []
-        px = [(float(p), q) for p, q in lvls if p is not None]
+        px = [(float(p), float(q)) for p, q in lvls if p is not None]
         if not px:
             return None, 0
         top = max(p for p, _ in px)
         size = sum(q for p, q in px if p == top)
-        return round(top * 100), size
+        return round(top * 100), int(size)
 
     yb, yb_sz = best("yes_dollars")
     nb, nb_sz = best("no_dollars")
