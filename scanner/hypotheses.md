@@ -50,6 +50,9 @@ Any market counts — sports, awards, weather, Fed, crypto, anything Kalshi list
   max 2.5c. Need ~30 underdog-leg snapshots for a verdict — still thin.
   Snapshots continue every 2h via thesis-watch cron; China Open finals
   ~Oct 4-5 should add match volume.
+  2026-10-03: still 16 legs from that single 2026-10-01 snapshot — no new
+  snapshots since, so the 2h collection looks stalled. Still far below the
+  ~30 underdog-leg bar. Flagged for the cron owner.
 - **Verdict:** pending.
 
 ### H-002 — Books and Kalshi diverge more in-play than pre-game
@@ -67,6 +70,8 @@ Any market counts — sports, awards, weather, Fed, crypto, anything Kalshi list
   17:10–20:30 PT) produced no in-play data, so the intended game window is
   missed. Retargeting the same design to a Week 5 live window (Sun Oct 4 /
   Mon Oct 5 game); needs a live-run owner.
+  2026-10-03: still no clv_live.jsonl. The Week 5 window is tomorrow (Oct 4);
+  without a live-run owner it will miss again.
 - **Verdict:** pending.
 
 ### H-003 — Festival-to-release drift in awards markets
@@ -90,6 +95,29 @@ Any market counts — sports, awards, weather, Fed, crypto, anything Kalshi list
 - **Result:** —
 - **Verdict:** pending. Series confirmed 2026-10-01; LFF lineup mapping is the
   next step (daily cron).
+
+### H-006 — Divisional underdog premium on Kalshi NFL moneylines
+- **Proposed:** 2026-10-03
+- **Status:** PROPOSED
+- **Market(s):** KXNFLGAME
+- **Hypothesis:** In NFL divisional games, underdog YES prices on Kalshi sit
+  systematically above devigged book consensus; non-divisional games show no
+  such premium.
+- **Mechanism:** rivalry narratives ("anything can happen in a rivalry") draw
+  recreational underdog money into Kalshi's retail-heavy book, while books
+  price divisional games off deeper matchup models and hold the line. If the
+  bias is rivalry-specific, non-divisional underdogs should not show it —
+  that split falsifies it.
+- **Test:** anchor NFL Weeks 5–8 (Oct 4–26). Divisional matchups on the
+  calendar: Week 5 (Oct 4–5) NE@BUF, KC@LV, ATL@NO; Week 6 (Oct 9–12) CHI@GB,
+  HOU@TEN, NYG@WAS. Metric: dev = Kalshi mid − devigged multi-book consensus
+  on underdog legs (consensus < 0.5), one reading per leg ~24h before kickoff,
+  taken from the running clv_tracker 2h snapshots. Need ≥15 divisional +
+  ≥30 non-divisional underdog-leg readings. Predicts mean divisional
+  underdog dev exceeds non-divisional by ≥2¢. Free — piggybacks the
+  already-running snapshots (zero marginal Odds API credits).
+- **Result:** —
+- **Verdict:** —
 
 ### H-004 — Daily weather ladders overprice warmth
 - **Proposed:** 2026-10-01
