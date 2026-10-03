@@ -51,6 +51,12 @@ Guardrails (in code): $5 max notional/order, 10 contracts/order,
   does not fire.
 - 2026-10-02 22:12 PT re-run: implied P(Dem control, rho=0.65) = 57.7% vs
   Kalshi 62.5% (gap 4.8c < 8c) vs Polymarket 64.5%. Still does not fire.
+- 2026-10-03 00:18 PT re-run: implied P(Dem control, rho=0.65) = 57.9% vs
+  Kalshi 62.5% (gap 4.6c < 8c) vs Polymarket 64.5%; coverage 33/35, all 14
+  competitive on market quotes. Still does not fire.
+- 2026-10-03 02:15 PT re-run: implied P(Dem control, rho=0.65) = 57.9% vs
+  Kalshi 62.5% (gap 4.6c < 8c) vs Polymarket 64.5%; coverage 33/35, all 14
+  competitive on market quotes. Still does not fire.
 
 ## T-002 — Senate seat-count ladder vs simulated distribution
 - **Status:** research
@@ -93,6 +99,15 @@ Guardrails (in code): $5 max notional/order, 10 contracts/order,
 - 2026-10-02 22:12 PT: model --dist (rho=0.65): max |model−mid| = 4.47c
   (E49: 10.03 vs 14.5) against the 20:12 mids; spreads still ~1c. No 10c
   flag; stays research.
+- 2026-10-03 00:18 PT: ladder re-read (all 15 legs two-sided, 1c spreads;
+  mids B45 7.5 E45 5.5 E46 8.5 E47 14.5 E48 14.5 E49 14.5 E50 11.5 E51 9.5
+  E52 5.5 E53 3.5 E54 3.5 E55 2.5 E56 2.5 E57 1.5 A57 2.5): max
+  |model(rho=0.65)−mid| = 4.4c (E49: 10.06 vs 14.5). No 10c flag; stays
+  research.
+- 2026-10-03 02:15 PT: ladder re-read (all 15 legs two-sided, 1c spreads;
+  mids B45 7.5 E45 5.5 E46 8.5 E47 14.5 E48 14.5 E49 14.5 E50 11.5 E51 9.5
+  E52 5.5 E53 3.5 E54 3.5 E55 2.5 E56 2.5 E57 1.5 A57 2.5): max
+  |model(rho=0.65)−mid| = 4.4c (E49: 10.06 vs 14.5). No 10c flag; stays research.
 - **2026-10-02 08:15 PT ladder re-read (all 15 legs two-sided, spreads 7-52c —
   much wider than 10/01):** B45 3/27, E45 1/16, E46 3/14, E47 9/45, E48 10/22,
   E49 10/39, E50 7/18, E51 2/13, E52 1/45, E53 1/18, E54 1/53, E55 1/8,
@@ -181,6 +196,10 @@ Guardrails (in code): $5 max notional/order, 10 contracts/order,
   no trigger.
 - 2026-10-02 22:12 PT: prod book YES bid 7 x200 / YES-ask 87 x94 — bid 7c,
   no trigger.
+- 2026-10-03 00:18 PT: prod book YES 7 / implied ask 16 (NO bid 84) — bid
+  7c, no trigger.
+- 2026-10-03 02:15 PT: prod book YES bid 7 / implied ask 16 (NO bid 84) —
+  bid 7c, no trigger.
 
 ## T-006 — Mahomes ladder vs QB aging-curve survival model
 - **Status:** research (model needs building)
@@ -284,6 +303,19 @@ Guardrails (in code): $5 max notional/order, 10 contracts/order,
   73/95 (spread 22, mid 84) vs 2029-T1.5 1/88 (spread 87, fails ≤25c).
   Gap still wide (~25c) but the 2029 leg's book widened out. No trigger,
   watch only.
+- 2026-10-03 00:18 PT: pair QUALIFIES AGAIN (5th firing) — 2028-T1.5 80/95
+  (spread 15, mid 87.5) vs 2029-T1.5 49/69 (spread 20, mid 59), gap 28.5c,
+  both ≤25c. Cheap leg 2029-T1.5; T-007 is LIVE-ARMED so this went LIVE:
+  bought 2x YES @ 69c (order 01a1009f-2480-7450-b338-79642211a79d, filled
+  immediately; YES ask was 69 x2 — marketable check capped size at 2).
+  Notional $1.38, est fee 3c. Pair-avg fair ~73.25 → edge ~4.25c/contract
+  pre-fee (~2.75c after ~1.5c fee). First T-007 live expression after 4
+  straight demo-skips on the empty demo book.
+- 2026-10-03 02:15 PT: pair FIRED a 6th straight time — 2028-T1.5 80/95
+  (spread 15, mid 87.5) vs 2029-T1.5 52/67 (spread 15, mid 59.5), gap 28c,
+  both ≤25c. Added LIVE: bought 1x YES @ 67c (order 01a1010c-51b8,
+  filled vs contra 67c); live now +3 29FEB01-T1.5 @ ~68.3 avg. No other
+  strike/year pair qualified.
   VENUE CAVEAT (new finding): the watch reads quotes from the public PROD
   API (api.elections.kalshi.com) but paper_trade executes on the DEMO book —
   and for this thin leg the demo book is EMPTY (no YES bids; my offer shows
@@ -325,6 +357,8 @@ Guardrails (in code): $5 max notional/order, 10 contracts/order,
 - 2026-10-02 22:12 PT: CLV snapshot (28 legs, 1 Odds API credit) — max dev
   1.35¢ (TEN KXNFLGAME-26OCT04TENBAL-TEN 14.5 vs 15.85 consensus);
   0 flags. No 6¢ trigger.
+- 2026-10-03 00:18 PT: CLV snapshot (28 legs, 1 Odds API credit) — max dev
+  1.41¢ (MIN KXNFLGAME-26OCT04MIAMIN-MIN); 0 flags. No 6¢ trigger.
 
 ## T-009 — October CPI ladder vs Cleveland Fed nowcast
 - **Status:** armed
@@ -382,6 +416,8 @@ Guardrails (in code): $5 max notional/order, 10 contracts/order,
   demo/MMs on this leg are thin enough that entries print at stale levels.
   Mids monotone (95.5/94.5/92.5/69.5/50.5/22.5/8.5/1.5/...) — no (b)
   inversion; T0.2 (65/74, spread 9c) fails the spread rule.
+- 2026-10-03 02:15 PT: CLV snapshot (28 legs, 1 Odds API credit) — max dev
+  still ~1.4c; 0 flags. No 6c trigger. Week 5 slate starts Oct 4.
 - 2026-10-02 20:12 PT: trigger (a) FIRED on T0.3 (49/52, spread 3, mid 50.5
   vs nowcast fair ~22% → gap 28.5c; would sell YES @ 49c) — already at max
   thesis size (5 short @ 47c from 11:16 PT), no add. FIRED on T0.4 (20/25,
@@ -409,6 +445,29 @@ Guardrails (in code): $5 max notional/order, 10 contracts/order,
   bid/ask at all) so a cover cannot fill — leaving the position open per
   the empty-book rule; re-evaluate when the demo book re-quotes. No new
   orders: demo can't express any T-009 trigger right now.
+- 2026-10-03 00:18 PT: Cleveland Fed page RENDERED this run — Oct m/m
+  nowcast = 0.22 as of 10/02 (was 0.25 on 10/01). Fairs under N(0.22,0.13²):
+  T0.0 ~90.5%, T0.1 ~70.5%, T0.2 ~40.9%, T0.3 ~15.9%, T0.4 ~3.8%. Trigger
+  (a) FIRED on T0.3 (49/50, spread 1, mid 49.5 vs ~15.9% → gap ~33.6c) and
+  T0.4 (21/25, spread 4, mid 23 vs ~3.8% → gap ~19.2c). T0.1 spread 6c and
+  T0.2 spread 21c both fail the ≤5c rule. T0.0 (94/95, mid 94.5 vs ~90.5%
+  → gap 4c) does not fire. T-009 is LIVE-ARMED → both went LIVE: sold 1x
+  YES @ 49c on T0.3 (order 01a1009f-3808-7406-b632-5aff82464a31, filled;
+  live now -2 T0.3 avg 49c) and sold 1x YES @ 21c on T0.4 (order
+  01a1009f-3bf0-78a7-b7e9-1aca88011bdf, filled; live now -1 T0.4). Demo
+  side: -5 T0.3 already at max thesis size, no add. Demo mark: honest
+  entry 49c vs prod bid 49 → ≈ breakeven; exit rules not tripped, hold.
+  Mids monotone (95.5/94.5/92/76.5/49.5/23/14/1.5/...) — no (b) inversion.
+- 2026-10-03 02:15 PT: Cleveland Fed Oct m/m nowcast still 0.22 (updated
+  10/02) — fairs unchanged: T0.3 ~15.9%, T0.4 ~3.8%. Trigger (a) FIRED on
+  both again: T0.3 (49/50, spread 1, mid 49.5 → gap ~33.6c), T0.4 (20/25,
+  spread 5, mid 22.5 → gap ~18.7c). Added LIVE 1 contract each: sold 1x
+  YES @ 49c T0.3 (order 01a1010c-6158, live now -3 @ ~49 avg) and sold 1x
+  YES @ 20c T0.4 (order 01a1010c-6540, live now -2 @ ~20.5 avg). Demo: -5
+  T0.3 at max thesis size, no add; demo mark breakeven vs prod bid 49;
+  exit rules not tripped, hold. T0.1 (88/95, spread 7) and T0.2 (66/87,
+  spread 21) fail the ≤5c rule; T0.0 gap ~4c no fire. Mids monotone
+  (94.5/91.5/76.5/49.5/22.5/14/1.5/1.5/...) — no (b) inversion.
 
 ## T-010 — October FOMC: Kalshi vs Fed funds futures
 - **Status:** closed (invalidated 2026-10-02; exit ~breakeven price, -7c fee)
