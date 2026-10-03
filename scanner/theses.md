@@ -6,6 +6,18 @@ the trigger, and how it dies. No thesis, no trade.
 Status values: `research` (being built) · `armed` (watching for trigger) ·
 `live` (position open) · `closed` (done, see journal) · `dead` (invalidated).
 
+## LIVE-ARMED (real money)
+
+Vinny approved live auto-trading 2026-10-02. Only theses listed here may be
+traded by `live_trade.py`; arm/disarm only with his explicit approval.
+Guardrails (in code): $5 max notional/order, 10 contracts/order,
+15 contracts/ticker, $10/day realized-loss kill, kill switch, --marketable
+(never rest blind on a thin book in auto mode).
+
+- T-001, T-002, T-005, T-007, T-008, T-009
+- T-003 is a Kalshi↔Polymarket PAIR — do not auto-trade the Kalshi leg alone;
+  report the signal and wait for manual paired execution.
+
 ---
 
 ## T-001 — Senate control consistency (parts vs whole)
@@ -25,6 +37,20 @@ Status values: `research` (being built) · `armed` (watching for trigger) ·
 - **Notes:** 2026-09-30: per-race books unquoted even at midday; first real
   read whenever books wake up. Senate theses stay armed; T-005/T-007 cover
   the quotable board meanwhile.
+- 2026-10-02 14:12 PT first LIVE model run on real quotes: 33/35 races on
+  executable Kalshi quotes (all 14 competitive; KY/NE on priors). Implied
+  P(Dem control, rho=0.65) = 58.4% vs Kalshi CONTROLS-2026-D mid 62.5%
+  (gap 4.1¢ < 8¢ trigger) vs Polymarket 64.5%. Silver FLIPR Deluxe benchmark
+  ~60-65%. T-001 does not fire; stays research.
+- 2026-10-02 16:12 PT re-run: implied P(Dem control, rho=0.65) = 57.9% vs
+  Kalshi 62.5% (gap 4.6c < 8c) vs Polymarket 64.5%. Still does not fire.
+- 2026-10-02 18:12 PT re-run: implied P(Dem control, rho=0.65) = 57.9% vs
+  Kalshi 62.5% (gap 4.6c < 8c) vs Polymarket 64.5%. Still does not fire.
+- 2026-10-02 20:12 PT re-run: implied 57.9% vs Kalshi 62.5% (gap 4.6c < 8c)
+  vs Polymarket 64.5%; coverage 33/35, no competitive races missing. Still
+  does not fire.
+- 2026-10-02 22:12 PT re-run: implied P(Dem control, rho=0.65) = 57.7% vs
+  Kalshi 62.5% (gap 4.8c < 8c) vs Polymarket 64.5%. Still does not fire.
 
 ## T-002 — Senate seat-count ladder vs simulated distribution
 - **Status:** research
@@ -39,6 +65,39 @@ Status values: `research` (being built) · `armed` (watching for trigger) ·
 - **Invalidation:** leg quotes converge to model; race inputs go stale.
 - **Next step:** `--dist` output added (a61e7be); waiting on first quotable
   ladder read.
+- 2026-10-02 14:12 PT re-read (all 15 legs two-sided again, 1–2¢ spreads —
+  tighter than this morning): mids B45 7.5, E45 5.5, E46 8.5, E47 14.5,
+  E48 14.5, E49 14.5, E50 11, E51 8.5, E52 5.5, E53 3.5, E54 3.5, E55 3.5,
+  E56 2.5, E57 1.5, A57 2.5 vs model (rho=0.65, 33/35 race inputs): max
+  |model−mid| = 4.5¢ (E49: 9.98 vs 14.5) — still far from the 10¢ flag.
+  T-002 stays research.
+- **2026-10-01 16:20 PT first quotable ladder read (all 15 legs two-sided,
+  1-2c spreads; mids sum 104.5):** B45 7/8, E45 4/5, E46 7/8, E47 15/16,
+  E48 14/15, E49 14/15, E50 10/12, E51 6/8, E52 5/6, E53 3/4, E54 3/4,
+  E55 3/4, E56 2/3, E57 1/2, A57 2/3. Max |model(rho=0.65) - mid| = 4.7c
+  (E47: 10.8 vs 15.5) - no leg within reach of the 10c flag. T-002 stays
+  research; entry trigger still TBD pending a real 10c+ dislocation.
+- 2026-10-02 16:12 PT: all 15 legs two-sided, 1c spreads, mids unchanged
+  except E50 10.5, E51 9. Model (rho=0.65): max |model−mid| = 4.4c (E49:
+  10.06 vs 14.5). No 10c flag; stays research.
+- 2026-10-02 18:12 PT: ladder re-read (all 15 legs two-sided, 1c spreads
+  except E55 2c; mids B45 7.5 E45 5.5 E46 8.5 E47 14.5 E48 14.5 E49 14.5
+  E50 10.5 E51 9.5 E52 5.5 E53 3.5 E54 3.5 E55 3.0 E56 2.5 E57 1.5
+  A57 2.5): max |model(rho=0.65)−mid| = 4.44c (E49). Still far from the
+  10c flag; stays research.
+- 2026-10-02 20:12 PT: ladder re-read (all 15 legs two-sided, 1c spreads;
+  mids B45 7.5 E45 5.5 E46 8.5 E47 14.5 E48 14.5 E49 14.5 E50 11.5 E51 9.5
+  E52 5.5 E53 3.5 E54 3.5 E55 2.5 E56 2.5 E57 1.5 A57 2.5): max
+  |model(rho=0.65)−mid| = 3.89c (E47: 10.61 vs 14.5). No 10c flag; stays
+  research.
+- 2026-10-02 22:12 PT: model --dist (rho=0.65): max |model−mid| = 4.47c
+  (E49: 10.03 vs 14.5) against the 20:12 mids; spreads still ~1c. No 10c
+  flag; stays research.
+- **2026-10-02 08:15 PT ladder re-read (all 15 legs two-sided, spreads 7-52c —
+  much wider than 10/01):** B45 3/27, E45 1/16, E46 3/14, E47 9/45, E48 10/22,
+  E49 10/39, E50 7/18, E51 2/13, E52 1/45, E53 1/18, E54 1/53, E55 1/8,
+  E56 1/21, E57 1/15, A57 1/9. Only E55 (mid 4.5, |model-mid| 1.8c) and A57
+  (mid 5, |model-mid| 4.3c) pass spread<=8c; neither reaches 10c. No trigger.
 
 ## T-003 — Kalshi↔Polymarket politics pairs
 - **Status:** research
@@ -87,7 +146,41 @@ Status values: `research` (being built) · `armed` (watching for trigger) ·
 - **Notes:** resolves at retirement — years away. Demo lesson: capital lockup.
   Evidence: 9/30 08:46 PT scan, KXNFLCAREERRSHYDS-DHENRY-18356 @ 60/98; gone
   by 4:15pm — quote ephemerality is the dominant risk, so this runs as a
-  standing screen, not a one-off.
+  standing screen, not a one-off. History: 9/30–10/01 sold 4x @ 60¢ resting,
+  canceled with zero fills (quote pulled). 2026-10-01 08:15 PT: trigger
+  re-fired — book back at 60 bid / 1¢ no-bid (implied ask 99¢), spread 39¢;
+  rules re-verified (regular season). Sold 4x YES @ 60¢
+  (order 01a0f807-dce0-759d-b9a6-79d117e8434b), resting, est fee 7¢.
+  2026-10-01 14:15 PT: YES bid pulled again (book one-sided: no YES bid,
+  NO bid 40 → implied YES ask 60); resting sell canceled with zero fills,
+  thesis stays armed — re-place if the 60¢ bid returns.
+  2026-10-01 22:15 PT: prod book 7 bid / 16 ask — no bid ≥ 30¢, no trigger.
+  2026-10-02 08:15 PT: prod book YES 7 / NO 16 (implied YES ask 84) — bid 7¢,
+  no trigger.
+  2026-10-02 14:12 PT: prod book YES 7 x200 / implied ask 99 (NO bids 1–84;
+  NO 16 x64 sits mid-book) — bid still 7¢, no trigger. Demo quote on this
+  leg not needed (no bid ≥30¢ to fade).
+- 2026-10-02 16:12 PT: resting sell (5x YES @ 47c on KXCPI-26OCT-T0.3,
+  order 01a0fc54) STILL resting, zero fills — demo book has no contra-side
+  liquidity, so it cannot fill regardless of prod. Prod book moved to
+  YES 30 x100 / implied ask 59 x48 (mid 44.5, spread 29c) — spread now
+  exceeds the ≤5c trigger (leg technically invalidated), but dislocation
+  vs nowcast fair (~22%) is intact at ~22.5c. Left resting per the
+  empty-book rule: canceling gains nothing and forfeits the exposure;
+  re-evaluate if the fair gap narrows below the 8c trigger or prod fills
+  appear.
+  2026-10-02 06:15 PT: resting sell 4x@60c (order 01a0f807) now shows
+  status=canceled on demo with zero fills (likely swept by a watch run after
+  the bid pulled). No open T-005 orders; thesis still armed — re-fire if the
+  60c bid returns, and check the DEMO book first (stale prod/demo mismatch
+  bit T-010 this morning).
+- 2026-10-02 16:12 PT: prod book YES 7 x200 / implied ask 61 x297 — bid 7c,
+  still far from the 30c trigger. No action.
+- 2026-10-02 18:12 PT: prod book YES bid 7 / ask 15 (NO bid 85) — no trigger.
+- 2026-10-02 20:12 PT: prod book YES bid 7 x200 / implied ask 15 — bid 7c,
+  no trigger.
+- 2026-10-02 22:12 PT: prod book YES bid 7 x200 / YES-ask 87 x94 — bid 7c,
+  no trigger.
 
 ## T-006 — Mahomes ladder vs QB aging-curve survival model
 - **Status:** research (model needs building)
@@ -133,6 +226,71 @@ Status values: `research` (being built) · `armed` (watching for trigger) ·
 - **Notes:** resolves a decade out — demo lesson: capital lockup. Evidence:
   9/30 morning 35FEB01-T5.5 mid 12.5 vs 37FEB01-T5.5 mid 13.5 — consistent,
   no trigger. Expect rare but clean triggers.
+  2026-10-01 22:15 PT: raw adjacent-year mid gaps up to 48¢ exist (e.g. 34T4.0
+  mid 49.5 vs 35T4.0 mid 18.5) but every flagged pair has spread 38–97¢ or
+  one-sided quotes — trigger-invalid on the ≤25¢ spread rule. Structural
+  thesis stands; execution needs tight pairs, which are rare here.
+- 2026-10-02 ~04:16 PT: trigger (a) FIRED on KXCPI-26OCT-T0.3 — Cleveland Fed
+  Oct m/m nowcast 0.25 (updated 10/01) vs leg mid 49.5 (prod book 47/52,
+  spread 5¢). Rules re-verified ("more than 0.3% (single-decimal)" → YES iff
+  rounded print ≥ 0.4 → P(X ≥ 0.35) under N(0.25, σ²); σ≈0.13 → fair ~22%,
+  gap ~27¢; fires for any σ ≤ 0.30). Sold 5x YES @ 47¢
+  (order 01a0fc54-99f0-7638-97cc-a3ca1562aa8a), resting, est fee 9¢.
+  2026-10-02 06:15 PT: order still resting, zero fills — demo book on this
+  leg is empty (my offer is the only quote); leaving it per process rule.
+  Prod book still 49/53 (mid 51) — dislocation intact, demo liquidity absent.
+  2026-10-02 10:12 PT: order status=resting, zero fills; demo book still has
+  no YES bids (only my NO bid @53). Prod book tightened to 49/51 (mid 50) —
+  bid 49 > my 47 offer price, so it would fill on prod; dislocation vs
+  nowcast fair (~22%) persists. Order stays resting per rule.
+  2026-10-02 12:15 PT: trigger (a) FIRED on KXCPI-26OCT-T0.4 — "more than
+  0.4% (single-decimal)" → YES iff rounded ≥ 0.5 → P(X ≥ 0.45) under
+  N(0.25, 0.13²) = fair ~6.2%; prod book 20/25 (mid 22.5, spread 5¢),
+  gap ~16.3¢ ≥ 8¢. Would sell YES @ 20¢ (rich leg). BUT demo book shows
+  YES bid 1¢ / no ask — no contra-side liquidity within the trigger
+  price, so skipped per process fix (no order placed). The whole Oct
+  ladder's mids sit ~10-28¢ above the nowcast-implied curve, yet the
+  demo book can't express any of it; only T0.3's earlier order rests.
+  2026-10-02 12:15 PT: T-007 cross-year SCREEN FIRED but skipped — same
+  strike K=1.5, 2028 (live book YES bid 80 x20 / implied ask 95) vs 2029
+  (YES bid 49 x5 / implied ask 69), mid gap 28.5¢, both spreads ≤25¢.
+  Cheap leg = 2029-T1.5 (pair-avg fair ~73.25); action would be BUY YES @
+  implied ask 69¢. DEMO book EMPTY on both legs — no contra-side (YES ask)
+  liquidity within the trigger price, so no order placed; skip logged per
+  process rule. Prod dislocation stands; demo can't express it.
+  2026-10-02 18:12 PT: cross-year pair FIRED AGAIN — 2028-T1.5 81/95
+  (spread 14, mid 88) vs 2029-T1.5 49/69 (spread 20, mid 59): gap 29c, both
+  ≤25c. Cheap leg 2029-T1.5, action BUY YES @ implied ask 69c. Demo book
+  on 29FEB01-T1.5 EMPTY (no bids at all) — skipped again per process rule.
+  Pattern is now 3-for-3: the dislocation persists but demo has zero
+  contra-side liquidity, so T-007's cross-year arm is currently
+  unexpressible in the demo book.
+  2026-10-02 14:12 PT watch re-check: cross-year pair FIRED AGAIN
+  (2028-T1.5 mid 87.5 vs 2029-T1.5 mid 59, gap 28.5¢, spreads 15/20¢) —
+  demo book still EMPTY on 29FEB01-T1.5, skipped again. T0.3 resting sell
+  (5x@47¢) still unfilled; PROD book moved to YES 42 x5 / implied ask 51
+  x1 (mid 46.5, spread 9¢) — dislocation vs nowcast fair (~22%) intact at
+  ~24.5¢ but prod spread now exceeds the ≤5¢ trigger, so the standing order
+  is technically on an invalidated leg; leaving it resting per empty-book
+  rule (demo can't fill it anyway) — next run: cancel if prod spread stays
+  >5¢ and fair gap narrows, else leave.
+- 2026-10-02 20:12 PT: cross-year screen (7 anchor strikes T0.5–T4.0 × 10
+  years): only qualifying pair is 2028-T1.5 81/95 (mid 88, spread 14) vs
+  2029-T1.5 49/69 (mid 59, spread 20), gap 29c, both ≤25c — 4th straight
+  firing. Demo book on KXUSCPIYEAR-29FEB01-T1.5 EMPTY (no YES bids or asks)
+  — skipped per process rule. No other strike has an adjacent pair meeting
+  gap≥10c with both spreads≤25c.
+- 2026-10-02 22:12 PT: cross-year pair NO LONGER QUALIFIES — 2028-T1.5
+  73/95 (spread 22, mid 84) vs 2029-T1.5 1/88 (spread 87, fails ≤25c).
+  Gap still wide (~25c) but the 2029 leg's book widened out. No trigger,
+  watch only.
+  VENUE CAVEAT (new finding): the watch reads quotes from the public PROD
+  API (api.elections.kalshi.com) but paper_trade executes on the DEMO book —
+  and for this thin leg the demo book is EMPTY (no YES bids; my offer shows
+  as the only NO bid @ 53). Liquid series (Fed, NFL) mirror prod in demo;
+  thin CPI legs do not. Order rests unfilled; same pattern as T-005's
+  zero-fill rests. Watch should check demo-book executability before firing
+  on thin legs — flagged as a process fix.
 
 ## T-008 — NFL moneyline vs sportsbook consensus (Week 5)
 - **Status:** armed
@@ -155,6 +313,18 @@ Status values: `research` (being built) · `armed` (watching for trigger) ·
 - **Expected resolution:** Oct 4–5, 2026 (4–5 days).
 - **Notes:** this is T-004 with a live book. Depth means fills are not a
   constraint. Repeats weekly — the fastest feedback loop on the board.
+- 2026-10-02 14:12 PT: CLV snapshot (28 legs) — max dev 1.32¢ (TEN leg,
+  14.5 vs 15.8 consensus); all 1¢ spreads. No 6¢ trigger. Learning band:
+  still tracking.
+- 2026-10-02 18:12 PT: CLV snapshot (28 legs) — max dev 1.32¢ (TEN
+  KXNFLGAME-26OCT04TENBAL-TEN 14.5 vs 15.82 consensus); all 1¢ spreads, 0
+  flags. No 6¢ trigger.
+- 2026-10-02 20:12 PT: CLV snapshot (28 legs, 1 Odds API credit) — max dev
+  1.35¢ (TEN 14.5 vs 15.85 consensus); all spreads 1–2¢, 0 flags. No 6¢
+  trigger.
+- 2026-10-02 22:12 PT: CLV snapshot (28 legs, 1 Odds API credit) — max dev
+  1.35¢ (TEN KXNFLGAME-26OCT04TENBAL-TEN 14.5 vs 15.85 consensus);
+  0 flags. No 6¢ trigger.
 
 ## T-009 — October CPI ladder vs Cleveland Fed nowcast
 - **Status:** armed
@@ -179,9 +349,75 @@ Status values: `research` (being built) · `armed` (watching for trigger) ·
 - **Notes:** 9/30 ladder internally consistent except a 1¢ T0.6/T0.7
   mid-inversion — no trigger. Watch T0.2 and T0.3, the nowcast-sensitive
   middle.
+- 2026-10-02 14:12 PT: trigger (a) FIRED on T0.1 (prod YES 89 x2 / implied
+  ask 94, spread 5¢, mid 91.5 vs nowcast fair P(X≥0.15)≈77.8% → gap 13.7¢;
+  rich leg, would sell YES @ 89¢) and RE-FIRED on T0.4 (prod 20 x105 / 25
+  x34, mid 22.5 vs fair ~6.2% → gap 16.3¢; would sell YES @ 20¢). Both
+  SKIPPED: demo books have no contra-side liquidity — T0.1 demo YES bid
+  3¢ (vs 89¢ prod, a fantasy-fill trap), T0.4 demo YES bid 1¢/no ask. T0.2
+  (58/66, spread 8¢) and T0.3 (42/51, spread 9¢) both fail the ≤5¢ spread
+  rule now. Mids: 96/94.5/91.5/62/46.5/22.5/8.5/1.5/... monotone — no (b)
+  inversion. Whole ladder still sits 7–24¢ rich vs the Oct-1 nowcast
+  (0.25 m/m; Cleveland Fed page wouldn't render a fresh number this run).
+- 2026-10-02 16:12 PT: ladder repriced wider — T0.1 85/97 (12c spread),
+  T0.2 56/84 (28c), T0.3 30/59 (29c), T0.4 11/38 (27c). Mids monotone
+  (91/70/44.5/24.5); no (b) inversion. No (a) trigger: every leg now
+  fails the ≤5c spread rule. Ladder still rich vs nowcast, but execution
+  needs tight books; demo can't express any of it. Watch only.
+- 2026-10-02 18:12 PT: trigger (a) FIRED on THREE legs — T0.1 (90/95,
+  spread 5, mid 92.5 vs fair P(X≥0.15)~77.8% → gap 14.7c; would sell YES @
+  90c), T0.3 (49/52, spread 3, mid 50.5 vs fair ~22% → gap 28.5c; would sell
+  YES @ 49c), T0.4 (20/25, spread 5, mid 22.5 vs fair ~6.2% → gap 16.3c;
+  would sell YES @ 20c). ALL SKIPPED: demo orderbooks EMPTY on all three
+  (zero YES bids — no contra-side liquidity within the trigger price),
+  so no orders placed. Fair uses the Oct-1 nowcast (0.25 m/m); Cleveland
+  Fed page still wouldn't render a fresh number.
+  FILL: the 11:16 PT sell 5x YES @ 47c on T0.3 (order 01a0fc54) EXECUTED on
+  demo between 16:12 and 18:12 (positions: -5). Stale-fill guard: fill 47c
+  vs current prod executable bid 49c — 2c WORSE than prod, not better by
+  >2c → honest fill, journal stands. Mark-to-market vs prod mid 50.5:
+  ≈ −17.5c unrealized. Thesis intact (gap 28.5c, spread 3c ≤5c, nowcast
+  unchanged) — hold; no exit trigger. Note: prod bid (49c) now exceeds the
+  fill price (47c), so the fill is already "wrong" by 2c vs live prod —
+  demo/MMs on this leg are thin enough that entries print at stale levels.
+  Mids monotone (95.5/94.5/92.5/69.5/50.5/22.5/8.5/1.5/...) — no (b)
+  inversion; T0.2 (65/74, spread 9c) fails the spread rule.
+- 2026-10-02 20:12 PT: trigger (a) FIRED on T0.3 (49/52, spread 3, mid 50.5
+  vs nowcast fair ~22% → gap 28.5c; would sell YES @ 49c) — already at max
+  thesis size (5 short @ 47c from 11:16 PT), no add. FIRED on T0.4 (20/25,
+  spread 5, mid 22.5 vs fair ~6.2% → gap 16.3c; would sell YES @ 20c) —
+  SKIPPED: demo book YES bid 1c / no ask, no contra-side liquidity within
+  the trigger price. T0.1 (87/94, spread 7) and T0.2 (65/74, spread 9) both
+  fail the ≤5c spread rule. Mids monotone (95.5/94.5/90.5/69.5/50.5/22.5/
+  8.5/1.5/...) — no (b) inversion. T0.3 short mark: 5x @ 47c vs prod mid
+  50.5 → ≈ −17.5c unrealized; exit rules not tripped (nowcast still 0.25
+  m/m from Oct-1, spread 3c ≤5c, no methodology change) — hold.
+- 2026-10-02 22:12 PT STALE-FILL CORRECTION: the 18:12 run's guard compared
+  the wrong price. Demo API (get_positions) reports the T0.3 short's
+  total_traded_dollars = 2.650000 for -5 contracts → the fill was at 53c,
+  not the 47c order price. Prod executable bid at fill time (~17:05 PT)
+  sat 30–49c (16:12 read 30/59, 18:12 read 49/52) → 53c fill is ≥4c better
+  than prod → STALE DEMO-BOOK ARTIFACT per the >2c guard; the 18:12
+  "honest fill" call was wrong. Honest entry = prod executable bid ≈ 49c
+  (18:12 read). Prod book has since repriced to YES 28 x25000 / YES-ask 59
+  (spread 31c, mid 43.5). Whole ladder now spread-invalid: T0.1 80/99
+  (19c), T0.2 56/95 (39c), T0.3 28/59 (31c), T0.4 11/50 (39c), T0.5 1/48
+  (47c) — NO (a) trigger on any leg; mids (89.5/75.5/43.5/30.5/24.5)
+  monotone, no (b) inversion. Short mark: 5x @ 49c (honest entry) vs prod
+  bid 28c → ≈ +105c unrealized. The leg is now spread-invalid, which
+  technically trips the exit rules, but the DEMO book is EMPTY (no YES
+  bid/ask at all) so a cover cannot fill — leaving the position open per
+  the empty-book rule; re-evaluate when the demo book re-quotes. No new
+  orders: demo can't express any T-009 trigger right now.
 
 ## T-010 — October FOMC: Kalshi vs Fed funds futures
-- **Status:** armed
+- **Status:** closed (invalidated 2026-10-02; exit ~breakeven price, -7c fee)
+- **Position:** 2026-10-01 20:25 PT: bought 5x YES KXFEDDECISION-26OCT-H25 @ 27¢
+  (order 01a0fa9c-4f18-7af1-8027-25292ba91390, filled immediately; $1.35
+  notional, ~7¢ taker fee). Trigger: FedWatch (data as of Oct 1) 62.1%
+  maintain -> 37.9% implied hike vs Kalshi H25 mid 26.5¢ (quote 26/27) =
+  11.4¢ gap (H0 73¢ vs 62.1% = 10.9¢ gap, same dislocation). Even the
+  stale Sep-30 FedWatch read (34.87% hike) gives 8.4¢ >= 8¢ trigger.
 - **Hypothesis:** Kalshi's October decision legs should track CME
   FedWatch-implied probabilities; the hike/maintain margin is the contested
   question (dot plot pencils in one more hike, meeting unspecified).
@@ -196,9 +432,27 @@ Status values: `research` (being built) · `armed` (watching for trigger) ·
 - **Invalidation:** Fed speaker reprices the meeting; CPI/PPI prints shift
   hike odds; spread widens beyond 3¢.
 - **Expected resolution:** Oct 28, 2026 (28 days).
+- 2026-10-02 06:15 PT: INVALIDATION FIRED — NY Fed Pres. John Williams said
+  "no need for urgency" on another hike (Sep 29-30); CME FedWatch Oct-2 read
+  ~71% maintain (~29% hike) vs Kalshi H25 now 14/19 (mid 16.5, 5c spread —
+  also trips the "spread beyond 3c" invalidation). Closed: sold 5x YES @ 27c
+  (order 01a0fcc0-5be0-75a0-873c-9962cb9fd3cb), breakeven on price, ~-7c fee
+  => realized ~-14c net for the trade. DEMO ARTIFACT CAVEAT: the close filled
+  at 27c because the DEMO book (YES bids 23-27c, deep) never repriced after
+  Williams — prod's live book is 14/19. The flat close is a stale-book gift,
+  not a real mark: true P&L vs prod is ~(16.5-27)*5 = -$0.52. Lesson: demo
+  exits on liquid series can ride stale quotes; prefer closing BEFORE the
+  move when invalidation is foreseeable, or mark exits against prod.
+  Thesis closed — the "Kalshi underprices hike vs FedWatch" read is dead;
+  the market now UNDERPRICES hike vs FedWatch on the other side (16.5 vs 29),
+  but re-entering would need a fresh thesis on why the market (not FedWatch)
+  is wrong, not a revival of this one.
 
 ## T-011 — NYC high-temp daily vs NWS forecast
-- **Status:** armed
+- **Status:** closed (settled YES 2026-10-02; +$4.68 realized: 5x YES @ 6¢ avg, ~2¢ fee)
+- **Position:** 2026-10-01 02:15 PT: bought 5x YES KXHIGHNY-26OCT01-B75.5 @ 6¢
+  (order 01a0f6bf-a570-7965-8a68-a6ffae9efb30, filled immediately; $0.30
+  notional, ~2¢ taker fee). Resolves on today's CLINYC max obs (~tonight).
 - **Hypothesis:** the NYC temp ladder's 1–2¢ quotes can deviate from the NWS
   point forecast's implied bucket probabilities on the eve of resolution.
 - **Edge source:** NWS NYC point forecast (high temp) → Gaussian error model
@@ -211,7 +465,26 @@ Status values: `research` (being built) · `armed` (watching for trigger) ·
 - **Invalidation:** forecast update closes the gap; obs already recorded.
 - **Expected resolution:** Oct 1, 2026 obs (closes Oct 2) — 1-day test.
 - **Notes:** leg resolves per The Weather Company's obs, not NWS; they should
-  agree to the degree, but verify on any trigger.
+  agree to the degree, but verify on any trigger. 2026-10-01 02:15 PT entry
+  note: B75.5 is the *between 75–76°F* bucket (floor 75/cap 76), not
+  below-75.5 — corrected from the 9/30 notes. NWS period forecast 76°F +
+  Central Park hourly max 75°F → Gaussian σ≈2–2.5 gives P([75,76]) ≈ 19–30%
+  (higher if TWC records integer degrees); market offered 5/6. Whole ladder
+  coherently priced ~2°F warmer (mode at B77.5, T75 only 12/28), so the
+  market is NOT tracking NWS — it likely follows TWC's own forecast. This
+  trade is NWS-vs-market, not a mechanical dislocation; scored tonight on
+  the obs. Watch for anchor drift: if the market never tracks NWS, the
+  thesis edge source needs re-anchoring to TWC.
+- 2026-10-02 00:15 PT: market closed 2026-10-02T05:00:00Z (10pm PT Oct 1),
+  result unsettled as of this run. Position 5x YES @ 6c still open — no
+  action until settlement; pre-close book ~97/99 implies likely YES at
+  ~+$4.55 unrealized. Realized P&L still +0c.
+- 2026-10-02 ~04:20 PT: market status=determined, result YES (obs high fell
+  in the 75–76°F bucket). Position closed via settlement: +468c realized
+  (5×(100−6) − ~2c fee). Thesis closed — 1-day test passed, but note the
+  anchor caveat stands: the ladder tracked ~2°F warmer than NWS, so the win
+  came from the mispriced 5/6¢ tail quote, not from NWS being the right
+  anchor. Re-arm only with a TWC-anchored edge source.
 
 ---
 
