@@ -57,6 +57,12 @@ Guardrails (in code): $5 max notional/order, 10 contracts/order,
 - 2026-10-03 02:15 PT re-run: implied P(Dem control, rho=0.65) = 57.9% vs
   Kalshi 62.5% (gap 4.6c < 8c) vs Polymarket 64.5%; coverage 33/35, all 14
   competitive on market quotes. Still does not fire.
+- 2026-10-03 06:15 PT re-run: implied P(Dem control, rho=0.65) = 59.3% vs
+  Kalshi CONTROLS-2026-D 63.5% (gap 4.2c < 8c) vs Polymarket 64.5%; all
+  states on market quotes. Still does not fire.
+- 2026-10-03 12:15 PT re-run: implied P(Dem control, rho=0.65) = 59.4% vs
+  Kalshi CONTROLS-2026-D 64.5% (gap 5.1c < 8c) vs Polymarket 64.5%.
+  Still does not fire.
 
 ## T-002 — Senate seat-count ladder vs simulated distribution
 - **Status:** research
@@ -108,6 +114,16 @@ Guardrails (in code): $5 max notional/order, 10 contracts/order,
   mids B45 7.5 E45 5.5 E46 8.5 E47 14.5 E48 14.5 E49 14.5 E50 11.5 E51 9.5
   E52 5.5 E53 3.5 E54 3.5 E55 2.5 E56 2.5 E57 1.5 A57 2.5): max
   |model(rho=0.65)−mid| = 4.4c (E49: 10.06 vs 14.5). No 10c flag; stays research.
+- 2026-10-03 06:15 PT: ladder re-read (all 15 legs two-sided, 1c spreads;
+  E57 no YES bid, ask 1c; mids B45 7.5 E45 5.5 E46 8.5 E47 14.5 E48 14.5
+  E49 14.5 E50 11.5 E51 9.5 E52 5.5 E53 3.5 E54 3.5 E55 2.5 E56 1.5
+  E57 ~0.5 A57 2.5): max |model(rho=0.65)−mid| = 4.6c (E49: 9.92 vs 14.5).
+  No 10c flag; stays research.
+- 2026-10-03 12:15 PT: ladder re-read (all 15 legs two-sided, 1c spreads;
+  mids B45 7.5 E45 5.5 E46 9.5 E47 14.5 E48 14.5 E49 14.5 E50 11.5 E51 8.5
+  E52 5.5 E53 3.5 E54 3.5 E55 1.5 E56 1.5 E57 ~0.5 A57 2.5): max
+  |model(rho=0.65)−mid| = 4.56c (E49: 9.94 vs 14.5). No 10c flag; stays
+  research.
 - **2026-10-02 08:15 PT ladder re-read (all 15 legs two-sided, spreads 7-52c —
   much wider than 10/01):** B45 3/27, E45 1/16, E46 3/14, E47 9/45, E48 10/22,
   E49 10/39, E50 7/18, E51 2/13, E52 1/45, E53 1/18, E54 1/53, E55 1/8,
@@ -127,6 +143,14 @@ Guardrails (in code): $5 max notional/order, 10 contracts/order,
 - **Size:** ≤10 contracts.
 - **Invalidation:** wording mismatch found on re-read; volumes too thin to exit.
 - **Next step:** curate 5–10 more pairs (Fed meetings, midterms margins).
+- 2026-10-03 06:15 PT: pair re-checked — Kalshi 1.0x2.0 (mid 1.5) vs Poly
+  1.9 [book 1.8x2.0], diff −0.4c. No 5c flag.
+- 2026-10-03 08:15 PT: pair re-checked — Kalshi 1.0x2.0 (mid 1.5) vs Poly
+  1.9 [book 1.8x2.0], diff −0.4c. No 5c flag.
+- 2026-10-03 12:15 PT: pair re-checked — Kalshi 1.0x2.0 (mid 1.5) vs Poly
+  2.2 [book 1.9x2.5], diff −0.7c. No 5c flag.
+- 2026-10-03 14:15 PT: pair re-checked — Kalshi 1.0x2.0 (mid 1.5) vs Poly
+  2.2 [book 1.9x2.5], diff −0.7c. No 5c flag.
 
 ## T-004 — Sportsbook consensus vs Kalshi game markets
 - **Status:** research
@@ -200,6 +224,14 @@ Guardrails (in code): $5 max notional/order, 10 contracts/order,
   7c, no trigger.
 - 2026-10-03 02:15 PT: prod book YES bid 7 / implied ask 16 (NO bid 84) —
   bid 7c, no trigger.
+- 2026-10-03 06:15 PT: prod book YES bid 7 x200 / ask 15 x5 (spread 8c) —
+  bid 7c, no trigger.
+- 2026-10-03 08:15 PT: prod book YES bid 7 x200 / NO bid 85 x5 (implied ask
+  15) — bid 7c, no trigger.
+- 2026-10-03 12:15 PT: prod book YES bid 7 x200 / ask 16 x200 (spread 9c) —
+  bid 7c, no trigger.
+- 2026-10-03 14:15 PT: prod book YES bid 7 / ask 16 (spread 9c) — bid 7c,
+  no trigger.
 
 ## T-006 — Mahomes ladder vs QB aging-curve survival model
 - **Status:** research (model needs building)
@@ -323,6 +355,42 @@ Guardrails (in code): $5 max notional/order, 10 contracts/order,
   thin CPI legs do not. Order rests unfilled; same pattern as T-005's
   zero-fill rests. Watch should check demo-book executability before firing
   on thin legs — flagged as a process fix.
+- 2026-10-03 04:15 PT: pair FIRED a 7th time — 2028-T1.5 80/95 (spread 15,
+  mid 87.5) vs 2029-T1.5 54/68 (spread 14, mid 61), gap 26.5c, both ≤25c.
+  Cheap leg 2029-T1.5, action BUY YES @ 68c. HARNESS REFUSED: not
+  marketable — book YES 54x5 / implied ask 68x0 (NO bid 32 x0.03, zero
+  contra-side size at the ask). Live still +3 29FEB01-T1.5 @ ~68.3 avg.
+  No other strike/year pair qualified.
+- 2026-10-03 06:15 PT: pair FIRED an 8th time — 2028-T1.5 80/95 (spread 15,
+  mid 87.5) vs 2029-T1.5 54/68 (spread 14, mid 61), gap 26.5c, both ≤25c.
+  HARNESS REFUSED AGAIN: not marketable — book YES 54x5/68x0, zero
+  contra-side size at the ask. Live still +3 29FEB01-T1.5 @ ~68.3 avg.
+  No other strike/year pair qualified.
+- 2026-10-03 08:15 PT: pair FIRED a 9th time — 2028-T1.5 80/95 (spread 15,
+  mid 87.5) vs 2029-T1.5 54/69 (spread 15, mid 61.5), gap 26c, both ≤25c.
+  Cheap leg 2029-T1.5, action BUY YES @ 69c. HARNESS PLACED this run:
+  contra size present at 69 (vs the two prior refusals at 68) — bought
+  LIVE 1x YES @ 69c (order 01a10257-09c8, filled immediately). Live now
+  +4 29FEB01-T1.5 @ ~68.5 avg. Pair-avg fair 74.5 → edge ~5.5c/contract
+  pre-fee. No other strike/year pair qualified.
+- 2026-10-03 10:15 PT: pair FIRED a 10th time — 2028-T1.5 80/95 (spread 15,
+  mid 87.5) vs 2029-T1.5 57/69 (spread 12, mid 63), gap 24.5c, both ≤25c.
+  Only qualifying pair across the full 8-strike × 10-year screen. Cheap leg
+  2029-T1.5, action BUY YES @ 69c. HARNESS PLACED: contra size 69 x1 present
+  — bought LIVE 1x YES @ 69c (order 01a102c3-44d0-730b-b1aa-fb992167677c,
+  filled immediately). Live now +5 @ ~68.6 avg — at thesis max, no further
+  adds. Pair-avg fair 75.25 → edge ~6.25c/contract pre-fee.
+- 2026-10-03 12:15 PT: pair FIRED an 11th time — 2028-T1.5 80/95 (spread 15,
+  mid 87.5) vs 2029-T1.5 55/67 (spread 12, mid 61), gap 26.5c, both ≤25c.
+  Only qualifying pair in full 8-strike × 10-year screen. Cheap leg
+  2029-T1.5, action BUY YES @ 67c. NO ADD: live already +5 at thesis max;
+  harness would also have refused (ask 67 x0, zero contra-side size).
+  Live stays +5 @ ~68.6 avg.
+- 2026-10-03 14:15 PT: pair FIRED a 12th time — 2028-T1.5 80/95 (spread 15,
+  mid 87.5) vs 2029-T1.5 57/67 (spread 10, mid 62), gap 25.5c, both ≤25c.
+  Only qualifying pair in full 8-strike × 10-year screen. NO ADD: live
+  already +5 at thesis max. Pair-avg fair ~74.75. Live stays +5 @ ~68.6 avg;
+  spread tight, quotes two-sided — invalidation not tripped, hold.
 
 ## T-008 — NFL moneyline vs sportsbook consensus (Week 5)
 - **Status:** armed
@@ -359,6 +427,9 @@ Guardrails (in code): $5 max notional/order, 10 contracts/order,
   0 flags. No 6¢ trigger.
 - 2026-10-03 00:18 PT: CLV snapshot (28 legs, 1 Odds API credit) — max dev
   1.41¢ (MIN KXNFLGAME-26OCT04MIAMIN-MIN); 0 flags. No 6¢ trigger.
+- 2026-10-03 14:15 PT: CLV snapshot (28 legs, 1 Odds API credit) — max dev
+  1.49¢ (MIN KXNFLGAME-26OCT04MIAMIN-MIN, spread 1); 0 flags. No 6¢
+  trigger. Learning band: still tracking.
 
 ## T-009 — October CPI ladder vs Cleveland Fed nowcast
 - **Status:** armed
@@ -418,6 +489,10 @@ Guardrails (in code): $5 max notional/order, 10 contracts/order,
   inversion; T0.2 (65/74, spread 9c) fails the spread rule.
 - 2026-10-03 02:15 PT: CLV snapshot (28 legs, 1 Odds API credit) — max dev
   still ~1.4c; 0 flags. No 6c trigger. Week 5 slate starts Oct 4.
+- 2026-10-03 06:15 PT: CLV report (592 snapshots, 15 games) — 0 flagged
+  (≥6c), 1 in learning band ≥3c (26OCT01PITCLE PIT +3.3c). No 6c trigger.
+- 2026-10-03 08:15 PT: CLV snapshot (28 legs, 1 Odds API credit) — max dev
+  2.24c (26OCT08 DAL), 0 flagged (≥6c), 0 in learning band. No 6c trigger.
 - 2026-10-02 20:12 PT: trigger (a) FIRED on T0.3 (49/52, spread 3, mid 50.5
   vs nowcast fair ~22% → gap 28.5c; would sell YES @ 49c) — already at max
   thesis size (5 short @ 47c from 11:16 PT), no add. FIRED on T0.4 (20/25,
@@ -468,6 +543,69 @@ Guardrails (in code): $5 max notional/order, 10 contracts/order,
   exit rules not tripped, hold. T0.1 (88/95, spread 7) and T0.2 (66/87,
   spread 21) fail the ≤5c rule; T0.0 gap ~4c no fire. Mids monotone
   (94.5/91.5/76.5/49.5/22.5/14/1.5/1.5/...) — no (b) inversion.
+- 2026-10-03 04:15 PT: trigger (a) FIRED again on both — T0.3 (49/50,
+  spread 1, mid 49.5 → gap ~33.6c), T0.4 (20/25, spread 5, mid 22.5 →
+  gap ~18.7c). Nowcast still 0.22 (10/02; weekend, no update). Added LIVE
+  1x each: sold 1x YES @ 49c T0.3 (order 01a10178-a818, live now -4 @ ~49
+  avg) and sold 1x YES @ 20c T0.4 (order 01a10178-b3d0, live now -3 @
+  ~20.5 avg). Demo: -5 T0.3 at max thesis size, no add. T0.0 mid 94.5 vs
+  ~90.5% → gap 4c no fire; T0.1/T0.2/T0.5 fail spread rule; mids monotone
+  — no (b) inversion. Exit rules not tripped, hold.
+- 2026-10-03 06:15 PT: trigger (a) FIRED again on both — T0.3 (47/50,
+  spread 3, mid 48.5 vs nowcast fair ~15.9% → gap ~32.6c), T0.4 (22/25,
+  spread 3, mid 23.5 vs nowcast fair ~3.8% → gap ~19.7c). Nowcast still
+  0.22 (10/02; weekend, no update). Sold LIVE 1x each: YES @ 47c T0.3
+  (order 01a101e6-9c88, filled; live now -5 @ ~49 avg — at thesis max) and
+  YES @ 22c T0.4 (order 01a101e6-a070, filled; live now -4 @ ~21.25 avg).
+  Demo: -5 T0.3 at max thesis size, no add; demo mark +10c (honest entry
+  49c vs prod bid 47). T0.0 mid 94.5 vs ~90.5% → gap 4c no fire; T0.1
+  (spread 7)/T0.2 (spread 21)/T0.5 (spread 19) fail spread rule; mids
+  monotone — no (b) inversion. Exit rules not tripped, hold.
+- 2026-10-03 08:15 PT: trigger (a) FIRED again on both — T0.3 (47/50,
+  spread 3, mid 48.5 vs ~15.9% → gap ~32.6c), T0.4 (22/25, spread 3,
+  mid 23.5 vs ~3.8% → gap ~19.7c). Nowcast still 0.22 (10/02; Saturday,
+  no update). Sold LIVE 1x YES @ 22c T0.4 (order 01a10256-fa28, filled;
+  live now -5 @ ~21.4 avg — at thesis max). T0.3 live already -5 (thesis
+  max), no add. Demo: -5 T0.3 at max thesis size, no add; demo mark +10c.
+  T0.0 mid 94.5 vs ~90.5% → gap 4c no fire; T0.1 (spread 7)/T0.2
+  (spread 13)/T0.5 (spread 19) fail spread rule; mids monotone — no (b)
+  inversion. Exit rules not tripped, hold.
+- 2026-10-03 10:15 PT: trigger (a) FIRED again on both — T0.3 (47/48,
+  spread 1, mid 47.5 vs ~15.9% → gap ~31.6c), T0.4 (22/25, spread 3,
+  mid 23.5 vs ~3.8% → gap ~19.7c). Nowcast still 0.22 (10/02; Saturday,
+  no update). Both at thesis max on live (-5 each), no add; demo -5 T0.3
+  at max, demo T0.4 book still empty (YES bid 1¢) → no add. Mids monotone
+  — no (b) inversion. Exit rules not tripped, hold.
+- 2026-10-03 12:15 PT: trigger (a) FIRED on T0.2 (64/69, spread 5, mid 66.5
+  vs nowcast fair P(X≥0.25)≈40.9% → gap ~25.6c) and again on T0.3 (44/48,
+  spread 4, mid 46 → gap ~30.1c) and T0.4 (22/25, spread 3, mid 23.5 →
+  gap ~19.7c). Nowcast still 0.22 (10/02; Saturday, no update). Live: T0.3
+  and T0.4 both -5 at thesis max (2-leg limit), no add. Demo: -5 T0.3 at
+  leg max; T0.2's demo book had real contra-side size (YES bid 52 x2) →
+  sold 2x YES @ 52c (order 01a10330-a4d0, FILLED at 48c per demo API —
+  demo book repriced down between read and fill). 48c fill is 16c WORSE
+  than prod executable bid 64c → honest fill, not a >2c-better artifact;
+  journal stands. [CORRECTED 19:27 UTC: a fill worse than its own 52c limit
+  is impossible on a real engine — this is demo matching artifact #2; the
+  'honest fill' label is reversed. Ledger kept at -2 @ 48c as recorded,
+  artifact noted; fills on thin demo books teach nothing about execution.]
+  Demo now -5 T0.3 (honest entry 49c) + -2 T0.2 @ 48c —
+  2 demo legs = thesis leg limit. T0.0 mid 94.5 vs ~90.5% → gap 4c no
+  fire; T0.1 spread 6c fails; mids monotone — no (b) inversion. Exit rules
+  not tripped (nowcast unchanged, spreads tight, no methodology change);
+  all positions hold.
+- 2026-10-03 14:15 PT: trigger (a) FIRED again on all three — T0.2 (64/69,
+  spread 5, mid 66.5 → gap ~25.6c), T0.3 (46/47, spread 1, mid 46 →
+  gap ~30.1c), T0.4 (22/25, spread 3, mid 23.5 → gap ~19.7c). Nowcast still
+  0.22 (10/02; Saturday, no update). NO ADD anywhere: live T0.3/T0.4 both
+  -5 at thesis max with 2-leg limit reached; demo -5 T0.3 at max + -2 T0.2
+  = demo 2-leg limit. Demo mark for the T0.2 leg: the 48c fill is a known
+  below-limit matching artifact (reversed 19:27 UTC — demo fills averaging
+  worse than their own limit teach nothing about execution; ledger kept at
+  -2 @ 48c as recorded). T0.0 gap 4c no fire; T0.1 spread 6c fails; T0.5
+  spread 18 fails; mids monotone (94.5/92/66.5/46/23.5/14) — no (b)
+  inversion. Exit rules not tripped (nowcast unchanged, spreads tight);
+  all positions hold.
 
 ## T-010 — October FOMC: Kalshi vs Fed funds futures
 - **Status:** closed (invalidated 2026-10-02; exit ~breakeven price, -7c fee)
