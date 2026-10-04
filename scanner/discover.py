@@ -12,7 +12,9 @@ WHY THIS ENDPOINT
     unfiltered feed (a 2,000-event pull on 2026-10-01 contained zero GAME
     series — not even KXNFLGAME — while /events?series_ticker=KXNFLGAME
     returned 5 events). /markets?status=open is the ground-truth listing:
-    30,000+ open markets. Always discover from /markets, never from /events.
+    30,000+ open markets (in practice ~5M+ once auto-generated parlays and
+    short-duration contracts are included; a full sweep takes ~60-75 min).
+    Always discover from /markets, never from /events.
 
 USAGE
     cd ~/workspace/kalshi/scanner && ../.venv/bin/python discover.py [--quiet]
@@ -58,13 +60,27 @@ def get(params):
     raise RuntimeError("markets listing failed after retries")
 
 
+def series_of(market):
+    """Derive the series ticker from a /markets list item.
+
+    The /markets endpoint does NOT expose series_ticker (it only carries
+    event_ticker), so the first hyphen segment of event_ticker is used,
+    which matches Kalshi's series_ticker convention for all KX* series
+    (KXNFLGAME, KXITFMATCH, KXFEDDECISION, ...) and most elections
+    series (RSENATESEATS-27 -> RSENATESEATS, close enough for discovery).
+    """
+    ev = market.get("event_ticker") or ""
+    return ev.split("-")[0] if ev else "UNKNOWN"
+
+
 def main():
     quiet = "--quiet" in sys.argv
     RESULTS.mkdir(exist_ok=True)
     now = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
-    # Self-throttle: a full sweep pages 30k+ markets (~10-15 min). When run
-    # from the 2h thesis-watch, skip unless the registry is older than 20h —
+    # Self-throttle: a full sweep pages ~5M+ open markets (~60-75 min, mostly
+    # auto-generated parlay/short-duration contracts). When run from the 2h
+    # thesis-watch, skip unless the registry is older than 20h —
     # new *series* are rare; new *markets* in tracked series are caught by
     # the per-series queries in the watch itself.
     if REGISTRY.exists() and "--force" not in sys.argv:
@@ -77,6 +93,9 @@ def main():
 
     series = {}  # series_ticker -> {count, titles}
     cursor, pages, total = None, 0, 0
+    seen_cursors = set()
+    deadline = time.time() + 45 * 60  # never eat the whole watch window
+    complete = False
     while True:
         params = {"status": "open", "limit": 1000}
         if cursor:
@@ -84,7 +103,7 @@ def main():
         d = get(params)
         mkts = d.get("markets", [])
         for m in mkts:
-            st = m.get("series_ticker") or "UNKNOWN"
+            st = series_of(m)
             e = series.setdefault(st, {"count": 0, "titles": []})
             e["count"] += 1
             if len(e["titles"]) < 3 and m.get("title"):
@@ -93,7 +112,27 @@ def main():
         pages += 1
         cursor = d.get("cursor")
         if not cursor:
+            complete = True
             break
+        # Cursor can silently loop (re-scan the same region forever) — break
+        # on repeat, on a generous page cap, or on the time budget. A
+        # partial sweep must NOT rewrite the registry (false "vanished").
+        if cursor in seen_cursors:
+            print(f"[{now}] cursor repeated after {pages} pages "
+                  f"({total} markets) — stopping, registry untouched")
+            break
+        seen_cursors.add(cursor)
+        if pages >= 8000:
+            print(f"[{now}] page cap hit ({pages} pages, {total} markets) "
+                  f"— stopping, registry untouched")
+            break
+        if time.time() > deadline:
+            print(f"[{now}] time budget hit ({pages} pages, {total} markets) "
+                  f"— stopping, registry untouched")
+            break
+
+    if not complete:
+        return 0
 
     old = json.loads(REGISTRY.read_text()) if REGISTRY.exists() else {}
     new_series = sorted(s for s in series if s not in old)
