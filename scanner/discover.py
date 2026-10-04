@@ -95,6 +95,7 @@ def main():
     cursor, pages, total = None, 0, 0
     seen_cursors = set()
     deadline = time.time() + 45 * 60  # never eat the whole watch window
+    last_heartbeat = time.time()
     complete = False
     while True:
         params = {"status": "open", "limit": 1000}
@@ -111,6 +112,11 @@ def main():
         total += len(mkts)
         pages += 1
         cursor = d.get("cursor")
+        # Heartbeat so supervisors don't kill a healthy sweep for silence.
+        if time.time() - last_heartbeat > 300:
+            print(f"[{now}] sweep in progress: {pages} pages, "
+                  f"{total} markets, {len(series)} series so far")
+            last_heartbeat = time.time()
         if not cursor:
             complete = True
             break
