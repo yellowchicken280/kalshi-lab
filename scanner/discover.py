@@ -115,7 +115,7 @@ def main():
         # Heartbeat so supervisors don't kill a healthy sweep for silence.
         if time.time() - last_heartbeat > 300:
             print(f"[{now}] sweep in progress: {pages} pages, "
-                  f"{total} markets, {len(series)} series so far")
+                  f"{total} markets, {len(series)} series so far", flush=True)
             last_heartbeat = time.time()
         if not cursor:
             complete = True
@@ -125,16 +125,16 @@ def main():
         # partial sweep must NOT rewrite the registry (false "vanished").
         if cursor in seen_cursors:
             print(f"[{now}] cursor repeated after {pages} pages "
-                  f"({total} markets) — stopping, registry untouched")
+                  f"({total} markets) — stopping, registry untouched", flush=True)
             break
         seen_cursors.add(cursor)
         if pages >= 8000:
             print(f"[{now}] page cap hit ({pages} pages, {total} markets) "
-                  f"— stopping, registry untouched")
+                  f"— stopping, registry untouched", flush=True)
             break
         if time.time() > deadline:
             print(f"[{now}] time budget hit ({pages} pages, {total} markets) "
-                  f"— stopping, registry untouched")
+                  f"— stopping, registry untouched", flush=True)
             break
 
     if not complete:
