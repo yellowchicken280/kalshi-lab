@@ -62,19 +62,20 @@ def nickname(team):
 
 
 def kalshi_game_markets():
-    """Page open Kalshi markets, return ones that look like team-vs-team game markets."""
+    """Fetch NFL game markets directly via series_ticker.
+
+    (Old approach title-matched the first 4000 open markets, which are all
+    short-duration/parlay junk in a 5M+ universe — it never reached the
+    sports books. Direct series probing works fine per-series.)
+    """
     found = []
     cursor = None
-    for _ in range(20):  # cap: 4000 markets
-        params = {"status": "open", "limit": 200}
+    for _ in range(10):  # KXNFLGAME slate is small; 10 pages is plenty
+        params = {"status": "open", "series_ticker": "KXNFLGAME", "limit": 1000}
         if cursor:
             params["cursor"] = cursor
         d = requests.get(f"{KALSHI}/trade-api/v2/markets", params=params, timeout=20).json()
-        for m in d.get("markets", []):
-            t = (m.get("title") or "")
-            # game markets read like "Chiefs vs Bills: who wins?" / "Lakers defeat Celtics?"
-            if re.search(r"\bvs\.?\b", t, re.I) or re.search(r"\bdefeat\b", t, re.I):
-                found.append(m)
+        found.extend(d.get("markets", []))
         cursor = d.get("cursor")
         time.sleep(SLEEP)
         if not cursor:
