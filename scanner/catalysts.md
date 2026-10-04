@@ -8,14 +8,18 @@ via web search. Hypotheses in hypotheses.md must name a catalyst from here
 ## Sports (auto)
 
 Run `../.venv/bin/python catalysts.py` for the full list. Headliners
-(pulled 2026-10-03):
+(pulled 2026-10-04):
 
-- NFL Week 5: PIT@CLE played Oct 1; remaining 14 games Sun Oct 4 – Mon Oct 5
-  (divisionals: NE@BUF, KC@LV, ATL@NO)
+- NFL Week 5: 14 games Sun Oct 4 – Mon Oct 5 (10am-PT slate: ARI@NYG,
+  TEN@BAL, NE@BUF, NYJ@CHI, JAX@CIN, DAL@HOU, GB@TB, LAR@PHI; 1pm slate:
+  MIA@MIN, DEN@SF, KC@LV, LAC@SEA; SNF DET@CAR Oct 4 5:20pm PT;
+  MNF ATL@NO Oct 5 5:15pm PT). Divisionals: NE@BUF, KC@LV, ATL@NO.
 - NFL Week 6: Fri Oct 9 – Mon Oct 12 (divisionals: CHI@GB, HOU@TEN, NYG@WAS)
-- ATP China Open / Japan Open: semifinals and finals ~Oct 4-5
-  (Djokovic–Zverev, Alcaraz–Shapovalov on the Oct 4 slate)
-- WTA China Open: early rounds Oct 4-5; finals weekend ~Oct 4-5
+- ATP China Open semifinals Mon Oct 5: Hurkacz–De Minaur (07:00Z),
+  Medvedev–Djokovic (11:00Z); final ~Oct 5–6
+- ATP Japan Open: Munar–Alcaraz, Vacherot–Lehecka (Oct 5)
+- WTA China Open: early rounds Oct 5–6 (Swiatek–Vekic, Zheng–Bouzkova,
+  Sun Xinran–Gauff, Svitolina–Sakkari, Andreeva–Snigur, ...)
 
 ## Econ / Fed (curated, verified 2026-10-03)
 

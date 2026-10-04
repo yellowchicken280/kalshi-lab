@@ -53,6 +53,11 @@ Any market counts — sports, awards, weather, Fed, crypto, anything Kalshi list
   2026-10-03: still 16 legs from that single 2026-10-01 snapshot — no new
   snapshots since, so the 2h collection looks stalled. Still far below the
   ~30 underdog-leg bar. Flagged for the cron owner.
+  2026-10-04: still exactly 16 rows, file untouched since 2026-10-01 23:04
+  (3 days). tennis_clv.py collection is stalled; clv_snapshots.jsonl for NFL
+  is still being written every 2h by the same cron, so the tennis leg of the
+  collection is specifically broken. Escalated to cron owner — the China
+  Open semis/finals (Oct 5–6) would otherwise feed this test.
 - **Verdict:** pending.
 
 ### H-002 — Books and Kalshi diverge more in-play than pre-game
@@ -81,6 +86,9 @@ Any market counts — sports, awards, weather, Fed, crypto, anything Kalshi list
   quoting). Excl. that ts: in-play n=11, mean 1.19c, max 2.6c, 0% >=3c.
   Nothing >=6c all game. In-play capture is lossy: suspensions + odds-API
   IncompleteReads left only ~11 clean in-play rows from ~4h of trying.
+  2026-10-04: no new live data — clv_live.jsonl still 31 rows, last row
+  2026-10-04T02:15Z (game 1 only). Next window: Week 5 Sunday games
+  (kickoffs 10am PT today); still needs a live-run owner.
 - **Verdict:** INCONCLUSIVE on game 1 (means flat pre vs in-play; single
   4.1c late print on thin books, below tradeable threshold net of spread/
   fees). Hypothesis stays TESTING — needs 3+ games for a real read.
@@ -166,3 +174,26 @@ Any market counts — sports, awards, weather, Fed, crypto, anything Kalshi list
   legs each. Predicts positive high-tail residual. Free (Kalshi only).
 - **Result:** —
 - **Verdict:** pending.
+
+### H-007 — Primetime attention: standalone-window NFL games track book consensus tighter than Sunday-slate games
+- **Proposed:** 2026-10-04
+- **Status:** PROPOSED
+- **Market(s):** KXNFLGAME
+- **Hypothesis:** Kalshi NFL moneyline mids sit closer to devigged book
+  consensus in standalone/primetime windows (SNF, MNF) than in the crowded
+  Sunday 10am-PT slate.
+- **Mechanism:** market-maker attention and volume concentrate in standalone
+  windows; in the 10am slate quoting effort is split across 9 simultaneous
+  games, leaving Kalshi mids staler relative to consensus. Falsification: if
+  books are equally sharper in primetime on both venues, the Kalshi-vs-book
+  gap should not move — a flat result kills the Kalshi-side attention story.
+- **Test:** anchor NFL Week 5: 10am-PT slate (9 games, Oct 4 17:00Z) vs
+  primetime standalones SNF DET@CAR (Oct 4 5:20pm PT) and MNF ATL@NO
+  (Oct 5 5:15pm PT). Metric: median |dev| = |Kalshi mid − devigged
+  multi-book consensus| per leg, using the latest pre-kickoff reading per
+  leg from the running clv_tracker 2h snapshots. Predicts primetime legs
+  track consensus tighter by ≥1¢. Sample: 18 slate legs vs 4 primetime legs.
+  Free — piggybacks the already-running 2h snapshots (zero marginal
+  Odds API credits). Completes after MNF kickoff Oct 5.
+- **Result:** —
+- **Verdict:** —
