@@ -72,7 +72,18 @@ Any market counts — sports, awards, weather, Fed, crypto, anything Kalshi list
   Mon Oct 5 game); needs a live-run owner.
   2026-10-03: still no clv_live.jsonl. The Week 5 window is tomorrow (Oct 4);
   without a live-run owner it will miss again.
-- **Verdict:** pending.
+  2026-10-03 (game 1 — Miami@Clemson CFB, KXNCAAFGAME-26OCT03MIACLEM):
+  31 leg-snapshots (18 pre-kickoff, 13 in-play; loop survived a mid-run VM
+  restart, 12 pregame rows saved + loop relaunched). Pre: mean|dev| 1.59c,
+  max 1.6c, 0% >=3c. In-play: mean|dev| 1.64c, max 4.1c, 15% >=3c — the
+  >=3c share is ONE late-game timestamp (01:55Z, MIA 93/94 vs 3-book
+  consensus 89.4%, 1c spread, executable on both sides but only 3 books
+  quoting). Excl. that ts: in-play n=11, mean 1.19c, max 2.6c, 0% >=3c.
+  Nothing >=6c all game. In-play capture is lossy: suspensions + odds-API
+  IncompleteReads left only ~11 clean in-play rows from ~4h of trying.
+- **Verdict:** INCONCLUSIVE on game 1 (means flat pre vs in-play; single
+  4.1c late print on thin books, below tradeable threshold net of spread/
+  fees). Hypothesis stays TESTING — needs 3+ games for a real read.
 
 ### H-003 — Festival-to-release drift in awards markets
 - **Proposed:** 2026-10-01 (Vinny's example)
