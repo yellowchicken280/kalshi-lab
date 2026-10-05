@@ -1,7 +1,10 @@
 # kalshi-lab
 
-Agentic prediction-market experiments on Kalshi. Paper trade first, measure everything,
-touch real money never (until explicitly approved).
+Agentic prediction-market experiments on Kalshi. Measure everything, write a
+thesis before every trade, and let the harness enforce the guardrails.
+
+Live auto-trading is ARMED (approved 2026-10-02): the 2h thesis watch may
+place real-money orders on LIVE-ARMED theses, inside coded limits.
 
 ## Setup
 
@@ -9,18 +12,46 @@ touch real money never (until explicitly approved).
 python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 ```
 
-Copy `config.example.json` to `config.json` and add your **demo** key id.
-Your private key lives at `~/.kalshi/demo-key.pem` (chmod 600) — it never goes in this repo.
+Copy `config.example.json` to `config.json` and add your key id.
+Keys live at `~/.kalshi/` (chmod 600) — demo and prod — and never enter this
+repo, chat, memory, or logs.
 
 ## Layout
 
 - `kalshi_client.py` — minimal signed REST client (demo + prod envs, RSA-PSS auth)
-- `scanner/` — market-structure measurement (public data only: spreads, depth, staleness)
-- `strategies/` — paper-trading strategies (demo env only until approved otherwise)
+- `scanner/live_trade.py` — PROD-only harness (refuses demo). Coded guardrails:
+  $5 max notional/order, 10 contracts/order, 15 contracts/ticker, $10/day
+  realized-loss kill, kill switch at `~/.kalshi/kill_switch`, dry-run default,
+  `--marketable` (real book must show contra-side size at-or-better, no blind
+  resting orders). Journal: `scanner/results/live_trades.jsonl`
+- `scanner/paper_trade.py` — DEMO-only harness (hard-refuses prod). The lab
+  notebook: demo fills on thin legs are not trustworthy, so demo P&L is never
+  quoted as evidence. Journal: `scanner/results/paper_trades.jsonl`
+- `scanner/theses.md` — every order needs a written `T-NNN` thesis from this
+  file; live orders additionally need the thesis under LIVE-ARMED
+- `scanner/senate_model.py` — Gaussian-copula Senate model (per-race Dem win
+  probs, rho=0.65); backs T-001 (control) and T-002 (seat ladder)
+- `scanner/clv_tracker.py` — Kalshi NFL moneylines vs devigged sportsbook
+  consensus; snapshots, settlement, and hypothetical-P&L reporting (T-008)
+- `scanner/calibration.py` — (fair_prob, market_prob) ledger per
+  (thesis, ticker); Brier / log-loss / ECE, model vs market
+- `scanner/second_opinion.py` — Gemini second opinion: red-team reviews and
+  independent fair values (`T-NNN-gemini` rows in the calibration ledger)
+- `scanner/scan.py`, `linkcheck.py`, `odds_compare.py`,
+  `polymarket_compare.py`, `tennis_clv.py`, `catalysts.py`,
+  `watch_quotes.py`, `discover.py` (on-demand only), `sharp_tracker.py`,
+  `series_census.py` — measurement and discovery tooling
+- `scanner/hypotheses.md` — research ledger (hypotheses never imply trades)
 
 ## Safety rules
 
-1. Everything runs against the **demo** environment until a strategy proves itself.
-2. No production trades without Vinny's explicit approval, ever.
-3. Position caps and kill switches are coded into the harness, not trusted to willpower.
-4. API keys never enter chat, memory, logs, or this repo.
+1. Two books, never mixed: `live_trade.py` is prod-only by construction,
+   `paper_trade.py` is demo-only by construction.
+2. Live auto-trading runs only on LIVE-ARMED theses, inside the harness's
+   coded limits (above). The kill switch halts both books immediately.
+3. Every order needs a written thesis; every thesis states its edge, trigger,
+   and invalidation. No thesis, no trade.
+4. Auto mode only takes marketable fills — never rest blind on a thin book.
+5. Keys never enter chat, memory, logs, or this repo. The Secure Vault
+   declines Kalshi (per-request RSA signing), so key files stay chmod 600
+   under `~/.kalshi/` and are revokable from Kalshi Settings → API Keys.
