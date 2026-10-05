@@ -58,6 +58,15 @@ Any market counts — sports, awards, weather, Fed, crypto, anything Kalshi list
   is still being written every 2h by the same cron, so the tennis leg of the
   collection is specifically broken. Escalated to cron owner — the China
   Open semis/finals (Oct 5–6) would otherwise feed this test.
+  2026-10-05: collection recovered — 33 rows across 2 snapshots (16 on
+  10-01, 17 on 10-04; the 10-04 run came from another owner, not this cron).
+  11 underdog legs (consensus < 0.40); 10 of 11 have positive dev_c, mean
+  +1.42c — Kalshi underdog mids sit ~1.4c BELOW book consensus, the opposite
+  direction of the hypothesis (predicted underdogs shorten). All snapshots
+  are >2.9h pre-match except one post-commence row; no <2h pre-match data
+  yet, still far below the ~30-leg bar. Today's tennis_clv.py failed 6/6
+  attempts (Odds API RemoteDisconnected/IncompleteRead flakiness), so no new
+  rows today. Shanghai Masters R1 (17 matches Oct 7) should add volume.
 - **Verdict:** pending.
 
 ### H-002 — Books and Kalshi diverge more in-play than pre-game
@@ -89,6 +98,10 @@ Any market counts — sports, awards, weather, Fed, crypto, anything Kalshi list
   2026-10-04: no new live data — clv_live.jsonl still 31 rows, last row
   2026-10-04T02:15Z (game 1 only). Next window: Week 5 Sunday games
   (kickoffs 10am PT today); still needs a live-run owner.
+  2026-10-05: still 31 rows — no live capture ran for the Week 5 Sunday
+  slate; the window passed without a live-run owner. Next window: MNF
+  ATL@NO tonight 5:15pm PT (kickoff 2026-10-06 00:15Z). Still needs 3+
+  games; stays TESTING.
 - **Verdict:** INCONCLUSIVE on game 1 (means flat pre vs in-play; single
   4.1c late print on thin books, below tradeable threshold net of spread/
   fees). Hypothesis stays TESTING — needs 3+ games for a real read.
@@ -113,7 +126,8 @@ Any market counts — sports, awards, weather, Fed, crypto, anything Kalshi list
   back (c)->(d)? Need ~8-10 films for a read. Free (Kalshi only).
 - **Result:** —
 - **Verdict:** pending. Series confirmed 2026-10-01; LFF lineup mapping is the
-  next step (daily cron).
+  next step (daily cron). 2026-10-05: LFF opens Oct 7 (in 2 days); lineup
+  mapping still open — needs doing this week or the festival window passes.
 
 ### H-006 — Divisional underdog premium on Kalshi NFL moneylines
 - **Proposed:** 2026-10-03
@@ -173,7 +187,10 @@ Any market counts — sports, awards, weather, Fed, crypto, anything Kalshi list
   Metric: mean residual on high-tail vs low-tail legs, ~12 days × ~3-4 tail
   legs each. Predicts positive high-tail residual. Free (Kalshi only).
 - **Result:** —
-- **Verdict:** pending.
+- **Verdict:** pending. 2026-10-05: still no September CPI ladder book data
+  in results/ — the daily ~9am PT order-book collection never got an owner,
+  so the Oct 2–13 test window is slipping. If collection does not start by
+  Oct 7, the metric should be narrowed to the final 3 days.
 
 ### H-007 — Primetime attention: standalone-window NFL games track book consensus tighter than Sunday-slate games
 - **Proposed:** 2026-10-04
@@ -195,5 +212,38 @@ Any market counts — sports, awards, weather, Fed, crypto, anything Kalshi list
   track consensus tighter by ≥1¢. Sample: 18 slate legs vs 4 primetime legs.
   Free — piggybacks the already-running 2h snapshots (zero marginal
   Odds API credits). Completes after MNF kickoff Oct 5.
-- **Result:** —
+- **Result:** 2026-10-05 (pre-MNF partial, latest pre-kickoff reading per leg
+  from clv_snapshots.jsonl): 10am slate, 14 legs over 7 games (TENBAL, GBTB,
+  LARPHI, DALHOU, NYJCHI, NEBUF, ARINYG) — median |dev| 0.43c. SNF DET@CAR
+  (2 legs) — median |dev| 0.06c. Gap 0.37c, well under the predicted >=1c,
+  and the primetime sample is tiny so far. JAX@CIN had no Kalshi market in
+  the tracker, so the slate read is 7 games, not 8. Full verdict after MNF.
+- **Verdict:** —
+
+---
+
+### H-008 — CPI-week attention tightens the October CPI ladder
+- **Proposed:** 2026-10-05
+- **Status:** PROPOSED
+- **Market(s):** KXCPI (event KXCPI-26OCT; 12 open threshold legs T1.0…T0.0,
+  verified 2026-10-05 via the Kalshi API)
+- **Hypothesis:** the October CPI ladder's order-book spreads run
+  systematically tighter in the three days around the September CPI print
+  than in a normal week.
+- **Mechanism:** attention concentrates market-maker quoting around known
+  data prints; in CPI week traders reprice October on September's print, so
+  more eyeballs and fresher quotes on the 26OCT ladder. If spreads don't
+  move, the attention story is wrong and quoting is purely structural —
+  that flat result falsifies it.
+- **Test:** anchor September CPI print, Wed Oct 14 8:30am ET (BLS confirmed).
+  Baseline window Oct 6–8 (Tue–Thu, ordinary days) vs CPI window Oct 12–14
+  (Mon–Wed incl. print day). Each morning ~9am PT, read the order book for
+  all 12 KXCPI-26OCT legs, record spread = ask − bid per leg. Metric:
+  median spread per window, 12 legs × 3 days = 36 leg-days each. Predicts
+  CPI-week median spread ≥1c tighter than baseline. Free (Kalshi only);
+  baseline collection starts 2026-10-06.
+- **Result:** 2026-10-05 (day-0 pre-baseline, morning ~8:50am PT):
+  KXCPI-26OCT 12/12 legs two-sided, median spread 3.0c; KXCPI-26SEP
+  6/14 legs two-sided, median spread 1.5c. Raw leg rows in
+  results/cpi_ladder_spreads.jsonl.
 - **Verdict:** —
