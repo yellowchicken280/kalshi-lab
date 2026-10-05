@@ -1,0 +1,211 @@
+#!/usr/bin/env python3
+"""second_opinion.py — Gemini second opinion on Kalshi theses.
+
+Two modes, both reading the thesis text from scanner/theses.md:
+  fair     independent fair-value probability per (thesis, ticker)
+  redteam  steelman the case AGAINST the thesis / open position
+  weekly   redteam on all LIVE-ARMED theses + fair on every unsettled
+           absolute-probability ledger row (T-001/T-002/T-005/T-009),
+           recording Gemini's fairs as T-NNN-gemini rows in calibration.jsonl
+           so `calibration.py report` scores three forecasters: us, Gemini,
+           and the market.
+
+Logs every call to results/second_opinion.jsonl (gitignored).
+
+Usage:
+  second_opinion.py --thesis T-009 --ticker KXCPI-26OCT-T0.3 --mode fair \\
+      --market 0.42 --context "nowcast 0.22 (2026-10-02)"
+  second_opinion.py --thesis T-007 --mode redteam \\
+      --context "live +5 YES @ 68.6 on 29FEB01-T1.5; pair gap 23.5c"
+  second_opinion.py weekly
+"""
+import argparse
+import json
+import re
+import subprocess
+import sys
+from datetime import datetime, timezone
+from pathlib import Path
+
+BASE = Path(__file__).resolve().parent
+THESES = BASE / "theses.md"
+LEDGER = BASE / "results" / "calibration.jsonl"
+LOG = BASE / "results" / "second_opinion.jsonl"
+GEMINI_ASK = Path.home() / "workspace" / "skills" / "gemini" / "bin" / "gemini_ask.py"
+
+LIVE_ARMED = ["T-001", "T-002", "T-005", "T-007", "T-008", "T-009"]
+ABSOLUTE = {"T-001", "T-002", "T-005", "T-009"}
+
+
+def thesis_text(thesis_id):
+    text = THESES.read_text()
+    m = re.search(rf"^## {re.escape(thesis_id)}\b(.*?)(?=^## |\Z)",
+                  text, re.M | re.S)
+    if not m:
+        raise SystemExit(f"thesis {thesis_id} not found in theses.md")
+    # trim the run-note avalanche: keep the header block (hypothesis, edge,
+    # trigger, size, invalidation) plus the first ~40 lines
+    section = m.group(0).strip()
+    lines = section.splitlines()
+    head = [l for l in lines if l.startswith(("-", "**", "##"))][:14]
+    return "\n".join(head)[:3000]
+
+
+def gemini(prompt, model="gemini-3.8-flash"):
+    r = subprocess.run(
+        [sys.executable, str(GEMINI_ASK), "--model", model, prompt],
+        capture_output=True, text=True, timeout=120,
+    )
+    if r.returncode != 0:
+        raise RuntimeError(f"gemini_ask failed: {r.stderr.strip()}")
+    return r.stdout.strip()
+
+
+def log_call(entry):
+    LOG.parent.mkdir(parents=True, exist_ok=True)
+    entry["at"] = datetime.now(timezone.utc).astimezone().isoformat(timespec="seconds")
+    with LOG.open("a") as f:
+        f.write(json.dumps(entry) + "\n")
+
+
+def load_ledger():
+    rows = []
+    if LEDGER.exists():
+        for line in LEDGER.read_text().splitlines():
+            if line.strip():
+                rows.append(json.loads(line))
+    return rows
+
+
+def ledger_rows(thesis):
+    return [r for r in load_ledger()
+            if r["thesis"] == thesis and r.get("outcome") is None]
+
+
+def cmd_fair(a):
+    th = thesis_text(a.thesis)
+    prompt = (
+        "You are an independent quantitative analyst giving a second opinion.\n"
+        f"THESIS (from the team's ledger):\n{th}\n\n"
+        f"CURRENT STATE:\n- Kalshi market YES price: {a.market}\n"
+        f"- Team's model fair value: {a.fair if a.fair is not None else 'n/a'}\n"
+        f"- Extra context: {a.context or 'none'}\n\n"
+        "Give YOUR independent fair probability (0 to 1) that the YES outcome "
+        "happens, using your own reasoning from the thesis and public "
+        "information. Do not anchor on the team's number; if you disagree, "
+        "say so and why.\n"
+        'Reply ONLY with JSON: {"fair_prob": 0.xx, "reasoning": "one or two sentences"}'
+    )
+    out = gemini(prompt)
+    log_call({"mode": "fair", "thesis": a.thesis, "ticker": a.ticker,
+              "prompt_ctx": a.context, "response": out})
+    m = re.search(r"\{.*\}", out, re.S)
+    if not m:
+        print(f"could not parse fair_prob from response; logged. raw:\n{out}")
+        return
+    try:
+        data = json.loads(m.group(0))
+        fp = float(data["fair_prob"])
+        assert 0.0 <= fp <= 1.0
+    except (ValueError, KeyError, AssertionError, json.JSONDecodeError):
+        print(f"could not parse fair_prob from response; logged. raw:\n{out}")
+        return
+    print(f"Gemini fair for {a.thesis} {a.ticker or ''}: {fp:.3f}")
+    print(f"reasoning: {data.get('reasoning', '')}")
+    if a.record_calibration:
+        if not a.ticker:
+            raise SystemExit("--record-calibration needs --ticker")
+        rows = load_ledger()
+        ev = next((r for r in rows
+                   if r["thesis"] == a.thesis and r["ticker"] == a.ticker), None)
+        sub = subprocess.run(
+            [sys.executable, str(BASE / "calibration.py"), "record",
+             "--thesis", f"{a.thesis}-gemini",
+             "--ticker", a.ticker,
+             "--event", (ev or {}).get("event", f"{a.thesis} (gemini second opinion)"),
+             "--fair", str(fp), "--market", str(a.market),
+             "--fair-source", f"gemini-3.8-flash independent estimate: {data.get('reasoning', '')}"[:300]],
+            capture_output=True, text=True, timeout=30,
+        )
+        print(sub.stdout.strip() or sub.stderr.strip())
+
+
+def cmd_redteam(a):
+    th = thesis_text(a.thesis)
+    ctx_lines = []
+    for r in ledger_rows(a.thesis):
+        ctx_lines.append(
+            f"- {r['ticker']}: team fair {r['fair_prob']:.3f}, "
+            f"market {r['market_prob']:.3f} (recorded {r['recorded_at'][:10]})"
+        )
+    prompt = (
+        "You are a red-team reviewer. Steelman the case AGAINST this trading thesis.\n"
+        f"THESIS:\n{th}\n\n"
+        f"CURRENT STATE:\n{chr(10).join(ctx_lines) or '- no ledger rows'}\n"
+        f"- Extra context: {a.context or 'none'}\n\n"
+        "List the 2-4 strongest concrete reasons this thesis could be wrong "
+        "or the position could lose money. Be specific, not generic. End with "
+        "one line: VERDICT: KEEP | REDUCE | EXIT, plus one sentence of reasoning.\n"
+        "Keep the whole reply under 250 words."
+    )
+    out = gemini(prompt)
+    log_call({"mode": "redteam", "thesis": a.thesis,
+              "prompt_ctx": a.context, "response": out})
+    print(f"--- red team: {a.thesis} ---\n{out}\n")
+
+
+def cmd_weekly(_a):
+    print("weekly second-opinion pass: redteam on LIVE-ARMED theses, "
+          "fair on unsettled absolute-probability rows")
+    for th in LIVE_ARMED:
+        try:
+            a = argparse.Namespace(thesis=th, context="weekly pass", fair=None)
+            cmd_redteam(a)
+        except Exception as e:
+            print(f"{th} redteam failed: {e}")
+    for th in sorted(ABSOLUTE):
+        for r in ledger_rows(th):
+            if r["thesis"].endswith("-gemini"):
+                continue
+            try:
+                a = argparse.Namespace(
+                    thesis=th, ticker=r["ticker"], mode="fair",
+                    market=r["market_prob"], fair=r["fair_prob"],
+                    context=f"weekly pass; team fair_source: {r.get('fair_source', '')}"[:200],
+                    record_calibration=True,
+                )
+                cmd_fair(a)
+            except Exception as e:
+                print(f"{th} {r['ticker']} fair failed: {e}")
+    print("weekly pass done; see results/second_opinion.jsonl")
+
+
+def main():
+    ap = argparse.ArgumentParser(description="Gemini second opinion on theses")
+    ap.add_argument("--thesis", help="e.g. T-009")
+    ap.add_argument("--ticker", default=None)
+    ap.add_argument("--mode", choices=["fair", "redteam"], default="redteam")
+    ap.add_argument("--market", type=float, default=None)
+    ap.add_argument("--fair", type=float, default=None,
+                    help="team's current fair, for context")
+    ap.add_argument("--context", default="")
+    ap.add_argument("--record-calibration", action="store_true",
+                    help="with --mode fair: upsert T-NNN-gemini row in calibration ledger")
+    ap.add_argument("command", nargs="?", choices=["weekly"])
+    a = ap.parse_args()
+
+    if a.command == "weekly":
+        cmd_weekly(a)
+        return
+    if not a.thesis:
+        raise SystemExit("--thesis is required (or use the 'weekly' command)")
+    if a.mode == "fair":
+        if a.market is None:
+            raise SystemExit("--mode fair needs --market")
+        cmd_fair(a)
+    else:
+        cmd_redteam(a)
+
+
+if __name__ == "__main__":
+    main()
