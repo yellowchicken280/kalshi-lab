@@ -39,8 +39,9 @@ Mirrors the hypotheses ledger: propose few, test fast, kill cleanly.
 
 ### S-001 — FRED macro data (CPI history + vintages)
 - **Proposed:** 2026-10-06
-- **Status:** PROPOSED
+- **Status:** ACTIVE (trial bar met same day)
 - **Integration:** VINNY — free API key, ~2 min signup with his email at FRED. I store it chmod-600 like the Odds API key, never in repo or chat.
 - **Cost:** free; 120 requests/min.
 - **Feeds:** T-009 (backtest the nowcast-error model against history — directly answers Gemini's sigma critique), T-007 (historical CPI for a term-structure backtest), T-010 (fed funds history), any macro hypothesis needing realized data.
 - **Trial bar:** within 7 days of key receipt, pull CPI vintages (ALFRED) plus history and produce one backtest dataset for T-009's sigma question.
+- **Result:** 2026-10-06 — key worked first try. Built `scanner/fred_backtest.py` + `results/fred_cpi_backtest.json`: 138 months of m/m CPI, std(m/m) = 0.27, std(naive forecast err) = 0.27, revision noise (first-release vs latest, 23 vintages) = 0.023. Finding: our T-009 sigma of 0.13 is aggressive vs empirical 0.27 volatility — supports Gemini's critique; defensible sigma more like 0.18–0.20. Skill: `workspace/skills/fred/`.
