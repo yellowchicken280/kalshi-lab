@@ -8,31 +8,33 @@ via web search. Hypotheses in hypotheses.md must name a catalyst from here
 ## Sports (auto)
 
 Run `../.venv/bin/python catalysts.py` for the full list. Headliners
-(pulled 2026-10-05; the Odds API was flaky this morning, needed retries):
+(pulled 2026-10-06):
 
-- MNF tonight: ATL@NO Oct 5 5:15pm PT (Week 5 finale; divisional)
-- NFL Week 6: Thu Oct 8 TB@DAL 5:15pm PT; Sun Oct 11 (10am-PT slate:
-  CHI@GB, CIN@MIA, CLE@NYJ, HOU@TEN, IND@PIT, LV@NE, NYG@WAS; 1pm slate:
-  DEN@LAC, DET@ARI, SF@SEA); SNF Oct 12 BAL@ATL 5:20pm PT; MNF Oct 13
-  BUF@LAR 5:15pm PT. Divisionals: CHI@GB, HOU@TEN, NYG@WAS (Oct 11)
-- ATP China Open FINAL: de Minaur vs Djokovic, Oct 6 11:00Z (4:00am PT)
-- ATP Japan Open FINAL: Lehecka vs Alcaraz, Oct 6 09:00Z (2:00am PT)
-- ATP Shanghai Masters R1: 17 matches Oct 7 04:00Z (9:00pm PT Oct 6)
-- WTA China Open: matches continuing Oct 6–7 (Andreeva–Snigur, Osaka–Muchova,
-  Swiatek–Jovic, Svitolina–Li, Zheng–Charaeva, ...)
+- NFL Week 6: TNF Oct 8 TB@DAL 5:15pm PT (divisional); Sun Oct 11 —
+  PHI@JAX 6:30am PT, then 10am-PT slate (CHI@GB, CIN@MIA, CLE@NYJ,
+  HOU@TEN, IND@PIT, LV@NE, MIN@NO, NYG@WAS); 1pm slate (DEN@LAC,
+  DET@ARI, SF@SEA); SNF Oct 11 BAL@ATL 5:20pm PT; MNF Oct 12 BUF@LAR
+  5:15pm PT. Divisionals: TB@DAL (Oct 8), CHI@GB, HOU@TEN, NYG@WAS
+  (Oct 11) — H-006 anchor
+- ATP Shanghai Masters: main draw Oct 7–18 (verified); R1 Oct 7–8
+  (32 matches), singles final Sun Oct 18 — H-001 volume
+- WTA China Open: matches Oct 7–8 (Swiatek–Jovic, Gauff–Mertens,
+  Zheng–Charaeva, Svitolina–Li, Andreeva–Alexandrova, Muchova–Bartunkova)
 
-## Econ / Fed (curated, verified 2026-10-05)
+## Econ / Fed (curated, verified 2026-10-06)
 
-- Oct 7: FOMC minutes release (Sept 15–16 meeting, 2pm ET; Fed confirmed)
+- Oct 7: FOMC minutes release (Sept 15–16 meeting, 2pm ET / 11am PT;
+  Fed confirmed; H-009 anchor)
 - Oct 14: September CPI (CONFIRMED — BLS calendar, 8:30am ET; KXCPI-26SEP
   threshold legs; H-005 + H-008 anchor). Oct 12 is a federal holiday; EIA
   report shifts to Thu Oct 15
 - Oct 27–28: FOMC meeting, decision Oct 28 2pm ET + press conference
-- Dec 8–9: FOMC meeting + SEP
+  (KXFEDDECISION-26OCT legs: Hike >25bps / Hike 25bps / Hold /
+  Cut 25bps / Cut >25bps, verified 2026-10-06)
 
-## Awards / film (curated, verified 2026-10-05)
+## Awards / film (curated, verified 2026-10-06)
 
-- Oct 7–18: 70th BFI London Film Festival (starts in 2 days; H-003 anchor —
+- Oct 7–18: 70th BFI London Film Festival (OPENS TOMORROW; H-003 anchor —
   LFF lineup mapping still open)
 - Oct 26 – Nov 4: Tokyo International Film Festival
 

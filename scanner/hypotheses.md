@@ -67,6 +67,14 @@ Any market counts — sports, awards, weather, Fed, crypto, anything Kalshi list
   yet, still far below the ~30-leg bar. Today's tennis_clv.py failed 6/6
   attempts (Odds API RemoteDisconnected/IncompleteRead flakiness), so no new
   rows today. Shanghai Masters R1 (17 matches Oct 7) should add volume.
+  2026-10-06: 47 rows across 3 snapshots (10-01: 16, 10-04: 17, 10-06: 14 —
+  today's tennis_clv.py run worked, 1 credit, by this cron). 16 underdog
+  legs (consensus < 0.40); mean dev_c +1.17c, 88% positive — Kalshi
+  underdog mids still sit BELOW book consensus, opposite of the
+  hypothesis direction (predicted underdogs shorten). Only 1 underdog
+  leg <2h pre-match (11 are >4h); still far below the ~30-leg bar and
+  essentially no <2h data. Shanghai main draw starts Oct 7 — volume
+  should build through the week.
 - **Verdict:** pending.
 
 ### H-002 — Books and Kalshi diverge more in-play than pre-game
@@ -102,6 +110,10 @@ Any market counts — sports, awards, weather, Fed, crypto, anything Kalshi list
   slate; the window passed without a live-run owner. Next window: MNF
   ATL@NO tonight 5:15pm PT (kickoff 2026-10-06 00:15Z). Still needs 3+
   games; stays TESTING.
+  2026-10-06: still 31 rows — no live capture ran for MNF ATL@NO either;
+  second missed window in a row, still no live-run owner. Next windows:
+  TNF TB@DAL Oct 8 5:15pm PT, SNF BAL@ATL Oct 11 5:20pm PT. Still needs
+  3+ games; stays TESTING.
 - **Verdict:** INCONCLUSIVE on game 1 (means flat pre vs in-play; single
   4.1c late print on thin books, below tradeable threshold net of spread/
   fees). Hypothesis stays TESTING — needs 3+ games for a real read.
@@ -128,6 +140,9 @@ Any market counts — sports, awards, weather, Fed, crypto, anything Kalshi list
 - **Verdict:** pending. Series confirmed 2026-10-01; LFF lineup mapping is the
   next step (daily cron). 2026-10-05: LFF opens Oct 7 (in 2 days); lineup
   mapping still open — needs doing this week or the festival window passes.
+  2026-10-06: LFF opens TOMORROW (Oct 7). Lineup-to-Kalshi mapping still
+  not done — if it slips past this week the (a)->(b) festival-buzz read
+  is lost.
 
 ### H-006 — Divisional underdog premium on Kalshi NFL moneylines
 - **Proposed:** 2026-10-03
@@ -191,10 +206,13 @@ Any market counts — sports, awards, weather, Fed, crypto, anything Kalshi list
   in results/ — the daily ~9am PT order-book collection never got an owner,
   so the Oct 2–13 test window is slipping. If collection does not start by
   Oct 7, the metric should be narrowed to the final 3 days.
+  2026-10-06: still no 26SEP ladder book collection — the daily window
+  keeps slipping. Tomorrow (Oct 7) is the decision point per the 10-05
+  note: start collection or narrow the metric to Oct 11–13.
 
 ### H-007 — Primetime attention: standalone-window NFL games track book consensus tighter than Sunday-slate games
 - **Proposed:** 2026-10-04
-- **Status:** PROPOSED
+- **Status:** REJECTED
 - **Market(s):** KXNFLGAME
 - **Hypothesis:** Kalshi NFL moneyline mids sit closer to devigged book
   consensus in standalone/primetime windows (SNF, MNF) than in the crowded
@@ -218,13 +236,23 @@ Any market counts — sports, awards, weather, Fed, crypto, anything Kalshi list
   (2 legs) — median |dev| 0.06c. Gap 0.37c, well under the predicted >=1c,
   and the primetime sample is tiny so far. JAX@CIN had no Kalshi market in
   the tracker, so the slate read is 7 games, not 8. Full verdict after MNF.
-- **Verdict:** —
+  2026-10-06 (FINAL — Week 5 window closed after MNF ATL@NO; latest
+  pre-kickoff reading per leg from clv_snapshots.jsonl): 10am-PT slate,
+  14 legs over 7 games — median |dev| 0.435c. Primetime, 4 legs
+  (SNF DET@CAR: |dev| 0.06c both legs; MNF ATL@NO: |dev| 0.70c both
+  legs) — median |dev| 0.38c. Gap = 0.05c, far below the predicted >=1c.
+  Kalshi tracks book consensus essentially identically in standalone
+  and slate windows (both sub-half-cent medians); the attention story
+  is dead on this sample.
+- **Verdict:** REJECTED — primetime legs track consensus no tighter than
+  Sunday-slate legs (0.05c gap vs >=1c predicted). A rejected hypothesis
+  is a win; it cost measurement, not money.
 
 ---
 
 ### H-008 — CPI-week attention tightens the October CPI ladder
 - **Proposed:** 2026-10-05
-- **Status:** PROPOSED
+- **Status:** TESTING
 - **Market(s):** KXCPI (event KXCPI-26OCT; 12 open threshold legs T1.0…T0.0,
   verified 2026-10-05 via the Kalshi API)
 - **Hypothesis:** the October CPI ladder's order-book spreads run
@@ -246,4 +274,38 @@ Any market counts — sports, awards, weather, Fed, crypto, anything Kalshi list
   KXCPI-26OCT 12/12 legs two-sided, median spread 3.0c; KXCPI-26SEP
   6/14 legs two-sided, median spread 1.5c. Raw leg rows in
   results/cpi_ladder_spreads.jsonl.
+  2026-10-06 (baseline day 1, ~9am PT read by this cron): KXCPI-26OCT
+  12/12 legs two-sided, median spread 2.0c (vs 3.0c day-0 Oct 5).
+  Baseline continues Oct 7–8; CPI window Oct 12–14.
+- **Verdict:** —
+
+---
+
+### H-009 — FOMC minutes repricing lag on Kalshi's October decision market
+- **Proposed:** 2026-10-06
+- **Status:** PROPOSED
+- **Market(s):** KXFEDDECISION (event KXFEDDECISION-26OCT; 5 open legs:
+  Hike >25bps / Hike 25bps / Hold / Cut 25bps / Cut >25bps, verified
+  2026-10-06 via the Kalshi API)
+- **Hypothesis:** Kalshi's October FOMC decision legs take hours to fully
+  reprice the September FOMC minutes, while CME FedWatch moves within
+  minutes — leaving a measurable Kalshi-vs-FedWatch gap in the first
+  hour after release.
+- **Mechanism:** Kalshi's retail-heavy book digests minutes text slowly and
+  overweights hawkish/dovish soundbites; market makers shade quotes to
+  harvest the flow rather than aligning to the professional rates market.
+  If Kalshi tracks FedWatch within ~1c by +30min, the lag story dies —
+  that flat result falsifies it.
+- **Test:** anchor FOMC minutes, Wed Oct 7 2:00pm ET (11:00am PT; Fed
+  confirmed). Snapshot KXFEDDECISION-26OCT H25-leg YES mid and CME
+  FedWatch October-meeting 25bp-hike probability at +15min, +1h, +4h
+  after release, plus next morning 9am PT. Metric: dev = Kalshi-implied
+  P(hike 25bp) − FedWatch P(hike 25bp). Predicts |dev| >= 3c at +15min
+  with sign matching the minutes tone (hawkish → Kalshi above FedWatch),
+  converging to |dev| < 1.5c by next morning. ~25 readings (5 legs x
+  5 timestamps; H25 is the primary leg, the others give the tone read).
+  Free (Kalshi API + public FedWatch page); needs an intraday read owner
+  for Oct 7 11am–3pm PT — the Oct 8 daily run takes the next-morning read.
+  If |dev| < 1.5c at every timestamp, REJECT (no lag).
+- **Result:** —
 - **Verdict:** —
