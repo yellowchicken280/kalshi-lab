@@ -83,8 +83,20 @@ LEAGUES = {
 
 
 def get_json(url, timeout=30):
-    req = urllib.request.Request(url, headers={"User-Agent": "kalshi-lab/0.1"})
-    return json.load(urllib.request.urlopen(req, timeout=timeout))
+    # 2026-10-04: the Odds API whole-slate response intermittently truncates
+    # mid-body under urllib (IncompleteRead at exactly 32768/46884 bytes;
+    # curl fetches it fine), so retry once on a fresh connection.
+    import http.client
+    import urllib.error
+    last = None
+    for attempt in range(2):
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": "kalshi-lab/0.1"})
+            return json.load(urllib.request.urlopen(req, timeout=timeout))
+        except (http.client.IncompleteRead, http.client.RemoteDisconnected,
+                urllib.error.URLError, ConnectionError) as e:
+            last = e
+    raise last
 
 
 def american_to_prob(o):
@@ -235,7 +247,9 @@ def kalshi_result(ticker):
     except Exception:
         return None
     m = d.get("market", d)
-    if m.get("status") != "settled":
+    # Kalshi sports markets land in "finalized" with the result populated;
+    # accept both terminal states.
+    if m.get("status") not in ("settled", "finalized"):
         return None
     return m.get("result")
 
