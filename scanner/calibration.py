@@ -30,8 +30,8 @@ clv_tracker.py settle/report).
 Usage:
   calibration.py record --thesis T-009 --ticker KXCPI-26OCT-T0.3 \\
       --event "October 2026 CPI m/m > 0.3%" --event-date 2026-11-10 \\
-      --fair 0.159 --market 0.42 \\
-      --fair-source "Cleveland Fed nowcast 0.22 (2026-10-02) -> P(X>=0.35) under N(0.22, 0.13^2)"
+      --fair 0.247 --market 0.42 \\
+      --fair-source "Cleveland Fed nowcast 0.22 (2026-10-02) -> P(X>=0.35) under N(0.22, 0.19^2)"
   calibration.py settle --ticker KXCPI-26OCT-T0.3 --outcome 1 [--note ...]
   calibration.py settle --auto        # poll Kalshi public API for settled legs
   calibration.py report
