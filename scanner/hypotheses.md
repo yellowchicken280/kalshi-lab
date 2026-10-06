@@ -19,6 +19,10 @@ Any market counts — sports, awards, weather, Fed, crypto, anything Kalshi list
    within roughly 1–4 weeks (a match, a meeting, a release, a data print, a
    festival). The test window starts at a date on the calendar, not "sometime."
    If there is no upcoming event to test against, it is not today's hypothesis.
+7. **Stale is administrative.** TESTING with no new data for 10 days gets
+   flagged STALLED; at 21 days (or a passed test window) with no verdict it
+   moves to STALE — kept in the ledger, no longer evaluated daily, revivable
+   any time.
 
 ## Format
 
@@ -120,7 +124,7 @@ Any market counts — sports, awards, weather, Fed, crypto, anything Kalshi list
 
 ### H-003 — Festival-to-release drift in awards markets
 - **Proposed:** 2026-10-01 (Vinny's example)
-- **Status:** PROPOSED
+- **Status:** TESTING
 - **Market(s):** Kalshi Best Picture winner, series **KXOSCARPIC**
   (event KXOSCARPIC-27 = 99th Oscars; 41 open legs as of 2026-10-01.
   Pattern: KXOSCAR+PIC/ACTO/ANIMATED/... found via kalshi.com market page.)
@@ -136,13 +140,17 @@ Any market counts — sports, awards, weather, Fed, crypto, anything Kalshi list
   (b) Oct 18 festival close, (c) wide release date, (d) +14d. Two-phase read:
   does buzz shorten them (a)->(b), and does the public-release wave give some
   back (c)->(d)? Need ~8-10 films for a read. Free (Kalshi only).
-- **Result:** —
-- **Verdict:** pending. Series confirmed 2026-10-01; LFF lineup mapping is the
-  next step (daily cron). 2026-10-05: LFF opens Oct 7 (in 2 days); lineup
-  mapping still open — needs doing this week or the festival window passes.
-  2026-10-06: LFF opens TOMORROW (Oct 7). Lineup-to-Kalshi mapping still
-  not done — if it slips past this week the (a)->(b) festival-buzz read
-  is lost.
+- **Result:** Baseline captured 2026-10-06 (day before LFF open). Mapping: 14 LFF 2026
+  gala films matched to KXOSCARPIC-27 legs (Elsinore-ELS, The Debut-DEB, Ink-INK,
+  Behemoth-BEH, Being Heumann-BEI, Club Kid-CLU, Fatherland-FAT, Fjord-FJO,
+  I Love Boosters-ILO, Minotaur-MIN, Paper Tiger-PAP, Tender Loving Care-TEN,
+  Wild Horse Nine-WIL, Artificial-ART). Pre-festival book: 12/14 legs have no
+  YES bid with a 1c ask wall (Debut 1x2, Wild Horse Nine 2x3). Snapshot saved to
+  results/h3_lff_mapping.json. 10 LFF galas (The Beloved, La Bola Negra, Bunker,
+  Klara and the Sun, A Long Winter, Possible Love, Prima Facie, Ray Gunn,
+  Wildwood, Your Mother...) have no Best Picture leg and are out of sample.
+- **Verdict:** 2026-10-06: LFF lineup mapping DONE — the (a)->(b) festival-buzz
+  read is live. Next reads: (b) Oct 18 festival close, (c) wide release, (d) +14d.
 
 ### H-006 — Divisional underdog premium on Kalshi NFL moneylines
 - **Proposed:** 2026-10-03
