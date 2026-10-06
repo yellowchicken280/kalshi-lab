@@ -51,10 +51,14 @@ def thesis_text(thesis_id):
     return "\n".join(head)[:3000]
 
 
-def gemini(prompt, model="gemini-3.8-flash"):
+def gemini(prompt, model="gemini-3.8-flash", thinking_level=None):
+    cmd = [sys.executable, str(GEMINI_ASK), "--model", model]
+    if thinking_level:
+        cmd += ["--thinking-level", thinking_level]
+    cmd.append(prompt)
     r = subprocess.run(
-        [sys.executable, str(GEMINI_ASK), "--model", model, prompt],
-        capture_output=True, text=True, timeout=120,
+        cmd,
+        capture_output=True, text=True, timeout=300,
     )
     if r.returncode != 0:
         raise RuntimeError(f"gemini_ask failed: {r.stderr.strip()}")
@@ -96,7 +100,7 @@ def cmd_fair(a):
         "say so and why.\n"
         'Reply ONLY with JSON: {"fair_prob": 0.xx, "reasoning": "one or two sentences"}'
     )
-    out = gemini(prompt)
+    out = gemini(prompt, thinking_level=getattr(a, "thinking_level", None))
     log_call({"mode": "fair", "thesis": a.thesis, "ticker": a.ticker,
               "prompt_ctx": a.context, "response": out})
     m = re.search(r"\{.*\}", out, re.S)
@@ -148,7 +152,7 @@ def cmd_redteam(a):
         "one line: VERDICT: KEEP | REDUCE | EXIT, plus one sentence of reasoning.\n"
         "Keep the whole reply under 250 words."
     )
-    out = gemini(prompt)
+    out = gemini(prompt, thinking_level=getattr(a, "thinking_level", None))
     log_call({"mode": "redteam", "thesis": a.thesis,
               "prompt_ctx": a.context, "response": out})
     print(f"--- red team: {a.thesis} ---\n{out}\n")
@@ -159,7 +163,8 @@ def cmd_weekly(_a):
           "fair on unsettled absolute-probability rows")
     for th in LIVE_ARMED:
         try:
-            a = argparse.Namespace(thesis=th, context="weekly pass", fair=None)
+            a = argparse.Namespace(thesis=th, context="weekly pass", fair=None,
+                                   thinking_level="high")
             cmd_redteam(a)
         except Exception as e:
             print(f"{th} redteam failed: {e}")
@@ -173,6 +178,7 @@ def cmd_weekly(_a):
                     market=r["market_prob"], fair=r["fair_prob"],
                     context=f"weekly pass; team fair_source: {r.get('fair_source', '')}"[:200],
                     record_calibration=True,
+                    thinking_level="high",
                 )
                 cmd_fair(a)
             except Exception as e:
@@ -189,6 +195,9 @@ def main():
     ap.add_argument("--fair", type=float, default=None,
                     help="team's current fair, for context")
     ap.add_argument("--context", default="")
+    ap.add_argument("--thinking-level", default=None,
+                    choices=["minimal", "low", "medium", "high"],
+                    help="gemini reasoning effort; omit for the model default")
     ap.add_argument("--record-calibration", action="store_true",
                     help="with --mode fair: upsert T-NNN-gemini row in calibration ledger")
     ap.add_argument("command", nargs="?", choices=["weekly"])
