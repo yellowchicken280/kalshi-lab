@@ -79,6 +79,13 @@ Any market counts — sports, awards, weather, Fed, crypto, anything Kalshi list
   leg <2h pre-match (11 are >4h); still far below the ~30-leg bar and
   essentially no <2h data. Shanghai main draw starts Oct 7 — volume
   should build through the week.
+  2026-10-07: 63 rows across 4 snapshots (10-01: 16, 10-04: 17, 10-06: 14,
+  10-07: 16 — today's tennis_clv.py run worked, 1 credit). 22 underdog
+  legs (consensus < 0.40); mean dev_c +1.05c, 91% positive — Kalshi
+  underdog mids still sit BELOW book consensus, opposite of the
+  hypothesis direction. Only 1 underdog leg <2h pre-match (17 are >4h);
+  still below the ~30-leg bar. Shanghai R1 Oct 8–9 (30 matches per
+  Odds API) should add volume.
 - **Verdict:** pending.
 
 ### H-002 — Books and Kalshi diverge more in-play than pre-game
@@ -118,6 +125,10 @@ Any market counts — sports, awards, weather, Fed, crypto, anything Kalshi list
   second missed window in a row, still no live-run owner. Next windows:
   TNF TB@DAL Oct 8 5:15pm PT, SNF BAL@ATL Oct 11 5:20pm PT. Still needs
   3+ games; stays TESTING.
+  2026-10-07: still 31 rows — no live capture owner. Next window: TNF
+  TB@DAL tomorrow Oct 8 5:15pm PT, then SNF BAL@ATL Oct 11. Last new
+  data Oct 3–4 (day 4) — not STALLED yet, but three straight windows
+  will have passed without a live-run owner if TNF is missed too.
 - **Verdict:** INCONCLUSIVE on game 1 (means flat pre vs in-play; single
   4.1c late print on thin books, below tradeable threshold net of spread/
   fees). Hypothesis stays TESTING — needs 3+ games for a real read.
@@ -151,6 +162,9 @@ Any market counts — sports, awards, weather, Fed, crypto, anything Kalshi list
   Wildwood, Your Mother...) have no Best Picture leg and are out of sample.
 - **Verdict:** 2026-10-06: LFF lineup mapping DONE — the (a)->(b) festival-buzz
   read is live. Next reads: (b) Oct 18 festival close, (c) wide release, (d) +14d.
+  2026-10-07: LFF opens today (70th BFI London Film Festival, Oct 7–18).
+  The Oct 6 baseline stands as the (a) festival-open read; next read (b)
+  Oct 18 festival close.
 
 ### H-006 — Divisional underdog premium on Kalshi NFL moneylines
 - **Proposed:** 2026-10-03
@@ -192,7 +206,7 @@ Any market counts — sports, awards, weather, Fed, crypto, anything Kalshi list
 
 ### H-005 — September CPI ladder overprices the high tail
 - **Proposed:** 2026-10-02
-- **Status:** PROPOSED
+- **Status:** TESTING
 - **Market(s):** KXCPI (event KXCPI-26SEP; 14 active threshold legs T-0.4…T0.9,
   verified 2026-10-02; Kalshi summary bid/ask fields are blank — read the
   order-book endpoint, not the summary)
@@ -217,6 +231,12 @@ Any market counts — sports, awards, weather, Fed, crypto, anything Kalshi list
   2026-10-06: still no 26SEP ladder book collection — the daily window
   keeps slipping. Tomorrow (Oct 7) is the decision point per the 10-05
   note: start collection or narrow the metric to Oct 11–13.
+  2026-10-07: decision point reached — collection started via
+  hypothesis_reads.py --h5 (raw book in results/h5_cpi_book.jsonl, fits in
+  results/h5_cpi_residuals.jsonl). Day 1: only 6/14 legs two-sided;
+  normal-CDF fit mu=0.50 sigma=0.10 (thin book, unstable fit). High-tail
+  residuals +1.63c/+0.22c; low-tail −2.37c/−1.22c/+0.37c — no read yet.
+  Window narrowed to Oct 7–13 per the 10-05 note.
 
 ### H-007 — Primetime attention: standalone-window NFL games track book consensus tighter than Sunday-slate games
 - **Proposed:** 2026-10-04
@@ -285,13 +305,17 @@ Any market counts — sports, awards, weather, Fed, crypto, anything Kalshi list
   2026-10-06 (baseline day 1, ~9am PT read by this cron): KXCPI-26OCT
   12/12 legs two-sided, median spread 2.0c (vs 3.0c day-0 Oct 5).
   Baseline continues Oct 7–8; CPI window Oct 12–14.
+  2026-10-07 (baseline day 2, ~9am PT read by this cron via
+  hypothesis_reads.py --h8): KXCPI-26OCT 12/12 legs two-sided, median
+  spread 2.0c (day-0 Oct 5: 3.0c; day-1 Oct 6: 2.0c). Baseline continues
+  Oct 8; CPI window Oct 12–14.
 - **Verdict:** —
 
 ---
 
 ### H-009 — FOMC minutes repricing lag on Kalshi's October decision market
 - **Proposed:** 2026-10-06
-- **Status:** PROPOSED
+- **Status:** TESTING
 - **Market(s):** KXFEDDECISION (event KXFEDDECISION-26OCT; 5 open legs:
   Hike >25bps / Hike 25bps / Hold / Cut 25bps / Cut >25bps, verified
   2026-10-06 via the Kalshi API)
@@ -315,5 +339,36 @@ Any market counts — sports, awards, weather, Fed, crypto, anything Kalshi list
   Free (Kalshi API + public FedWatch page); needs an intraday read owner
   for Oct 7 11am–3pm PT — the Oct 8 daily run takes the next-morning read.
   If |dev| < 1.5c at every timestamp, REJECT (no lag).
+- **Result:** 2026-10-07 t0 baseline (~9:05am PT, pre-release; minutes drop
+  11am PT): H25 (hike 25bp) mid 16.5c, H0 (hold) mid 82.5c; tails H26/C25/C26
+  ask-only 1c walls, no bid. Leg tickers discovered: KXFEDDECISION-26OCT-H26
+  (hike >25bp) / -H25 / -H0 (hold) / -C25 / -C26 (cut >25bp). Rows in
+  results/h9_fed_reads.jsonl via hypothesis_reads.py --h9. Intraday
+  +15m/+1h/+4h reads still need an owner — flagged in the daily report;
+  Oct 8 run takes the next-morning read.
+- **Verdict:** —
+
+### H-010 — Round-thousand kink in daily BTC ladders
+- **Proposed:** 2026-10-07
+- **Status:** PROPOSED
+- **Market(s):** KXBTCD (daily; e.g. KXBTCD-26OCT0712 "Bitcoin price on Oct 7,
+  2026?", 50 threshold legs $100 apart, closes 12pm ET; verified 2026-10-07
+  via the Kalshi API)
+- **Hypothesis:** the "BTC at or above $X,000" threshold leg trades rich
+  versus the smooth distribution implied by its $100-apart neighbors — an
+  upward kink in the CDF at round thousands.
+- **Mechanism:** retail anchors on round numbers as support ("BTC holds $95k")
+  and overpays round-thousand threshold legs; market makers shade those asks
+  up and harvest the premium. If the kink is zero or negative, the
+  salience story dies — that flat result falsifies it. (Different cut from
+  H-005's far-tail lottery test: this is a local CDF kink, not a tail.)
+- **Test:** anchor the daily 12pm ET BTC closes; reads start Oct 8 (today's
+  event closes 12pm ET = 9am PT, 14 min after this run — too tight). Each
+  morning ~8:50am PT, read that day's KXBTCD ladder via
+  hypothesis_reads.py --h10 (appends to results/h10_btc_kink.jsonl):
+  kink = mid(T_round) − (mid(T_round−100) + mid(T_round+100))/2 on the round
+  thousand nearest spot, two-sided legs required. Metric: mean kink over
+  ~12 daily reads Oct 8–23. Predicts mean kink ≥ +0.75c. Free (Kalshi only).
+  If mean kink ≤ 0 → REJECT.
 - **Result:** —
 - **Verdict:** —
