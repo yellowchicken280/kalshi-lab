@@ -148,8 +148,14 @@ def cmd_redteam(a):
         f"CURRENT STATE:\n{chr(10).join(ctx_lines) or '- no ledger rows'}\n"
         f"- Extra context: {a.context or 'none'}\n\n"
         "List the 2-4 strongest concrete reasons this thesis could be wrong "
-        "or the position could lose money. Be specific, not generic. End with "
-        "one line: VERDICT: KEEP | REDUCE | EXIT, plus one sentence of reasoning.\n"
+        "or the position could lose money. Be specific, not generic. Each reason "
+        "MUST cite the exact evidence it disputes: quote the ledger row (ticker, "
+        "team fair, market, recorded date), the thesis text, or the extra context "
+        "above that you are challenging, e.g. '[cites: T-009 KXCPI-26OCT-T0.3, "
+        "team fair 0.247, market 0.245, recorded 2026-10-07]'. A reason that does "
+        "not point at a specific row, line, or quote above is not a reason; drop "
+        "it. End with one line: VERDICT: KEEP | REDUCE | EXIT, plus one sentence "
+        "naming which cited rows drive the verdict.\n"
         "Keep the whole reply under 250 words."
     )
     out = gemini(prompt, thinking_level=getattr(a, "thinking_level", None))
