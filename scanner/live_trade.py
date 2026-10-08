@@ -48,6 +48,7 @@ import re
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from kalshi_client import KalshiClient
@@ -94,8 +95,8 @@ def client():
     # belt-and-suspenders: ensure we are really on PROD (and never demo)
     if "demo" in c.base or "elections.kalshi" not in c.base:
         die(f"client base is not prod: {c.base}")
-    if KILL_SWITCH.exists():
-        die(f"kill switch engaged ({KILL_SWITCH} exists)")
+    # NOTE: the kill switch is checked in place(), NOT here — cancel,
+    # positions, balance and journal must stay usable during an emergency.
     return c
 
 
@@ -145,13 +146,39 @@ def check_thesis(tid):
             f"arm it with Vinny's approval first")
 
 
-def day_realized_pnl_cents():
-    today = datetime.now(timezone.utc).date().isoformat()
-    pnl = 0.0
-    for e in journal_read():
-        if e.get("kind") == "close_pnl" and e["ts"][:10] == today:
-            pnl += e["pnl_cents"]
-    return pnl
+DAY_BAL_STATE = BASE / "results" / "day_balance.json"
+NY = ZoneInfo("America/New_York")
+
+
+def trading_today():
+    # Trading day in US Eastern: UTC midnight is 7-8pm ET, mid-session.
+    return datetime.now(NY).date().isoformat()
+
+
+def balance_cents(c):
+    b = c.get_balance()
+    if b.get("balance") is not None:
+        return int(b["balance"])
+    return int(round(float(b.get("balance_dollars", 0)) * 100))
+
+
+def day_realized_pnl_cents(c):
+    """Realized P&L today in cents, from cash-balance movement.
+
+    Kalshi cash only moves on fills (buys debit, sells credit, fees
+    included), so balance-now minus balance-at-day-start is exactly
+    realized P&L net of fees. The old journal-based version never saw a
+    close_pnl row and always returned 0 — the $10 kill never fired.
+    """
+    today = trading_today()
+    try:
+        st = json.loads(DAY_BAL_STATE.read_text())
+    except Exception:
+        st = {}
+    if st.get("date") != today or "start_cents" not in st:
+        st = {"date": today, "start_cents": balance_cents(c)}
+        DAY_BAL_STATE.write_text(json.dumps(st))
+    return balance_cents(c) - st["start_cents"]
 
 
 def _pos_size(p):
@@ -183,7 +210,7 @@ def top_of_book(c, ticker):
     empty even on deep books. orderbook_fp.yes_dollars = resting YES bids,
     no_dollars = resting NO bids; YES ask = 100 - best NO bid.
     Returns (yes_bid, yes_ask, yes_bid_size, yes_ask_size_implied)."""
-    ob = c.get_orderbook(ticker, depth=10).get("orderbook_fp", {})
+    ob = c.get_orderbook(ticker, depth=10).get("orderbook_fp") or {}
 
     def best(side):
         lvls = ob.get(side) or []
@@ -257,22 +284,31 @@ def check_marketable(c, ticker, side, action, count, price_c):
 
 def place(c, ticker, side, action, count, price_c, thesis, live, marketable):
     check_thesis(thesis)
+    if KILL_SWITCH.exists():
+        die(f"kill switch engaged ({KILL_SWITCH} exists) — no orders")
     if count < 1 or count > MAX_CONTRACTS_PER_ORDER:
         die(f"count {count} outside 1..{MAX_CONTRACTS_PER_ORDER}")
     if not (1 <= price_c <= 99):
         die(f"price {price_c}c outside 1..99")
+    pos = position_for(c, ticker)
+    cur_pos = _pos_size(pos) if pos else 0.0
+    is_yes = (side == "yes")
+    # Signed exposure delta: buy YES / sell NO add YES exposure; the
+    # reverse reduces it. Projected exposure (not cur+count) is what the
+    # limit applies to, so closes and de-risking are never blocked.
+    delta = count if (action == "buy") == is_yes else -count
+    projected = cur_pos + delta
+    if abs(projected) > MAX_POSITION_PER_TICKER:
+        die(f"projected {projected:+g} contracts on {ticker} exceeds "
+            f"{MAX_POSITION_PER_TICKER} (have {cur_pos:+g})")
     notional = count * price_c
-    if notional > MAX_NOTIONAL_PER_ORDER_CENTS:
+    if abs(projected) > abs(cur_pos) and notional > MAX_NOTIONAL_PER_ORDER_CENTS:
         die(f"notional ${notional/100:.2f} exceeds "
             f"${MAX_NOTIONAL_PER_ORDER_CENTS/100:.0f}/order")
-    if day_realized_pnl_cents() < -MAX_DAY_REALIZED_LOSS_CENTS:
+    day_pnl = day_realized_pnl_cents(c)
+    if day_pnl < -MAX_DAY_REALIZED_LOSS_CENTS:
         die(f"daily realized loss limit hit "
-            f"({day_realized_pnl_cents():.0f}c < -{MAX_DAY_REALIZED_LOSS_CENTS}c)")
-    pos = position_for(c, ticker)
-    cur = abs(int(_pos_size(pos))) if pos else 0
-    if cur + count > MAX_POSITION_PER_TICKER:
-        die(f"would exceed {MAX_POSITION_PER_TICKER} contracts on {ticker} "
-            f"(have {cur})")
+            f"({day_pnl:.0f}c < -{MAX_DAY_REALIZED_LOSS_CENTS}c)")
     m = c.get_market(ticker)["market"]
     if m.get("status") != "active":
         die(f"market {ticker} status={m.get('status')}")
@@ -298,6 +334,26 @@ def place(c, ticker, side, action, count, price_c, thesis, live, marketable):
                     "notional_cents": notional, "est_fee_cents": fee,
                     "marketable": marketable,
                     "pre_trade_contra_cents": contra})
+    if marketable:
+        # No blind resting orders: a marketable order that didn't fill
+        # means the book moved between check and ingestion. Cancel the
+        # remainder instead of leaving it exposed.
+        import time as _time
+        _time.sleep(2)
+        try:
+            st = c.get_order(oid).get("order", {}).get("status")
+        except Exception as e:
+            st = None
+            print(f"fill check failed for {oid}: {e} — leaving order, "
+                  f"verify manually")
+            journal_append({"kind": "note", "ticker": ticker,
+                            "note": f"fill check failed for {oid}: {e}"})
+        if st == "resting":
+            c.cancel_order(oid)
+            print(f"CANCELED resting marketable order {oid} "
+                  f"(book moved; not filled)")
+            journal_append({"kind": "cancel", "order_id": oid,
+                            "note": "auto-cancel: marketable order resting"})
 
 
 def cmd_close(c, ticker, thesis, live):

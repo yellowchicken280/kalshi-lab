@@ -128,4 +128,10 @@ class KalshiClient:
 
     def cancel_order(self, order_id):
         return self._request(
+            "DELETE", f"/trade-api/v2/portfolio/orders/{order_id}")
+
+    def get_order(self, order_id):
+        return self._request(
+            "GET", f"/trade-api/v2/portfolio/orders/{order_id}")
+        return self._request(
             "DELETE", f"/trade-api/v2/portfolio/events/orders/{order_id}")
