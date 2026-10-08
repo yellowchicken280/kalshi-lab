@@ -66,9 +66,10 @@ Mirrors the hypotheses ledger: propose few, test fast, kill cleanly.
 
 ### S-004 — Energy pulse: FRED daily oil + EIA weekly gasoline (nowcast front-run)
 - **Proposed:** 2026-10-08
-- **Status:** PROPOSED
-- **Integration:** SELF for FRED DCOILWTICO (daily WTI spot, key already in Secure Vault as custom.fred) + VINNY for EIA v2 API (free key, ~2-min signup at eia.gov; weekly retail gasoline prices, released Mondays).
+- **Status:** TRIAL (key received and validated 2026-10-08)
+- **Integration:** SELF for FRED DCOILWTICO (daily WTI spot, key already in Secure Vault as custom.fred) + VINNY — done: Vinny supplied the EIA v2 key 2026-10-08, stored as custom.eia. Skill: `workspace/skills/eia/` with `bin/eia.py` CLI (routes / facets / data subcommands; tested working).
 - **Cost:** free; FRED 120 req/min, EIA generous free tier.
 - **Feeds:** T-009 — the Cleveland Fed nowcast is mechanical: core = 12-month trailing average (no intra-month info), headline moves come from the gasoline component, which keys off weekly retail gas prices + daily oil. Tracking these directly lets us anticipate nowcast revisions ~1 day before the Cleveland Fed page updates, instead of discovering them on the 2h watch. Also feeds any future energy/CPI hypotheses.
 - **Trial bar:** within 7 days, produce a daily oil + weekly gasoline series and show it directionally leads or aligns with Cleveland Fed nowcast gasoline-component moves across ≥2 nowcast updates.
+- **Result / Verdict:** 2026-10-08 — first pull OK: weekly U.S. retail gasoline (all grades, EMM_EPM0_PTE_NUS_DPG) week ending 10/05 = $4.496/gal vs $4.603 on 09/28 (−2.3% w/w, disinflationary tilt for the gasoline component); data current through the Monday release. Nowcast page still shows 0.27 this morning, so the trial's first lead/lag observation is already in motion.
 - **Result / Verdict:** ...
