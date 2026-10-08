@@ -48,9 +48,18 @@ Mirrors the hypotheses ledger: propose few, test fast, kill cleanly.
 
 ### S-002 — NWS API forecast highs (api.weather.gov)
 - **Proposed:** 2026-10-07
-- **Status:** PROPOSED
+- **Status:** ACTIVE (trial bar met same day)
 - **Integration:** SELF — keyless public API, no signup; lat/lon → gridpoint → /forecast. Validated same day.
 - **Cost:** free, no key, ~1 request/day per city.
 - **Feeds:** H-004 (NWS forecast high vs the Kalshi KXHIGH* ladder's probability-weighted mean, each morning).
 - **Trial bar:** within 7 days, pull daily forecast highs for the ladder cities and produce H-004's first NWS-vs-Kalshi comparison dataset.
-- **Result / Verdict:** 2026-10-07 — first pull OK: 4-day forecast highs for NYC (69/75/71/71°F), CHI (75/68/69/79°F), LAX (98/96/90/81°F); raw in results/s2_nws_first_pull.json. Ready for TRIAL; the Kalshi ladder side is the remaining trial step.
+- **Result / Verdict:** 2026-10-07 — first pull OK: 4-day forecast highs for NYC (69/75/71/71°F), CHI (75/68/69/79°F), LAX (98/96/90/81°F); raw in results/s2_nws_first_pull.json. 2026-10-08 — first NWS-vs-Kalshi comparison in results/s2_nws_kalshi_compare.json: NWS NYC high 73°F vs Kalshi bucket-implied mean 73.86°F (+0.86°F warm bias, same direction as H-004's 2026-10-01 +2°F observation; thin book, 4/6 legs two-sided). Trial bar met. Note: 21-day use clock is ticking — H-004 needs to start consuming this feed.
+
+### S-003 — cme-fedwatch PyPI package (CME FedWatch probabilities, programmatic)
+- **Proposed:** 2026-10-08
+- **Status:** PROPOSED
+- **Integration:** SELF — `pip install cme-fedwatch` (validated working 2026-10-08 in the kalshi venv; no key, no signup). Pulls CME settlement prices + FRED EFFR + Fed meeting schedule; reproduces the FedWatch tool's own numbers.
+- **Cost:** free; one call per meeting date per day is plenty.
+- **Feeds:** T-010 (FOMC vs FedWatch — the standing thesis needs the FedWatch side every day into the Oct 28 meeting); H-009 retrospective (Kalshi H25 mid vs FedWatch hike prob at t0/nextday came out −1.2c/−2.5c); any future Fed-decision hypothesis.
+- **Trial bar:** within 7 days, produce a daily Oct-28-meeting hike/hold probability series plus the H-009 retrospective dev series (Kalshi H25 − FedWatch) into results/.
+- **Result / Verdict:** 2026-10-08 — install + first pull OK: trade_date 2026-10-07, Oct 28 meeting 82.3% hold / 17.7% hike, matching press reports. Ready for TRIAL.

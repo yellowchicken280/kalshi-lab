@@ -120,11 +120,18 @@ def h10_kink(c):
         return None
     spot = min(mids, key=lambda T: abs(mids[T] - 0.50))
     rnd = round(spot / 1000) * 1000
+
+    def leg_for(target):
+        # legs are struck at X99.99 (e.g. 80999.99 for the ~$81k leg); match
+        # the threshold within 50c of the round target to dodge float keys
+        cands = [k for k in legs if abs(k - target) < 50]
+        return legs[cands[0]] if cands else None
+
     need = {rnd - 100: None, rnd: None, rnd + 100: None}
     for T in need:
-        t = legs.get(float(T))
+        t = leg_for(T)
         if t is None:
-            print(f"H-010: missing leg T={T} on {event}")
+            print(f"H-010: missing leg near T={T} on {event}")
             return None
         yb, ya = book(c, t)
         need[T] = (yb + ya) / 200 if (yb is not None and ya is not None) else None
