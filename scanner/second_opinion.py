@@ -33,6 +33,7 @@ THESES = BASE / "theses.md"
 LEDGER = BASE / "results" / "calibration.jsonl"
 LOG = BASE / "results" / "second_opinion.jsonl"
 GEMINI_ASK = Path.home() / "workspace" / "skills" / "gemini" / "bin" / "gemini_ask.py"
+GEMINI_LOGS = BASE.parent / "gemini_logs"  # full prompt/response transcripts
 
 LIVE_ARMED = ["T-001", "T-002", "T-005", "T-007", "T-008", "T-009"]
 ABSOLUTE = {"T-001", "T-002", "T-005", "T-009"}
@@ -52,7 +53,23 @@ def thesis_text(thesis_id):
     return "\n".join(head)[:3000]
 
 
-def gemini(prompt, model="gemini-3.8-flash", thinking_level=None):
+def save_transcript(label, model, thinking_level, prompt, response):
+    """Full prompt/response record for the gemini_logs/ folder."""
+    GEMINI_LOGS.mkdir(parents=True, exist_ok=True)
+    ts = datetime.now(timezone.utc).astimezone().strftime("%Y-%m-%d_%H%M%S")
+    safe = re.sub(r"[^a-zA-Z0-9_-]+", "-", label).strip("-")[:60]
+    path = GEMINI_LOGS / f"{ts}_{safe}.md"
+    path.write_text(
+        f"# Gemini conversation — {label}\n"
+        f"- date: {datetime.now(timezone.utc).astimezone().isoformat(timespec='seconds')}\n"
+        f"- model: {model}\n"
+        f"- thinking level: {thinking_level or 'default'}\n\n"
+        f"## Prompt\n\n{prompt}\n\n## Response\n\n{response}\n"
+    )
+    return path
+
+
+def gemini(prompt, model="gemini-3.8-flash", thinking_level=None, label="adhoc"):
     cmd = [sys.executable, str(GEMINI_ASK), "--model", model]
     if thinking_level:
         cmd += ["--thinking-level", thinking_level]
@@ -63,7 +80,12 @@ def gemini(prompt, model="gemini-3.8-flash", thinking_level=None):
     )
     if r.returncode != 0:
         raise RuntimeError(f"gemini_ask failed: {r.stderr.strip()}")
-    return r.stdout.strip()
+    out = r.stdout.strip()
+    try:
+        save_transcript(label, model, thinking_level, prompt, out)
+    except Exception as e:
+        print(f"warning: transcript save failed: {e}", file=sys.stderr)
+    return out
 
 
 def log_call(entry):
@@ -101,7 +123,8 @@ def cmd_fair(a):
         "say so and why.\n"
         'Reply ONLY with JSON: {"fair_prob": 0.xx, "reasoning": "one or two sentences"}'
     )
-    out = gemini(prompt, thinking_level=getattr(a, "thinking_level", None))
+    out = gemini(prompt, thinking_level=getattr(a, "thinking_level", None),
+                 label=f"fair-{a.thesis}-{a.ticker}")
     log_call({"mode": "fair", "thesis": a.thesis, "ticker": a.ticker,
               "prompt_ctx": a.context, "response": out})
     # Non-greedy, anchored on fair_prob: the old greedy \{.*\} spanned
@@ -163,7 +186,8 @@ def cmd_redteam(a):
         "naming which cited rows drive the verdict.\n"
         "Keep the whole reply under 250 words."
     )
-    out = gemini(prompt, thinking_level=getattr(a, "thinking_level", None))
+    out = gemini(prompt, thinking_level=getattr(a, "thinking_level", None),
+                 label=f"redteam-{a.thesis}")
     log_call({"mode": "redteam", "thesis": a.thesis,
               "prompt_ctx": a.context, "response": out})
     print(f"--- red team: {a.thesis} ---\n{out}\n")
