@@ -1,0 +1,149 @@
+#!/usr/bin/env python3
+"""pmus_markets.py — Polymarket US public market enumeration (no auth needed).
+
+Verified 2026-10-08 against https://gateway.polymarket.us:
+- GET /v1/markets?limit=500&offset=N paginates cleanly (disjoint pages).
+  No cursor or total in the response; page until a short page.
+- `status=MARKET_STATUS_OPEN` as a query param is IGNORED server-side.
+  Filter client-side on market["status"] == "MARKET_STATUS_OPEN".
+- `active=true` returns active:true/closed:true junk — do not trust it.
+- Default order returns resolved markets first; orderBy=volume&orderDirection=desc
+  surfaces liquid open markets first.
+- Universe is 200k+ markets; a full census is MANUAL ONLY (see --full).
+- /v1/search ignores the query string (returns identical events) — broken.
+- Market objects carry feeCoefficient (0.0695 everywhere sampled). Official fee
+  schedule (docs.polymarket.us/fees): taker fee = ceil(0.0695*C*p*(1-p)) to the
+  cent; maker rebate = -0.0125*C*p*(1-p). Taker formula empirically confirmed
+  2026-10-08 (1c on a 90c buy AND on an 89.9c sell).
+
+Commands:
+  snapshot [--top N]   volume-sorted top-N markets -> results/pmus_markets.json
+                      (default 2000; what the pair screener and discovery use)
+  census              FULL offset-paged census of open markets (manual only;
+                      200k+ markets, throttled, several minutes)
+"""
+import json
+import sys
+import time
+import urllib.parse
+import urllib.request
+from datetime import datetime, timezone
+from pathlib import Path
+
+GW = "https://gateway.polymarket.us"
+BASE = Path(__file__).resolve().parent
+RESULTS = BASE / "results"
+OUT = RESULTS / "pmus_markets.json"
+
+OPEN = "MARKET_STATUS_OPEN"
+
+
+def _get(params, retries=3):
+    url = GW + "/v1/markets?" + urllib.parse.urlencode(params)
+    req = urllib.request.Request(url, headers={
+        "Accept": "application/json",
+        "User-Agent": "kalshi-lab-pmus/1 (research)",
+    })
+    for i in range(retries):
+        try:
+            with urllib.request.urlopen(req, timeout=30) as r:
+                return json.loads(r.read().decode())
+        except Exception:
+            if i == retries - 1:
+                raise
+            time.sleep(1.5 * (i + 1))
+
+
+def slim(m):
+    """Keep the fields the lab actually uses."""
+    return {
+        "id": m.get("id"),
+        "slug": m.get("slug"),
+        "question": m.get("question"),
+        "status": m.get("status"),
+        "category": m.get("category"),
+        "marketType": m.get("marketType"),
+        "outcomes": m.get("outcomes"),
+        "feeCoefficient": m.get("feeCoefficient"),
+        "endDate": m.get("endDate"),
+        "description": (m.get("description") or "")[:500],
+    }
+
+
+def snapshot(top=2000, throttle=0.05):
+    """Volume-sorted top-N; returns (all_slim, open_slim)."""
+    out, off, limit = [], 0, 500
+    while len(out) < top:
+        d = _get({"limit": limit, "offset": off,
+                  "orderBy": "volume", "orderDirection": "desc"})
+        mkts = d.get("markets", [])
+        if not mkts:
+            break
+        out.extend(slim(m) for m in mkts)
+        if len(mkts) < limit:
+            break
+        off += limit
+        time.sleep(throttle)
+    out = out[:top]
+    snap = {
+        "ts": datetime.now(timezone.utc).isoformat(),
+        "top": top,
+        "markets": out,
+        "open": [m for m in out if m["status"] == OPEN],
+    }
+    RESULTS.mkdir(parents=True, exist_ok=True)
+    OUT.write_text(json.dumps(snap, indent=1))
+    return snap
+
+
+def census(throttle=0.1, cap_pages=1000):
+    """Full offset-paged census. MANUAL ONLY — 200k+ markets.
+
+    Pages in default (id) order with dedupe by market id so insertions
+    during the run can't silently shift-and-skip records."""
+    seen, open_mkts, off, limit = set(), [], 0, 500
+    for _ in range(cap_pages):
+        d = _get({"limit": limit, "offset": off})
+        mkts = d.get("markets", [])
+        if not mkts:
+            break
+        for m in mkts:
+            if m.get("id") in seen:
+                continue
+            seen.add(m.get("id"))
+            if m.get("status") == OPEN:
+                open_mkts.append(slim(m))
+        if len(mkts) < limit:
+            break
+        off += limit
+        time.sleep(throttle)
+    snap = {
+        "ts": datetime.now(timezone.utc).isoformat(),
+        "census": True,
+        "markets_seen": len(seen),
+        "open": open_mkts,
+    }
+    RESULTS.mkdir(parents=True, exist_ok=True)
+    (RESULTS / "pmus_census.json").write_text(json.dumps(snap, indent=1))
+    return snap
+
+
+def main():
+    a = sys.argv[1] if len(sys.argv) > 1 else "snapshot"
+    if a == "snapshot":
+        top = int(sys.argv[2].split("=")[1]) if len(sys.argv) > 2 and sys.argv[2].startswith("--top=") else 2000
+        s = snapshot(top=top)
+        print(json.dumps({"markets": len(s["markets"]),
+                          "open": len(s["open"]),
+                          "open_politics": sum(1 for m in s["open"] if m["category"] == "politics"),
+                          "out": str(OUT)}))
+    elif a == "census":
+        s = census()
+        print(json.dumps({"markets_seen": s["markets_seen"],
+                          "open": len(s["open"])}))
+    else:
+        sys.exit("usage: pmus_markets.py [snapshot [--top=N] | census]")
+
+
+if __name__ == "__main__":
+    main()
