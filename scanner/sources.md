@@ -63,3 +63,12 @@ Mirrors the hypotheses ledger: propose few, test fast, kill cleanly.
 - **Feeds:** T-010 (FOMC vs FedWatch — the standing thesis needs the FedWatch side every day into the Oct 28 meeting); H-009 retrospective (Kalshi H25 mid vs FedWatch hike prob at t0/nextday came out −1.2c/−2.5c); any future Fed-decision hypothesis.
 - **Trial bar:** within 7 days, produce a daily Oct-28-meeting hike/hold probability series plus the H-009 retrospective dev series (Kalshi H25 − FedWatch) into results/.
 - **Result / Verdict:** 2026-10-08 — install + first pull OK: trade_date 2026-10-07, Oct 28 meeting 82.3% hold / 17.7% hike, matching press reports. Ready for TRIAL.
+
+### S-004 — Energy pulse: FRED daily oil + EIA weekly gasoline (nowcast front-run)
+- **Proposed:** 2026-10-08
+- **Status:** PROPOSED
+- **Integration:** SELF for FRED DCOILWTICO (daily WTI spot, key already in Secure Vault as custom.fred) + VINNY for EIA v2 API (free key, ~2-min signup at eia.gov; weekly retail gasoline prices, released Mondays).
+- **Cost:** free; FRED 120 req/min, EIA generous free tier.
+- **Feeds:** T-009 — the Cleveland Fed nowcast is mechanical: core = 12-month trailing average (no intra-month info), headline moves come from the gasoline component, which keys off weekly retail gas prices + daily oil. Tracking these directly lets us anticipate nowcast revisions ~1 day before the Cleveland Fed page updates, instead of discovering them on the 2h watch. Also feeds any future energy/CPI hypotheses.
+- **Trial bar:** within 7 days, produce a daily oil + weekly gasoline series and show it directionally leads or aligns with Cleveland Fed nowcast gasoline-component moves across ≥2 nowcast updates.
+- **Result / Verdict:** ...
