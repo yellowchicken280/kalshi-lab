@@ -86,6 +86,9 @@ def get_json(url, timeout=30):
     # 2026-10-04: the Odds API whole-slate response intermittently truncates
     # mid-body under urllib (IncompleteRead at exactly 32768/46884 bytes;
     # curl fetches it fine), so retry once on a fresh connection.
+    # 2026-10-06: urllib truncations persisted across 4 retries this run
+    # (consistently 16384 bytes short), so fall back to curl, which is
+    # known-good on this VM, before giving up.
     import http.client
     import urllib.error
     last = None
@@ -96,6 +99,15 @@ def get_json(url, timeout=30):
         except (http.client.IncompleteRead, http.client.RemoteDisconnected,
                 urllib.error.URLError, ConnectionError) as e:
             last = e
+    try:
+        import subprocess
+        out = subprocess.run(["curl", "-sS", "--max-time", str(timeout),
+                              "-A", "kalshi-lab/0.1", url],
+                             capture_output=True, text=True, timeout=timeout + 10)
+        if out.returncode == 0 and out.stdout.strip():
+            return json.loads(out.stdout)
+    except Exception as e:
+        last = e
     raise last
 
 
@@ -268,16 +280,22 @@ def cmd_settle():
         if not all(r in ("yes", "no") for r in results.values()):
             continue
         # Closing consensus = last pre-kickoff snapshot's consensus.
+        # Parse to datetimes: lexicographic compare breaks because snapshot
+        # ts has fractional seconds ("...+00:00") while commence ends "Z".
+        def _dt(ts):
+            return datetime.fromisoformat(ts.replace("Z", "+00:00"))
         ss_sorted = sorted(ss, key=lambda s: s["ts"])
-        kickoff = min(s["commence"] for s in ss)
-        pre = [s for s in ss_sorted if s["ts"] < kickoff] or ss_sorted
+        kickoff = min(_dt(s["commence"]) for s in ss)
+        pre = [s for s in ss_sorted if _dt(s["ts"]) < kickoff] or ss_sorted
         closing = {}
         for s in pre:
             closing[s["code"]] = s["consensus_p"]
         scored = {"flag": [], "watch": []}
         for s in ss_sorted:
             res = results[s["ticker"]]
-            won = (res == "yes")
+            # won = the TRADE won, not the event resolved YES. dev>0 trades
+            # buy YES; dev<0 trades buy NO (short YES).
+            won = (res == "yes") if s["dev_c"] > 0 else (res == "no")
             entry = s["kalshi_mid"]
             if s["dev_c"] > 0:
                 pnl = (100 if won else 0) - entry - 1.5
@@ -485,7 +503,13 @@ def cmd_live_report():
             print("pre-kickoff : n=0 (loop started after kickoff?)")
         dist(in_l, "in-play     ")
     else:
-        dist(pre, "pre-kickoff ")
+        snaps = [json.loads(l) for l in open(SNAP_PATH)] \
+            if SNAP_PATH.exists() else []
+        pre = [s for s in snaps if args.game.upper() in s["game"].upper()]
+        if pre:
+            dist(pre, "pre-kickoff ")
+        else:
+            print("pre-kickoff : n=0 (no baseline in clv_snapshots.jsonl)")
         dist(live, "in-play     ")
     # Book freshness check: were books updating during the game?
     ups = [u for s in live for u in s.get("book_updates", [])]

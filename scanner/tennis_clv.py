@@ -132,11 +132,16 @@ def cmd_snapshot():
     RESULTS.mkdir(exist_ok=True)
     with open(SNAP_PATH, "a") as f:
         for (series, game_key), legs in matches.items():
-            # find the odds event whose teams match these players
+            # find the odds event whose teams match BOTH players — any()
+            # on one player misfires when a player has multiple events
+            # listed (e.g. yesterday's match vs a different opponent)
             ev = None
+            players = list(legs.keys())
             for eid, e in ev_by_id.items():
                 teams = {e["away_team"], e["home_team"]}
-                if any(names_match(p, t) for p in legs for t in teams):
+                if len(players) == 2 and \
+                   any(names_match(players[0], t) for t in teams) and \
+                   any(names_match(players[1], t) for t in teams):
                     ev = e
                     break
             if ev is None:
@@ -190,7 +195,8 @@ def cmd_settle():
         scored = {"flag": [], "watch": []}
         for s in ss_sorted:
             res = results[s["ticker"]]
-            won = (res == "yes")
+            # won = the TRADE won: dev>0 buys YES, dev<0 buys NO.
+            won = (res == "yes") if s["dev_c"] > 0 else (res == "no")
             entry = s["kalshi_mid"]
             if s["dev_c"] > 0:
                 pnl = (100 if won else 0) - entry - 1.5

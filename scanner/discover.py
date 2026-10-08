@@ -74,100 +74,107 @@ def series_of(market):
 
 
 def main():
-    quiet = "--quiet" in sys.argv
-    RESULTS.mkdir(exist_ok=True)
-    now = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    try:
+        quiet = "--quiet" in sys.argv
+        RESULTS.mkdir(exist_ok=True)
+        now = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
-    # Self-throttle: a full sweep pages ~5M+ open markets (~60-75 min, mostly
-    # auto-generated parlay/short-duration contracts). When run from the 2h
-    # thesis-watch, skip unless the registry is older than 20h —
-    # new *series* are rare; new *markets* in tracked series are caught by
-    # the per-series queries in the watch itself.
-    if REGISTRY.exists() and "--force" not in sys.argv:
-        age_h = (time.time() - REGISTRY.stat().st_mtime) / 3600
-        if age_h < 20:
-            if not quiet:
-                print(f"registry fresh ({age_h:.1f}h old), skipping sweep "
-                      f"(use --force to override)")
+        # Self-throttle: a full sweep pages ~5M+ open markets (~60-75 min, mostly
+        # auto-generated parlay/short-duration contracts). When run from the 2h
+        # thesis-watch, skip unless the registry is older than 20h —
+        # new *series* are rare; new *markets* in tracked series are caught by
+        # the per-series queries in the watch itself.
+        if REGISTRY.exists() and "--force" not in sys.argv:
+            age_h = (time.time() - REGISTRY.stat().st_mtime) / 3600
+            if age_h < 20:
+                if not quiet:
+                    print(f"registry fresh ({age_h:.1f}h old), skipping sweep "
+                          f"(use --force to override)")
+                return 0
+
+        series = {}  # series_ticker -> {count, titles}
+        cursor, pages, total = None, 0, 0
+        seen_cursors = set()
+        deadline = time.time() + 45 * 60  # never eat the whole watch window
+        last_heartbeat = time.time()
+        complete = False
+        while True:
+            params = {"status": "open", "limit": 1000}
+            if cursor:
+                params["cursor"] = cursor
+            d = get(params)
+            mkts = d.get("markets", [])
+            for m in mkts:
+                st = series_of(m)
+                e = series.setdefault(st, {"count": 0, "titles": []})
+                e["count"] += 1
+                if len(e["titles"]) < 3 and m.get("title"):
+                    e["titles"].append(m["title"][:70])
+            total += len(mkts)
+            pages += 1
+            cursor = d.get("cursor")
+            # Heartbeat so supervisors don't kill a healthy sweep for silence.
+            if time.time() - last_heartbeat > 300:
+                print(f"[{now}] sweep in progress: {pages} pages, "
+                      f"{total} markets, {len(series)} series so far", flush=True)
+                last_heartbeat = time.time()
+            if not cursor:
+                complete = True
+                break
+            # Cursor can silently loop (re-scan the same region forever) — break
+            # on repeat, on a generous page cap, or on the time budget. A
+            # partial sweep must NOT rewrite the registry (false "vanished").
+            if cursor in seen_cursors:
+                print(f"[{now}] cursor repeated after {pages} pages "
+                      f"({total} markets) — stopping, registry untouched", flush=True)
+                break
+            seen_cursors.add(cursor)
+            if pages >= 8000:
+                print(f"[{now}] page cap hit ({pages} pages, {total} markets) "
+                      f"— stopping, registry untouched", flush=True)
+                break
+            if time.time() > deadline:
+                print(f"[{now}] time budget hit ({pages} pages, {total} markets) "
+                      f"— stopping, registry untouched", flush=True)
+                break
+
+        if not complete:
             return 0
 
-    series = {}  # series_ticker -> {count, titles}
-    cursor, pages, total = None, 0, 0
-    seen_cursors = set()
-    deadline = time.time() + 45 * 60  # never eat the whole watch window
-    last_heartbeat = time.time()
-    complete = False
-    while True:
-        params = {"status": "open", "limit": 1000}
-        if cursor:
-            params["cursor"] = cursor
-        d = get(params)
-        mkts = d.get("markets", [])
-        for m in mkts:
-            st = series_of(m)
-            e = series.setdefault(st, {"count": 0, "titles": []})
-            e["count"] += 1
-            if len(e["titles"]) < 3 and m.get("title"):
-                e["titles"].append(m["title"][:70])
-        total += len(mkts)
-        pages += 1
-        cursor = d.get("cursor")
-        # Heartbeat so supervisors don't kill a healthy sweep for silence.
-        if time.time() - last_heartbeat > 300:
-            print(f"[{now}] sweep in progress: {pages} pages, "
-                  f"{total} markets, {len(series)} series so far", flush=True)
-            last_heartbeat = time.time()
-        if not cursor:
-            complete = True
-            break
-        # Cursor can silently loop (re-scan the same region forever) — break
-        # on repeat, on a generous page cap, or on the time budget. A
-        # partial sweep must NOT rewrite the registry (false "vanished").
-        if cursor in seen_cursors:
-            print(f"[{now}] cursor repeated after {pages} pages "
-                  f"({total} markets) — stopping, registry untouched", flush=True)
-            break
-        seen_cursors.add(cursor)
-        if pages >= 8000:
-            print(f"[{now}] page cap hit ({pages} pages, {total} markets) "
-                  f"— stopping, registry untouched", flush=True)
-            break
-        if time.time() > deadline:
-            print(f"[{now}] time budget hit ({pages} pages, {total} markets) "
-                  f"— stopping, registry untouched", flush=True)
-            break
+        old = json.loads(REGISTRY.read_text()) if REGISTRY.exists() else {}
+        new_series = sorted(s for s in series if s not in old)
+        vanished = sorted(s for s in old if s not in series)
 
-    if not complete:
+        reg = {}
+        for st, e in series.items():
+            prev = old.get(st, {})
+            reg[st] = {
+                "first_seen_utc": prev.get("first_seen_utc", now),
+                "last_seen_utc": now,
+                "open_markets": e["count"],
+                "sample_titles": e["titles"],
+            }
+        REGISTRY.write_text(json.dumps(reg, indent=1))
+
+        changed = bool(new_series or vanished)
+        if not quiet or changed:
+            print(f"[{now}] swept {total} open markets across {pages} pages "
+                  f"-> {len(series)} series")
+            for st in new_series:
+                print(f"  NEW SERIES: {st} ({series[st]['count']} markets) "
+                      f"e.g. {series[st]['titles'][0] if series[st]['titles'] else '?'}")
+            for st in vanished:
+                print(f"  vanished: {st} (was {old[st].get('open_markets')} markets)")
+            if not changed:
+                print("  no new series since last sweep")
         return 0
-
-    old = json.loads(REGISTRY.read_text()) if REGISTRY.exists() else {}
-    new_series = sorted(s for s in series if s not in old)
-    vanished = sorted(s for s in old if s not in series)
-
-    reg = {}
-    for st, e in series.items():
-        prev = old.get(st, {})
-        reg[st] = {
-            "first_seen_utc": prev.get("first_seen_utc", now),
-            "last_seen_utc": now,
-            "open_markets": e["count"],
-            "sample_titles": e["titles"],
-        }
-    REGISTRY.write_text(json.dumps(reg, indent=1))
-
-    changed = bool(new_series or vanished)
-    if not quiet or changed:
-        print(f"[{now}] swept {total} open markets across {pages} pages "
-              f"-> {len(series)} series")
-        for st in new_series:
-            print(f"  NEW SERIES: {st} ({series[st]['count']} markets) "
-                  f"e.g. {series[st]['titles'][0] if series[st]['titles'] else '?'}")
-        for st in vanished:
-            print(f"  vanished: {st} (was {old[st].get('open_markets')} markets)")
-        if not changed:
-            print("  no new series since last sweep")
-    return 0
-
+    except Exception as e:
+        try:
+            stamp = now
+        except NameError:
+            stamp = "unknown-time"
+        print(f"[{stamp}] discovery failed (exit 0 per contract): {e}")
+        return 0
 
 if __name__ == "__main__":
     sys.exit(main())

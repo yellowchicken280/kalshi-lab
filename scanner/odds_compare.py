@@ -19,6 +19,8 @@ from pathlib import Path
 
 import requests
 
+from clv_tracker import TEAMS as NFL_TEAMS
+
 KALSHI = "https://api.elections.kalshi.com"
 ODDS = "https://api.the-odds-api.com"
 KEY_PATH = Path.home() / ".kalshi" / "odds_api_key"
@@ -119,15 +121,25 @@ def main():
                     yes_ask = float(m["yes_ask_dollars"])
                 except (KeyError, TypeError, ValueError):
                     continue
-                mid = (yes_bid + yes_ask) / 2
-                # figure out which side the Kalshi YES refers to: title order heuristic
-                # assume YES = first-named team wins; compare accordingly
-                first_nick = nickname(home) if tl.index(nickname(home)) < tl.index(nickname(away)) else nickname(away)
-                kalshi_prob = mid / 100.0
-                fair_prob = fair if first_nick == nickname(home) else 1 - fair
+                mid = (yes_bid + yes_ask) / 2  # dollars, 0..1: already a probability
+                # Which team the Kalshi YES refers to: parse the leg code from
+                # the ticker (KXNFLGAME-<game>-<CODE>), not the title — both
+                # legs of a game share one title mentioning both teams.
+                leg = m.get("ticker", "").split("-")
+                leg = leg[2] if len(leg) == 3 else ""
+                leg_team = NFL_TEAMS.get(leg, "")
+                if leg_team and nickname(leg_team) == nickname(home):
+                    fair_prob = fair
+                elif leg_team and nickname(leg_team) == nickname(away):
+                    fair_prob = 1 - fair
+                else:
+                    # fallback: old title-order heuristic
+                    first_nick = nickname(home) if tl.index(nickname(home)) < tl.index(nickname(away)) else nickname(away)
+                    fair_prob = fair if first_nick == nickname(home) else 1 - fair
+                kalshi_prob = mid
                 diff_c = (kalshi_prob - fair_prob) * 100
                 rec = {"kalshi_ticker": m.get("ticker"), "title": title,
-                       "kalshi_mid_c": round(mid, 1),
+                       "kalshi_mid_c": round(mid * 100, 1),
                        "consensus_fair_c": round(fair_prob * 100, 1),
                        "diff_c": round(diff_c, 1),
                        "yes_bid": yes_bid, "yes_ask": yes_ask,

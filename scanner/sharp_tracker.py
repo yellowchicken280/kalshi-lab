@@ -102,8 +102,10 @@ def grade_pick(pick, closes):
         close = closes.get((game, "spread", p["team"]))
         if close is None:
             return None
-        # posted -2.5, closes -4.5 => beat the close by 2 points => +2.0
-        return round(abs(close) - abs(p["line"]), 2) \
+        # Signed from the bettor's team perspective: posted - line minus
+        # close. Posted -2.5 closes -4.5 => +2.0; posted +6.5 closes +4.5
+        # => +2.0. (abs()-based math inverts underdogs.)
+        return round(p["line"] - close, 2) \
             if (p["line"] < 0) == (close < 0) else None
     if p["kind"] == "total":
         close = closes.get((game, "total", ""))
@@ -115,7 +117,8 @@ def grade_pick(pick, closes):
         close = closes.get((game, "ml", p["team"]))
         if close is None:
             return None
-        return round((american_to_prob(p["price"]) - close) * 100, 2)
+        # close prob higher than entry prob = beat the close = positive CLV
+        return round((close - american_to_prob(p["price"])) * 100, 2)
     return None
 
 

@@ -87,6 +87,7 @@ def main():
         total += len(mkts)
         pages += 1
         cursor = d.get("cursor")
+        time.sleep(0.15)  # don't burst the public API into 429s
         if pages % 10 == 0:
             print(f"page {pages}: {total} markets, {len(counts)} series",
                   flush=True)

@@ -117,13 +117,18 @@ def main():
             continue
 
         # --- A: bracket sums (mutually exclusive + exhaustive) ---
+        # Only valid when EVERY leg is liquid: summing a liquid subset of
+        # an illiquid-winged bracket (e.g. CPI prints) false-flags.
         if all(is_bracket(t) for t in titles):
             stats["bracket"] += 1
-            s = sum(mid(l) for l in liq)
-            if abs(s - 100) > BRACKET_TOL_C:
-                flags.append({"check": "bracket_sum", "event": et,
-                              "legs": len(liq), "yes_mid_sum_c": round(s, 1),
-                              "legs_detail": [(l["ticker"], round(mid(l), 1)) for l in liq]})
+            if len(liq) == len(legs):
+                s = sum(mid(l) for l in liq)
+                if abs(s - 100) > BRACKET_TOL_C:
+                    flags.append({"check": "bracket_sum", "event": et,
+                                  "legs": len(liq), "yes_mid_sum_c": round(s, 1),
+                                  "legs_detail": [(l["ticker"], round(mid(l), 1)) for l in liq]})
+            else:
+                stats["illiquid"] += 1
             continue
 
         # --- C: threshold monotonicity from titles ---
