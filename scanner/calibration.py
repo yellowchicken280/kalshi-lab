@@ -140,18 +140,23 @@ def cmd_settle(a):
         return
     if a.outcome not in (0, 1):
         raise SystemExit("--outcome must be 0 or 1")
+    # Settle EVERY matching row (a ticker can have companion -gemini rows);
+    # the old code returned after the first match and orphaned the rest.
+    matched = 0
+    now_str = datetime.now(timezone.utc).astimezone().isoformat(
+        timespec="seconds"
+    )
     for r in rows:
         if r["ticker"] == a.ticker and (a.thesis is None or r["thesis"] == a.thesis):
             r["outcome"] = a.outcome
-            r["settled_at"] = datetime.now(timezone.utc).astimezone().isoformat(
-                timespec="seconds"
-            )
+            r["settled_at"] = now_str
             if a.note:
                 r["note"] = a.note
-            save(rows)
+            matched += 1
             print(f"settled {r['thesis']} {r['ticker']}: outcome={a.outcome}")
-            return
-    raise SystemExit(f"no ledger row for ticker {a.ticker}")
+    if matched == 0:
+        raise SystemExit(f"no ledger row for ticker {a.ticker}")
+    save(rows)
 
 
 def brier(ps, os_):

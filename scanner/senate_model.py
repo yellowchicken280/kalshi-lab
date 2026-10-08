@@ -112,7 +112,9 @@ def kalshi_race_probs():
         series = "SENATE" + st.replace("s", "S")  # FLs->SENATEFLS, OHs->SENATEOHS
         ticker = f"{series}-26-D"
         b, a = orderbook_mid(ticker)
-        if b is None or a is None or (a - b) > MAX_SPREAD_C:
+        # 0 <= spread: crossed/inverted books (a < b) are not quotable —
+        # a negative "spread" would otherwise pass and mint a phantom mid.
+        if b is None or a is None or not (0 <= (a - b) <= MAX_SPREAD_C):
             detail[st] = "no quotable -26-D leg"
             continue
         probs[st] = (b + a) / 200
@@ -125,7 +127,7 @@ def kalshi_control_mid():
     b, a = orderbook_mid("CONTROLS-2026-D")
     if b is None or a is None:
         return None, "no quotes"
-    if (a - b) <= MAX_SPREAD_C:
+    if 0 <= (a - b) <= MAX_SPREAD_C:
         return (b + a) / 200, "quotable"
     return None, "spread too wide"
 
@@ -143,13 +145,12 @@ def polymarket_control():
             if "Senate in 2026" not in e.get("title", ""):
                 continue
             for m in e.get("markets", []):
-                if m.get("groupItemTitle") != "Democratic Party":
-                    continue
-                bb, ba = m.get("bestBid"), m.get("bestAsk")
-                if bb is not None and ba is not None:
-                    return (float(bb) + float(ba)) / 2, "quotable"
-            return None, "Dem leg not quotable"
-        return None, "not found"
+                if m.get("groupItemTitle") == "Democratic Party":
+                    bb, ba = m.get("bestBid"), m.get("bestAsk")
+                    if bb is not None and ba is not None:
+                        return (float(bb) + float(ba)) / 2, "quotable"
+            # no Dem leg in this event — keep searching other events
+        return None, "not found or not quotable"
     except Exception as e:
         return None, f"fetch error: {e}"
 

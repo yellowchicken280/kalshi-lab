@@ -75,8 +75,15 @@ def cmd_check(a):
     now = fetch_nowcast(a.month)
     prev = load_state()
     prev_v = prev.get("cpi_mom")
-    delta_bp = round((now["cpi_mom"] - prev_v) * 100, 2) if prev_v else 0.0
-    changed = prev_v is not None and abs(delta_bp) >= CHANGE_BP
+    # Guard the month rollover: November's nowcast must never be diffed
+    # against October's (a normal inter-month gap would fake a shock).
+    # Also note 0.0 is falsy — compare with `is not None`, not truthiness.
+    if prev_v is not None and prev.get("month") == now["month"]:
+        delta_bp = round((now["cpi_mom"] - prev_v) * 100, 2)
+        changed = abs(delta_bp) >= CHANGE_BP
+    else:
+        delta_bp = 0.0
+        changed = False
     result = {
         "month": now["month"],
         "cpi_mom": now["cpi_mom"],

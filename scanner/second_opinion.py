@@ -24,6 +24,7 @@ import json
 import re
 import subprocess
 import sys
+import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -103,7 +104,9 @@ def cmd_fair(a):
     out = gemini(prompt, thinking_level=getattr(a, "thinking_level", None))
     log_call({"mode": "fair", "thesis": a.thesis, "ticker": a.ticker,
               "prompt_ctx": a.context, "response": out})
-    m = re.search(r"\{.*\}", out, re.S)
+    # Non-greedy, anchored on fair_prob: the old greedy \{.*\} spanned
+    # multiple JSON blocks when the model emitted thinking + answer.
+    m = re.search(r"\{[^{}]*\"fair_prob\"[^{}]*\}", out, re.S)
     if not m:
         print(f"could not parse fair_prob from response; logged. raw:\n{out}")
         return
@@ -122,15 +125,17 @@ def cmd_fair(a):
         rows = load_ledger()
         ev = next((r for r in rows
                    if r["thesis"] == a.thesis and r["ticker"] == a.ticker), None)
-        sub = subprocess.run(
-            [sys.executable, str(BASE / "calibration.py"), "record",
-             "--thesis", f"{a.thesis}-gemini",
-             "--ticker", a.ticker,
-             "--event", (ev or {}).get("event", f"{a.thesis} (gemini second opinion)"),
-             "--fair", str(fp), "--market", str(a.market),
-             "--fair-source", f"gemini-3.8-flash independent estimate: {data.get('reasoning', '')}"[:300]],
-            capture_output=True, text=True, timeout=30,
-        )
+        cmd = [
+            sys.executable, str(BASE / "calibration.py"), "record",
+            "--thesis", f"{a.thesis}-gemini",
+            "--ticker", a.ticker,
+            "--event", (ev or {}).get("event", f"{a.thesis} (gemini second opinion)"),
+            "--fair", str(fp), "--market", str(a.market),
+            "--fair-source", f"gemini-3.8-flash independent estimate: {data.get('reasoning', '')}"[:300],
+        ]
+        if ev and ev.get("event_date"):
+            cmd += ["--event-date", ev["event_date"]]
+        sub = subprocess.run(cmd, capture_output=True, text=True, timeout=30)
         print(sub.stdout.strip() or sub.stderr.strip())
 
 
@@ -164,6 +169,25 @@ def cmd_redteam(a):
     print(f"--- red team: {a.thesis} ---\n{out}\n")
 
 
+def live_yes_mid(ticker):
+    """Fresh YES mid (0..1) from the public orderbook; None if unavailable."""
+    try:
+        url = ("https://api.elections.kalshi.com/trade-api/v2/markets/"
+               f"{ticker}/orderbook?depth=5")
+        req = urllib.request.Request(url, headers={"User-Agent": "kalshi-lab/1.0"})
+        with urllib.request.urlopen(req, timeout=20) as resp:
+            ob = json.load(resp).get("orderbook_fp", {}) or {}
+        yb = max((float(p) for p, _ in (ob.get("yes_dollars") or []) if p),
+                 default=None)
+        nb = max((float(p) for p, _ in (ob.get("no_dollars") or []) if p),
+                 default=None)
+        if yb is None or nb is None:
+            return None
+        return round((yb + (1 - nb)) / 2, 4)
+    except Exception:
+        return None
+
+
 def cmd_weekly(_a):
     print("weekly second-opinion pass: redteam on LIVE-ARMED theses, "
           "fair on unsettled absolute-probability rows")
@@ -178,11 +202,18 @@ def cmd_weekly(_a):
         for r in ledger_rows(th):
             if r["thesis"].endswith("-gemini"):
                 continue
+            # Never feed the model (or the ledger) a stale market price:
+            # refresh the quote live; fall back to the ledger value flagged.
+            live_mkt = live_yes_mid(r["ticker"])
             try:
                 a = argparse.Namespace(
                     thesis=th, ticker=r["ticker"], mode="fair",
-                    market=r["market_prob"], fair=r["fair_prob"],
-                    context=f"weekly pass; team fair_source: {r.get('fair_source', '')}"[:200],
+                    market=(live_mkt if live_mkt is not None
+                            else r["market_prob"]),
+                    fair=r["fair_prob"],
+                    context=f"weekly pass; team fair_source: {r.get('fair_source', '')}; "
+                            f"market {'live' if live_mkt is not None else 'STALE (ledger)'}"
+                            [:200],
                     record_calibration=True,
                     thinking_level="high",
                 )

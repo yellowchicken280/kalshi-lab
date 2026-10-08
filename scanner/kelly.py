@@ -64,8 +64,12 @@ def paper_size(p_yes: float, yes_price_cents: float, side: str,
     yes_price = yes_price_cents / 100.0
     full = kelly_fraction(p_yes, yes_price, side)
     notional = full * frac * bankroll_cents
-    price_paid_cents = yes_price_cents if side == "yes" else 100 - yes_price_cents
-    contracts = int(notional // price_paid_cents) if price_paid_cents > 0 else 0
+    # round: 0.29*100 = 28.999999999999996 makes 100-x = 71.00000000000001,
+    # and 142.0 // 71.00000000000001 = 1.0 (truncates a whole contract)
+    price_paid_cents = round(
+        yes_price_cents if side == "yes" else 100 - yes_price_cents, 4)
+    contracts = int(round(notional, 4) // price_paid_cents) \
+        if price_paid_cents > 0 else 0
     return {
         "kelly_full_frac": round(full, 4),
         "kelly_frac_used": round(frac, 4),
