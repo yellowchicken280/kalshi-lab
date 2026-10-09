@@ -28,6 +28,9 @@ FED26 = {"H26": "KXFEDDECISION-26OCT-H26", "H25": "KXFEDDECISION-26OCT-H25",
          "C26": "KXFEDDECISION-26OCT-C26"}
 
 
+YOY26 = [f"KXCPIYOY-26SEP-T{t/10:.1f}" for t in range(30, 51)]  # 3.0..5.0
+
+
 def book(c, ticker):
     ob = c.get_orderbook(ticker, depth=10).get("orderbook_fp", {})
 
@@ -67,17 +70,22 @@ def norm_cdf(x):
     return 0.5 * (1.0 + math.erf(x / math.sqrt(2.0)))
 
 
-def fit_normal(points):
-    """points: [(threshold_T, mid_prob)]. Model P(CPI >= T) = 1 - Phi((T-mu)/sig).
-    Grid search, least squares. Returns (mu, sigma, sse)."""
-    best = (0.0, 0.2, float("inf"))
-    for mu_i in range(-20, 121):
-        mu = mu_i / 100.0
-        for sig_i in range(5, 61):
-            sig = sig_i / 100.0
+def fit_normal(points, mu_lo=-0.2, mu_hi=1.2, mu_step=0.01,
+               sig_lo=0.05, sig_hi=0.6, sig_step=0.01):
+    """points: [(threshold_T, mid_prob)]. Model P(X >= T) = 1 - Phi((T-mu)/sig).
+    Grid search, least squares. Returns (mu, sigma, sse).
+    mu/sigma ranges MUST bracket the threshold scale (CPI ~0-1, YoY ~3-5,
+    BTC ~$80k) or the fit pegs at the grid edge."""
+    best = (mu_lo, sig_lo, float("inf"))
+    mu = mu_lo
+    while mu <= mu_hi + 1e-12:
+        sig = sig_lo
+        while sig <= sig_hi + 1e-12:
             sse = sum((p - (1.0 - norm_cdf((T - mu) / sig))) ** 2 for T, p in points)
             if sse < best[2]:
                 best = (mu, sig, sse)
+            sig += sig_step
+        mu += mu_step
     return best
 
 
@@ -139,14 +147,129 @@ def h10_kink(c):
         print(f"H-010: thin book on {event} near ${rnd}")
         return None
     kink_c = (need[rnd] - (need[rnd - 100] + need[rnd + 100]) / 2) * 100
+    # Curvature-corrected kink: residual of the round leg vs a normal CDF fit
+    # to ALL two-sided legs (the raw neighbor-kink is mechanically negative
+    # on a normal CDF above spot, so the verdict metric is kink_fit_c).
+    pts = [(T, m) for T, m in mids.items()]
+    kink_fit_c = None
+    if len(pts) >= 4:
+        mu, sig, _ = fit_normal(pts, mu_lo=spot - 10000, mu_hi=spot + 10000,
+                                mu_step=100, sig_lo=100, sig_hi=8000,
+                                sig_step=100)
+        fitted = 1.0 - norm_cdf((rnd - mu) / sig)
+        kink_fit_c = round((need[rnd] - fitted) * 100, 2)
     row = {"ts": datetime.now(timezone.utc).isoformat(), "event": event,
            "round_k": rnd, "spot_proxy": spot,
            "mid_lo": round(need[rnd - 100], 4), "mid_round": round(need[rnd], 4),
-           "mid_hi": round(need[rnd + 100], 4), "kink_c": round(kink_c, 2)}
+           "mid_hi": round(need[rnd + 100], 4), "kink_c": round(kink_c, 2),
+           "kink_fit_c": kink_fit_c}
     append("results/h10_btc_kink.jsonl", [row])
-    print(f"H-010 [{event}]: round ${rnd}: kink {kink_c:+.2f}c "
-          f"(lo {need[rnd-100]:.3f} / round {need[rnd]:.3f} / hi {need[rnd+100]:.3f})")
+    print(f"H-010 [{event}]: round ${rnd}: raw kink {kink_c:+.2f}c, "
+          f"fit-residual kink {kink_fit_c:+.2f}c" if kink_fit_c is not None
+          else f"H-010 [{event}]: round ${rnd}: raw kink {kink_c:+.2f}c")
     return kink_c
+
+
+def h11_vol(c):
+    """ATM implied daily vol vs trailing realized vol (H-011).
+
+    Reads TOMORROW's KXBTCD ladder (~24h to close) each morning: fit a normal
+    CDF to two-sided legs within +-1500 of the spot proxy -> implied daily
+    sigma (vol points = pct). Trailing 7-day std of daily log returns from
+    the Coinbase public spot API (keyless) -> realized vol. Rows ->
+    results/h11_btc_vol.jsonl.
+    """
+    import urllib.request
+    from datetime import timedelta
+    from zoneinfo import ZoneInfo
+    et = datetime.now(ZoneInfo("America/New_York"))
+    tomorrow = (et + timedelta(days=1)).strftime("%b%d").upper()
+    event = f"KXBTCD-26{tomorrow}12"
+    url = ("https://api.elections.kalshi.com/trade-api/v2/markets"
+           f"?series_ticker=KXBTCD&limit=200&status=open")
+    req = urllib.request.Request(url, headers={"User-Agent": "kalshi-lab"})
+    mk = json.load(urllib.request.urlopen(req, timeout=20)).get("markets", [])
+    legs = {}
+    for m in mk:
+        if m["event_ticker"] != event or "-T" not in m["ticker"]:
+            continue
+        legs[thresh_of(m["ticker"])] = m["ticker"]
+    if not legs:
+        print(f"H-011: no legs found for event {event}")
+        return None
+    mids = {}
+    for T, t in sorted(legs.items()):
+        yb, ya = book(c, t)
+        if yb is not None and ya is not None:
+            mids[T] = (yb + ya) / 200
+    if not mids:
+        print(f"H-011: no two-sided legs on {event}")
+        return None
+    spot = min(mids, key=lambda T: abs(mids[T] - 0.50))
+    atm = [(T, m) for T, m in mids.items() if abs(T - spot) <= 1500]
+    if len(atm) < 4:
+        print(f"H-011: only {len(atm)} ATM legs on {event} — too thin")
+        return None
+    mu, sig, _ = fit_normal(atm, mu_lo=spot - 10000, mu_hi=spot + 10000,
+                            mu_step=100, sig_lo=100, sig_hi=8000, sig_step=100)
+    impl_pts = sig / spot * 100.0
+    # realized: trailing 7 daily log returns, Coinbase public candles
+    url = ("https://api.exchange.coinbase.com/products/BTC-USD/candles"
+           "?granularity=86400")
+    req = urllib.request.Request(url, headers={"User-Agent": "kalshi-lab"})
+    candles = json.load(urllib.request.urlopen(req, timeout=20))
+    closes = sorted(candles, key=lambda x: x[0])[-8:]
+    closes = [c[4] for c in closes]
+    rets = [math.log(closes[i + 1] / closes[i]) for i in range(len(closes) - 1)]
+    if len(rets) < 7:
+        print(f"H-011: only {len(rets)} daily returns from Coinbase")
+        return None
+    rets = rets[-7:]
+    mean = sum(rets) / len(rets)
+    var = sum((r - mean) ** 2 for r in rets) / (len(rets) - 1)
+    real_pts = math.sqrt(var) * 100.0
+    row = {"ts": datetime.now(timezone.utc).isoformat(), "event": event,
+           "spot_proxy": spot, "n_atm": len(atm),
+           "implied_vol_pts": round(impl_pts, 3),
+           "realized_vol_pts": round(real_pts, 3),
+           "diff_pts": round(impl_pts - real_pts, 3)}
+    append("results/h11_btc_vol.jsonl", [row])
+    print(f"H-011 [{event}]: spot~${spot}, implied {impl_pts:.2f} vs "
+          f"realized {real_pts:.2f} -> diff {impl_pts - real_pts:+.2f} vol pts")
+    return row
+
+
+def h12_yoy(c):
+    """YoY CPI ladder read for H-012 (Sep CPI print Oct 14).
+
+    Reads all 21 KXCPIYOY-26SEP legs, fits a normal CDF to two-sided mids ->
+    implied_yoy_mu, plus the Cleveland Fed nowcast m/m for context. Rows ->
+    results/h12_yoy_reads.jsonl.
+    """
+    from nowcast_watch import fetch_nowcast  # noqa: E402
+    rows = read_event(c, YOY26)
+    out = [{"ticker": t, "mid": ((a + b) / 200 if (a is not None and b is not None) else None)}
+           for _, t, b, a in rows]
+    pts = [(thresh_of(t), r["mid"]) for t, r in zip([t for _, t, _, _ in rows], out)
+           if r["mid"] is not None]
+    two = len(pts)
+    mu = sig = None
+    if two >= 4:
+        mu, sig, _ = fit_normal(pts, mu_lo=2.5, mu_hi=5.5)
+    try:
+        nc = fetch_nowcast("2026-10")
+        nc_mom = nc.get("cpi_mom")
+    except Exception as e:  # noqa: BLE001
+        nc_mom = None
+        print(f"  !! nowcast fetch failed: {e}", file=sys.stderr)
+    row = {"ts": rows[0][0], "event": "KXCPIYOY-26SEP",
+           "n_two_sided": two,
+           "implied_yoy_mu": (round(mu, 3) if mu is not None else None),
+           "sigma": (round(sig, 3) if sig is not None else None),
+           "nowcast_mom": nc_mom}
+    append("results/h12_yoy_reads.jsonl", [row])
+    print(f"H-012: {two}/21 two-sided, implied y/y {mu}, nowcast m/m {nc_mom}")
+    return row
 
 
 def main():
@@ -156,6 +279,10 @@ def main():
     ap.add_argument("--h9", metavar="LABEL", default=None)
     ap.add_argument("--h10", action="store_true",
                     help="KXBTCD round-thousand kink -> h10_btc_kink.jsonl")
+    ap.add_argument("--h11", action="store_true",
+                    help="KXBTCD ATM implied vol vs Coinbase realized -> h11_btc_vol.jsonl")
+    ap.add_argument("--h12", action="store_true",
+                    help="KXCPIYOY-26SEP ladder -> h12_yoy_reads.jsonl")
     args = ap.parse_args()
     c = client()
 
@@ -223,6 +350,12 @@ def main():
 
     if args.h10:
         h10_kink(c)
+
+    if args.h11:
+        h11_vol(c)
+
+    if args.h12:
+        h12_yoy(c)
 
 
 if __name__ == "__main__":

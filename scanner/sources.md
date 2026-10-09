@@ -57,12 +57,13 @@ Mirrors the hypotheses ledger: propose few, test fast, kill cleanly.
 
 ### S-003 — cme-fedwatch PyPI package (CME FedWatch probabilities, programmatic)
 - **Proposed:** 2026-10-08
-- **Status:** PROPOSED
+- **Status:** TRIAL (integration begun 2026-10-09)
 - **Integration:** SELF — `pip install cme-fedwatch` (validated working 2026-10-08 in the kalshi venv; no key, no signup). Pulls CME settlement prices + FRED EFFR + Fed meeting schedule; reproduces the FedWatch tool's own numbers.
 - **Cost:** free; one call per meeting date per day is plenty.
 - **Feeds:** T-010 (FOMC vs FedWatch — the standing thesis needs the FedWatch side every day into the Oct 28 meeting); H-009 retrospective (Kalshi H25 mid vs FedWatch hike prob at t0/nextday came out −1.2c/−2.5c); any future Fed-decision hypothesis.
 - **Trial bar:** within 7 days, produce a daily Oct-28-meeting hike/hold probability series plus the H-009 retrospective dev series (Kalshi H25 − FedWatch) into results/.
 - **Result / Verdict:** 2026-10-08 — install + first pull OK: trade_date 2026-10-07, Oct 28 meeting 82.3% hold / 17.7% hike, matching press reports. Ready for TRIAL.
+  2026-10-09 — moved to TRIAL; built scanner/fedwatch_pull.py (appends to results/fedwatch_daily.jsonl). First trial row: trade_date 2026-10-08, Oct 28 meeting 82.3% hold / 17.7% hike, Kalshi H25 mid 15.5c, dev −2.2c (Kalshi below FedWatch) — extends the H-009 retrospective series (t0 −1.2c, nextday −2.5c). Trial bar in progress.
 
 ### S-004 — Energy pulse: FRED daily oil + EIA weekly gasoline (nowcast front-run)
 - **Proposed:** 2026-10-08
@@ -72,4 +73,15 @@ Mirrors the hypotheses ledger: propose few, test fast, kill cleanly.
 - **Feeds:** T-009 — the Cleveland Fed nowcast is mechanical: core = 12-month trailing average (no intra-month info), headline moves come from the gasoline component, which keys off weekly retail gas prices + daily oil. Tracking these directly lets us anticipate nowcast revisions ~1 day before the Cleveland Fed page updates, instead of discovering them on the 2h watch. Also feeds any future energy/CPI hypotheses.
 - **Trial bar:** within 7 days, produce a daily oil + weekly gasoline series and show it directionally leads or aligns with Cleveland Fed nowcast gasoline-component moves across ≥2 nowcast updates.
 - **Result / Verdict:** 2026-10-08 — first pull OK: weekly U.S. retail gasoline (all grades, EMM_EPM0_PTE_NUS_DPG) week ending 10/05 = $4.496/gal vs $4.603 on 09/28 (−2.3% w/w, disinflationary tilt for the gasoline component); data current through the Monday release. Nowcast page still shows 0.27 this morning, so the trial's first lead/lag observation is already in motion.
-- **Result / Verdict:** ...
+- **Result / Verdict:** 2026-10-09 — nowcast unchanged this morning (0.27 m/m, checked 8:12am PT via the 2h watch's step 0). EIA weekly retail gasoline (week ending 10/05) $4.496 vs $4.603 (−2.3% w/w) from Monday's release. Trial's first lead/lag observation in motion: if the nowcast's gasoline component drops on the next update, that's observation #1 in the right direction. Still needs ≥2 nowcast updates for the trial bar (window: Oct 8–15).
+
+---
+
+### S-005 — Coinbase public spot API (BTC daily candles, keyless)
+- **Proposed:** 2026-10-09
+- **Status:** TRIAL
+- **Integration:** SELF — keyless REST (api.exchange.coinbase.com/products/BTC-USD/candles?granularity=86400); wired today into scanner/hypothesis_reads.py --h11 (h11_vol); validated 2026-10-09 (350 daily candles returned, trailing 7d daily vol 1.69 vol pts).
+- **Cost:** free, no key, ~1 request per read.
+- **Feeds:** H-011 (trailing 7-day realized daily vol vs the Kalshi daily BTC ladder's ATM implied vol); any future crypto-vol hypothesis.
+- **Trial bar:** within 7 days, produce ≥5 successful daily realized-vol reads into results/h11_btc_vol.jsonl alongside the H-011 implied-vol reads. NOTE: collection needs the 2h thesis watch's afternoon cycle (tomorrow's 12pm-ET ladder isn't listed at the morning cron's run) — handoff flagged 2026-10-09; if the watch doesn't pick it up, this source fails its trial.
+- **Result / Verdict:** 2026-10-09 — first pull OK (standalone validation); not yet in a full --h11 row (tomorrow's ladder unlisted at the morning run).
