@@ -99,6 +99,16 @@ Any market counts — sports, awards, weather, Fed, crypto, anything Kalshi list
   is specifically a >4h-vs-<2h comparison, so no verdict is reachable yet.
   Shanghai R2 Oct 10–11 should add volume; the once-daily snapshot needs
   to catch some <2h windows.
+  2026-10-10: 111 rows across 7 snapshots (+16 today, 1 credit). 38
+  underdog legs (consensus < 0.40); mean dev_c +1.15c, 36/38 positive —
+  Kalshi underdog mids still sit BELOW book consensus, opposite of the
+  hypothesis direction. The count bar is met but the timing bar is empty:
+  0 underdog legs <2h pre-match (4 in 2–4h, 33 >4h, 1 post-commence), so
+  no verdict is reachable. Structural note: the once-daily ~8:48am PT
+  snapshot runs at ~11:48pm Shanghai time and almost never catches the
+  <2h window (Shanghai matches run ~9pm–4am PT); <2h data needs an
+  evening-PT snapshot (1 extra Odds API credit/day). Shanghai R3 Oct 11
+  should add volume. Stays TESTING.
 - **Verdict:** pending.
 
 ### H-002 — Books and Kalshi diverge more in-play than pre-game
@@ -216,6 +226,9 @@ Any market counts — sports, awards, weather, Fed, crypto, anything Kalshi list
   2026-10-09: LFF day 3 (festival runs Oct 7–18). No new read today —
   next read (b) Oct 18 festival close. Last data Oct 6 (day 3);
   stays TESTING.
+  2026-10-10: LFF day 4 (festival runs Oct 7–18). No new read today —
+  next read (b) Oct 18 festival close. Last data Oct 6 (day 4);
+  stays TESTING.
 
 ### H-006 — Divisional underdog premium on Kalshi NFL moneylines
 - **Proposed:** 2026-10-03
@@ -249,6 +262,12 @@ Any market counts — sports, awards, weather, Fed, crypto, anything Kalshi list
   (Week 6 Sunday divisionals + Weeks 7–8 to come). Note: interim used
   latest pre-kickoff reads; the final verdict should use ~24h-out reads
   per the Test. Stays TESTING.
+  2026-10-10: TB@DAL (non-divisional, played Oct 8) now has final
+  pre-kickoff reads in the snapshot file. Week 6 divisionals (CHI@GB,
+  HOU@TEN, NYG@WAS) kick tomorrow Oct 11; Week 7 divisionals (HOU@JAX,
+  NYJ@NE, TEN@IND, LAC@KC, ARI@LAR, BAL@CLE) Oct 16–18. Still far below
+  the ≥15 div / ≥30 nondiv bar (Oct 9 interim: 5/23); recompute after
+  the Week 6 slate. Stays TESTING.
 - **Verdict:** —
 
 ### H-004 — Daily weather ladders overprice warmth
@@ -308,6 +327,13 @@ Any market counts — sports, awards, weather, Fed, crypto, anything Kalshi list
   normal-CDF fit mu=0.490 sigma=0.100 (thin book, unstable fit). High-tail
   residuals −0.07c/−0.29c; low-tail −2.31c/−1.63c/+2.91c — still mixed
   signs, no high-tail premium read. Window Oct 7–13; stays TESTING.
+  2026-10-10 (day 4, via hypothesis_reads.py --h5): 5/14 legs two-sided;
+  normal-CDF fit mu=0.520 sigma=0.090 (thin book, unstable fit). High-tail
+  residuals −0.20c; low-tail −1.98c/−1.77c/+0.62c — mixed signs, no
+  high-tail premium read. Window Oct 7–13; print Oct 14 8:30am ET. Note:
+  the book is consistently 5–6/14 two-sided, so fits stay noisy — the
+  verdict will lean on the residual direction across days, not any single
+  fit. Stays TESTING.
 
 ### H-007 — Primetime attention: standalone-window NFL games track book consensus tighter than Sunday-slate games
 - **Proposed:** 2026-10-04
@@ -390,6 +416,11 @@ Any market counts — sports, awards, weather, Fed, crypto, anything Kalshi list
   2026-10-09: no read today per the design (baseline Oct 6–8 vs CPI
   window Oct 12–14; Oct 9–11 are the gap). CPI-window reads resume
   Oct 12. Stays TESTING.
+  2026-10-10: no read (gap Oct 9–11 per design). Baseline medians from
+  the file: Oct 6 2.0c / Oct 7 1.5c / Oct 8 1.0c — correction: the Oct 7
+  ledger note said 2.0c, the file says 1.5c; using file values going
+  forward. CPI-window reads resume Oct 12; print Oct 14 8:30am ET.
+  Stays TESTING.
 - **Verdict:** —
 
 ---
@@ -474,6 +505,14 @@ Any market counts — sports, awards, weather, Fed, crypto, anything Kalshi list
   kept for reference). Day-2's −14.25c is curvature, not evidence. Also
   fixed fit_normal's mu grid, which capped at 1.2 and would have pegged
   on BTC/YoY scales. Stays TESTING.
+  2026-10-10 (day 3, via hypothesis_reads.py --h10): round $83k leg
+  (event KXBTCD-26OCT1012); book razor-thin ~12 min before the 12pm ET
+  close — only 3 two-sided legs, so kink_fit_c not computable (needs ≥4).
+  Raw kink −14.25c is curvature above spot, not evidence. Still awaiting
+  the first fit-residual read (day-1/day-2 rows predate the amendment).
+  Operational note: the ~8:50am PT read lands ~12 min before close, when
+  the book is thinnest; if fits keep failing, move the read earlier or
+  run it twice daily. Stays TESTING.
 - **Verdict:** —
 
 ### H-011 — Daily BTC ladder overprices at-the-money volatility
@@ -511,7 +550,7 @@ Any market counts — sports, awards, weather, Fed, crypto, anything Kalshi list
 
 ### H-012 — YoY CPI ladder goes into the print stale
 - **Proposed:** 2026-10-09
-- **Status:** PROPOSED
+- **Status:** TESTING (collection active since 2026-10-10)
 - **Market(s):** KXCPIYOY-26SEP (21 threshold legs T3.0–T5.0, "greater"
   strike; event closes Oct 14 12:29:00Z = 5:29am PT, 1 minute BEFORE the
   8:30am ET print; verified 2026-10-09 via the Kalshi API)
@@ -536,3 +575,42 @@ Any market counts — sports, awards, weather, Fed, crypto, anything Kalshi list
   Free (Kalshi + nowcast). Baseline read 2026-10-09: 8/21 two-sided,
   implied y/y 3.58, sigma 0.08, nowcast m/m 0.2693 — in line with the
   nowcast-implied ~3.6% so far, no staleness yet.
+- **Result:** 2026-10-10 (read 1 of 4, via hypothesis_reads.py --h12):
+  6/21 legs two-sided; implied y/y 3.60, sigma 0.08; Cleveland Fed nowcast
+  m/m 0.2693 (unchanged). Vs the Oct 9 baseline (8/21, 3.58): still in
+  line with the nowcast, no staleness yet. Reads continue Oct 11–13;
+  event closes Oct 14 5:29am PT, one minute before the 8:30am ET print.
+  Stays TESTING.
+
+---
+
+### H-013 — September CPI ladder spreads widen into the print
+- **Proposed:** 2026-10-10
+- **Status:** PROPOSED
+- **Market(s):** KXCPI (event KXCPI-26SEP; 14 threshold legs T-0.4…T0.9,
+  verified 2026-10-02)
+- **Hypothesis:** two-sided spreads on the expiring September CPI ladder
+  widen in the final 48h before the print versus the Oct 7–11 baseline.
+- **Mechanism:** into resolution, market makers face one-sided
+  informed-flow risk on an expiring ladder and widen quotes to protect
+  themselves; retail attention doesn't tighten this thin book. This is
+  the opposite of H-008's October-ladder attention story (makers tighten
+  there because that ladder still has four weeks of life) — the split
+  between the expiring and live ladders is the falsifiable contrast. If
+  September spreads stay flat or tighten into the print, the
+  adverse-selection story dies. (Different cut from H-005's September
+  tail LEVELS and H-008's October SPREADS: this is the expiring ladder's
+  spreads.)
+- **Test:** anchor the September CPI print, Wed Oct 14 8:30am ET (BLS
+  confirmed). Baseline window Oct 7–11 vs pre-print window Oct 12–13.
+  The daily --h5 read (results/h5_cpi_book.jsonl) already captures
+  bid/ask on all 14 legs each morning ~9am PT; metric = median spread
+  (ask−bid) on two-sided legs per day. Baseline seeded retroactively
+  from the file: 1.0c median every day Oct 7–10 (5–6/14 legs two-sided).
+  Predicts pre-print median ≥1c wider than baseline (≥2.0c). Sample:
+  ~6 legs × 5 baseline days ≈ 30 leg-days vs ~6 × 2 ≈ 12 pre-print
+  leg-days; thin-book caveat stands. Free — piggybacks the --h5 reads
+  (zero marginal credits). Collection already live; verdict after the
+  Oct 14 print.
+- **Result:** —
+- **Verdict:** —

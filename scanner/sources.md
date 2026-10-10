@@ -64,6 +64,9 @@ Mirrors the hypotheses ledger: propose few, test fast, kill cleanly.
 - **Trial bar:** within 7 days, produce a daily Oct-28-meeting hike/hold probability series plus the H-009 retrospective dev series (Kalshi H25 − FedWatch) into results/.
 - **Result / Verdict:** 2026-10-08 — install + first pull OK: trade_date 2026-10-07, Oct 28 meeting 82.3% hold / 17.7% hike, matching press reports. Ready for TRIAL.
   2026-10-09 — moved to TRIAL; built scanner/fedwatch_pull.py (appends to results/fedwatch_daily.jsonl). First trial row: trade_date 2026-10-08, Oct 28 meeting 82.3% hold / 17.7% hike, Kalshi H25 mid 15.5c, dev −2.2c (Kalshi below FedWatch) — extends the H-009 retrospective series (t0 −1.2c, nextday −2.5c). Trial bar in progress.
+  2026-10-10 — fedwatch_pull.py failed twice (CME-side HTTP/2 stream
+  resets on the settlement-price fetch); the trade_date 2026-10-09 daily
+  row is missing. Retry tomorrow; trial window runs to Oct 16.
 
 ### S-004 — Energy pulse: FRED daily oil + EIA weekly gasoline (nowcast front-run)
 - **Proposed:** 2026-10-08
@@ -85,3 +88,27 @@ Mirrors the hypotheses ledger: propose few, test fast, kill cleanly.
 - **Feeds:** H-011 (trailing 7-day realized daily vol vs the Kalshi daily BTC ladder's ATM implied vol); any future crypto-vol hypothesis.
 - **Trial bar:** within 7 days, produce ≥5 successful daily realized-vol reads into results/h11_btc_vol.jsonl alongside the H-011 implied-vol reads. NOTE: collection needs the 2h thesis watch's afternoon cycle (tomorrow's 12pm-ET ladder isn't listed at the morning cron's run) — handoff flagged 2026-10-09; if the watch doesn't pick it up, this source fails its trial.
 - **Result / Verdict:** 2026-10-09 — first pull OK (standalone validation); not yet in a full --h11 row (tomorrow's ladder unlisted at the morning run).
+  2026-10-10 — HANDOFF NOT PICKED UP: results/h11_btc_vol.jsonl does not
+  exist; the 2h thesis watch did not run the afternoon --h11 read
+  yesterday. Trial bar needs ≥5 daily rows by Oct 16 — the watch owner
+  must wire the afternoon cycle, or this source fails its trial.
+
+---
+
+### S-006 — BLS public API (CPI release values, programmatic settlement)
+- **Proposed:** 2026-10-10
+- **Status:** PROPOSED (TRIAL is full at 3: S-003, S-004, S-005)
+- **Integration:** SELF — BLS API v2, unauthenticated tier is enough
+  (~25 queries/day); resolve exact series IDs at integration (CPI-U SA
+  all-items index for m/m, NSA all-items for y/y). No signup, no key.
+- **Cost:** free.
+- **Feeds:** H-005 (needs the printed September m/m on Oct 14 for the
+  tail-premium read), H-012 (needs the printed September y/y for the
+  staleness metric — verdict currently depends on manual lookup "in the
+  Oct 14 run"), any future CPI hypothesis. Closes the settlement loop
+  for the whole CPI cluster.
+- **Trial bar:** within 7 days, pull the September CPI release values
+  (m/m SA + y/y NSA) via the API on/after Oct 14 and append to
+  results/bls_cpi_releases.jsonl, then confirm H-005/H-012 can consume
+  them.
+- **Result / Verdict:** —

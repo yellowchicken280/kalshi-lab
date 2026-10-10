@@ -8,20 +8,20 @@ via web search. Hypotheses in hypotheses.md must name a catalyst from here
 ## Sports (auto)
 
 Run `../.venv/bin/python catalysts.py` for the full list. Headliners
-(pulled 2026-10-09):
+(pulled 2026-10-10):
 
 - NFL Week 6: Sun Oct 11 — PHI@JAX 6:30am PT, then 10am-PT slate (CHI@GB,
   CIN@MIA, CLE@NYJ, HOU@TEN, IND@PIT, LV@NE, MIN@NO, NYG@WAS); 1pm slate
   (DEN@LAC, DET@ARI, SF@SEA); SNF Oct 11 BAL@ATL 5:20pm PT; MNF Oct 12
-  BUF@LAR 5:15pm PT. Week 7: SEA@DEN Oct 16; Oct 18 slate incl. HOU@JAX,
-  BAL@CLE, CAR@PHI, TEN@IND, NYJ@NE, NO@NYG, PIT@TB, ARI@LAR.
-  TNF TB@DAL played Oct 8 (TB won). Divisionals: CHI@GB, HOU@TEN,
-  NYG@WAS (Oct 11) — H-006 anchor
-- ATP Shanghai Masters: R2 Oct 10 (Alcaraz, Medvedev, Zverev, Shelton,
-  Tiafoe, FAA, Ruud, Fritz, Tsitsipas in action), R3 Oct 11 (Tiafoe–
-  Davidovich Fokina, de Minaur, Bublik, Zverev, Shelton, Hurkacz),
-  singles final Sun Oct 18 — H-001 volume
-- WTA China Open: semifinals Oct 10 (Bartunkova–Andreeva, Mertens–Zheng)
+  BUF@LAR 5:15pm PT. Week 7: TNF SEA@DEN Oct 16 5:15pm PT; Oct 18 slate
+  incl. HOU@JAX 10:30am PT, then 10am-PT slate (CHI@ATL, BAL@CLE, CAR@PHI,
+  TEN@IND, NYJ@NE, NO@NYG), 1pm slate (ARI@LAR, BUF@LV, LAC@KC).
+  Divisionals: CHI@GB, HOU@TEN, NYG@WAS (Oct 11); HOU@JAX, NYJ@NE,
+  TEN@IND, LAC@KC, ARI@LAR, BAL@CLE (Oct 16–18) — H-006 anchor
+- ATP Shanghai Masters: R3 Oct 11 (Shelton, de Minaur, Bublik, Zverev,
+  Tiafoe–Davidovich Fokina, Hurkacz), R4 Oct 12 (Alcaraz, Medvedev, Ruud,
+  FAA, Fritz–Tsitsipas, Paul), singles final Sun Oct 18 — H-001 volume
+- WTA China Open: final Oct 11 4:30am PT (Andreeva–Zheng)
 - MLB postseason: NLCS Oct 11–19, ALCS Oct 12–20, World Series Oct 23–31
   (Kalshi KXMLB-26 legs; WS baseline snapshot in
   results/h10_ws_baseline.jsonl — unassigned to any hypothesis)
