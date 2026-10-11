@@ -67,6 +67,11 @@ Mirrors the hypotheses ledger: propose few, test fast, kill cleanly.
   2026-10-10 — fedwatch_pull.py failed twice (CME-side HTTP/2 stream
   resets on the settlement-price fetch); the trade_date 2026-10-09 daily
   row is missing. Retry tomorrow; trial window runs to Oct 16.
+  2026-10-11 — recovered: fedwatch_pull.py wrote a daily row (trade_date
+  2026-10-09, weekend settle: Oct 28 meeting 82.3% hold / 17.7% hike,
+  Kalshi H25 mid 15.5c, dev −2.2c — extends the H-009 retrospective:
+  t0 −1.2c, nextday −2.5c, now −2.2c). Trial bar in progress; window to
+  Oct 16.
 
 ### S-004 — Energy pulse: FRED daily oil + EIA weekly gasoline (nowcast front-run)
 - **Proposed:** 2026-10-08
@@ -77,6 +82,7 @@ Mirrors the hypotheses ledger: propose few, test fast, kill cleanly.
 - **Trial bar:** within 7 days, produce a daily oil + weekly gasoline series and show it directionally leads or aligns with Cleveland Fed nowcast gasoline-component moves across ≥2 nowcast updates.
 - **Result / Verdict:** 2026-10-08 — first pull OK: weekly U.S. retail gasoline (all grades, EMM_EPM0_PTE_NUS_DPG) week ending 10/05 = $4.496/gal vs $4.603 on 09/28 (−2.3% w/w, disinflationary tilt for the gasoline component); data current through the Monday release. Nowcast page still shows 0.27 this morning, so the trial's first lead/lag observation is already in motion.
 - **Result / Verdict:** 2026-10-09 — nowcast unchanged this morning (0.27 m/m, checked 8:12am PT via the 2h watch's step 0). EIA weekly retail gasoline (week ending 10/05) $4.496 vs $4.603 (−2.3% w/w) from Monday's release. Trial's first lead/lag observation in motion: if the nowcast's gasoline component drops on the next update, that's observation #1 in the right direction. Still needs ≥2 nowcast updates for the trial bar (window: Oct 8–15).
+  2026-10-11 — nowcast still 0.2693 m/m (unchanged, checked 8:12am PT today via the 2h watch). No nowcast update yet since the trial began — the first lead/lag observation is still pending; needs ≥2 by Oct 15.
 
 ---
 
@@ -92,6 +98,9 @@ Mirrors the hypotheses ledger: propose few, test fast, kill cleanly.
   exist; the 2h thesis watch did not run the afternoon --h11 read
   yesterday. Trial bar needs ≥5 daily rows by Oct 16 — the watch owner
   must wire the afternoon cycle, or this source fails its trial.
+  2026-10-11 — STILL NOT PICKED UP: h11_btc_vol.jsonl still missing, two
+  days running with no afternoon --h11 read. Same verdict: needs ≥5 rows
+  by Oct 16 or the trial fails.
 
 ---
 
@@ -111,4 +120,26 @@ Mirrors the hypotheses ledger: propose few, test fast, kill cleanly.
   (m/m SA + y/y NSA) via the API on/after Oct 14 and append to
   results/bls_cpi_releases.jsonl, then confirm H-005/H-012 can consume
   them.
+- **Result / Verdict:** —
+
+---
+
+### S-007 — The Odds API outrights/futures (WS winner consensus)
+- **Proposed:** 2026-10-11
+- **Status:** PROPOSED (TRIAL is full at 3: S-003, S-004, S-005)
+- **Integration:** SELF — same key file as the /events pulls; sport key
+  `baseball_mlb_world_series_winner` on the v4 /odds endpoint
+  (verify the exact key at integration — the API also exposes
+  `americanfootball_nfl_super_bowl_winner`-style futures keys),
+  `?regions=us&markets=outrights`, devigged the same way clv_tracker
+  handles moneylines.
+- **Cost:** ~1 Odds API credit per pull (the /odds endpoint is paid —
+  only /events is free); daily pull through the LCS is ~9 credits.
+- **Feeds:** H-014 (Kalshi KXMLB-26 dead/alive legs vs devigged book
+  outrights — adds the cross-venue overreaction read on top of the
+  stale-legs read); any future Kalshi-futures vs book-outrights screen
+  (NBA champion KXNBA-27 around opening night Oct 20).
+- **Trial bar:** within 7 days, pull WS winner outrights, devig, and
+  produce the first Kalshi-vs-books WS winner comparison dataset into
+  results/, consumed by ≥1 hypothesis evaluation.
 - **Result / Verdict:** —
