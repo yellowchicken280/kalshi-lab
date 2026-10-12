@@ -72,6 +72,10 @@ Mirrors the hypotheses ledger: propose few, test fast, kill cleanly.
   Kalshi H25 mid 15.5c, dev −2.2c — extends the H-009 retrospective:
   t0 −1.2c, nextday −2.5c, now −2.2c). Trial bar in progress; window to
   Oct 16.
+  2026-10-12 — ran fedwatch_pull.py this morning: CME still on
+  trade_date 2026-10-09 (no new settle; Columbus Day weekend), row:
+  Oct 28 meeting 82.3% hold / 17.7% hike, Kalshi H25 mid 16.5c, dev
+  −1.2c. Trial bar in progress; window to Oct 16.
 
 ### S-004 — Energy pulse: FRED daily oil + EIA weekly gasoline (nowcast front-run)
 - **Proposed:** 2026-10-08
@@ -83,6 +87,11 @@ Mirrors the hypotheses ledger: propose few, test fast, kill cleanly.
 - **Result / Verdict:** 2026-10-08 — first pull OK: weekly U.S. retail gasoline (all grades, EMM_EPM0_PTE_NUS_DPG) week ending 10/05 = $4.496/gal vs $4.603 on 09/28 (−2.3% w/w, disinflationary tilt for the gasoline component); data current through the Monday release. Nowcast page still shows 0.27 this morning, so the trial's first lead/lag observation is already in motion.
 - **Result / Verdict:** 2026-10-09 — nowcast unchanged this morning (0.27 m/m, checked 8:12am PT via the 2h watch's step 0). EIA weekly retail gasoline (week ending 10/05) $4.496 vs $4.603 (−2.3% w/w) from Monday's release. Trial's first lead/lag observation in motion: if the nowcast's gasoline component drops on the next update, that's observation #1 in the right direction. Still needs ≥2 nowcast updates for the trial bar (window: Oct 8–15).
   2026-10-11 — nowcast still 0.2693 m/m (unchanged, checked 8:12am PT today via the 2h watch). No nowcast update yet since the trial began — the first lead/lag observation is still pending; needs ≥2 by Oct 15.
+  2026-10-12 — nowcast STILL 0.2693 m/m (unchanged, checked ~8:50am PT
+  via the 2h watch's step 0). Four days in trial, zero nowcast updates —
+  the trial bar (≥2 updates by Oct 15) is at serious risk. The Sept CPI
+  print Oct 14 8:30am ET is the last plausible mover inside the window;
+  if the nowcast doesn't move by Oct 15, REJECT the trial.
 
 ---
 
@@ -101,6 +110,10 @@ Mirrors the hypotheses ledger: propose few, test fast, kill cleanly.
   2026-10-11 — STILL NOT PICKED UP: h11_btc_vol.jsonl still missing, two
   days running with no afternoon --h11 read. Same verdict: needs ≥5 rows
   by Oct 16 or the trial fails.
+  2026-10-12 — STILL NOT PICKED UP: h11_btc_vol.jsonl still missing, a
+  third day running with no afternoon --h11 read. With 4 days left in the
+  trial window (to Oct 16) and 0 of ≥5 rows, this trial is now FAILING —
+  it only survives if the 2h watch wires the afternoon cycle today.
 
 ---
 
@@ -122,8 +135,6 @@ Mirrors the hypotheses ledger: propose few, test fast, kill cleanly.
   them.
 - **Result / Verdict:** —
 
----
-
 ### S-007 — The Odds API outrights/futures (WS winner consensus)
 - **Proposed:** 2026-10-11
 - **Status:** PROPOSED (TRIAL is full at 3: S-003, S-004, S-005)
@@ -143,3 +154,23 @@ Mirrors the hypotheses ledger: propose few, test fast, kill cleanly.
   produce the first Kalshi-vs-books WS winner comparison dataset into
   results/, consumed by ≥1 hypothesis evaluation.
 - **Result / Verdict:** —
+
+---
+
+
+### S-008 — ESPN public NFL API (injuries + news, keyless)
+- **Proposed:** 2026-10-12
+- **Status:** PROPOSED (TRIAL is full at 3: S-003, S-004, S-005)
+- **Integration:** SELF — keyless REST (site.api.espn.com; validate the
+  exact injury/news endpoints at integration). No signup, no key.
+- **Cost:** free; ~1 request/day.
+- **Feeds:** H-006 (attribute large |dev| prints to injury-news timing —
+  e.g. whether the Oct 11 GB −0.49c read had a news driver), H-002's
+  captured outliers (the Q1 6.47c DAL print and late-Q4 24.7c TB print
+  on the Oct 8 TB@DAL capture); any future NFL-vs-books hypothesis.
+- **Trial bar:** within 7 days, build one dataset matching Week 6–7
+  injury-report/news timestamps to the largest |dev| prints in
+  clv_snapshots.jsonl and show it explains ≥1 outlier; consumed by ≥1
+  hypothesis evaluation.
+- **Result / Verdict:** —
+

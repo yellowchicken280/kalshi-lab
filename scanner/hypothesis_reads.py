@@ -30,6 +30,32 @@ FED26 = {"H26": "KXFEDDECISION-26OCT-H26", "H25": "KXFEDDECISION-26OCT-H25",
 
 YOY26 = [f"KXCPIYOY-26SEP-T{t/10:.1f}" for t in range(30, 51)]  # 3.0..5.0
 
+WS26 = [f"KXMLB-26-{t}" for t in ["TB", "SD", "NYY", "MIL", "LAD", "CWS", "CLE", "ATL"]]
+# Elimination dates verified 2026-10-12 (ESPN/NBC bracket): Rays swept NYY
+# Oct 7; Dodgers took ATL Oct 7; Brewers took SD Oct 7; Guardians took CWS
+# in ALDS Game 5 Oct 10. Update when LCS series clinch.
+WS26_ELIM = {"NYY": "2026-10-07", "ATL": "2026-10-07", "SD": "2026-10-07",
+             "CWS": "2026-10-10"}
+
+
+def h14_dead(c):
+    """WS winner dead-leg reads for H-014. Daily ~9am PT Oct 12-24.
+
+    Records YES bid on every KXMLB-26 leg; eliminated legs flagged with
+    their elimination date. Rows -> results/h14_ws_dead.jsonl.
+    """
+    rows = read_event(c, WS26)
+    out = [{"ts": ts, "event": "KXMLB-26", "ticker": t,
+            "team": t.split("-")[-1],
+            "bid_c": b, "ask_c": a,
+            "eliminated_on": WS26_ELIM.get(t.split("-")[-1])}
+           for ts, t, b, a in rows]
+    append("results/h14_ws_dead.jsonl", out)
+    for r in out:
+        tag = f" (eliminated {r['eliminated_on']})" if r["eliminated_on"] else ""
+        print(f"H-014 {r['team']}: bid={r['bid_c']}c ask={r['ask_c']}c{tag}")
+    return out
+
 
 def book(c, ticker):
     ob = c.get_orderbook(ticker, depth=10).get("orderbook_fp", {})
@@ -283,6 +309,8 @@ def main():
                     help="KXBTCD ATM implied vol vs Coinbase realized -> h11_btc_vol.jsonl")
     ap.add_argument("--h12", action="store_true",
                     help="KXCPIYOY-26SEP ladder -> h12_yoy_reads.jsonl")
+    ap.add_argument("--h14", action="store_true",
+                    help="KXMLB-26 WS winner legs -> h14_ws_dead.jsonl")
     args = ap.parse_args()
     c = client()
 
@@ -356,6 +384,9 @@ def main():
 
     if args.h12:
         h12_yoy(c)
+
+    if args.h14:
+        h14_dead(c)
 
 
 if __name__ == "__main__":
