@@ -396,7 +396,7 @@ def cmd_journal(pnl=False):
             print(f"{e['ts'][:16]} CLOSE {e['ticker']}: "
                   f"{e['pnl_cents']:+.0f}c net [{e['thesis']}] {e.get('note','')}")
         elif e["kind"] == "note":
-            print(f"{e['ts'][:16]} NOTE: {e.get('note','')}")
+            print(f"{(e.get('ts') or '')[:16]} NOTE: {e.get('note','')}")
     if pnl:
         tot = sum(e["pnl_cents"] for e in rows if e.get("kind") == "close_pnl")
         print(f"total realized: {tot:+.0f}c")
