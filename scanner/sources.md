@@ -114,6 +114,12 @@ Mirrors the hypotheses ledger: propose few, test fast, kill cleanly.
   third day running with no afternoon --h11 read. With 4 days left in the
   trial window (to Oct 16) and 0 of ≥5 rows, this trial is now FAILING —
   it only survives if the 2h watch wires the afternoon cycle today.
+  2026-10-12 (later) — WIRED: root cause found — h11_vol hardcoded a
+  nonexistent KXBTCD noon close (real closes 1pm/5pm ET), so every read
+  failed event lookup. Fixed to pick the open event 16–30h out via the
+  /events endpoint (self-skips when tomorrow's ladder unlisted); implied
+  sigma now scaled to 24h via sqrt(24/hours_to_close). The 2h thesis
+  watch's 14:12 PT run now runs `hypothesis_reads.py --h11` daily.
 
 ---
 

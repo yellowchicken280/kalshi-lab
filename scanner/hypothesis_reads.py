@@ -196,21 +196,63 @@ def h10_kink(c):
     return kink_c
 
 
-def h11_vol(c):
-    """ATM implied daily vol vs trailing realized vol (H-011).
+def h11_pick_event():
+    """Tomorrow's KXBTCD daily-close event (~24h to close), or (None, None).
 
-    Reads TOMORROW's KXBTCD ladder (~24h to close) each morning: fit a normal
-    CDF to two-sided legs within +-1500 of the spot proxy -> implied daily
-    sigma (vol points = pct). Trailing 7-day std of daily log returns from
-    the Coinbase public spot API (keyless) -> realized vol. Rows ->
-    results/h11_btc_vol.jsonl.
+    Event tickers are KXBTCD-26{MonDD}{HH} with HH = close hour ET
+    (13/17 in practice; the series has no noon close). Picks the open
+    event closing 16-30h out, nearest to 24h. Returns (event_ticker,
+    hours_to_close). Self-skips (None, None) when tomorrow's ladder is
+    not listed yet — the normal case before ~evening ET.
     """
+    import re
     import urllib.request
     from datetime import timedelta
     from zoneinfo import ZoneInfo
     et = datetime.now(ZoneInfo("America/New_York"))
-    tomorrow = (et + timedelta(days=1)).strftime("%b%d").upper()
-    event = f"KXBTCD-26{tomorrow}12"
+    url = ("https://api.elections.kalshi.com/trade-api/v2/events"
+           "?series_ticker=KXBTCD&status=open&limit=50")
+    req = urllib.request.Request(url, headers={"User-Agent": "kalshi-lab"})
+    events = json.load(urllib.request.urlopen(req, timeout=20)).get("events", [])
+    best, best_h = None, None
+    for e in events:
+        t = e.get("event_ticker", "")
+        m = re.match(r"KXBTCD-\d{2}([A-Z]{3})(\d{2})(\d{2})$", t)
+        if not m:
+            continue
+        mon, day, hh = m.group(1), int(m.group(2)), int(m.group(3))
+        try:
+            close = datetime.strptime(f"{mon}{day:02d}", "%b%d").replace(
+                year=et.year, hour=hh, minute=0,
+                tzinfo=ZoneInfo("America/New_York"))
+        except ValueError:
+            continue
+        if close <= et:
+            continue
+        h = (close - et).total_seconds() / 3600
+        if 16 <= h <= 30 and (best_h is None or abs(h - 24) < abs(best_h - 24)):
+            best, best_h = t, h
+    return best, best_h
+
+
+def h11_vol(c):
+    """ATM implied daily vol vs trailing realized vol (H-011).
+
+    Reads TOMORROW's KXBTCD ladder (~24h to close) each afternoon: fit a
+    normal CDF to two-sided legs within +-1500 of the spot proxy ->
+    implied sigma over the event's remaining life, scaled to a 24h daily
+    vol via sqrt(24/hours_to_close) (vol points = pct). Trailing 7-day
+    std of daily log returns from the Coinbase public spot API (keyless)
+    -> realized vol. Rows -> results/h11_btc_vol.jsonl. Self-skips when
+    tomorrow's event is not listed yet.
+    """
+    import urllib.request
+    from zoneinfo import ZoneInfo
+    event, hours_out = h11_pick_event()
+    if not event:
+        print("H-011: no KXBTCD event 16-30h out (tomorrow's ladder not "
+              "listed yet) — self-skip")
+        return None
     url = ("https://api.elections.kalshi.com/trade-api/v2/markets"
            f"?series_ticker=KXBTCD&limit=200&status=open")
     req = urllib.request.Request(url, headers={"User-Agent": "kalshi-lab"})
@@ -238,7 +280,8 @@ def h11_vol(c):
         return None
     mu, sig, _ = fit_normal(atm, mu_lo=spot - 10000, mu_hi=spot + 10000,
                             mu_step=100, sig_lo=100, sig_hi=8000, sig_step=100)
-    impl_pts = sig / spot * 100.0
+    # sigma is over the event's remaining life; scale to a 24h daily vol
+    impl_pts = sig / spot * 100.0 * math.sqrt(24.0 / hours_out)
     # realized: trailing 7 daily log returns, Coinbase public candles
     url = ("https://api.exchange.coinbase.com/products/BTC-USD/candles"
            "?granularity=86400")
@@ -255,6 +298,7 @@ def h11_vol(c):
     var = sum((r - mean) ** 2 for r in rets) / (len(rets) - 1)
     real_pts = math.sqrt(var) * 100.0
     row = {"ts": datetime.now(timezone.utc).isoformat(), "event": event,
+           "hours_to_close": round(hours_out, 2),
            "spot_proxy": spot, "n_atm": len(atm),
            "implied_vol_pts": round(impl_pts, 3),
            "realized_vol_pts": round(real_pts, 3),

@@ -594,7 +594,7 @@ Any market counts — sports, awards, weather, Fed, crypto, anything Kalshi list
 ### H-011 — Daily BTC ladder overprices at-the-money volatility
 - **Proposed:** 2026-10-08
 - **Status:** PROPOSED
-- **Market(s):** KXBTCD (daily; closes 12pm ET)
+- **Market(s):** KXBTCD (daily; closes 1pm/5pm ET — corrected 2026-10-12, was listed as 12pm)
 - **Hypothesis:** the implied daily volatility extracted from the
   at-the-money region of Kalshi's daily BTC ladder systematically exceeds
   trailing realized volatility.
@@ -619,6 +619,14 @@ Any market counts — sports, awards, weather, Fed, crypto, anything Kalshi list
   sigma. Rows in results/h11_btc_vol.jsonl. Metric: mean(implied −
   realized) over ~15 days. Predicts ≥ +0.3 vol points. If ≤ 0 → REJECT.
   Free (Kalshi + Coinbase public API).
+  COLLECTION FIX 2026-10-12: the series has NO noon close — KXBTCD events
+  close 1pm/5pm ET (tickers KXBTCD-26{MonDD}{HH}), and the old script
+  hardcoded a nonexistent "12" close, so every read failed event lookup.
+  h11_vol now picks the open event closing 16–30h out (nearest to 24h)
+  from the /events endpoint and self-skips when tomorrow's ladder isn't
+  listed yet. Implied sigma is scaled to a 24h daily vol via
+  sqrt(24/hours_to_close); hours_to_close is recorded per row. The read
+  is wired into the 2h thesis watch's 14:12 PT run (afternoon cycle).
 - **Result:** —
 - **Verdict:** —
 
