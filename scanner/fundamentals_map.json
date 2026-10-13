@@ -1,0 +1,328 @@
+[
+ {
+  "fundamental": {
+   "cadence": "2h",
+   "script": "senate_model.py",
+   "source": "Gaussian-copula Senate model (polls + priors)",
+   "status": "COVERED",
+   "data_glob": "results/watch-reads-*.json"
+  },
+  "key": "pair-senate-5",
+  "markets": "TX/ME/AK/IA/MI Senate Dem pairs (Kalshi SENATE<ST>-26-D x PMUS ewc-usse)",
+  "opportunity": "",
+  "thesis": "T-002 / T-003",
+  "venues": [
+   "kalshi",
+   "pmus"
+  ]
+ },
+ {
+  "fundamental": {
+   "cadence": "2h",
+   "script": "senate_model.py",
+   "source": "Gaussian-copula Senate model, implied P(Dem control)",
+   "status": "COVERED",
+   "data_glob": "results/watch-reads-*.json"
+  },
+  "key": "pair-senate-control",
+  "markets": "US Senate control Dem pair (CONTROLS-2026-D x paccc-usse)",
+  "opportunity": "",
+  "thesis": "T-001 / T-003",
+  "venues": [
+   "kalshi",
+   "pmus"
+  ]
+ },
+ {
+  "fundamental": {
+   "cadence": "2h",
+   "script": "senate_model.py",
+   "source": "Gaussian-copula Senate model (covers OHs/GA/MN/NH as competitive)",
+   "status": "COVERED",
+   "data_glob": "results/watch-reads-*.json"
+  },
+  "key": "pair-senate-new",
+  "markets": "OH special / GA / MN / NH Senate Dem pairs",
+  "opportunity": "Pair-level paper trading would turn screens into 2b observations",
+  "thesis": "T-003 (screened; no pair-specific thesis)",
+  "venues": [
+   "kalshi",
+   "pmus"
+  ]
+ },
+ {
+  "fundamental": {
+   "cadence": null,
+   "data_path": null,
+   "script": null,
+   "source": null,
+   "status": "NO_MODEL"
+  },
+  "key": "pair-ca-gov",
+  "markets": "CA Governor Becerra (KXGOVCA-26-XBEC x ewc-usgub-ca-2026-11-03-xavbec)",
+  "opportunity": "CA gov polling aggregate (polls exist; no feed built). Highest-value NO_MODEL election pair.",
+  "thesis": null,
+  "venues": [
+   "kalshi",
+   "pmus"
+  ]
+ },
+ {
+  "fundamental": {
+   "cadence": "daily",
+   "data_path": "results/fedwatch_daily.jsonl",
+   "script": "fedwatch_pull.py",
+   "source": "Fed funds futures / FedWatch implied probabilities",
+   "status": "COVERED"
+  },
+  "key": "pair-fomc-oct",
+  "markets": "FOMC Oct 2026 no-change + hike-25bp pairs (KXFEDDECISION-26OCT x rdc-usfed-fomc)",
+  "opportunity": "",
+  "thesis": "T-010 / T-003",
+  "venues": [
+   "kalshi",
+   "pmus"
+  ]
+ },
+ {
+  "fundamental": {
+   "cadence": "2h",
+   "script": "senate_model.py",
+   "source": "Gaussian-copula Senate model",
+   "status": "COVERED",
+   "data_glob": "results/watch-reads-*.json"
+  },
+  "key": "T-001",
+  "markets": "Senate control consistency (parts vs whole, Kalshi)",
+  "opportunity": "",
+  "thesis": "T-001",
+  "venues": [
+   "kalshi"
+  ]
+ },
+ {
+  "fundamental": {
+   "cadence": "2h",
+   "script": "senate_model.py",
+   "source": "Gaussian-copula Senate model seat distribution",
+   "status": "COVERED",
+   "data_glob": "results/watch-reads-*.json"
+  },
+  "key": "T-002",
+  "markets": "Senate seat-count ladder vs simulated distribution",
+  "opportunity": "",
+  "thesis": "T-002",
+  "venues": [
+   "kalshi"
+  ]
+ },
+ {
+  "fundamental": {
+   "cadence": "daily",
+   "script": "odds_compare.py",
+   "source": "Devigged multi-book consensus (Odds API)",
+   "status": "COVERED",
+   "data_glob": "results/odds-compare-*.json"
+  },
+  "key": "T-004",
+  "markets": "Sportsbook consensus vs Kalshi game markets",
+  "opportunity": "",
+  "thesis": "T-004",
+  "venues": [
+   "kalshi"
+  ]
+ },
+ {
+  "fundamental": {
+   "cadence": "daily",
+   "data_path": null,
+   "script": "linkcheck.py",
+   "source": "Internal book consistency (mechanical linkage)",
+   "status": "STRUCTURAL",
+   "data_glob": "results/linkcheck-*.json"
+  },
+  "key": "T-005",
+  "markets": "Record-leg broken-quote fade (career props)",
+  "opportunity": "",
+  "thesis": "T-005",
+  "venues": [
+   "kalshi"
+  ]
+ },
+ {
+  "fundamental": {
+   "cadence": null,
+   "data_path": null,
+   "script": null,
+   "source": null,
+   "status": "NO_MODEL"
+  },
+  "key": "T-006",
+  "markets": "Mahomes career-yardage ladder",
+  "opportunity": "Build career_model.py: QB aging-curve survival, post-ACL adjustment, validate on 3-5 historical comps",
+  "thesis": "T-006 (research)",
+  "venues": [
+   "kalshi"
+  ]
+ },
+ {
+  "fundamental": {
+   "cadence": "2h",
+   "data_path": "results/nowcast_state.json",
+   "script": "nowcast_watch.py",
+   "source": "Cleveland Fed CPI nowcast + term-structure",
+   "status": "COVERED"
+  },
+  "key": "T-007",
+  "markets": "CPI cross-year term-structure (29FEB01 etc.)",
+  "opportunity": "",
+  "thesis": "T-007 (LIVE +5)",
+  "venues": [
+   "kalshi"
+  ]
+ },
+ {
+  "fundamental": {
+   "cadence": "2h",
+   "data_path": "results/clv_snapshots.jsonl",
+   "script": "clv_tracker.py",
+   "source": "Devigged multi-book NFL consensus + CLV tracking",
+   "status": "COVERED"
+  },
+  "key": "T-008",
+  "markets": "NFL moneyline vs sportsbook consensus",
+  "opportunity": "",
+  "thesis": "T-008",
+  "venues": [
+   "kalshi"
+  ]
+ },
+ {
+  "fundamental": {
+   "cadence": "2h",
+   "data_path": "results/nowcast_state.json",
+   "script": "nowcast_watch.py",
+   "source": "Cleveland Fed CPI nowcast",
+   "status": "COVERED"
+  },
+  "key": "T-009",
+  "markets": "October CPI ladder vs Cleveland Fed nowcast",
+  "opportunity": "",
+  "thesis": "T-009 (LIVE +5/-5)",
+  "venues": [
+   "kalshi"
+  ]
+ },
+ {
+  "fundamental": {
+   "cadence": "daily",
+   "data_path": "results/fedwatch_daily.jsonl",
+   "script": "fedwatch_pull.py",
+   "source": "Fed funds futures / FedWatch",
+   "status": "COVERED"
+  },
+  "key": "T-010",
+  "markets": "October FOMC: Kalshi vs Fed funds futures",
+  "opportunity": "",
+  "thesis": "T-010",
+  "venues": [
+   "kalshi"
+  ]
+ },
+ {
+  "fundamental": {
+   "cadence": null,
+   "data_path": null,
+   "script": null,
+   "source": "NWS point forecast + Gaussian error model",
+   "status": "CLOSED"
+  },
+  "key": "T-011",
+  "markets": "NYC high-temp daily vs NWS forecast",
+  "opportunity": "",
+  "thesis": "T-011 (settled +$4.68)",
+  "venues": [
+   "kalshi"
+  ]
+ },
+ {
+  "fundamental": {
+   "cadence": "daily",
+   "data_path": "results/h11_btc_vol.jsonl",
+   "script": "hypothesis_reads.py",
+   "source": "BTC vol model (trial)",
+   "status": "PARTIAL"
+  },
+  "key": "H-011-S-005",
+  "markets": "BTC daily (KXBTCD) realized-vol vs implied",
+  "opportunity": "Needs 5+ rows by Oct 16; first real row unverified",
+  "thesis": "H-011 (TRIAL)",
+  "venues": [
+   "kalshi"
+  ]
+ },
+ {
+  "fundamental": {
+   "cadence": "manual",
+   "data_path": null,
+   "script": null,
+   "source": "FRED daily oil + EIA weekly gasoline -> nowcast revision model",
+   "status": "PARTIAL"
+  },
+  "key": "S-004",
+  "markets": "CPI nowcast front-run (FRED oil + EIA gasoline)",
+  "opportunity": "Needs 2 nowcast updates by Oct 15; zero in 4 days so far",
+  "thesis": "S-004 (TRIAL)",
+  "venues": [
+   "kalshi"
+  ]
+ },
+ {
+  "fundamental": {
+   "cadence": "manual",
+   "data_path": null,
+   "script": "margin_ladder.py",
+   "source": "Polling average + Normal model (ILLUSTRATIVE inputs only)",
+   "status": "PARTIAL"
+  },
+  "key": "margin-ladder-MI-OH",
+  "markets": "MI/OH Senate margin-of-victory ladders (intl Polymarket reference)",
+  "opportunity": "Open research thread: verified free polling-average feed (Silver Bulletin / POLITICO / NYT). Do not trade on illustrative D+2.5/sd-4 inputs.",
+  "thesis": null,
+  "venues": [
+   "polymarket-intl (ref)"
+  ]
+ },
+ {
+  "fundamental": {
+   "cadence": null,
+   "data_path": null,
+   "script": null,
+   "source": null,
+   "status": "NO_MODEL"
+  },
+  "key": "pmus-sports-unmapped",
+  "markets": "PMUS sports: WS champ, NFL champ 2027, MLB awards, Ballon d'Or, UCL",
+  "opportunity": "Sportsbook futures consensus feed (cf. dozor: PM+Kalshi rarely disagree; the edge is prediction-market-vs-sportsbook). Map Kalshi equivalents first.",
+  "thesis": null,
+  "venues": [
+   "pmus"
+  ]
+ },
+ {
+  "fundamental": {
+   "cadence": null,
+   "data_path": null,
+   "script": null,
+   "source": null,
+   "status": "NO_MODEL"
+  },
+  "key": "pmus-exotic",
+  "markets": "PMUS GTA VI release, Anthropic IPO, BTC hit-price markets",
+  "opportunity": "Low priority: thin, hard to model, mostly un-arbitrageable",
+  "thesis": null,
+  "venues": [
+   "pmus"
+  ]
+ }
+]
