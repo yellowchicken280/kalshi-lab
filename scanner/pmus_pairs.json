@@ -1,1 +1,145 @@
-[{"kalshi_ticker":"SENATETX-26-D","name":"TX Senate 2026 — Dem wins seat","pmus_no_slug":"ewc-usse-tx-2026-11-03-rep","pmus_yes_slug":"ewc-usse-tx-2026-11-03-dem","resolution":"Kalshi: Democrat wins the TX Senate race. PMUS: Democratic Party nominee wins the 2026 TX Senate election, incl. runoffs/tiebreaks. Equivalent.","verified":"2026-10-08"},{"kalshi_ticker":"SENATEME-26-D","name":"ME Senate 2026 — Dem wins seat","pmus_no_slug":"ewc-usse-me-2026-11-03-rep","pmus_yes_slug":"ewc-usse-me-2026-11-03-dem","resolution":"Kalshi: Democrat wins the ME Senate race. PMUS: Dem nominee wins the 2026 ME Senate election, incl. runoffs/tiebreaks. Equivalent.","verified":"2026-10-08"},{"kalshi_ticker":"SENATEAK-26-D","name":"AK Senate 2026 — Dem wins seat","pmus_no_slug":"ewc-usse-ak-2026-11-03-rep","pmus_yes_slug":"ewc-usse-ak-2026-11-03-dem","resolution":"Kalshi: Democrat wins the AK Senate race. PMUS: a representative of the Democratic Party wins the 2026 AK Senate election, incl. runoffs/tiebreaks. Equivalent.","verified":"2026-10-08"},{"kalshi_ticker":"SENATEIA-26-D","name":"IA Senate 2026 — Dem wins seat","pmus_no_slug":"ewc-usse-ia-2026-11-03-rep","pmus_yes_slug":"ewc-usse-ia-2026-11-03-dem","resolution":"Kalshi: Democrat wins the IA Senate race. PMUS: Dem nominee wins the 2026 IA Senate election, incl. runoffs/tiebreaks. Equivalent.","verified":"2026-10-08"},{"kalshi_ticker":"SENATEMI-26-D","name":"MI Senate 2026 — Dem wins seat","pmus_no_slug":"ewc-usse-mi-2026-11-03-rep","pmus_yes_slug":"ewc-usse-mi-2026-11-03-dem","resolution":"Kalshi: Democrat wins the MI Senate race. PMUS: Dem nominee wins the 2026 MI Senate election, incl. runoffs/tiebreaks. Equivalent.","verified":"2026-10-08"},{"kalshi_ticker":"CONTROLS-2026-D","name":"US Senate control 2026 — Democrats","pmus_no_slug":"paccc-usse-midterms-2026-11-03-rep","pmus_yes_slug":"paccc-usse-midterms-2026-11-03-dem","resolution":"Kalshi: Democrats win the Senate (51+ seats; VP Vance (R) breaks 50-50, so Dems need 51). PMUS: Dem majority of voting seats, or half + VP. VP is Republican, so Dems need 51. Equivalent.","verified":"2026-10-08"}]
+[
+  {
+    "kalshi_ticker": "SENATETX-26-D",
+    "name": "TX Senate 2026 \u2014 Dem wins seat",
+    "pmus_no_slug": "ewc-usse-tx-2026-11-03-rep",
+    "pmus_yes_slug": "ewc-usse-tx-2026-11-03-dem",
+    "resolution": "Kalshi: Democrat wins the TX Senate race. PMUS: Democratic Party nominee wins the 2026 TX Senate election, incl. runoffs/tiebreaks. Equivalent.",
+    "verified": "2026-10-08",
+    "category": "politics",
+    "status": "VERIFIED",
+    "same_slug_no": false
+  },
+  {
+    "kalshi_ticker": "SENATEME-26-D",
+    "name": "ME Senate 2026 \u2014 Dem wins seat",
+    "pmus_no_slug": "ewc-usse-me-2026-11-03-rep",
+    "pmus_yes_slug": "ewc-usse-me-2026-11-03-dem",
+    "resolution": "Kalshi: Democrat wins the ME Senate race. PMUS: Dem nominee wins the 2026 ME Senate election, incl. runoffs/tiebreaks. Equivalent.",
+    "verified": "2026-10-08",
+    "category": "politics",
+    "status": "VERIFIED",
+    "same_slug_no": false
+  },
+  {
+    "kalshi_ticker": "SENATEAK-26-D",
+    "name": "AK Senate 2026 \u2014 Dem wins seat",
+    "pmus_no_slug": "ewc-usse-ak-2026-11-03-rep",
+    "pmus_yes_slug": "ewc-usse-ak-2026-11-03-dem",
+    "resolution": "Kalshi: Democrat wins the AK Senate race. PMUS: a representative of the Democratic Party wins the 2026 AK Senate election, incl. runoffs/tiebreaks. Equivalent.",
+    "verified": "2026-10-08",
+    "category": "politics",
+    "status": "VERIFIED",
+    "same_slug_no": false
+  },
+  {
+    "kalshi_ticker": "SENATEIA-26-D",
+    "name": "IA Senate 2026 \u2014 Dem wins seat",
+    "pmus_no_slug": "ewc-usse-ia-2026-11-03-rep",
+    "pmus_yes_slug": "ewc-usse-ia-2026-11-03-dem",
+    "resolution": "Kalshi: Democrat wins the IA Senate race. PMUS: Dem nominee wins the 2026 IA Senate election, incl. runoffs/tiebreaks. Equivalent.",
+    "verified": "2026-10-08",
+    "category": "politics",
+    "status": "VERIFIED",
+    "same_slug_no": false
+  },
+  {
+    "kalshi_ticker": "SENATEMI-26-D",
+    "name": "MI Senate 2026 \u2014 Dem wins seat",
+    "pmus_no_slug": "ewc-usse-mi-2026-11-03-rep",
+    "pmus_yes_slug": "ewc-usse-mi-2026-11-03-dem",
+    "resolution": "Kalshi: Democrat wins the MI Senate race. PMUS: Dem nominee wins the 2026 MI Senate election, incl. runoffs/tiebreaks. Equivalent.",
+    "verified": "2026-10-08",
+    "category": "politics",
+    "status": "VERIFIED",
+    "same_slug_no": false
+  },
+  {
+    "kalshi_ticker": "CONTROLS-2026-D",
+    "name": "US Senate control 2026 \u2014 Democrats",
+    "pmus_no_slug": "paccc-usse-midterms-2026-11-03-rep",
+    "pmus_yes_slug": "paccc-usse-midterms-2026-11-03-dem",
+    "resolution": "Kalshi: Democrats win the Senate (51+ seats; VP Vance (R) breaks 50-50, so Dems need 51). PMUS: Dem majority of voting seats, or half + VP. VP is Republican, so Dems need 51. Equivalent.",
+    "verified": "2026-10-08",
+    "category": "politics",
+    "status": "VERIFIED",
+    "same_slug_no": false
+  },
+  {
+    "kalshi_ticker": "KXFEDDECISION-26OCT-H25",
+    "name": "FOMC Oct 2026 hike 25bp",
+    "pmus_yes_slug": "rdc-usfed-fomc-2026-10-28-hike25",
+    "pmus_no_slug": null,
+    "same_slug_no": true,
+    "category": "macro",
+    "status": "VERIFIED",
+    "verified": "2026-10-12",
+    "resolution": "Kalshi: Fed hikes 25bps on Oct 28 2026 -> Yes. PMUS: Fed raises upper bound of target range by 25bp at Oct 27-28 FOMC -> Yes. Same meeting, same outcome definition. Equivalent."
+  },
+  {
+    "kalshi_ticker": "KXFEDDECISION-26OCT-H0",
+    "name": "FOMC Oct 2026 no change",
+    "pmus_yes_slug": "rdc-usfed-fomc-2026-10-28-nochng",
+    "pmus_no_slug": null,
+    "same_slug_no": true,
+    "category": "macro",
+    "status": "VERIFIED",
+    "verified": "2026-10-12",
+    "resolution": "Kalshi: Fed hikes 0bps on Oct 28 2026 -> Yes. PMUS: Fed does not change upper bound of target range at Oct 27-28 FOMC -> Yes. A cut makes both No; no change makes both Yes. Equivalent."
+  },
+  {
+    "kalshi_ticker": "SENATEOHS-26-D",
+    "name": "OH Senate 2026 special - Dem wins seat",
+    "pmus_yes_slug": "ewc-usse-oh-2026-11-03-dem",
+    "pmus_no_slug": "ewc-usse-oh-2026-11-03-rep",
+    "same_slug_no": false,
+    "category": "politics",
+    "status": "VERIFIED",
+    "verified": "2026-10-12",
+    "resolution": "Kalshi: Dem sworn in as OH Senator for term beginning 2027 -> Yes. PMUS: Dem nominee wins 2026 OH midterm special election -> Yes. Both are the Nov 3 2026 special for Vance's seat. Equivalent."
+  },
+  {
+    "kalshi_ticker": "SENATEGA-26-D",
+    "name": "GA Senate 2026 - Dem wins seat",
+    "pmus_yes_slug": "ewc-usse-ga-2026-11-03-dem",
+    "pmus_no_slug": null,
+    "same_slug_no": true,
+    "category": "politics",
+    "status": "VERIFIED",
+    "verified": "2026-10-12",
+    "resolution": "Kalshi: Dem sworn in as GA Senator for term beginning 2027 -> Yes. PMUS: Dem nominee wins 2026 GA midterm Senate election -> Yes. Equivalent."
+  },
+  {
+    "kalshi_ticker": "SENATEMN-26-D",
+    "name": "MN Senate 2026 - Dem wins seat",
+    "pmus_yes_slug": "ewc-usse-mn-2026-11-03-dem",
+    "pmus_no_slug": null,
+    "same_slug_no": true,
+    "category": "politics",
+    "status": "VERIFIED",
+    "verified": "2026-10-12",
+    "resolution": "Kalshi: Democratic (DFL) rep sworn in as MN Senator for term beginning 2027 -> Yes. PMUS: Democratic (DFL) nominee wins 2026 MN midterm Senate election -> Yes. Equivalent."
+  },
+  {
+    "kalshi_ticker": "SENATENH-26-D",
+    "name": "NH Senate 2026 - Dem wins seat",
+    "pmus_yes_slug": "ewc-usse-nh-2026-11-03-dem",
+    "pmus_no_slug": null,
+    "same_slug_no": true,
+    "category": "politics",
+    "status": "VERIFIED",
+    "verified": "2026-10-12",
+    "resolution": "Kalshi: Dem sworn in as NH Senator for term beginning 2027 -> Yes. PMUS: Dem nominee wins 2026 NH midterm Senate election -> Yes. Equivalent."
+  },
+  {
+    "kalshi_ticker": "KXGOVCA-26-XBEC",
+    "name": "CA Governor 2026 - Becerra wins",
+    "pmus_yes_slug": "ewc-usgub-ca-2026-11-03-xavbec",
+    "pmus_no_slug": null,
+    "same_slug_no": true,
+    "category": "politics",
+    "status": "VERIFIED",
+    "verified": "2026-10-12",
+    "resolution": "Kalshi: Xavier Becerra elected CA governor in 2026 -> Yes. PMUS: Xavier Becerra wins the 2026 California Governor Election -> Yes. Equivalent. (Added via manual review; queue matcher missed it on a flaky KXGOVCA probe.)"
+  }
+]

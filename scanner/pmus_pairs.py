@@ -79,11 +79,24 @@ def check_pair(kc, pair):
         return {"pair": pair["name"], "error": "kalshi book one-sided"}
     try:
         bid_p, ask_p = pmus_bbo(pair["pmus_yes_slug"])
-        _, ask_pc = pmus_bbo(pair["pmus_no_slug"])
     except Exception as e:
         return {"pair": pair["name"], "error": f"pmus bbo: {e}"}
-    if ask_p is None or ask_pc is None:
+    if ask_p is None:
         return {"pair": pair["name"], "error": "pmus book not open"}
+    if pair.get("pmus_no_slug"):
+        # complementary outcome is its own PMUS binary market
+        try:
+            _, ask_pc = pmus_bbo(pair["pmus_no_slug"])
+        except Exception as e:
+            return {"pair": pair["name"], "error": f"pmus bbo (no leg): {e}"}
+        if ask_pc is None:
+            return {"pair": pair["name"], "error": "pmus no-leg book not open"}
+        no_desc = pair["pmus_no_slug"]
+    else:
+        # same-slug NO: buying NO @ q == selling YES @ (100-q), so the
+        # executable buy-NO price is 100 - yes_bid.
+        ask_pc = 100 - bid_p
+        no_desc = pair["pmus_yes_slug"] + " (NO side)"
 
     # dir A: buy X on Kalshi @ ask, buy not-X on PMUS @ complementary ask
     cost_a = ya_k + ask_pc
@@ -100,7 +113,7 @@ def check_pair(kc, pair):
         "kalshi": {"ticker": t, "yes_bid": yb_k, "yes_ask": ya_k},
         "pmus": {"yes_slug": pair["pmus_yes_slug"],
                  "yes_bid": bid_p, "yes_ask": ask_p,
-                 "no_ask": ask_pc},
+                 "no_ask": ask_pc, "no_via": no_desc},
         "dir_A_buyK_buyNotP": {"cost": cost_a, "fees": fee_a, "edge": edge_a},
         "dir_B_buyP_buyNotK": {"cost": cost_b, "fees": fee_b, "edge": edge_b},
     }

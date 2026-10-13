@@ -72,6 +72,68 @@ needs the thesis id; the thesis must be listed LIVE-ARMED.
 Sizing ramps on calibration evidence only (Brier/log-loss vs market,
 realized edge per trade), phased, never on a calendar.
 
+## 2b. Probationary arming — short-fuse catalysts (PROPOSED, needs Vinny)
+
+The six-bar path needs ≥10 paper trades, which is infeasible when the
+catalyst is under ~4 weeks out (the Nov 3 midterms are 3 weeks away as
+of this writing). A methodology that can't touch the highest-value
+near-term opportunities is incomplete. But "not enough time for 10
+paper trades" must not become "trade on vibes." The probationary path
+keeps every §1 requirement (mechanism, falsifiable metric, named
+catalyst, pre-registered rule, base-rate sentence, invalidation rule)
+and replaces only the *evidence bar* — with a Bayesian one.
+
+**Eligibility.** Named catalyst <28 days out AND the full 10-trade path
+is infeasible before it. (If 10 paper trades fit, use the full path.)
+
+**The Bayesian bar** (`scanner/bayes_arm.py`):
+- Parameter: edge θ in cents/contract, net of realistic fees.
+- Prior: skeptical N(0, 3²), pre-registered. The market is efficient
+  until data says otherwise; a 6¢ edge is a 2-sigma surprise, allowed
+  but not assumed. An empirical-Bayes prior taken from a RELATED
+  thesis's calibration history is permitted, but it must be named and
+  justified in writing. "Strong conviction" is not a prior.
+- Likelihood: paper edge observations (realized or marked-to-market,
+  net of fees), each N(θ, σᵢ²) with declared measurement noise
+  (default 2¢ for spread-crossing screens).
+- Posterior: conjugate normal-normal update. With n=2 noisy
+  observations the posterior barely moves off zero — that is the
+  point. You cannot manufacture confidence; you can only fail to
+  earn it, cheaply.
+- Arm requires ALL of:
+  1. posterior mean ≥ 2.0¢ (same economic bar as full arming),
+  2. P(θ > 0) ≥ 0.70,
+  3. Monte Carlo over the planned book (20k paths; each path draws θ
+     from the posterior, converts to a true win probability, then
+     draws the binary outcome — outcome variance, the dominant risk,
+     is honestly represented): P(total probationary loss > $10) ≤ 5%,
+  4. Correlation control (below).
+
+**Correlation control — the implosion guard.** The danger isn't one
+unproven $2.50 trade losing; it's five unproven trades sharing one
+hidden factor losing together. Every probationary position is tagged
+with risk factors (e.g. `midterm-2026-poll-error`, `fomc-2026-10`,
+`t003-pairs`). Within a factor we assume ρ = 1 — no diversification
+credit without data. Caps: ≤$10 probationary max-loss per factor,
+≤$25 probationary max-loss for the whole book. Probationary orders are
+half-size ($2.50 notional, 5 contracts), inside the standard
+guardrails; the $10/day loss kill still applies.
+
+**Expiry and learning.** Probationary status dies at the catalyst —
+no extensions, no "one more week." The realized edge is scored into
+the calibration ledger and becomes the empirical prior for the next
+thesis in the same family. Each election is unique; the prior is where
+the lessons live. A probationary thesis that fails to clear the bar
+twice in the same family is retired, not re-proposed with a friendlier
+prior.
+
+**Authority.** The machinery (prior update, Monte Carlo, factor check)
+runs autonomously and produces a one-page arming brief; the arming
+decision itself is Vinny's (one tap). Probationary arming is NOT in
+the T2 autonomous set — it changes the arming guardrails, which is
+T3 territory. If calibration evidence later justifies it, this can be
+revisited.
+
 ## 3. Viability monitoring (does the edge still exist?)
 
 Every live thesis gets a monthly health check on four dials:
