@@ -140,6 +140,40 @@ short of clean, it queues for Vinny instead (default-deny on ambiguity
 with real money). Every autonomous arming gets one line in the daily
 digest with the brief attached. Expiry and post-mortem rules unchanged.
 
+## 2c. Timeframe-adjusted thresholds (hurdle rate)
+
+A fixed cent trigger (e.g. 8c) ignores the time value of locked
+capital: a 5c edge held three weeks beats an 8c edge held a year on
+annualized expected return, and we are trying to maximize compounded
+return on deployed capital, not cents per trade. New theses set their
+trigger from a hurdle rate instead (`scanner/hurdle.py`):
+
+  required_edge = max(noise_floor, (price + fee) x hurdle x T / 365)
+
+- hurdle: annualized expected-return hurdle, default 50%. Demanding
+  enough to cover model risk; tunable per thesis with a written
+  justification.
+- noise_floor: 2.0c. Below this it's model noise no matter how fast
+  the turnaround — without the floor the formula would bless 0.5c
+  edges on 2-day holds, which is not a trade.
+- T: calendar days from entry to resolution/catalyst.
+
+Worked example (CA gov, 2026-10-12): model fair 98.8%, 1c fee, 22 days
+out. At a 95c ask the edge is 2.8c vs 2.89c required — doesn't clear.
+At a 93c ask the edge is 4.8c vs 2.83c required — clears at 85%
+annualized. For contrast, the old reference trade (8c edge, 50c, held
+a year) is 16% annualized and doesn't clear its own 25.5c bar.
+
+Honest caveat: annualizing assumes redeployment at the same rate all
+year, which never happens — opportunities are lumpy. The hurdle is a
+ranking and discipline device ("is this edge worth the lockup?"), not
+a compounding forecast.
+
+Existing LIVE theses keep their current triggers until their monthly
+viability review. No mid-position goalpost moves: T-007/T-009's
+triggers were set under the old convention and stay until review,
+where the hurdle gets applied deliberately.
+
 ## 3. Viability monitoring (does the edge still exist?)
 
 Every live thesis gets a monthly health check on four dials:
