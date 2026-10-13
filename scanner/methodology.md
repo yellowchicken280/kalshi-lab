@@ -115,3 +115,54 @@ needs fresh evidence, not a re-vote.
   PROPOSED hypothesis like anything else — it just has to survive the
   same gates.
 - Process never blocks a Vinny override (§0.6).
+
+## 6. Decision authority (who decides what, especially when Vinny's away)
+
+Authority follows reversibility x stakes, not task type. Four tiers:
+
+**T0 — Autonomous, silent.** Read-only research, data pulls, bug fixes,
+hypothesis proposals, journaling, Gemini consults. Logged, not reported.
+
+**T1 — Autonomous, logged.** Demo-money actions. New PAPER theses, paper
+trades, parameter tweaks inside guardrails, new data reads. One line in
+the daily digest.
+
+**T2 — Autonomous within bounds.** Real money inside the pre-approved
+hard guardrails ($5/order, 10/order, 15/ticker, $10/day loss kill,
+marketable only, kill switch armed). This is the tier that lets the lab
+run while Vinny's out:
+- Live trades on already-armed theses: autonomous, as today.
+- Arming a NEW thesis (paper -> live): autonomous IFF all six §2
+  graduation bars clear mechanically (10+ paper trades, fee-adjusted
+  profit, concentration <40%, edge ≥2x fees, Gemini red-team clean) AND
+  the "mechanism intact" call is unambiguous AND it's Kalshi-only inside
+  existing guardrails. If any bar is a judgment call, it queues for
+  Vinny instead (default-deny on ambiguity with real money).
+- Demoting a thesis to WATCH via the §3 viability dials: autonomous.
+- Red-team EXIT on an OPEN position: follow the thesis's own
+  invalidation rules mechanically. Invalidation tripped -> exit per the
+  written rule. Not tripped -> hold. No improvisation.
+
+**T3 — Vinny only, never autonomous.** Anything sent, filed, or posted
+under his name. New venues (Polymarket US trading stays manual).
+Guardrail or sizing changes. Kill-switch changes. Overriding a queued
+ambiguity. While he's away these queue up; the default is deny-and-wait.
+
+**Absence protocol.** When Vinny says he's out (a trip, a dead week,
+whatever), set `~/workspace/user/absence.json` to `{"away": true,
+"until": "YYYY-MM-DD"}` and the lab switches modes:
+- No per-event chat reports at all. The 2h watch still runs every cycle;
+  non-urgent output goes to a daily digest file instead of chat.
+- Urgent (always reported, even in absence mode): kill-switch trip,
+  $10/day loss kill hit, watch script failure, credential/security issue.
+- T2 decisions made while he's away are logged with their evidence and
+  flagged in the digest; nothing T2 is hidden.
+- T3 items queue in the digest under "needs you."
+- On his return: a "while you were out" briefing — P&L delta, every
+  autonomous T2 decision with evidence, queued T3 items. Then
+  `away: false`.
+
+The design goal: a week of absence should look like a week of normal
+operation in the ledger, plus a clean catch-up brief. If it doesn't —
+if anything happened that the brief can't explain — that's a process
+bug, fix it.
