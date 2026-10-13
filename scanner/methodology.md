@@ -72,7 +72,7 @@ needs the thesis id; the thesis must be listed LIVE-ARMED.
 Sizing ramps on calibration evidence only (Brier/log-loss vs market,
 realized edge per trade), phased, never on a calendar.
 
-## 2b. Probationary arming — short-fuse catalysts (PROPOSED, needs Vinny)
+## 2b. Probationary arming — short-fuse catalysts (ACTIVE since 2026-10-12)
 
 The six-bar path needs ≥10 paper trades, which is infeasible when the
 catalyst is under ~4 weeks out (the Nov 3 midterms are 3 weeks away as
@@ -131,8 +131,8 @@ prior.
 runs autonomously and produces a one-page arming brief; the arming
 decision itself is Vinny's (one tap). Probationary arming is NOT in
 the T2 autonomous set — it changes the arming guardrails, which is
-T3 territory. If calibration evidence later justifies it, this can be
-revisited.
+T3 territory. Activated by Vinny 2026-10-12. If calibration evidence
+later justifies it, autonomy can be revisited.
 
 ## 3. Viability monitoring (does the edge still exist?)
 
