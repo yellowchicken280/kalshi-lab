@@ -127,12 +127,18 @@ the lessons live. A probationary thesis that fails to clear the bar
 twice in the same family is retired, not re-proposed with a friendlier
 prior.
 
-**Authority.** The machinery (prior update, Monte Carlo, factor check)
-runs autonomously and produces a one-page arming brief; the arming
-decision itself is Vinny's (one tap). Probationary arming is NOT in
-the T2 autonomous set — it changes the arming guardrails, which is
-T3 territory. Activated by Vinny 2026-10-12. If calibration evidence
-later justifies it, autonomy can be revisited.
+**Authority.** Activated by Vinny 2026-10-12; widened to full T2
+autonomy the same day: a probationary thesis arms WITHOUT Vinny's tap
+iff (a) every numeric gate in `bayes_arm.py` passes mechanically
+(posterior mean >=2c, P(theta>0) >=70%, Monte Carlo P(loss>$10) <=5%,
+factor/book/half-size gates), AND (b) a fresh Gemini red-team pass on
+the thesis finds no fatal flaw (via `second_opinion.py`, full
+transcript in `gemini_logs/`, verdict journaled). If any gate is
+borderline, the prior justification is vibes rather than the skeptical
+default or a named empirical-Bayes prior, or red-team flags anything
+short of clean, it queues for Vinny instead (default-deny on ambiguity
+with real money). Every autonomous arming gets one line in the daily
+digest with the brief attached. Expiry and post-mortem rules unchanged.
 
 ## 3. Viability monitoring (does the edge still exist?)
 
@@ -198,7 +204,9 @@ run while Vinny's out:
   graduation bars clear mechanically (10+ paper trades, fee-adjusted
   profit, concentration <40%, edge ≥2x fees, Gemini red-team clean) AND
   the "mechanism intact" call is unambiguous AND it's on an approved
-  venue inside that venue's guardrails. If any bar is a judgment call,
+  venue inside that venue's guardrails. The §2b probationary path is
+  likewise autonomous IFF all its numeric gates pass mechanically AND
+  a fresh Gemini red-team pass is clean. If any bar is a judgment call,
   it queues for Vinny instead (default-deny on ambiguity with real money).
 - Demoting a thesis to WATCH via the §3 viability dials: autonomous.
 - Red-team EXIT on an OPEN position: follow the thesis's own
