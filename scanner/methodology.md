@@ -150,24 +150,45 @@ trigger from a hurdle rate instead (`scanner/hurdle.py`):
 
   required_edge = max(noise_floor, (price + fee) x hurdle x T / 365)
 
-- hurdle: annualized expected-return hurdle, default 50%. Demanding
-  enough to cover model risk; tunable per thesis with a written
-  justification.
+- hurdle: annualized expected-return hurdle, default 25% starting
+  out. Deliberately lenient: at our scale the 2c floor already does
+  most of the work for short-dated trades (it binds for anything under
+  ~58 days at 50c), and we are in the learning phase — more scored
+  trades feed the calibration ledger faster. The other guardrails
+  (half-size, factor caps, skeptical prior, red-team) carry the safety
+  load. Pre-registered escalation: 25% holds through the November
+  calibration review or the first 20 scored probationary trades,
+  whichever comes first; then the hurdle is set from realized data
+  (raise toward 50% if realized edges validate, hold if they don't).
+  Writing the escalation down now is what keeps it a plan instead of
+  a slippery slope.
 - noise_floor: 2.0c. Below this it's model noise no matter how fast
   the turnaround — without the floor the formula would bless 0.5c
   edges on 2-day holds, which is not a trade.
 - T: calendar days from entry to resolution/catalyst.
 
 Worked example (CA gov, 2026-10-12): model fair 98.8%, 1c fee, 22 days
-out. At a 95c ask the edge is 2.8c vs 2.89c required — doesn't clear.
-At a 93c ask the edge is 4.8c vs 2.83c required — clears at 85%
-annualized. For contrast, the old reference trade (8c edge, 50c, held
-a year) is 16% annualized and doesn't clear its own 25.5c bar.
+out. At a 95c ask the edge is 2.8c vs the 2c floor — clears the hurdle
+(the floor binds; 48% annualized). At a 93c ask the edge is 4.8c,
+clearing at 85% annualized. For contrast, the old reference trade (8c
+edge, 50c, held a year) is 16% annualized and doesn't clear its own
+12.75c bar. Note the hurdle clearing is necessary, not sufficient:
+model noise (fair spans 95.5-99.8% across sigma assumptions) and §2b's
+gates still have to pass.
 
 Honest caveat: annualizing assumes redeployment at the same rate all
 year, which never happens — opportunities are lumpy. The hurdle is a
 ranking and discipline device ("is this edge worth the lockup?"), not
 a compounding forecast.
+
+Scale note (2026-10-12): at our bankroll scale, capital is not the
+binding constraint — we can take every genuine edge we find, so there
+is no portfolio-rationing problem. What binds is model risk (is the
+edge real?) and attention (every open position needs monitoring and a
+post-mortem). The hurdle's job here is narrow: filter noise via the
+floor, and veto long-dated lockups for pennies. The 2c floor and §2b's
+gates do the real filtering; the 25% rate is a backstop, not the
+primary filter.
 
 Existing LIVE theses keep their current triggers until their monthly
 viability review. No mid-position goalpost moves: T-007/T-009's

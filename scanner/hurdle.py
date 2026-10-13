@@ -29,7 +29,7 @@ Usage:
 import argparse
 import sys
 
-DEFAULT_HURDLE = 0.50
+DEFAULT_HURDLE = 0.25
 DEFAULT_FLOOR = 2.0
 
 
