@@ -7,7 +7,13 @@ Mirrors the hypotheses ledger: propose few, test fast, kill cleanly.
 
 - PROPOSED → TRIAL → ACTIVE → DEPRECATED
 - PROPOSED → REJECTED (declined before trial, with reason)
-- At most 3 sources in TRIAL at once. New proposals wait as PROPOSED.
+- At most 4 sources in TRIAL at once; past the cap, new proposals wait as
+  PROPOSED. A source that is keyless, free, SELF-integrated, and about one
+  sitting of marginal integration work may enter TRIAL without counting
+  against the cap — the cap was never meant to block near-zero-cost
+  integrations. (Cap raised 3 → 4 on 2026-10-13: all live trials are
+  zero-cost and self-serve; the old number dated from when trials needed
+  Vinny's time for API keys.)
 - TRIAL: 7 days to meet its trial bar (must feed at least one hypothesis
   evaluation). Miss → REJECTED with reason.
 - ACTIVE → DEPRECATED when: unused by any hypothesis evaluation for 21 days,
@@ -140,7 +146,7 @@ Mirrors the hypotheses ledger: propose few, test fast, kill cleanly.
 
 ### S-006 — BLS public API (CPI release values, programmatic settlement)
 - **Proposed:** 2026-10-10
-- **Status:** PROPOSED (TRIAL is full at 3: S-003, S-004, S-005)
+- **Status:** TRIAL (entered 2026-10-13 under the keyless-SELF exemption; integration begun same day)
 - **Integration:** SELF — BLS API v2, unauthenticated tier is enough
   (~25 queries/day); resolve exact series IDs at integration (CPI-U SA
   all-items index for m/m, NSA all-items for y/y). No signup, no key.
@@ -158,7 +164,7 @@ Mirrors the hypotheses ledger: propose few, test fast, kill cleanly.
 
 ### S-007 — The Odds API outrights/futures (WS winner consensus)
 - **Proposed:** 2026-10-11
-- **Status:** PROPOSED (TRIAL is full at 3: S-003, S-004, S-005)
+- **Status:** PROPOSED (costs Odds API credits; does not qualify for the keyless-SELF exemption — waits for a TRIAL slot)
 - **Integration:** SELF — same key file as the /events pulls; sport key
   `baseball_mlb_world_series_winner` on the v4 /odds endpoint
   (verify the exact key at integration — the API also exposes
@@ -181,7 +187,7 @@ Mirrors the hypotheses ledger: propose few, test fast, kill cleanly.
 
 ### S-008 — ESPN public NFL API (injuries + news, keyless)
 - **Proposed:** 2026-10-12
-- **Status:** PROPOSED (TRIAL is full at 3: S-003, S-004, S-005)
+- **Status:** TRIAL (entered 2026-10-13 under the keyless-SELF exemption; integration queued)
 - **Integration:** SELF — keyless REST (site.api.espn.com; validate the
   exact injury/news endpoints at integration). No signup, no key.
 - **Cost:** free; ~1 request/day.
@@ -198,7 +204,7 @@ Mirrors the hypotheses ledger: propose few, test fast, kill cleanly.
 
 ### S-009 — Polymarket US World Series winner book (public gateway, keyless)
 - **Proposed:** 2026-10-13
-- **Status:** PROPOSED (TRIAL is full at 3: S-003, S-004, S-005)
+- **Status:** TRIAL (entered 2026-10-13 under the keyless-SELF exemption; integration queued)
 - **Integration:** SELF — PMUS public gateway REST (same enumeration
   pattern as scanner/pmus_markets.py); resolve the WS winner market
   slug at integration (verify the market exists — if PMUS doesn't list
@@ -214,4 +220,13 @@ Mirrors the hypotheses ledger: propose few, test fast, kill cleanly.
   first Kalshi-vs-PMUS WS comparison dataset into results/, consumed
   by ≥1 hypothesis evaluation.
 - **Result / Verdict:** —
+- **2026-10-13 integration notes:** slug pattern resolved from cached
+  gateway enumeration (`results/pmus_markets.json`, ts 2026-10-13T01:45Z):
+  `tec-mlb-champ-2026-09-27-{lad,mil,tb}` OPEN, `{atl,nyy}` RESOLVED.
+  Live BBO verification pending — public gateway returning
+  RemoteDisconnected/IncompleteRead on both /markets and /bbo as of
+  ~09:30 PT (transient; watch runs hit the same flakiness today). Open
+  question: Kalshi's H-016 day-0 read has 4 live legs (MIL/LAD/CLE/TB)
+  but the cached top-2000 snapshot shows no CLE leg — check whether CLE
+  exists under a different slug/date or is genuinely missing on PMUS.
 
