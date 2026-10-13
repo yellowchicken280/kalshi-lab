@@ -76,6 +76,13 @@ Mirrors the hypotheses ledger: propose few, test fast, kill cleanly.
   trade_date 2026-10-09 (no new settle; Columbus Day weekend), row:
   Oct 28 meeting 82.3% hold / 17.7% hike, Kalshi H25 mid 16.5c, dev
   −1.2c. Trial bar in progress; window to Oct 16.
+  2026-10-13 — ran fedwatch_pull.py this morning: new settle
+  trade_date 2026-10-12 — Oct 28 meeting 79.0% hold / 21.0% hike
+  (hike prob moved UP from 17.7% over the weekend), Kalshi H25 mid
+  20.5c, dev −0.5c — the Kalshi-vs-FedWatch gap keeps tightening
+  (H-009 retrospective: t0 −1.2c, nextday −2.5c, then −2.2c, −1.2c,
+  now −0.5c). Daily series building; trial bar in progress; window
+  to Oct 16.
 
 ### S-004 — Energy pulse: FRED daily oil + EIA weekly gasoline (nowcast front-run)
 - **Proposed:** 2026-10-08
@@ -92,6 +99,11 @@ Mirrors the hypotheses ledger: propose few, test fast, kill cleanly.
   the trial bar (≥2 updates by Oct 15) is at serious risk. The Sept CPI
   print Oct 14 8:30am ET is the last plausible mover inside the window;
   if the nowcast doesn't move by Oct 15, REJECT the trial.
+  2026-10-13 — nowcast STILL 0.2693 m/m (checked this morning). Five
+  days in trial, zero nowcast updates. Tomorrow's Sept CPI print
+  (Oct 14 8:30am ET) is the last plausible mover before the Oct 15
+  deadline; barring a nowcast revision by Oct 15, this trial REJECTs
+  (the lead/lag bar can't be met on a frozen nowcast).
 
 ---
 
@@ -120,6 +132,9 @@ Mirrors the hypotheses ledger: propose few, test fast, kill cleanly.
   /events endpoint (self-skips when tomorrow's ladder unlisted); implied
   sigma now scaled to 24h via sqrt(24/hours_to_close). The 2h thesis
   watch's 14:12 PT run now runs `hypothesis_reads.py --h11` daily.
+  2026-10-13 — FIRST ROW LANDED: results/h11_btc_vol.jsonl now has 1 row
+  (written by the watch's 14:12 PT run yesterday). Trial needs ≥5 daily
+  rows by Oct 16 — 4 days left, collection now working. Recovering.
 
 ---
 
@@ -178,5 +193,25 @@ Mirrors the hypotheses ledger: propose few, test fast, kill cleanly.
   injury-report/news timestamps to the largest |dev| prints in
   clv_snapshots.jsonl and show it explains ≥1 outlier; consumed by ≥1
   hypothesis evaluation.
+- **Result / Verdict:** —
+
+
+### S-009 — Polymarket US World Series winner book (public gateway, keyless)
+- **Proposed:** 2026-10-13
+- **Status:** PROPOSED (TRIAL is full at 3: S-003, S-004, S-005)
+- **Integration:** SELF — PMUS public gateway REST (same enumeration
+  pattern as scanner/pmus_markets.py); resolve the WS winner market
+  slug at integration (verify the market exists — if PMUS doesn't list
+  MLB futures, the trial fails cleanly at this step). Client
+  ~/workspace/polymarket_us/pmus_client.py exists for authed calls;
+  the gateway read is keyless.
+- **Cost:** free, no API credits (unlike the paid Odds API /odds path).
+- **Feeds:** H-015 (Kalshi-vs-PMUS pennant-momentum read with zero Odds
+  API credits — PMUS flagship books run deeper than Kalshi futures);
+  H-016 (a second venue's adding-up constraint read); T-003 (extends
+  the pair registry to MLB futures if rule-equivalent).
+- **Trial bar:** within 7 days, pull PMUS WS winner BBOs, build the
+  first Kalshi-vs-PMUS WS comparison dataset into results/, consumed
+  by ≥1 hypothesis evaluation.
 - **Result / Verdict:** —
 
