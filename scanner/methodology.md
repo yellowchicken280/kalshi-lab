@@ -135,13 +135,25 @@ run while Vinny's out:
 - Arming a NEW thesis (paper -> live): autonomous IFF all six §2
   graduation bars clear mechanically (10+ paper trades, fee-adjusted
   profit, concentration <40%, edge ≥2x fees, Gemini red-team clean) AND
-  the "mechanism intact" call is unambiguous AND it's Kalshi-only inside
-  existing guardrails. If any bar is a judgment call, it queues for
-  Vinny instead (default-deny on ambiguity with real money).
+  the "mechanism intact" call is unambiguous AND it's on an approved
+  venue inside that venue's guardrails. If any bar is a judgment call,
+  it queues for Vinny instead (default-deny on ambiguity with real money).
 - Demoting a thesis to WATCH via the §3 viability dials: autonomous.
 - Red-team EXIT on an OPEN position: follow the thesis's own
   invalidation rules mechanically. Invalidation tripped -> exit per the
   written rule. Not tripped -> hold. No improvisation.
+
+**Venues (treated at the same level).** Approved venues: Kalshi and
+Polymarket US. Same tiers, same graduation bars, same thesis gate.
+Per-venue guardrails mirror each other: $5/order, 10/order,
+15/ticker-or-slug, $10/day realized-loss kill per venue journal,
+marketable-only in auto mode. One kill switch
+(~/.kalshi/kill_switch) halts every venue. Each venue has its own
+limit-enforcing harness (`live_trade.py`, `pmus_trade.py`) and its own
+journal; the books never mix. International polymarket.com is not an
+approved venue (no trading infra). PMUS live orders additionally
+require the key-rotation interlock (`~/.polymarket_us/key_rotated`):
+no live PMUS trading until the exposed Oct-2026 key is rotated.
 
 **T3 — Vinny only, never autonomous.** Anything sent, filed, or posted
 under his name. New venues (Polymarket US trading stays manual).
