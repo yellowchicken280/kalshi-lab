@@ -224,10 +224,11 @@ Mirrors the hypotheses ledger: propose few, test fast, kill cleanly.
   gateway enumeration (`results/pmus_markets.json`, ts 2026-10-13T01:45Z):
   `tec-mlb-champ-2026-09-27-{lad,mil,tb}` OPEN, `{atl,nyy}` RESOLVED.
   BBOs verified 09:45 PT after the retry fix (pmus_pairs._fetch_json):
-  LAD 21/21, MIL 45/45, TB 17/17. No CLE leg found on PMUS (Kalshi's
-  H-016 day-0 read includes CLE 17c) — PMUS WS book covers 3 of Kalshi's
-  4 live legs; sum PMUS = 83c vs Kalshi 98.0c (different leg sets, not
-  directly comparable). Gateway flakiness root-caused: intermittent
+  LAD 21/21, MIL 45/45, TB 17/17, CLE 17.3/17.7 — the CLE leg
+  (`tec-mlb-champ-2026-09-27-cle`) exists and is OPEN; it was simply
+  below the top-2000 volume cutoff of the cached enumeration (lesson:
+  never treat the top-N snapshot as the full leg set). PMUS 4-leg mid
+  sum = 100.5c vs Kalshi day-0 98.0c. Gateway flakiness root-caused: intermittent
   Cloudflare connection drops (low-single-digit %, bursty), fixed with
   exponential-backoff retries + 0.4s inter-read throttle in
   pmus_pairs.py / pmus_markets.py.
