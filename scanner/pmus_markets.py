@@ -23,6 +23,7 @@ Commands:
                       200k+ markets, throttled, several minutes)
 """
 import json
+import random
 import sys
 import time
 import urllib.parse
@@ -38,20 +39,21 @@ OUT = RESULTS / "pmus_markets.json"
 OPEN = "MARKET_STATUS_OPEN"
 
 
-def _get(params, retries=3):
+def _get(params, retries=5):
     url = GW + "/v1/markets?" + urllib.parse.urlencode(params)
     req = urllib.request.Request(url, headers={
         "Accept": "application/json",
         "User-Agent": "kalshi-lab-pmus/1 (research)",
     })
+    last = None
     for i in range(retries):
         try:
             with urllib.request.urlopen(req, timeout=30) as r:
                 return json.loads(r.read().decode())
-        except Exception:
-            if i == retries - 1:
-                raise
-            time.sleep(1.5 * (i + 1))
+        except Exception as e:
+            last = e
+            time.sleep(min(10.0, 1.0 * 2 ** i) + random.uniform(0, 0.5))
+    raise last
 
 
 def slim(m):

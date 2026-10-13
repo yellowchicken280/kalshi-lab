@@ -28,7 +28,9 @@ execution is manual paired execution per theses.md.
 """
 import json
 import math
+import random
 import sys
+import time
 import urllib.parse
 import urllib.request
 from datetime import datetime, timezone
@@ -53,15 +55,37 @@ def pmus_fee_cents(price_dollars):
     return max(1, math.ceil(0.0695 * p * (1 - p) * 100))
 
 
+def _fetch_json(url, retries=5):
+    """GET with exponential backoff + jitter.
+
+    The PMUS gateway (behind Cloudflare) intermittently drops connections
+    (RemoteDisconnected / IncompleteRead, low-single-digit % of requests,
+    bursty) even at gentle request rates — verified 2026-10-13: curl and
+    single Python requests succeed while bursts fail, then recover on
+    their own. Retries make the effective failure rate ~0.
+    """
+    last = None
+    for i in range(retries):
+        req = urllib.request.Request(url, headers={
+            "Accept": "application/json",
+            "User-Agent": "kalshi-lab-pmus/1 (research)",
+        })
+        try:
+            with urllib.request.urlopen(req, timeout=25) as r:
+                return json.loads(r.read().decode())
+        except Exception as e:
+            last = e
+            time.sleep(min(8.0, 0.8 * 2 ** i) + random.uniform(0, 0.5))
+    raise last
+
+
 def pmus_bbo(slug):
     """Returns (bid, ask) in cents for the YES side of a PMUS market slug."""
     url = GW + "/v1/markets/" + urllib.parse.quote(slug) + "/bbo"
-    req = urllib.request.Request(url, headers={
-        "Accept": "application/json",
-        "User-Agent": "kalshi-lab-pmus/1 (research)",
-    })
-    with urllib.request.urlopen(req, timeout=20) as r:
-        md = json.loads(r.read().decode())["marketData"]
+    try:
+        md = _fetch_json(url)["marketData"]
+    except Exception as e:
+        raise RuntimeError(f"bbo fetch failed after retries ({type(e).__name__})") from e
     if md.get("state") != "MARKET_STATE_OPEN":
         return None, None
     bid = round(float(md["bestBid"]["value"]) * 100)
@@ -133,6 +157,7 @@ def main():
             r["ts"] = ts
             f.write(json.dumps(r) + "\n")
             results.append(r)
+            time.sleep(0.4)  # don't burst-trip the gateway between reads
     for r in results:
         if "error" in r:
             print(f"SKIP {r['pair']}: {r['error']}")

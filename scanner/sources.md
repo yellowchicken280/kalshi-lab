@@ -223,10 +223,12 @@ Mirrors the hypotheses ledger: propose few, test fast, kill cleanly.
 - **2026-10-13 integration notes:** slug pattern resolved from cached
   gateway enumeration (`results/pmus_markets.json`, ts 2026-10-13T01:45Z):
   `tec-mlb-champ-2026-09-27-{lad,mil,tb}` OPEN, `{atl,nyy}` RESOLVED.
-  Live BBO verification pending — public gateway returning
-  RemoteDisconnected/IncompleteRead on both /markets and /bbo as of
-  ~09:30 PT (transient; watch runs hit the same flakiness today). Open
-  question: Kalshi's H-016 day-0 read has 4 live legs (MIL/LAD/CLE/TB)
-  but the cached top-2000 snapshot shows no CLE leg — check whether CLE
-  exists under a different slug/date or is genuinely missing on PMUS.
+  BBOs verified 09:45 PT after the retry fix (pmus_pairs._fetch_json):
+  LAD 21/21, MIL 45/45, TB 17/17. No CLE leg found on PMUS (Kalshi's
+  H-016 day-0 read includes CLE 17c) — PMUS WS book covers 3 of Kalshi's
+  4 live legs; sum PMUS = 83c vs Kalshi 98.0c (different leg sets, not
+  directly comparable). Gateway flakiness root-caused: intermittent
+  Cloudflare connection drops (low-single-digit %, bursty), fixed with
+  exponential-backoff retries + 0.4s inter-read throttle in
+  pmus_pairs.py / pmus_markets.py.
 
