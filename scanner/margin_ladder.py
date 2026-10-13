@@ -73,7 +73,28 @@ def signed_range(name, lo, hi, ref):
     return -hi, -lo
 
 
-def analyze(query, ref, poll_margin, bias, sd):
+def fetch_kalshi_winprob(series, ref):
+    """Kalshi win-leg mid for the reference candidate.
+
+    Returns (prob_0_1, bid_c, ask_c, ticker) or (None, note).
+    Matches the leg by the reference candidate's surname in yes_sub_title.
+    """
+    url = ("https://api.elections.kalshi.com/trade-api/v2/markets"
+           f"?series_ticker={series}&status=open&limit=100")
+    req = urllib.request.Request(url, headers={"User-Agent": "kalshi-lab"})
+    mkts = json.load(urllib.request.urlopen(req, timeout=20)).get("markets", [])
+    surname = ref.split()[-1].lower()
+    cands = [m for m in mkts if surname in m.get("yes_sub_title", "").lower()]
+    if not cands:
+        return None, f"no leg matching {ref!r} in series {series}"
+    m = cands[0]
+    b, a = m.get("yes_bid"), m.get("yes_ask")
+    if b is None or a is None:
+        return None, f"{m['ticker']} has no two-sided quote right now"
+    return (b + a) / 200, b, a, m["ticker"]
+
+
+def analyze(query, ref, poll_margin, bias, sd, kalshi_series=None):
     ev = fetch_ladder(query)
     print(f"Event: {ev.get('title')}")
     buckets = []
@@ -126,9 +147,19 @@ def analyze(query, ref, poll_margin, bias, sd):
     print(f"Market-implied P({ref} wins): {win_p:.1%}   "
           f"expected margin: {exp_m:+.1f} pts")
     print(f"Model: poll {poll_margin:+.1f} + bias {bias:+.1f} = {mu:+.1f}, "
-          f"sd {sd:.1f} -> P({ref} wins) {model_win:.1%}\n")
+          f"sd {sd:.1f} -> P({ref} wins) {model_win:.1%}")
+    if kalshi_series:
+        k = fetch_kalshi_winprob(kalshi_series, ref)
+        if k[0] is None:
+            print(f"Kalshi [{kalshi_series}]: {k[1]}")
+        else:
+            kp, kb, ka, kt = k
+            gap = win_p - kp
+            flag = "  <-- CROSS-VENUE FLAG" if abs(gap) >= 0.05 else ""
+            print(f"Kalshi {kt}: {kb}/{ka} -> P({ref}) {kp:.1%} | "
+                  f"vs Poly ladder {win_p:.1%}: gap {gap:+.1%}{flag}")
 
-    print(f"{'bucket':>16} {'mkt bid':>7} {'mkt ask':>7} {'mkt mid':>7} "
+    print(f"\n{'bucket':>16} {'mkt bid':>7} {'mkt ask':>7} {'mkt mid':>7} "
           f"{'model':>6} {'edge':>7}  flag")
     for r in sorted(rows, key=lambda r: r["slo"]):
         lo_s = "-inf" if r["slo"] == float("-inf") else f"{r['slo']:+d}"
@@ -163,5 +194,9 @@ if __name__ == "__main__":
     ap.add_argument("--poll-margin", type=float, default=0.0)
     ap.add_argument("--bias", type=float, default=0.0)
     ap.add_argument("--sd", type=float, default=4.0)
+    ap.add_argument("--kalshi-series", default=None,
+                    help="e.g. SENATEMI: cross-check Kalshi win-leg vs "
+                         "the Polymarket ladder-implied win prob")
     a = ap.parse_args()
-    analyze(a.query, a.ref, a.poll_margin, a.bias, a.sd)
+    analyze(a.query, a.ref, a.poll_margin, a.bias, a.sd,
+            kalshi_series=a.kalshi_series)
