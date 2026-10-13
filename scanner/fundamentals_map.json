@@ -52,15 +52,15 @@
  },
  {
   "fundamental": {
-   "cadence": null,
-   "data_path": null,
-   "script": null,
-   "source": null,
-   "status": "NO_MODEL"
+   "source": "CA gov polling aggregate (7 polls, Becerra vs Hilton)",
+   "script": "ca_gov_polls.py",
+   "cadence": "manual",
+   "data_path": "results/ca_gov_fundamental.jsonl",
+   "status": "PARTIAL"
   },
   "key": "pair-ca-gov",
   "markets": "CA Governor Becerra (KXGOVCA-26-XBEC x ewc-usgub-ca-2026-11-03-xavbec)",
-  "opportunity": "CA gov polling aggregate (polls exist; no feed built). Highest-value NO_MODEL election pair.",
+  "opportunity": "v1 live: weighted two-way margin +19.0 (+20.3 ex-partisan), P(Becerra)=98.8% vs market 96c. Needs: primary pollster feeds, house-effects model.",
   "thesis": null,
   "venues": [
    "kalshi",
