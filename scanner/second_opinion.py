@@ -69,7 +69,7 @@ def save_transcript(label, model, thinking_level, prompt, response):
     return path
 
 
-def gemini(prompt, model="gemini-3.8-flash", thinking_level=None, label="adhoc"):
+def gemini(prompt, model="gemini-4-argon", thinking_level=None, label="adhoc"):
     cmd = [sys.executable, str(GEMINI_ASK), "--model", model]
     if thinking_level:
         cmd += ["--thinking-level", thinking_level]
@@ -154,7 +154,7 @@ def cmd_fair(a):
             "--ticker", a.ticker,
             "--event", (ev or {}).get("event", f"{a.thesis} (gemini second opinion)"),
             "--fair", str(fp), "--market", str(a.market),
-            "--fair-source", f"gemini-3.8-flash independent estimate: {data.get('reasoning', '')}"[:300],
+            "--fair-source", f"gemini-4-argon independent estimate: {data.get('reasoning', '')}"[:300],
         ]
         if ev and ev.get("event_date"):
             cmd += ["--event-date", ev["event_date"]]

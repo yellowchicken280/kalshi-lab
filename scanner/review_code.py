@@ -1,0 +1,101 @@
+#!/usr/bin/env python3
+"""review_code.py — Gemini (argon) code review on uncommitted or range diffs.
+
+Vinny's rule (2026-10-14): every new code addition gets an argon review
+before it ships. Run this before `git commit`; address BLOCKERs, use
+judgment on MINORs. Full transcript lands in ~/workspace/kalshi/gemini_logs/
+per the standing transcript rule.
+
+Usage:
+  review_code.py [--staged] [--range HEAD~1..HEAD] [--label short-name]
+Default reviews the unstaged+staged working-tree diff (i.e. what a commit
+would include). --staged reviews only staged changes.
+"""
+import argparse
+import subprocess
+import sys
+from datetime import datetime, timezone
+from pathlib import Path
+
+BASE = Path(__file__).resolve().parent
+REPO = BASE.parent
+GEMINI_ASK = Path.home() / "workspace" / "skills" / "gemini" / "bin" / "gemini_ask.py"
+LOGDIR = REPO / "gemini_logs"
+MODEL = "gemini-4-argon"
+
+PROMPT = """You are reviewing a code diff for a small quantitative-trading lab
+(Kalshi/Polymarket US prediction markets, Python). Real money is on the line,
+so correctness matters more than style.
+
+For the diff below, report:
+1. BLOCKERs: bugs, logic errors, wrong formulas, off-by-one / sign errors,
+   race conditions, unhandled exceptions on plausible inputs, security issues
+   (key handling, injection), or anything that would silently produce wrong
+   numbers in a trading context. Quote the offending lines.
+2. MINORs: edge cases worth handling, misleading comments/naming, dead code.
+3. Anything you cannot judge from the diff alone (say what context is missing).
+
+Be concrete and terse. Do not praise. If the diff is clean, say CLEAN and
+stop. End with one line: VERDICT: CLEAN | MINOR | BLOCKER.
+
+Diff:
+```diff
+{diff}
+```
+"""
+
+
+def git_diff(staged, rev_range):
+    cmd = ["git", "-C", str(REPO), "diff"]
+    if rev_range:
+        cmd.append(rev_range)
+    elif staged:
+        cmd.append("--staged")
+    else:
+        cmd.append("HEAD")
+    r = subprocess.run(cmd, capture_output=True, text=True)
+    if r.returncode != 0:
+        sys.exit(f"git diff failed: {r.stderr.strip()}")
+    return r.stdout
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--staged", action="store_true")
+    ap.add_argument("--range", dest="rev_range", default=None)
+    ap.add_argument("--label", default="wip")
+    ap.add_argument("--thinking-level", default="high",
+                    choices=["minimal", "low", "medium", "high"])
+    a = ap.parse_args()
+
+    diff = git_diff(a.staged, a.rev_range)
+    if not diff.strip():
+        print("no diff to review")
+        return 0
+    if len(diff) > 60000:
+        print(f"diff is {len(diff)} chars; truncating to 60000 for the review")
+        diff = diff[:60000]
+
+    prompt = PROMPT.format(diff=diff)
+    cmd = [sys.executable, str(GEMINI_ASK), "--model", MODEL,
+           "--thinking-level", a.thinking_level, "--timeout", "600", prompt]
+    r = subprocess.run(cmd, capture_output=True, text=True, timeout=660)
+    if r.returncode != 0:
+        sys.exit(f"gemini_ask failed: {r.stderr.strip()[:500]}")
+    review = r.stdout.strip()
+
+    LOGDIR.mkdir(exist_ok=True)
+    ts = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    log = LOGDIR / f"{ts}_{a.label}-codereview.md"
+    log.write_text(
+        f"# Code review — {a.label} ({ts})\n\n- model: {MODEL}\n"
+        f"- thinking: {a.thinking_level}\n\n## Prompt (diff reviewed)\n\n{prompt}\n\n"
+        f"## Review\n\n{review}\n"
+    )
+    print(review)
+    print(f"\n[transcript: {log}]")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

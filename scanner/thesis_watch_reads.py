@@ -11,7 +11,17 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from live_trade import client as prod_client
 
-NOWCAST, SIGMA = 0.22, 0.19
+def _load_nowcast():
+    # Freshness-checked by the watch (step 0); state file is the book of record.
+    # Fail LOUDLY if unreadable — silently falling back to a hardcoded value
+    # would price the CPI ladder and evaluate triggers against stale data.
+    p = Path(__file__).resolve().parent / "results" / "nowcast_state.json"
+    try:
+        return float(json.loads(p.read_text())["cpi_mom"])
+    except Exception as e:
+        raise RuntimeError(f"nowcast_state.json unreadable at {p}: {e}") from e
+
+NOWCAST, SIGMA = _load_nowcast(), 0.19
 
 def norm_cdf(x):
     return 0.5 * (1 + math.erf(x / math.sqrt(2)))
