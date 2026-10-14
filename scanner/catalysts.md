@@ -8,20 +8,23 @@ via web search. Hypotheses in hypotheses.md must name a catalyst from here
 ## Sports (auto)
 
 Run `../.venv/bin/python catalysts.py` for the full list. Headliners
-(pulled 2026-10-13 — attempt 3 after 2× Odds API IncompleteRead /
-RemoteDisconnected flakiness):
+(pulled 2026-10-14):
 
-- NFL: TNF Oct 15 SEA@DEN 5:15pm PT; Oct 18 slate (JAX@HOU London
-  6:30am PT; CHI@ATL, BAL@CLE, TEN@IND, NYJ@NE, NO@NYG, PIT@TB,
-  PHI@CAR 10am PT; ARI@LAR, BUF@LV, LAC@KC 1:25pm PT; SNF DAL@GB
-  5:20pm PT); MNF Oct 19 WAS@SF 5:15pm PT. Divisionals: NYJ@NE,
-  TEN@IND, LAC@KC, ARI@LAR, BAL@CLE, HOU@JAX (Oct 18) — H-006 anchor
-  (Week 6 divisionals CHI@GB, HOU@TEN, NYG@WAS played Oct 11;
-  NYG@WAS and HOU@JAX have no rows in the CLV tracker)
-- ATP Shanghai Masters: quarterfinals Oct 14–15 (5 upcoming legs in
-  the feed; semifinalists TBD), singles final Sun Oct 18 — H-001
-  volume (tennis snapshot +14 legs today, 10 snapshots total)
-- WTA Wuhan Open: R1/R2 Oct 14 (14 upcoming legs in the feed),
+- NFL: TNF Oct 15 SEA@DEN 5:15pm PT (Oct 16 00:15Z); Oct 18 slate
+  (JAX@HOU London 6:30am PT; CHI@ATL, BAL@CLE, CAR@PHI, TEN@IND,
+  NYJ@NE, NO@NYG, PIT@TB 10am PT; ARI@LAR 1:05pm PT, BUF@LV,
+  LAC@KC 1:25pm PT; SNF DAL@GB 5:20pm PT); MNF Oct 19 WAS@SF
+  5:15pm PT; Week 7 TNF Oct 22 NE@CHI; Oct 25 slate. Divisionals:
+  NYJ@NE, TEN@IND, LAC@KC, ARI@LAR, BAL@CLE, HOU@JAX (Oct 18) —
+  H-006 anchor (Week 6 divisionals CHI@GB, HOU@TEN, NYG@WAS played
+  Oct 11; NYG@WAS and HOU@JAX have no rows in the CLV tracker)
+- ATP Shanghai Masters: quarterfinals Oct 14–15 (de Minaur vs
+  Zverev Oct 15, Davidovich Fokina vs Gea Oct 15, Ruud vs Jodar and
+  Paul vs Medvedev Oct 16), singles final Sun Oct 18 — H-001 volume
+  (tennis snapshot +12 legs today, 11 snapshots total)
+- WTA Wuhan Open: R1/R2 Oct 15 (7 upcoming legs in the feed:
+  Shnaider-Muchova, Sakkari-Pohankova, Chwalinska-Jovic,
+  Svitolina-Guo, Kartal-Paolini, Swiatek-Krueger, Tjen-Li),
   final ~Oct 19 — H-001 volume
 - MLB postseason: not in today's auto-pull (no baseball section —
   postseason games may live under a separate Odds API sport key;
@@ -29,18 +32,20 @@ RemoteDisconnected flakiness):
   Oct 12–20 Guardians vs Rays; both series underway, no clinch yet),
   World Series Oct 23–31 (Kalshi KXMLB-26 legs — H-014 dead-leg
   anchor, H-015 pennant-momentum anchor, H-016 adding-up anchor)
-- NBA 2026-27 opening night: Tue Oct 20 tripleheader (carried from
-  2026-10-11 pull; Kalshi KXNBA series currently lists only the
-  champion-futures event KXNBA-27)
+- NBA 2026-27 opening night: Tue Oct 20 tripleheader (Kalshi KXNBA
+  series currently lists only the champion-futures event KXNBA-27)
 
-## Econ / Fed (curated, verified 2026-10-12)
+## Econ / Fed (curated, verified 2026-10-14)
 
-- Oct 14: September CPI (RE-CONFIRMED 2026-10-12 — BLS schedule trackers,
-  8:30am ET; Nowflation consensus ~3.7% YoY; KXCPI-26SEP threshold legs;
-  H-005 + H-008 + H-012 anchor)
+- RELEASED TODAY — September CPI: 0.59% m/m, 3.7% y/y (BLS API
+  CUUR0000SA0, pulled via S-006; core 0.3% m/m, 2.6% y/y per press
+  reports). Hot vs consensus: rate-hike bets at the Oct 28 meeting
+  jumped after the print (futures ~49% hold vs 19% before, per Reuters).
+  H-005/H-008/H-012/H-013 all reached verdicts today (all REJECTED).
 - Oct 27–28: FOMC meeting, decision Oct 28 2pm ET + press conference
   (KXFEDDECISION-26OCT legs: H26/H25/H0/C25/C26, verified 2026-10-07;
-  FedWatch via S-003)
+  FedWatch via S-003). Fed blackout starts ~Oct 17. Funds rate
+  3.75–4.00% since Sep 16, 2026 (Chair: Kevin Warsh).
 - Nov 18: FOMC minutes for the Oct 27–28 meeting (CONFIRMED — Fed calendar
   trackers; H-009 revival window)
 - Nov 10: October CPI (BLS schedule, 8:30am ET — confirmed 2026-10-12)

@@ -89,6 +89,14 @@ Mirrors the hypotheses ledger: propose few, test fast, kill cleanly.
   (H-009 retrospective: t0 −1.2c, nextday −2.5c, then −2.2c, −1.2c,
   now −0.5c). Daily series building; trial bar in progress; window
   to Oct 16.
+  2026-10-14 (print day) — ran fedwatch_pull.py: CME still on
+  trade_date 2026-10-13 settle (pre-print): Oct 28 meeting 77.9% hold
+  / 22.1% hike. Kalshi H25 mid JUMPED to 30.5c on the hot print this
+  morning (was 20.5c Oct 13) — dev = +8.4c (Kalshi now ABOVE FedWatch,
+  first positive dev in the whole series). Kalshi repriced ~+10c
+  within hours of the print while FedWatch waits on tomorrow's settle;
+  this is the inverse of H-009's lag story (Kalshi faster, FedWatch
+  stale-settle slower). Trial bar in progress; window to Oct 16.
 
 ### S-004 — Energy pulse: FRED daily oil + EIA weekly gasoline (nowcast front-run)
 - **Proposed:** 2026-10-08
@@ -110,6 +118,17 @@ Mirrors the hypotheses ledger: propose few, test fast, kill cleanly.
   (Oct 14 8:30am ET) is the last plausible mover before the Oct 15
   deadline; barring a nowcast revision by Oct 15, this trial REJECTs
   (the lead/lag bar can't be met on a frozen nowcast).
+  2026-10-14 — Sept CPI printed HOT (0.59% m/m, 3.7% y/y per BLS
+  API CUUR0000SA0; gasoline +9.1% m/m, energy +5.2% — exactly the
+  gasoline-component channel this source tracks). But the nowcast feed
+  showed zero gasoline-component revisions through the whole trial:
+  it tracked September at 0.2693 m/m unchanged Oct 8–13, then rolled to
+  October at 0.2785 m/m today (checked 18:39Z via nowcast_watch check,
+  delta_bp 0.0). A calendar roll, not a revision we could have
+  front-run. The trial bar (≥2 updates by Oct 15) is unmeetable;
+  verdict REJECT due in the Oct 15 run. The frozen nowcast through a
+  −2.3% w/w gasoline swing AND a hot print is itself a finding worth
+  one question (is the feed's gasoline component lagged?), not a source.
 
 ---
 
@@ -141,12 +160,19 @@ Mirrors the hypotheses ledger: propose few, test fast, kill cleanly.
   2026-10-13 — FIRST ROW LANDED: results/h11_btc_vol.jsonl now has 1 row
   (written by the watch's 14:12 PT run yesterday). Trial needs ≥5 daily
   rows by Oct 16 — 4 days left, collection now working. Recovering.
+  2026-10-14 — 2 rows now (Oct 12 + Oct 13 watch runs); collection
+  running daily. Needs ≥5 by Oct 16 — on track if the watch keeps
+  its 14:12 PT read. Data note: latest row is complete —
+  implied_vol_pts 1.69 vs realized_vol_pts 1.883 (diff −0.194 pts),
+  first H-011 read against the predicted ≥+0.3 premium (n=1, no read).
+  Field names are implied_vol_pts / realized_vol_pts, not the earlier
+  guess.
 
 ---
 
 ### S-006 — BLS public API (CPI release values, programmatic settlement)
 - **Proposed:** 2026-10-10
-- **Status:** TRIAL (entered 2026-10-13 under the keyless-SELF exemption; integration begun same day)
+- **Status:** ACTIVE (trial bar met 2026-10-14 — same day as print)
 - **Integration:** SELF — BLS API v2, unauthenticated tier is enough
   (~25 queries/day); resolve exact series IDs at integration (CPI-U SA
   all-items index for m/m, NSA all-items for y/y). No signup, no key.
@@ -160,27 +186,43 @@ Mirrors the hypotheses ledger: propose few, test fast, kill cleanly.
   (m/m SA + y/y NSA) via the API on/after Oct 14 and append to
   results/bls_cpi_releases.jsonl, then confirm H-005/H-012 can consume
   them.
-- **Result / Verdict:** —
+- **Result / Verdict:** 2026-10-14 — trial bar met same morning as the
+  print: pulled CPI-U SA index (CUUR0000SA0) via BLS API v2
+  unauthenticated, September 2026 index 336.940 → m/m 0.59% (matches
+  the reported 0.6%), y/y 3.74% (matches the reported 3.7%). Row in
+  results/bls_cpi_releases.jsonl. Consumed by H-012's verdict
+  (|3.60−3.74|=0.14c → REJECT) and H-005's (implied mu 0.52 vs printed
+  0.59). Caution for future use: one 2025 period returns '-' in the
+  API — filter non-numeric values before computing.
 
 ### S-007 — The Odds API outrights/futures (WS winner consensus)
 - **Proposed:** 2026-10-11
-- **Status:** PROPOSED (costs Odds API credits; does not qualify for the keyless-SELF exemption — waits for a TRIAL slot)
+- **Status:** TRIAL (entered 2026-10-14 — integration working, first dataset live; window to Oct 21)
 - **Integration:** SELF — same key file as the /events pulls; sport key
   `baseball_mlb_world_series_winner` on the v4 /odds endpoint
-  (verify the exact key at integration — the API also exposes
-  `americanfootball_nfl_super_bowl_winner`-style futures keys),
-  `?regions=us&markets=outrights`, devigged the same way clv_tracker
-  handles moneylines.
+  (verified working 2026-10-14; `americanfootball_nfl_super_bowl_winner`
+  also verified for future NFL-futures use), `?regions=us&markets=outrights`,
+  devigged the same way clv_tracker handles moneylines. Counts as the
+  4th TRIAL against the cap (S-003, S-004, S-005 the other three;
+  S-006/S-008/S-009 are keyless-SELF exempt).
 - **Cost:** ~1 Odds API credit per pull (the /odds endpoint is paid —
   only /events is free); daily pull through the LCS is ~9 credits.
 - **Feeds:** H-014 (Kalshi KXMLB-26 dead/alive legs vs devigged book
   outrights — adds the cross-venue overreaction read on top of the
-  stale-legs read); any future Kalshi-futures vs book-outrights screen
-  (NBA champion KXNBA-27 around opening night Oct 20).
+  stale-legs read); H-015 (pennant-momentum dev at the clinch); H-016
+  (cross-venue context for the adding-up read); any future
+  Kalshi-futures vs book-outrights screen (NBA champion KXNBA-27 around
+  opening night Oct 20).
 - **Trial bar:** within 7 days, pull WS winner outrights, devig, and
   produce the first Kalshi-vs-books WS winner comparison dataset into
   results/, consumed by ≥1 hypothesis evaluation.
-- **Result / Verdict:** —
+- **Result / Verdict:** 2026-10-14 — first pull OK (5 books quoting,
+  4 live outcomes; raw in results/s7_ws_outrights_first.json; ~1
+  credit, quota 123 remaining). First comparison dataset in
+  results/s7_ws_first_compare.json: Kalshi mids vs devigged book
+  outrights — MIL −0.29c, TB −0.09c, LAD +1.48c, CLE −0.10c (overround
+  8.57%). Consumed by H-016's day-1 note and forms H-015's pre-clinch
+  baseline. Trial in progress; window to Oct 21.
 
 ---
 
@@ -232,4 +274,25 @@ Mirrors the hypotheses ledger: propose few, test fast, kill cleanly.
   Cloudflare connection drops (low-single-digit %, bursty), fixed with
   exponential-backoff retries + 0.4s inter-read throttle in
   pmus_pairs.py / pmus_markets.py.
+
+---
+
+### S-010 — Polymarket US NBA champion futures book (public gateway, keyless)
+- **Proposed:** 2026-10-14
+- **Status:** PROPOSED (keyless-SELF, ~one-sitting integration via the
+  S-009 pattern — enters TRIAL without counting against the cap)
+- **Integration:** SELF — PMUS public gateway REST, same enumeration +
+  BBO pattern as S-009 (scanner/pmus_markets.py with the
+  exponential-backoff retry fix); resolve the NBA champion market slug
+  at integration (verify the market exists — if PMUS doesn't list NBA
+  futures, the trial fails cleanly at this step). No signup, no key.
+- **Cost:** free, no API credits (unlike the paid Odds API /odds path).
+- **Feeds:** H-017 (Kalshi-vs-PMUS NBA champion adding-up comparison
+  and cross-venue mispricing at opening night — zero credits);
+  any future Kalshi-futures vs PMUS screens (NFL champion KXNFL-27
+  around the Super Bowl window).
+- **Trial bar:** within 7 days, resolve the NBA champion slug, pull
+  BBOs, and build the first Kalshi-vs-PMUS NBA comparison dataset
+  into results/, consumed by H-017's evaluation (opening-night reads
+  start Oct 20, inside the window).
 

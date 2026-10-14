@@ -132,6 +132,14 @@ Any market counts — sports, awards, weather, Fed, crypto, anything Kalshi list
   (flagged a fourth time for the watch owner; needs an evening-PT read,
   1 extra credit/day). Shanghai QFs Oct 14–15 + Wuhan R1/R2 Oct 14 keep
   volume up; Shanghai final Oct 18. Stays TESTING.
+  2026-10-14: 167 rows across 11 snapshots (+12 today, 1 credit; this
+  cron's run). 57 underdog legs (consensus_p < 0.40); mean dev_c
+  +1.16c, 54/57 positive — still the opposite direction of the
+  hypothesis. Timing buckets: 0 <2h, 4 in 2–4h, 52 >4h, 1 post-commence
+  — the once-daily ~8:46am PT snapshot still can't catch the <2h window
+  (flagged a fifth time for the watch owner; needs an evening-PT read,
+  1 extra credit/day). Shanghai QFs Oct 14–15 + Wuhan R1/R2 Oct 15 keep
+  volume up; Shanghai final Oct 18. Stays TESTING.
 - **Verdict:** pending.
 
 ### H-002 — Books and Kalshi diverge more in-play than pre-game
@@ -261,6 +269,9 @@ Any market counts — sports, awards, weather, Fed, crypto, anything Kalshi list
   2026-10-13: LFF day 7 (festival runs Oct 7–18). No new read today —
   next read (b) Oct 18 festival close. Last data Oct 6 (day 7);
   not STALLED. Stays TESTING.
+  2026-10-14: LFF day 8 (festival runs Oct 7–18). No new read today —
+  next read (b) Oct 18 festival close. Last data Oct 6 (day 8);
+  not STALLED (10-day rule). Stays TESTING.
 
 ### H-006 — Divisional underdog premium on Kalshi NFL moneylines
 - **Proposed:** 2026-10-03
@@ -337,6 +348,18 @@ Any market counts — sports, awards, weather, Fed, crypto, anything Kalshi list
   have no rows in the tracker. Note: interim uses latest pre-kickoff
   reads; the final verdict uses ~24h-out reads per the Test. Stays
   TESTING.
+  2026-10-14 (interim, latest pre-kickoff read per leg from
+  clv_snapshots.jsonl; full game-code split this time — all games
+  matched): 10 divisional underdog legs — mean dev +0.64c, median
+  +0.77c; 29 non-divisional underdog legs — mean +0.20c, median
+  +0.31c. Gap (div − nondiv) = +0.44c mean / +0.46c median — direction
+  still matches the predicted divisional premium but remains far below
+  the predicted ≥+2c, and still below the ≥15 div / ≥30 nondiv bar.
+  Big reads: ARI +2.06c, NYJ +1.43c (Oct 18 divisionals), CLE −1.20c
+  (Oct 18 divisional, against). TNF Oct 15 SEA@DEN + MNF Oct 19 WAS@SF
+  still to come in the window (through Oct 26). Note: interim uses
+  latest pre-kickoff reads; the final verdict uses ~24h-out reads per
+  the Test. Stays TESTING.
 - **Verdict:** —
 
 ### H-004 — Daily weather ladders overprice warmth
@@ -357,7 +380,7 @@ Any market counts — sports, awards, weather, Fed, crypto, anything Kalshi list
 
 ### H-005 — September CPI ladder overprices the high tail
 - **Proposed:** 2026-10-02
-- **Status:** TESTING
+- **Status:** REJECTED (2026-10-14)
 - **Market(s):** KXCPI (event KXCPI-26SEP; 14 active threshold legs T-0.4…T0.9,
   verified 2026-10-02; Kalshi summary bid/ask fields are blank — read the
   order-book endpoint, not the summary)
@@ -375,13 +398,16 @@ Any market counts — sports, awards, weather, Fed, crypto, anything Kalshi list
   Metric: mean residual on high-tail vs low-tail legs, ~12 days × ~3-4 tail
   legs each. Predicts positive high-tail residual. Free (Kalshi only).
 - **Result:** —
-- **Verdict:** pending. 2026-10-05: still no September CPI ladder book data
-  in results/ — the daily ~9am PT order-book collection never got an owner,
-  so the Oct 2–13 test window is slipping. If collection does not start by
-  Oct 7, the metric should be narrowed to the final 3 days.
-  2026-10-06: still no 26SEP ladder book collection — the daily window
-  keeps slipping. Tomorrow (Oct 7) is the decision point per the 10-05
-  note: start collection or narrow the metric to Oct 11–13.
+  2026-10-14 (VERDICT DAY — Sept CPI printed 0.59% m/m, 3.7% y/y
+  via BLS API CUUR0000SA0): 7 pre-print reads (Oct 7–13): high-tail
+  mean residual −0.40c (n=11 leg-days, 3+/8−), low-tail mean −1.21c
+  (n=20, 4+/16−) — BOTH tails trade BELOW the interior-implied normal
+  CDF, the opposite of the predicted high-tail lottery premium. The
+  print itself landed ABOVE the Oct 13 fit-implied mu (0.59 vs 0.52):
+  the book underpriced the outcome, so no tail-overpricing story could
+  hold. Caveat stands: thin book all week (4–6/14 two-sided), fits noisy.
+- **Verdict:** REJECTED 2026-10-14 — no high-tail premium found across
+  7 days of pre-print reads; residuals lean negative on both tails.
   2026-10-07: decision point reached — collection started via
   hypothesis_reads.py --h5 (raw book in results/h5_cpi_book.jsonl, fits in
   results/h5_cpi_residuals.jsonl). Day 1: only 6/14 legs two-sided;
@@ -463,7 +489,7 @@ Any market counts — sports, awards, weather, Fed, crypto, anything Kalshi list
 
 ### H-008 — CPI-week attention tightens the October CPI ladder
 - **Proposed:** 2026-10-05
-- **Status:** TESTING
+- **Status:** REJECTED (2026-10-14)
 - **Market(s):** KXCPI (event KXCPI-26OCT; 12 open threshold legs T1.0…T0.0,
   verified 2026-10-05 via the Kalshi API)
 - **Hypothesis:** the October CPI ladder's order-book spreads run
@@ -522,7 +548,18 @@ Any market counts — sports, awards, weather, Fed, crypto, anything Kalshi list
   tightening trend started inside the baseline, so the attention story
   is still unsupported. Final CPI-window read tomorrow (print day);
   verdict after the print. Stays TESTING.
-- **Verdict:** —
+  2026-10-14 (VERDICT DAY — CPI-window day 3, print day, ~9am PT via
+  hypothesis_reads.py --h8): KXCPI-26OCT 12/12 legs two-sided, median
+  spread 1.0c. Full series — baseline (file values): Oct 6 2.0c /
+  Oct 7 1.5c / Oct 8 1.0c; CPI window: Oct 12 1.0c / Oct 13 1.0c /
+  Oct 14 1.0c. Baseline median 1.5c, CPI-window median 1.0c: a 0.5c
+  tightening vs the predicted ≥1c — and the tightening STARTED inside
+  the baseline (2.0c → 1.0c before the CPI window opened), so the
+  print-driven attention story can't claim it. The October ladder's
+  spreads were already at 1.0c four days before the print.
+- **Verdict:** REJECTED 2026-10-14 — the predicted ≥1c CPI-week
+  tightening did not materialize; spreads were flat at 1.0c from the
+  final baseline day through print day.
 
 ---
 
@@ -632,6 +669,14 @@ Any market counts — sports, awards, weather, Fed, crypto, anything Kalshi list
   verdict. Operational note stands: the ~8:50am PT read lands ~12 min
   before the close at the thinnest book; move the read earlier or run
   it twice daily. Stays TESTING.
+  2026-10-14 (day 7, via hypothesis_reads.py --h10): KXBTCD-26OCT1412
+  thin again near $82k — kink_fit_c not computable (needs ≥4
+  two-sided), fifth thin day out of seven. Spot drifted toward $82k;
+  still only one computable fit-residual read (−5.22c, day 6, against
+  the hypothesis). Operational note stands (now flagged daily since
+  10-10): the ~8:50am PT read lands ~12 min before the 12pm ET close
+  at the thinnest book; move the read earlier or run it twice daily,
+  or the ~12-read sample never materializes. Stays TESTING.
 - **Verdict:** —
 
 ### H-011 — Daily BTC ladder overprices at-the-money volatility
@@ -670,14 +715,18 @@ Any market counts — sports, awards, weather, Fed, crypto, anything Kalshi list
   listed yet. Implied sigma is scaled to a 24h daily vol via
   sqrt(24/hours_to_close); hours_to_close is recorded per row. The read
   is wired into the 2h thesis watch's 14:12 PT run (afternoon cycle).
-- **Result:** —
+- **Result:** 2026-10-14 (first data, via the 2h watch's 14:12 PT
+  --h11 runs — this cron does not own collection): 2 rows in
+  results/h11_btc_vol.jsonl (Oct 12, Oct 13). Latest: implied_vol_pts
+  1.69 vs realized_vol_pts 1.883 → diff −0.194 pts, against the
+  predicted ≥+0.3 premium (n=1, no read yet). Collection daily.
 - **Verdict:** —
 
 ---
 
 ### H-012 — YoY CPI ladder goes into the print stale
 - **Proposed:** 2026-10-09
-- **Status:** TESTING (collection active since 2026-10-10)
+- **Status:** REJECTED (2026-10-14)
 - **Market(s):** KXCPIYOY-26SEP (21 threshold legs T3.0–T5.0, "greater"
   strike; event closes Oct 14 12:29:00Z = 5:29am PT, 1 minute BEFORE the
   8:30am ET print; verified 2026-10-09 via the Kalshi API)
@@ -727,12 +776,21 @@ Any market counts — sports, awards, weather, Fed, crypto, anything Kalshi list
   into the print. Event closes Oct 14 5:29am PT, one minute before the
   8:30am ET print. Verdict in the Oct 14 run: metric = |3.60 − printed
   Sep y/y|; REJECT if ≤0.3c, CONFIRM if ≥0.75c. Stays TESTING.
+  2026-10-14 (VERDICT DAY — Sept y/y printed 3.74% via BLS API
+  CUUR0000SA0; consensus-tracked news values 3.7%): metric =
+  |3.60 − 3.74| = 0.14c, well under the 0.3c REJECT bar. Four of four
+  pre-close reads landed 3.58–3.60 against an unmoving nowcast — the
+  YoY book priced the nowcast faithfully all week, and the nowcast
+  itself was 0.1–0.15c off the print. There was no staleness to find:
+  the separate-thinner-book mechanism failed on contact with data.
+- **Verdict:** REJECTED 2026-10-14 — the YoY ladder tracked into the
+  print within 0.14c of the printed y/y (≤0.3c reject bar).
 
 ---
 
 ### H-013 — September CPI ladder spreads widen into the print
 - **Proposed:** 2026-10-10
-- **Status:** TESTING (collection active via the --h5 reads)
+- **Status:** REJECTED (2026-10-14)
 - **Market(s):** KXCPI (event KXCPI-26SEP; 14 threshold legs T-0.4…T0.9,
   verified 2026-10-02)
 - **Hypothesis:** two-sided spreads on the expiring September CPI ladder
@@ -772,7 +830,17 @@ Any market counts — sports, awards, weather, Fed, crypto, anything Kalshi list
   day 1 (1.0c every single day Oct 7–13). Zero widening into the print
   so far, against the hypothesis (predicts ≥2.0c). Verdict after the
   Oct 14 print. Stays TESTING.
-- **Verdict:** —
+  2026-10-14 (VERDICT DAY — Sept CPI printed 0.59% m/m): the expiring
+  September ladder never widened. Baseline Oct 7–11: 1.0c median every
+  day (5–6/14 two-sided); pre-print Oct 12–13: 1.0c both days (5 and 4
+  two-sided legs). Predicted ≥2.0c; observed 1.0c flat across all 7
+  days. Market makers kept quotes glued at 1c spreads through an
+  expiring ladder into a hot print — the adverse-selection story is
+  wrong on this book, or the thin two-sided set (self-selected tight
+  quoters) biases the read.
+- **Verdict:** REJECTED 2026-10-14 — zero pre-print spread widening on
+  the expiring September CPI ladder (1.0c median all 7 days vs ≥2.0c
+  predicted).
 
 ---
 
@@ -813,6 +881,12 @@ Any market counts — sports, awards, weather, Fed, crypto, anything Kalshi list
   ask, not even a 1c wall. 0/8 eliminated-leg-days with bid ≥2c —
   still against the hypothesis (REJECT bar ≤20%; predicts ≥50% stale).
   Stays TESTING.
+  2026-10-14 (day 3, via hypothesis_reads.py --h14, this cron): no new
+  eliminations (LCS both series ongoing). Live legs: MIL 43/45,
+  LAD 22/22, CLE 14/14, TB 21/21. Eliminated legs SD/NYY/ATL (Oct 7)
+  + CWS (Oct 10) still EMPTY order books. 0/12 eliminated-leg-days
+  with bid ≥2c — still against the hypothesis (REJECT bar ≤20%;
+  predicts ≥50% stale). Stays TESTING.
 - **Verdict:** —
 
 ### H-015 — Pennant-winner momentum: Kalshi WS legs trade rich vs book outrights after the LCS clinch
@@ -870,4 +944,45 @@ Any market counts — sports, awards, weather, Fed, crypto, anything Kalshi list
   44.5 + LAD 20.5 + CLE 17 + TB 16 = 98.0c (neutral — inside the reject
   band).
 - **Result:** day-0 (2026-10-13): Σ = 98.0c on the 4 live legs.
+  day-1 (2026-10-14): Σ = 101.0c (MIL 44.0 + LAD 22.0 + CLE 14.0 +
+  TB 21.0) — still inside the 98–102c reject band. Cross-venue check
+  via the new S-007 read today: Kalshi mids vs devigged book outrights
+  (results/s7_ws_first_compare.json) — MIL −0.29c, TB −0.09c, LAD
+  +1.48c, CLE −0.10c: the futures book tracks books within ~1.5c on a
+  quiet morning, no adding-up violation yet.
+- **Verdict:** —
+
+---
+
+### H-017 — NBA champion futures don't add up at opening night
+- **Proposed:** 2026-10-14
+- **Status:** PROPOSED (collection already live via the new --h17 read —
+  this cron)
+- **Market(s):** KXNBA-27 (NBA champion futures; 30 legs, verified
+  2026-10-14 via the Kalshi API)
+- **Hypothesis:** the sum of the KXNBA-27 legs' YES mids deviates
+  persistently from 100c in the days around opening night, and the
+  featured teams' legs drift with opening-night narratives without
+  cross-leg arbitrage.
+- **Mechanism:** opening night (Oct 20 tripleheader) concentrates retail
+  attention and narrative money on the featured teams; market makers
+  quote the 30 legs leg-by-leg to harvest that flow and nobody enforces
+  the Σ=100 cross-leg constraint — the arb needs 4+ legs against taker
+  fees (~1.75c/contract max), so small violations persist unclaimed.
+  (Different cut from H-016's MLB window: new sport, new event, and the
+  attention mechanism is opening-night-specific, not clinch-specific.)
+- **Test:** anchor NBA opening night, Tue Oct 20 (tripleheader; carried
+  from catalysts.md). Daily ~9am PT Oct 20–26 reads of every KXNBA-27
+  leg's YES mid via hypothesis_reads.py --h17 (results/h17_nba_sum.jsonl;
+  enumerates legs via event_ticker=KXNBA-27 so pagination can't
+  truncate the set; zero marginal credits, Kalshi only). Metric:
+  |Σ(two-sided-leg YES mids) − 100c| per day; sample 7 daily reads.
+  Predicts persistent deviation ≥3c. REJECT if the daily sum stays
+  within 98–102c through the window. Also record the featured teams'
+  legs for a narrative-drift note vs opening-night results. The new
+  S-010 (PMUS NBA futures) gives the cross-venue read once it lands.
+  Cross-sectional day-0 read available today: 15/30 legs two-sided,
+  Σ = 97.5c (neutral — inside the reject band).
+- **Result:** day-0 (2026-10-14): 15/30 legs two-sided, Σ = 97.5c on
+  two-sided-leg mids (15 legs not two-sided, excluded and counted).
 - **Verdict:** —
