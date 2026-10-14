@@ -38,6 +38,41 @@ WS26_ELIM = {"NYY": "2026-10-07", "ATL": "2026-10-07", "SD": "2026-10-07",
              "CWS": "2026-10-10"}
 
 
+def h17_nba(c):
+    """NBA champion futures adding-up read for H-017. Daily ~9am PT Oct 20-26.
+
+    Enumerates KXNBA-27 legs via the public markets endpoint and records YES
+    bid/ask on every leg. Rows -> results/h17_nba_sum.jsonl.
+    """
+    import urllib.request
+    # event_ticker= (not series_ticker=) so a large KXNBA series can never
+    # truncate the KXNBA-27 leg set off the end of a paginated series query.
+    url = ("https://api.elections.kalshi.com/trade-api/v2/markets"
+           "?event_ticker=KXNBA-27&limit=200&status=open")
+    req = urllib.request.Request(url, headers={"User-Agent": "kalshi-lab"})
+    with urllib.request.urlopen(req, timeout=20) as resp:
+        mk = json.load(resp).get("markets", [])
+    tickers = [m["ticker"] for m in mk if m["event_ticker"] == "KXNBA-27"]
+    if len(tickers) != 30:
+        print(f"H-017: WARNING expected 30 KXNBA-27 legs, got {len(tickers)}")
+    if not tickers:
+        print("H-017: no legs found for event KXNBA-27")
+        return None
+    rows = read_event(c, tickers)
+    out = [{"ts": ts, "event": "KXNBA-27", "ticker": t,
+            "bid_c": b, "ask_c": a,
+            "mid_c": None if b is None or a is None else round((b + a) / 2, 2)}
+           for ts, t, b, a in rows]
+    append("results/h17_nba_sum.jsonl", out)
+    mids = [r["mid_c"] for r in out if r["mid_c"] is not None]
+    not_two_sided = sum(1 for r in out if r["mid_c"] is None)
+    # Sum covers two-sided legs only; one-sided legs are excluded and
+    # counted explicitly so a thin book cannot read as a low sum.
+    print(f"H-017: {len(mids)}/{len(out)} legs two-sided"
+          f" ({not_two_sided} not two-sided, excluded), sum of mids = {sum(mids):.1f}c")
+    return out
+
+
 def h14_dead(c):
     """WS winner dead-leg reads for H-014. Daily ~9am PT Oct 12-24.
 
@@ -355,6 +390,8 @@ def main():
                     help="KXCPIYOY-26SEP ladder -> h12_yoy_reads.jsonl")
     ap.add_argument("--h14", action="store_true",
                     help="KXMLB-26 WS winner legs -> h14_ws_dead.jsonl")
+    ap.add_argument("--h17", action="store_true",
+                    help="KXNBA-27 champion futures -> h17_nba_sum.jsonl")
     args = ap.parse_args()
     c = client()
 
@@ -431,6 +468,9 @@ def main():
 
     if args.h14:
         h14_dead(c)
+
+    if args.h17:
+        h17_nba(c)
 
 
 if __name__ == "__main__":
