@@ -392,6 +392,8 @@ def main():
                     help="KXMLB-26 WS winner legs -> h14_ws_dead.jsonl")
     ap.add_argument("--h17", action="store_true",
                     help="KXNBA-27 champion futures -> h17_nba_sum.jsonl")
+    ap.add_argument("--h18", action="store_true",
+                    help="KXFEDDECISION-26OCT decision-leg spreads -> h18_fed_spreads.jsonl")
     args = ap.parse_args()
     c = client()
 
@@ -471,6 +473,23 @@ def main():
 
     if args.h17:
         h17_nba(c)
+
+    if args.h18:
+        # H-018: Fed-blackout spread read on the Oct FOMC decision legs.
+        # Records bid/ask/spread on all 5 legs (H26/C25/C26 tails are
+        # ask-only 1c walls -> spread_c None); the metric uses only the
+        # two-sided legs (H25, H0).
+        rows = read_event(c, list(FED26.values()))
+        inv = {v: k for k, v in FED26.items()}
+        out = [{"ts": ts, "leg": inv[t], "ticker": t,
+                "bid": (b / 100 if b is not None else None),
+                "ask": (a / 100 if a is not None else None),
+                "mid": ((a + b) / 200 if (a is not None and b is not None) else None),
+                "spread_c": (round((a - b), 2) if (a is not None and b is not None) else None)}
+               for ts, t, b, a in rows]
+        append("results/h18_fed_spreads.jsonl", out)
+        for r in out:
+            print(f"H-018 {r['leg']}: bid={r['bid']} ask={r['ask']} spread={r['spread_c']}c")
 
 
 if __name__ == "__main__":

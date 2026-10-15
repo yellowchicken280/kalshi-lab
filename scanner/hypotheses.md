@@ -140,6 +140,16 @@ Any market counts — sports, awards, weather, Fed, crypto, anything Kalshi list
   (flagged a fifth time for the watch owner; needs an evening-PT read,
   1 extra credit/day). Shanghai QFs Oct 14–15 + Wuhan R1/R2 Oct 15 keep
   volume up; Shanghai final Oct 18. Stays TESTING.
+  2026-10-15: 177 rows across 12 snapshots (+10 today, 1 credit; this
+  cron's run). 60 underdog legs (consensus_p < 0.40); mean dev_c
+  +1.13c, 95% positive — still the opposite direction of the
+  hypothesis. Timing buckets: 0 <2h, 4 in 2–4h, 55 >4h, 1 post-commence
+  — the once-daily ~8:46am PT snapshot still can't catch the <2h window
+  (flagged a sixth time for the watch owner; needs an evening-PT read,
+  1 extra credit/day). Shanghai QFs Oct 15–16 (Zverev beat de Minaur
+  6-4 6-4 today; SFs Zverev vs Davidovich Fokina; Jódar vs Ruud,
+  Medvedev vs Paul tomorrow) + Wuhan R2 Oct 15–16 keep volume up;
+  Shanghai final Oct 18. Stays TESTING.
 - **Verdict:** pending.
 
 ### H-002 — Books and Kalshi diverge more in-play than pre-game
@@ -272,7 +282,10 @@ Any market counts — sports, awards, weather, Fed, crypto, anything Kalshi list
   2026-10-14: LFF day 8 (festival runs Oct 7–18). No new read today —
   next read (b) Oct 18 festival close. Last data Oct 6 (day 8);
   not STALLED (10-day rule). Stays TESTING.
-
+  2026-10-15: LFF day 9 (festival runs Oct 7–18). No new read today —
+  next read (b) Oct 18 festival close. Last data Oct 6 (day 9);
+  not STALLED (10-day rule; one more day of silence and it flags).
+  Stays TESTING.
 ### H-006 — Divisional underdog premium on Kalshi NFL moneylines
 - **Proposed:** 2026-10-03
 - **Status:** TESTING
@@ -360,6 +373,19 @@ Any market counts — sports, awards, weather, Fed, crypto, anything Kalshi list
   still to come in the window (through Oct 26). Note: interim uses
   latest pre-kickoff reads; the final verdict uses ~24h-out reads per
   the Test. Stays TESTING.
+  2026-10-15 (interim, latest pre-kickoff read per leg from
+  clv_snapshots.jsonl; leg-level dedup verified this run — the Oct 14
+  numbers stand): 10 divisional underdog legs — mean dev +0.78c, median
+  +0.76c; 29 non-divisional underdog legs — mean +0.23c, median
+  +0.32c. Gap (div − nondiv) = +0.55c mean / +0.43c median — direction
+  still matches the predicted divisional premium but remains far below
+  the predicted ≥+2c, and still below the ≥15 div / ≥30 nondiv bar.
+  Big reads: ARI +2.14c, NYJ +1.36c (Oct 18 divisionals). TNF tonight
+  SEA@DEN (non-divisional, 26OCT15SEADEN in the tracker) + the Oct 18–19
+  slate (NYJ@NE, TEN@IND, LAC@KC, ARI@LAR, BAL@CLE covered; HOU@JAX
+  London has no tracker rows) + MNF Oct 19 WAS@SF in the window
+  (through Oct 26). Note: interim uses latest pre-kickoff reads; the
+  final verdict uses ~24h-out reads per the Test. Stays TESTING.
 - **Verdict:** —
 
 ### H-004 — Daily weather ladders overprice warmth
@@ -677,11 +703,17 @@ Any market counts — sports, awards, weather, Fed, crypto, anything Kalshi list
   10-10): the ~8:50am PT read lands ~12 min before the 12pm ET close
   at the thinnest book; move the read earlier or run it twice daily,
   or the ~12-read sample never materializes. Stays TESTING.
+  2026-10-15 (day 8, via hypothesis_reads.py --h10): KXBTCD-26OCT1512
+  round $82k leg — fit-residual kink +2.18c (raw neighbor-kink +3.00c,
+  curvature above spot). First POSITIVE fit-residual read, in the
+  predicted direction (≥+0.75c); fit reads now 2 (−5.22c Oct 13,
+  +2.18c today), mean −1.52c — still against the hypothesis and far
+  too thin for a verdict. Operational note stands. Stays TESTING.
 - **Verdict:** —
 
 ### H-011 — Daily BTC ladder overprices at-the-money volatility
 - **Proposed:** 2026-10-08
-- **Status:** PROPOSED
+- **Status:** TESTING (collection active since 2026-10-12)
 - **Market(s):** KXBTCD (daily; closes 1pm/5pm ET — corrected 2026-10-12, was listed as 12pm)
 - **Hypothesis:** the implied daily volatility extracted from the
   at-the-money region of Kalshi's daily BTC ladder systematically exceeds
@@ -720,6 +752,11 @@ Any market counts — sports, awards, weather, Fed, crypto, anything Kalshi list
   results/h11_btc_vol.jsonl (Oct 12, Oct 13). Latest: implied_vol_pts
   1.69 vs realized_vol_pts 1.883 → diff −0.194 pts, against the
   predicted ≥+0.3 premium (n=1, no read yet). Collection daily.
+  2026-10-15 (promoted to TESTING): 3 rows (Oct 12–14 watch runs):
+  implied−realized diffs −0.103 / −0.194 / +0.306 vol pts, mean
+  ≈ +0.00 pts — no vol premium read yet (predicts ≥+0.3, n=3).
+  Needs ~15 days by Oct 23; the watch's 14:12 PT run owns collection.
+  Stays TESTING.
 - **Verdict:** —
 
 ---
@@ -887,6 +924,16 @@ Any market counts — sports, awards, weather, Fed, crypto, anything Kalshi list
   + CWS (Oct 10) still EMPTY order books. 0/12 eliminated-leg-days
   with bid ≥2c — still against the hypothesis (REJECT bar ≤20%;
   predicts ≥50% stale). Stays TESTING.
+  2026-10-15 (day 4, via hypothesis_reads.py --h14, this cron): no new
+  eliminations — NLCS Game 4 tonight (Brewers lead 3-0 after the 6-2
+  Game 3 win; Dodgers on the brink), ALCS 1-1 (Game 3 today 1pm ET,
+  moved up for weather). Live legs: MIL 57/58, LAD 7/7, CLE 14/14,
+  TB 22/22. Eliminated legs SD/NYY/ATL (Oct 7) + CWS (Oct 10) still
+  EMPTY order books. 0/16 eliminated-leg-days with bid ≥2c — still
+  against the hypothesis (REJECT bar ≤20%; predicts ≥50% stale).
+  A Brewers win tonight clinches the pennant and eliminates LAD —
+  watch for the first real post-clinch dead-leg read tomorrow.
+  Stays TESTING.
 - **Verdict:** —
 
 ### H-015 — Pennant-winner momentum: Kalshi WS legs trade rich vs book outrights after the LCS clinch
@@ -915,6 +962,11 @@ Any market counts — sports, awards, weather, Fed, crypto, anything Kalshi list
   noted in S-007). Consumes S-007 — helps its trial bar.
 - **Result:** —
 - **Verdict:** —
+  2026-10-15 (clinch watch): NLCS Game 4 tonight — Brewers lead 3-0
+  (6-2 Game 3 win Oct 14); a Milwaukee win clinches the pennant and
+  fires the day-after-clinch read tomorrow morning (~9am PT) via the
+  S-007 path. ALCS 1-1 (Game 3 today 1pm ET). No data yet; stays
+  PROPOSED.
 
 ---
 
@@ -950,6 +1002,10 @@ Any market counts — sports, awards, weather, Fed, crypto, anything Kalshi list
   (results/s7_ws_first_compare.json) — MIL −0.29c, TB −0.09c, LAD
   +1.48c, CLE −0.10c: the futures book tracks books within ~1.5c on a
   quiet morning, no adding-up violation yet.
+  day-2 (2026-10-15): Σ = 100.5c (MIL 57.5 + LAD 7.0 + CLE 14.0 +
+  TB 22.0; eliminated legs delisted, contributing 0) — still inside
+  the 98–102c reject band. NLCS Game 4 tonight could move MIL/LAD
+  hard tomorrow.
 - **Verdict:** —
 
 ---
@@ -985,4 +1041,44 @@ Any market counts — sports, awards, weather, Fed, crypto, anything Kalshi list
   Σ = 97.5c (neutral — inside the reject band).
 - **Result:** day-0 (2026-10-14): 15/30 legs two-sided, Σ = 97.5c on
   two-sided-leg mids (15 legs not two-sided, excluded and counted).
+  day-1 (2026-10-15): 15/30 legs two-sided, Σ = 98.5c on two-sided-leg
+  mids — still inside the 98–102c reject band. Opening night is
+  Tuesday Oct 20 (tripleheader verified today: Celtics@Pistons 3pm ET,
+  76ers@Knicks 7pm ET ring night, Thunder@Spurs 9:30pm ET).
+- **Verdict:** —
+
+---
+
+### H-018 — Fed-blackout spreads widen on the October FOMC decision legs
+- **Proposed:** 2026-10-15
+- **Status:** PROPOSED (collection already live via the new --h18 read —
+  this cron)
+- **Market(s):** KXFEDDECISION-26OCT (legs H25/H0 — the only two-sided
+  legs; H26/C25/C26 are ask-only 1c walls; verified 2026-10-15 via the
+  Kalshi API)
+- **Hypothesis:** two-sided spreads on the October FOMC decision legs
+  widen ≥1c during the Fed blackout (Oct 17–27) versus the pre-blackout
+  week.
+- **Mechanism:** during the blackout no Fed official can speak, so
+  news-driven order flow dries up while decision risk concentrates into
+  Oct 28; market makers widen quotes to protect against a jump rather
+  than harvest the thin flow. If spreads stay flat or tighten, the
+  blackout-uncertainty story dies — that flat result falsifies it.
+  (Different cut from H-008's CPI-print attention tightening and
+  H-013's expiring-ladder adverse-selection: this is the
+  information-drought mechanism on a binary decision market.)
+- **Test:** anchor the Oct 27–28 FOMC meeting (decision Oct 28 2pm ET;
+  blackout starts Oct 17 — verified 2026-10-15; H-009's Nov 18 minutes
+  revival and T-010 share the calendar). Baseline window: Oct 7–8
+  (seeded from results/h9_fed_reads.jsonl — H25 16/17, H0 82/83,
+  both 1.0c spreads) + Oct 15–16; blackout window Oct 17–27. Daily
+  ~9am PT reads via hypothesis_reads.py --h18
+  (results/h18_fed_spreads.jsonl; this cron owns collection). Metric:
+  median spread (ask−bid) on the two-sided H25/H0 legs per window;
+  ~12 leg-days baseline vs ~22 blackout leg-days. Predicts blackout
+  median ≥1c wider than baseline. REJECT if blackout median ≤ baseline.
+  Free (Kalshi only).
+- **Result:** day-0 (2026-10-15): H25 bid 27 ask 28 (1.0c), H0 bid 71
+  ask 72 (1.0c) — baseline day 1 matches the tight Oct 7–8 seed.
+  Baseline completes Oct 16; blackout window opens Oct 17.
 - **Verdict:** —

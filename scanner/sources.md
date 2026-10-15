@@ -97,10 +97,16 @@ Mirrors the hypotheses ledger: propose few, test fast, kill cleanly.
   within hours of the print while FedWatch waits on tomorrow's settle;
   this is the inverse of H-009's lag story (Kalshi faster, FedWatch
   stale-settle slower). Trial bar in progress; window to Oct 16.
+  2026-10-15 — ran fedwatch_pull.py: CME trade_date 2026-10-14 —
+  Oct 28 meeting 66.8% hold / 33.2% hike (hike prob jumped from 22.1%
+  on the post-print repricing). Kalshi H25 mid settled back to 27.5c,
+  dev = −5.7c (Kalshi back BELOW FedWatch after yesterday's +8.4c
+  inversion — Kalshi jumped to 30.5c ahead of the settle, FedWatch
+  caught up). Trial bar in progress; window to Oct 16.
 
 ### S-004 — Energy pulse: FRED daily oil + EIA weekly gasoline (nowcast front-run)
 - **Proposed:** 2026-10-08
-- **Status:** TRIAL (key received and validated 2026-10-08)
+- **Status:** REJECTED (2026-10-15 — trial bar unmeetable; see Verdict)
 - **Integration:** SELF for FRED DCOILWTICO (daily WTI spot, key already in Secure Vault as custom.fred) + VINNY — done: Vinny supplied the EIA v2 key 2026-10-08, stored as custom.eia. Skill: `workspace/skills/eia/` with `bin/eia.py` CLI (routes / facets / data subcommands; tested working).
 - **Cost:** free; FRED 120 req/min, EIA generous free tier.
 - **Feeds:** T-009 — the Cleveland Fed nowcast is mechanical: core = 12-month trailing average (no intra-month info), headline moves come from the gasoline component, which keys off weekly retail gas prices + daily oil. Tracking these directly lets us anticipate nowcast revisions ~1 day before the Cleveland Fed page updates, instead of discovering them on the 2h watch. Also feeds any future energy/CPI hypotheses.
@@ -129,6 +135,16 @@ Mirrors the hypotheses ledger: propose few, test fast, kill cleanly.
   verdict REJECT due in the Oct 15 run. The frozen nowcast through a
   −2.3% w/w gasoline swing AND a hot print is itself a finding worth
   one question (is the feed's gasoline component lagged?), not a source.
+- **Result / Verdict:** 2026-10-15 — REJECTED: the trial bar (≥2 nowcast
+  gasoline-component moves by Oct 15, directionally led by the oil +
+  gasoline series) was unmeetable — the nowcast feed showed ZERO
+  revisions across the whole trial: September tracked at 0.2693 m/m
+  unchanged Oct 8–13 through a −2.3% w/w retail-gasoline swing AND a
+  hot 0.59% print, then a calendar roll to October 0.2785 on Oct 14.
+  You can't front-run a feed that doesn't update. The frozen-feed
+  finding stands (worth one question to the Cleveland Fed feed's
+  gasoline-component lag), but the source as designed has no trial
+  left to pass. Vinny can revive if the nowcast starts moving.
 
 ---
 
@@ -167,6 +183,10 @@ Mirrors the hypotheses ledger: propose few, test fast, kill cleanly.
   first H-011 read against the predicted ≥+0.3 premium (n=1, no read).
   Field names are implied_vol_pts / realized_vol_pts, not the earlier
   guess.
+  2026-10-15 — 3 rows now (Oct 12–14 watch runs): implied−realized
+  diffs −0.103 / −0.194 / +0.306 vol pts, mean ≈ +0.00 pts — no vol
+  premium read yet (H-011 predicts ≥+0.3, n=3). Needs ≥5 by Oct 16 —
+  the watch's 14:12 PT runs today/tomorrow supply rows 4–5. On track.
 
 ---
 
@@ -295,4 +315,35 @@ Mirrors the hypotheses ledger: propose few, test fast, kill cleanly.
   BBOs, and build the first Kalshi-vs-PMUS NBA comparison dataset
   into results/, consumed by H-017's evaluation (opening-night reads
   start Oct 20, inside the window).
+
+
+### S-011 — Official FOMC calendar feed (meetings, decisions, minutes, blackouts)
+- **Proposed:** 2026-10-15
+- **Status:** TRIAL (entered 2026-10-15 under the keyless-SELF exemption; integrated today)
+- **Integration:** SELF — seeded from the Fed's published meeting
+  calendar (federalreserve.gov/monetarypolicy/fomccalendars.htm,
+  verified 2026-10-15) + calendar trackers for 2027 dates; blackout
+  windows computed mechanically (midnight on the second Saturday
+  before the meeting, 10 days before day 1 — all check out as
+  Saturdays). Stored as results/fomc_calendar.json; refresh
+  quarterly. No signup, no key.
+- **Cost:** free; ~1 request/quarter.
+- **Feeds:** H-018 (blackout window Oct 17–27 + decision Oct 28 2pm ET —
+  the hypothesis's anchor dates), H-009 revival (minutes for the
+  Oct 27–28 meeting on Nov 18), T-010 (meeting cadence into Dec 9 and
+  2027). Replaces hand-curated dates in catalysts.md with a
+  machine-readable feed.
+- **Trial bar:** within 7 days, build results/fomc_calendar.json with
+  all 2026–27 meeting/decision/minutes dates + computed blackout
+  windows, consumed by ≥1 hypothesis evaluation (H-018's window
+  definitions).
+- **Result / Verdict:** 2026-10-15 — built today: 10 meetings
+  (Oct 2026 – Dec 2027) with decision, minutes, SEP flag, and computed
+  blackout windows in results/fomc_calendar.json. Consumed immediately:
+  H-018's baseline (Oct 15–16) vs blackout (Oct 17–27) windows and the
+  Oct 28 decision anchor come from this file. 2026 dates are
+  Fed-calendar-sourced; 2027 dates tracker-sourced (recheck against
+  the Fed 2027 page at the quarterly refresh). Trial bar met on
+  entry; promote to ACTIVE on the next quarterly refresh without
+  breakage.
 
