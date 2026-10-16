@@ -28,6 +28,14 @@ if any. Plus two new lines:
 - *Pre-registered decision rule:* "CONFIRMED if ___, REJECTED if ___."
 - *Base rate:* one sentence on how often this kind of edge is real.
 
+**Brainstorm triage (2026-10-16):** before anything is PROPOSED, draft
+three candidates and run them past gemini-3.8-flash in one red-team pass
+(mechanism plausibility, falsifiability, novelty vs the ledger, edge per
+unit of collection effort). The winner is PROPOSED; the losers are logged
+in one line each so they aren't recycled. Transcript saved to
+gemini_logs/YYYY-MM-DD_brainstorm-triage.md. Cheap skepticism up front
+beats a week of collection on a weak idea.
+
 **TESTING:** collect data per the registered plan. Progress notes only —
 no verdict-shopping, no moving the goalposts mid-stream.
 
@@ -65,12 +73,27 @@ invalidation rule doesn't paper trade. (This is already our practice.)
    artifact).
 
 **ARMED:** live trading inside the hard guardrails ($5/order, 10/order,
-15/ticker, $10/day loss kill, marketable only, kill switch). Every order
+15/ticker, $10/day loss kill, kill switch). Every order
 needs the thesis id; the thesis must be listed LIVE-ARMED.
 
 **ARMED → SCALED:** not before calibration scores land (~November).
 Sizing ramps on calibration evidence only (Brier/log-loss vs market,
 realized edge per trade), phased, never on a calendar.
+
+**Quoting rule (revised 2026-10-14, Vinny's direction).** Marketable-only
+is the DEFAULT for autonomous execution, not a hard ban on resting
+orders. A thesis may quote (resting orders) IFF it carries a written
+quoting plan: the fair-value source, spread policy, per-side inventory
+cap, and stale-quote cancel conditions. The plan clears the normal
+arming gates, and quoting as a strategy type needs Vinny's approval
+before live use. The hard risk guardrails ($5/order, 10/order,
+15/ticker, $10/day loss kill, kill switch) apply to quoting too.
+Rationale: "marketable-only" was a capability gap (no quoting engine,
+no real-time fair-value feed, no inventory controls), not a principle.
+Real-time fair-value feeds are an open exploration track, not a
+written-off direction. The daily hypothesis engine already ranges over
+any Kalshi market; execution flexibility should match that range as the
+infra catches up.
 
 ## 2b. Probationary arming — short-fuse catalysts (ACTIVE since 2026-10-12)
 
@@ -252,7 +275,7 @@ the daily digest.
 
 **T2 — Autonomous within bounds.** Real money inside the pre-approved
 hard guardrails ($5/order, 10/order, 15/ticker, $10/day loss kill,
-marketable only, kill switch armed). This is the tier that lets the lab
+kill switch armed; marketable-only by default per the quoting rule). This is the tier that lets the lab
 run while Vinny's out:
 - Live trades on already-armed theses: autonomous, as today.
 - Arming a NEW thesis (paper -> live): autonomous IFF all six §2
@@ -272,7 +295,8 @@ run while Vinny's out:
 Polymarket US. Same tiers, same graduation bars, same thesis gate.
 Per-venue guardrails mirror each other: $5/order, 10/order,
 15/ticker-or-slug, $10/day realized-loss kill per venue journal,
-marketable-only in auto mode. One kill switch
+marketable-only by default per the quoting rule (resting orders allowed
+under a written quoting plan). One kill switch
 (~/.kalshi/kill_switch) halts every venue. Each venue has its own
 limit-enforcing harness (`live_trade.py`, `pmus_trade.py`) and its own
 journal; the books never mix. International polymarket.com is not an
