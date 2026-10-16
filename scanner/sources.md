@@ -1,19 +1,18 @@
 # Information sources registry
 
-One new source proposed every day, trialed honestly, deprecated when stale.
-Mirrors the hypotheses ledger: propose few, test fast, kill cleanly.
+Up to two new sources proposed every day, trialed honestly, deprecated when stale.
+Mirrors the hypotheses ledger: propose broadly, test fast, kill cleanly.
 
 ## Lifecycle
 
 - PROPOSED → TRIAL → ACTIVE → DEPRECATED
 - PROPOSED → REJECTED (declined before trial, with reason)
-- At most 4 sources in TRIAL at once; past the cap, new proposals wait as
+- At most 6 sources in TRIAL at once; past the cap, new proposals wait as
   PROPOSED. A source that is keyless, free, SELF-integrated, and about one
   sitting of marginal integration work may enter TRIAL without counting
   against the cap — the cap was never meant to block near-zero-cost
-  integrations. (Cap raised 3 → 4 on 2026-10-13: all live trials are
-  zero-cost and self-serve; the old number dated from when trials needed
-  Vinny's time for API keys.)
+  integrations. (Cap raised 4 → 6 on 2026-10-16: breadth is deliberate;
+  the binding constraint is trial-bar discipline, not slot count.)
 - TRIAL: 7 days to meet its trial bar (must feed at least one hypothesis
   evaluation). Miss → REJECTED with reason.
 - ACTIVE → DEPRECATED when: unused by any hypothesis evaluation for 21 days,

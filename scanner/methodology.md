@@ -29,12 +29,13 @@ if any. Plus two new lines:
 - *Base rate:* one sentence on how often this kind of edge is real.
 
 **Brainstorm triage (2026-10-16):** before anything is PROPOSED, draft
-three candidates and run them past gemini-3.8-flash in one red-team pass
+five candidates and run them past gemini-3.8-flash in one red-team pass
 (mechanism plausibility, falsifiability, novelty vs the ledger, edge per
-unit of collection effort). The winner is PROPOSED; the losers are logged
+unit of collection effort). The top TWO are PROPOSED; the rest are logged
 in one line each so they aren't recycled. Transcript saved to
 gemini_logs/YYYY-MM-DD_brainstorm-triage.md. Cheap skepticism up front
-beats a week of collection on a weak idea.
+beats a week of collection on a weak idea. Breadth is a feature: the
+lab should range widely and let the verdict bar do the killing.
 
 **TESTING:** collect data per the registered plan. Progress notes only —
 no verdict-shopping, no moving the goalposts mid-stream.
@@ -80,14 +81,15 @@ needs the thesis id; the thesis must be listed LIVE-ARMED.
 Sizing ramps on calibration evidence only (Brier/log-loss vs market,
 realized edge per trade), phased, never on a calendar.
 
-**Quoting rule (revised 2026-10-14, Vinny's direction).** Marketable-only
-is the DEFAULT for autonomous execution, not a hard ban on resting
-orders. A thesis may quote (resting orders) IFF it carries a written
-quoting plan: the fair-value source, spread policy, per-side inventory
-cap, and stale-quote cancel conditions. The plan clears the normal
-arming gates, and quoting as a strategy type needs Vinny's approval
-before live use. The hard risk guardrails ($5/order, 10/order,
-15/ticker, $10/day loss kill, kill switch) apply to quoting too.
+**Quoting rule (revised 2026-10-14, approved for live 2026-10-16 —
+Vinny's direction).** Marketable-only is the DEFAULT for autonomous
+execution, not a hard ban on resting orders. A thesis may quote (resting
+orders) IFF it carries a written quoting plan: the fair-value source,
+spread policy, per-side inventory cap, and stale-quote cancel conditions.
+The plan clears the normal arming gates like any other strategy change —
+no separate permission needed. The hard risk guardrails ($5/order,
+10/order, 15/ticker, $10/day loss kill, kill switch) apply to quoting
+too.
 Rationale: "marketable-only" was a capability gap (no quoting engine,
 no real-time fair-value feed, no inventory controls), not a principle.
 Real-time fair-value feeds are an open exploration track, not a
@@ -150,18 +152,20 @@ the lessons live. A probationary thesis that fails to clear the bar
 twice in the same family is retired, not re-proposed with a friendlier
 prior.
 
-**Authority.** Activated by Vinny 2026-10-12; widened to full T2
-autonomy the same day: a probationary thesis arms WITHOUT Vinny's tap
-iff (a) every numeric gate in `bayes_arm.py` passes mechanically
-(posterior mean >=2c, P(theta>0) >=70%, Monte Carlo P(loss>$10) <=5%,
-factor/book/half-size gates), AND (b) a fresh Gemini red-team pass on
-the thesis finds no fatal flaw (via `second_opinion.py`, full
-transcript in `gemini_logs/`, verdict journaled). If any gate is
-borderline, the prior justification is vibes rather than the skeptical
-default or a named empirical-Bayes prior, or red-team flags anything
-short of clean, it queues for Vinny instead (default-deny on ambiguity
-with real money). Every autonomous arming gets one line in the daily
-digest with the brief attached. Expiry and post-mortem rules unchanged.
+**Authority.** Activated by Vinny 2026-10-12; widened 2026-10-16:
+a probationary thesis arms WITHOUT Vinny's tap iff (a) every numeric
+gate in `bayes_arm.py` passes mechanically (posterior mean >=2c,
+P(theta>0) >=70%, Monte Carlo P(loss>$10) <=5%, factor/book/half-size
+gates), AND (b) a fresh Gemini red-team pass on the thesis finds no
+fatal flaw (via `second_opinion.py`, full transcript in `gemini_logs/`,
+verdict journaled). Borderline gates don't block and don't queue —
+they downshift: a narrowly-missed numeric gate keeps the thesis in
+PAPER while more observations accrue and re-evaluates each run; a
+red-team flag short of clean keeps it in PAPER until the flag is
+resolved in writing. Every autonomous arming or hold gets one line in
+the daily digest with the brief attached. The scoring machinery
+resolves ambiguity, conservatively, in the open — nothing waits on
+Vinny. Expiry and post-mortem rules unchanged.
 
 ## 2c. Timeframe-adjusted thresholds (hurdle rate)
 
@@ -284,30 +288,44 @@ run while Vinny's out:
   the "mechanism intact" call is unambiguous AND it's on an approved
   venue inside that venue's guardrails. The §2b probationary path is
   likewise autonomous IFF all its numeric gates pass mechanically AND
-  a fresh Gemini red-team pass is clean. If any bar is a judgment call,
-  it queues for Vinny instead (default-deny on ambiguity with real money).
+  a fresh Gemini red-team pass is clean. Judgment calls don't queue —
+  they resolve conservatively and in the open: a bar that's a close
+  call keeps the thesis in PAPER while more evidence accrues (never
+  silently, always with a digest line saying which bar and why); a
+  red-team flag keeps it in PAPER until resolved in writing. The
+  direction of every close call is toward less risk, and the ledger
+  shows the work.
 - Demoting a thesis to WATCH via the §3 viability dials: autonomous.
 - Red-team EXIT on an OPEN position: follow the thesis's own
   invalidation rules mechanically. Invalidation tripped -> exit per the
   written rule. Not tripped -> hold. No improvisation.
 
-**Venues (treated at the same level).** Approved venues: Kalshi and
-Polymarket US. Same tiers, same graduation bars, same thesis gate.
-Per-venue guardrails mirror each other: $5/order, 10/order,
-15/ticker-or-slug, $10/day realized-loss kill per venue journal,
-marketable-only by default per the quoting rule (resting orders allowed
-under a written quoting plan). One kill switch
+**Venues (treated at the same level).** Kalshi and Polymarket US
+operate at the same level: same tiers, same graduation bars, same
+thesis gate. Per-venue guardrails mirror each other: $5/order,
+10/order, 15/ticker-or-slug, $10/day realized-loss kill per venue
+journal, marketable-only by default per the quoting rule (resting
+orders allowed under a written quoting plan). One kill switch
 (~/.kalshi/kill_switch) halts every venue. Each venue has its own
 limit-enforcing harness (`live_trade.py`, `pmus_trade.py`) and its own
-journal; the books never mix. International polymarket.com is not an
-approved venue (no trading infra). PMUS live orders additionally
-require the key-rotation interlock (`~/.polymarket_us/key_rotated`):
-no live PMUS trading until the exposed Oct-2026 key is rotated.
+journal; the books never mix. New venues don't need permission — they
+need infrastructure: a venue goes live autonomously once it has a
+limit-enforcing harness, its own journal, mirrored guardrails, and
+working keys. Until then it's paper-only, which is autonomous too.
+(International polymarket.com stays reference-only: no trading infra
+exists and none is planned.) PMUS live orders additionally require the
+key-rotation interlock (`~/.polymarket_us/key_rotated`): no live PMUS
+trading until the exposed Oct-2026 key is rotated.
 
-**T3 — Vinny only, never autonomous.** Anything sent, filed, or posted
-under his name. New venues (Polymarket US trading stays manual).
-Guardrail or sizing changes. Kill-switch changes. Overriding a queued
-ambiguity. While he's away these queue up; the default is deny-and-wait.
+**T3 — Vinny only.** Three things, and only these: anything sent,
+filed, or posted under his name; widening the hard risk limits beyond
+the founding envelope ($5/order, 10/order, 15/ticker, $10/day loss
+kill) — tightening them is autonomous any time; removing or weakening
+the kill switch. Everything else — ambiguous arming calls, new venues,
+quoting plans, thesis graduation, pair execution — resolves through
+the scoring machinery above, conservatively and in the open. While
+he's away the remaining T3 items queue in the digest; the default is
+deny-and-wait.
 
 **Absence protocol.** When Vinny says he's out (a trip, a dead week,
 whatever), set `~/workspace/user/absence.json` to `{"away": true,

@@ -1,6 +1,8 @@
 # Hypotheses ledger
 
-One new hypothesis every day, tested on a rolling window, scored honestly.
+Up to two new hypotheses every day (Flash-triage winners), tested on a
+rolling window, scored honestly. Breadth is deliberate: range widely,
+let the verdict bar do the killing.
 Any market counts — sports, awards, weather, Fed, crypto, anything Kalshi lists.
 
 ## Rules
