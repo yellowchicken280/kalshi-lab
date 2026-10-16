@@ -8,44 +8,46 @@ via web search. Hypotheses in hypotheses.md must name a catalyst from here
 ## Sports (auto)
 
 Run `../.venv/bin/python catalysts.py` for the full list. Headliners
-(pulled 2026-10-15):
+(pulled 2026-10-16; the Odds API was flaky this morning — /sports took
+4 tries, NFL /events needed a retry loop):
 
-- NFL: TNF tonight Oct 15 SEA@DEN 5:15pm PT (Oct 16 00:15Z); Oct 18
-  slate (JAX@HOU London 6:30am PT; CHI@ATL, BAL@CLE, CAR@PHI, TEN@IND,
-  NYJ@NE, NO@NYG, PIT@TB 10am PT; ARI@LAR 1:05pm PT; BUF@LV,
-  LAC@KC 1:25pm PT; SNF DAL@GB 5:20pm PT); MNF Oct 19 WAS@SF
-  5:15pm PT; Week 7 TNF Oct 22 NE@CHI; Oct 25 slate. Divisionals:
-  NYJ@NE, TEN@IND, LAC@KC, ARI@LAR, BAL@CLE, HOU@JAX (Oct 18) —
-  H-006 anchor (Week 6 divisionals CHI@GB, HOU@TEN played Oct 11;
-  NYG@WAS and HOU@JAX have no rows in the CLV tracker)
-- ATP Shanghai Masters: Zverev beat de Minaur 6-4 6-4 (QF, Oct 15);
-  Davidovich Fokina d. Gea 4-1 RET (QF, Oct 15); semifinals
-  Zverev vs Davidovich Fokina; Friday QFs Jódar vs Ruud,
-  Medvedev vs Paul (Oct 16); singles final Sun Oct 18 — H-001 volume
-  (tennis snapshot +10 legs today, 12 snapshots total)
-- WTA Wuhan Open: R2 Oct 15–16 (Oct 16: Ostapenko vs Shnaider,
-  Kartal vs Svitolina, Sakkari vs Chwalinska), final ~Oct 19 —
-  H-001 volume
-- MLB postseason (verified 2026-10-15 via press): NLCS MIL leads 3-0
-  (6-2 Game 3 win Oct 14; Game 4 tonight at LAD, 8pm ET); ALCS 1-1
-  (Game 3 today at CLE, 1pm ET, moved up for weather). World Series
-  Game 1 Fri Oct 23, Game 7 Sat Oct 31 if needed — H-014 dead-leg
-  anchor (0/16 stale bids so far), H-015 pennant-momentum anchor
-  (day-after-clinch read fires the morning after a clinch — possibly
-  Oct 16 if the Brewers win tonight), H-016 adding-up anchor
-  (Σ = 100.5c on Oct 15)
-- NBA 2026-27 opening night: Tue Oct 20 tripleheader, VERIFIED
-  2026-10-15 — Celtics @ Pistons 3pm ET, 76ers @ Knicks 7pm ET
-  (Knicks championship ring night), Thunder @ Spurs 9:30pm ET
-  (NBC/Peacock) — H-017 anchor (day-1 Σ = 98.5c on Oct 15)
+- NFL: Oct 18 slate (HOU@JAX London 6:30am PT; CHI@ATL, BAL@CLE,
+  CAR@PHI, TEN@IND, NYJ@NE, NO@NYG, PIT@TB 10am PT; ARI@LAR 1:05pm
+  PT; BUF@LV, LAC@KC 1:25pm PT; SNF DAL@GB 5:20pm PT); MNF Oct 19
+  WAS@SF 5:15pm PT; Week 7 TNF Oct 22 NE@CHI; Oct 25 slate.
+  Divisionals: NYJ@NE, TEN@IND, LAC@KC, ARI@LAR, BAL@CLE, HOU@JAX
+  (Oct 18) — H-006 anchor (Week 6 divisionals CHI@GB, HOU@TEN played
+  Oct 11; NYG@WAS and HOU@JAX have no rows in the CLV tracker).
+  TNF Oct 15 SEA@DEN is played — dropped.
+- ATP Shanghai Masters: semifinals Sat Oct 17 — Zverev vs
+  Davidovich Fokina 08:30Z, Medvedev vs Jodar 11:00Z; singles final
+  Sun Oct 18 — H-001 volume (tennis snapshot +8 legs today,
+  13 snapshots total)
+- WTA Wuhan Open: semifinals Oct 17 — Ostapenko vs Kartal 09:00Z,
+  Chwalinska vs Swiatek 10:30Z; final ~Oct 19 — H-001 volume
+- MLB postseason (verified 2026-10-16 via press): Brewers SWEPT the
+  Dodgers 6-4 in NLCS Game 4 Oct 15 — first pennant since 1982, WS
+  berth; ALCS CLE leads TB 2-1 (Game 3: CLE 3-2 Oct 15, moved up for
+  weather). ALCS Game 4 tonight 6pm ET at CLE, Game 5 Sat Oct 17
+  8pm ET, G6 Mon Oct 19 / G7 Tue Oct 20 if needed. World Series Game 1
+  Fri Oct 23 (Brewers host; best record 103-59), Game 7 Sat Oct 31 if
+  needed — H-014 anchor (LAD eliminated Oct 15: first post-clinch
+  dead-leg read = empty book), H-015 anchor (MIL clinch → day-1 read
+  fired today: dev +3.65c vs books), H-016 anchor (Σ = 100.0c Oct 16),
+  H-019 anchor (new: WS game moneylines vs books)
+- NBA 2026-27 opening night: Tue Oct 20 tripleheader — Celtics @
+  Pistons 3pm ET, 76ers @ Knicks 7pm ET (Knicks championship ring
+  night), Thunder @ Spurs 9:30pm ET (NBC/Peacock) — H-017 anchor
+  (day-2 Σ = 97.5c on Oct 16)
 
-## Econ / Fed (curated, verified 2026-10-15)
+## Econ / Fed (curated, verified 2026-10-16)
 
-- RELEASED Oct 14 — September CPI: 0.59% m/m, 3.7% y/y (BLS API
-  CUUR0000SA0, pulled via S-006; core 0.3% m/m, 2.6% y/y per press
-  reports). Hot vs consensus: the Oct 28 hike prob jumped to 33.2%
-  (FedWatch trade_date 2026-10-14, via S-003). H-005/H-008/H-012/H-013
-  all reached verdicts Oct 14 (all REJECTED).
+- RESOLVED Oct 14 — September CPI: 0.59% m/m, 3.7% y/y (BLS API
+  CUUR0000SA0, via S-006). H-005/H-008/H-012/H-013 all reached
+  verdicts Oct 14 (all REJECTED). NOTE 2026-10-16: KXFEDDECISION-26OCT
+  H25 mid collapsed 27.5c → 12.5c overnight (H0 71.5 → 87.5) — ~15c
+  repricing of October hike odds; flagged for the thesis-watch owner
+  (T-010 territory).
 - Oct 27–28: FOMC meeting, decision Oct 28 2pm ET + press conference
   (KXFEDDECISION-26OCT legs: H26/H25/H0/C25/C26, verified 2026-10-07;
   FedWatch via S-003). Fed blackout Oct 17–27 — VERIFIED 2026-10-15

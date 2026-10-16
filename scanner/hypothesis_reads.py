@@ -33,9 +33,10 @@ YOY26 = [f"KXCPIYOY-26SEP-T{t/10:.1f}" for t in range(30, 51)]  # 3.0..5.0
 WS26 = [f"KXMLB-26-{t}" for t in ["TB", "SD", "NYY", "MIL", "LAD", "CWS", "CLE", "ATL"]]
 # Elimination dates verified 2026-10-12 (ESPN/NBC bracket): Rays swept NYY
 # Oct 7; Dodgers took ATL Oct 7; Brewers took SD Oct 7; Guardians took CWS
-# in ALDS Game 5 Oct 10. Update when LCS series clinch.
+# in ALDS Game 5 Oct 10; Brewers swept Dodgers in NLCS Game 4 Oct 15.
+# Update when the ALCS clinches.
 WS26_ELIM = {"NYY": "2026-10-07", "ATL": "2026-10-07", "SD": "2026-10-07",
-             "CWS": "2026-10-10"}
+             "CWS": "2026-10-10", "LAD": "2026-10-15"}
 
 
 def h17_nba(c):

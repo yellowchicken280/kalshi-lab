@@ -63,7 +63,7 @@ Mirrors the hypotheses ledger: propose few, test fast, kill cleanly.
 
 ### S-003 — cme-fedwatch PyPI package (CME FedWatch probabilities, programmatic)
 - **Proposed:** 2026-10-08
-- **Status:** TRIAL (integration begun 2026-10-09)
+- **Status:** ACTIVE (trial bar met 2026-10-16 — daily series + H-009 retrospective complete)
 - **Integration:** SELF — `pip install cme-fedwatch` (validated working 2026-10-08 in the kalshi venv; no key, no signup). Pulls CME settlement prices + FRED EFFR + Fed meeting schedule; reproduces the FedWatch tool's own numbers.
 - **Cost:** free; one call per meeting date per day is plenty.
 - **Feeds:** T-010 (FOMC vs FedWatch — the standing thesis needs the FedWatch side every day into the Oct 28 meeting); H-009 retrospective (Kalshi H25 mid vs FedWatch hike prob at t0/nextday came out −1.2c/−2.5c); any future Fed-decision hypothesis.
@@ -103,6 +103,12 @@ Mirrors the hypotheses ledger: propose few, test fast, kill cleanly.
   dev = −5.7c (Kalshi back BELOW FedWatch after yesterday's +8.4c
   inversion — Kalshi jumped to 30.5c ahead of the settle, FedWatch
   caught up). Trial bar in progress; window to Oct 16.
+  2026-10-16 — trial bar met: daily Oct-28 hike/hold series in
+  results/fedwatch_daily.jsonl (trade_dates Oct 8, 9, 12, 13, 14, 15)
+  plus the full H-009 retrospective dev series (Kalshi H25 − FedWatch:
+  t0 −1.2c, nextday −2.5c, then −2.2c, −1.2c, −0.5c, +8.4c, −5.7c —
+  the print-day inversion and snap-back are in the ledger). Continues
+  feeding T-010 into the Oct 28 decision. Promoted ACTIVE.
 
 ### S-004 — Energy pulse: FRED daily oil + EIA weekly gasoline (nowcast front-run)
 - **Proposed:** 2026-10-08
@@ -183,10 +189,20 @@ Mirrors the hypotheses ledger: propose few, test fast, kill cleanly.
   first H-011 read against the predicted ≥+0.3 premium (n=1, no read).
   Field names are implied_vol_pts / realized_vol_pts, not the earlier
   guess.
+  2026-10-16 — 21-day use clock: H-004 still PROPOSED and not consuming
+  this feed; deprecates ~Oct 28 if unused. H-004 needs a collection
+  owner or a verdict on whether to advance it.
   2026-10-15 — 3 rows now (Oct 12–14 watch runs): implied−realized
   diffs −0.103 / −0.194 / +0.306 vol pts, mean ≈ +0.00 pts — no vol
   premium read yet (H-011 predicts ≥+0.3, n=3). Needs ≥5 by Oct 16 —
   the watch's 14:12 PT runs today/tomorrow supply rows 4–5. On track.
+  2026-10-16 — FAILING: still 3 rows (Oct 12–14); yesterday's 14:12 PT
+  watch run self-skipped (tomorrow's KXBTCD ladder not listed yet at
+  21:12Z — normal per design, not an error). At most 1 more row by EOD
+  (today's 14:12 PT run), so the ≥5-by-Oct-16 bar is unmeetable;
+  verdict REJECT due in the Oct 17 run unless the watch backfills.
+  The source works — the bar was miscalibrated to the once-daily
+  afternoon cadence (self-skips on unlisted ladders).
 
 ---
 
@@ -243,6 +259,12 @@ Mirrors the hypotheses ledger: propose few, test fast, kill cleanly.
   outrights — MIL −0.29c, TB −0.09c, LAD +1.48c, CLE −0.10c (overround
   8.57%). Consumed by H-016's day-1 note and forms H-015's pre-clinch
   baseline. Trial in progress; window to Oct 21.
+  2026-10-16 — consumed by H-015's day-after-clinch evaluation: WS
+  winner outrights pull (5 books, decimal devig — the first script
+  used American devig on decimal prices and printed a nonsense MIL
+  34.11c; corrected, lesson logged) → results/s7_ws_clinch_reads.jsonl
+  row (MIL dev +3.65c vs books, in the predicted ≥+2c direction).
+  Trial bar in progress; window to Oct 21.
 
 ---
 
@@ -262,11 +284,14 @@ Mirrors the hypotheses ledger: propose few, test fast, kill cleanly.
   clv_snapshots.jsonl and show it explains ≥1 outlier; consumed by ≥1
   hypothesis evaluation.
 - **Result / Verdict:** —
+- 2026-10-16 — integration still queued (endpoint validation not yet
+  done); window to Oct 20. Candidate first use: attribute the Oct 18
+  divisional |dev| prints (ARI +2.07c, NYJ +1.23c) in H-006.
 
 
 ### S-009 — Polymarket US World Series winner book (public gateway, keyless)
 - **Proposed:** 2026-10-13
-- **Status:** TRIAL (entered 2026-10-13 under the keyless-SELF exemption; integration queued)
+- **Status:** ACTIVE (trial bar met 2026-10-16 — first comparison dataset built + consumed)
 - **Integration:** SELF — PMUS public gateway REST (same enumeration
   pattern as scanner/pmus_markets.py); resolve the WS winner market
   slug at integration (verify the market exists — if PMUS doesn't list
@@ -294,6 +319,12 @@ Mirrors the hypotheses ledger: propose few, test fast, kill cleanly.
   Cloudflare connection drops (low-single-digit %, bursty), fixed with
   exponential-backoff retries + 0.4s inter-read throttle in
   pmus_pairs.py / pmus_markets.py.
+  2026-10-16 — trial bar met: built results/s9_pmus_ws_compare.json
+  (PMUS BBOs via pmus_pairs.pmus_bbo — MIL 65/65, TB 15/15, CLE 20/21;
+  PMUS mids MIL 65.0 / TB 15.0 / CLE 20.5, Σ = 100.5c vs Kalshi 65.5 /
+  15.5 / 19.0, Σ = 100.0c; leg devs ≤1.5c), consumed by H-016's day-3
+  evaluation and H-015's day-1 cross-venue check today. Promoted
+  ACTIVE.
 
 ---
 
@@ -347,3 +378,14 @@ Mirrors the hypotheses ledger: propose few, test fast, kill cleanly.
   entry; promote to ACTIVE on the next quarterly refresh without
   breakage.
 
+
+---
+
+### S-012 — Odds API MLB game moneylines (baseball_mlb)
+- **Proposed:** 2026-10-16
+- **Status:** PROPOSED (paid source — counts against the TRIAL cap; enters TRIAL when H-019's collection starts with ALCS Game 5)
+- **Integration:** SELF — same key file as the /events and outrights pulls; sport key `baseball_mlb` on the v4 /odds endpoint (`?regions=us&markets=h2h`), devigged the same way clv_tracker handles NFL moneylines. CAUTION (lesson 2026-10-16): /odds returns DECIMAL odds by default — convert with 1/price, not the American formula (an American devig on decimal WS outrights printed a nonsense MIL 34.11c before correction).
+- **Cost:** ~1 Odds API credit per game-day pull (~10 through the World Series).
+- **Feeds:** H-019 (Kalshi KXMLBGAME favorite-leg mids vs devigged book consensus — WS games Oct 23–31 plus the ALCS Games 5–7 control); any future MLB game-level hypothesis.
+- **Trial bar:** within 7 days, pull game moneylines for ALCS Game 5 (Oct 17) and WS Game 1 (Oct 23), devig, and produce the first Kalshi-vs-books MLB game comparison dataset into results/, consumed by H-019's evaluation.
+- **Result / Verdict:** —

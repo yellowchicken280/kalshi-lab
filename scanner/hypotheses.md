@@ -150,6 +150,16 @@ Any market counts — sports, awards, weather, Fed, crypto, anything Kalshi list
   6-4 6-4 today; SFs Zverev vs Davidovich Fokina; Jódar vs Ruud,
   Medvedev vs Paul tomorrow) + Wuhan R2 Oct 15–16 keep volume up;
   Shanghai final Oct 18. Stays TESTING.
+  2026-10-16: 185 rows across 13 snapshots (+8 today, 1 credit; this
+  cron's run). 63 underdog legs (consensus_p < 0.40); mean dev_c
+  +1.13c, 60/63 positive — still the opposite direction of the
+  hypothesis. Timing buckets (per-snapshot): 0 <2h, 4 in 2–4h, 58 >4h,
+  1 post-commence — the once-daily ~8:46am PT snapshot still can't
+  catch the <2h window (flagged a seventh time for the watch owner;
+  needs an evening-PT read, 1 extra credit/day). Shanghai SFs Oct 17
+  (Zverev vs Davidovich Fokina 08:30Z, Medvedev vs Jodar 11:00Z) +
+  Wuhan SFs Oct 17 (Ostapenko vs Kartal, Chwalinska vs Swiatek);
+  Shanghai final Oct 18, Wuhan final ~Oct 19. Stays TESTING.
 - **Verdict:** pending.
 
 ### H-002 — Books and Kalshi diverge more in-play than pre-game
@@ -286,6 +296,11 @@ Any market counts — sports, awards, weather, Fed, crypto, anything Kalshi list
   next read (b) Oct 18 festival close. Last data Oct 6 (day 9);
   not STALLED (10-day rule; one more day of silence and it flags).
   Stays TESTING.
+  2026-10-16: LFF day 10 (festival runs Oct 7–18). No new read today —
+  next read (b) Oct 18 festival close, 2 days out. Last data Oct 6
+  (day 10) — FLAGGED STALLED per the 10-day rule (no new data in 10
+  days). This is administrative, not a data problem: the (b) close
+  read is already scheduled Oct 18. Stays TESTING.
 ### H-006 — Divisional underdog premium on Kalshi NFL moneylines
 - **Proposed:** 2026-10-03
 - **Status:** TESTING
@@ -384,6 +399,19 @@ Any market counts — sports, awards, weather, Fed, crypto, anything Kalshi list
   SEA@DEN (non-divisional, 26OCT15SEADEN in the tracker) + the Oct 18–19
   slate (NYJ@NE, TEN@IND, LAC@KC, ARI@LAR, BAL@CLE covered; HOU@JAX
   London has no tracker rows) + MNF Oct 19 WAS@SF in the window
+  (through Oct 26). Note: interim uses latest pre-kickoff reads; the
+  final verdict uses ~24h-out reads per the Test. Stays TESTING.
+  2026-10-16 (interim, latest pre-kickoff read per leg from
+  clv_snapshots.jsonl): 9 divisional underdog legs — mean dev +0.81c,
+  median +0.77c; 31 non-divisional underdog legs — mean +0.24c, median
+  +0.41c. Gap (div − nondiv) = +0.57c mean / +0.36c median — direction
+  still matches the predicted divisional premium but remains far below
+  the predicted ≥+2c, and still below the ≥15 div / ≥30 nondiv bar.
+  Note: the Oct 18 BAL@CLE underdog (CLE) leg flipped to consensus
+  ≥0.5 in the latest read and dropped out of the underdog set; Oct 18
+  divisional reads are live and moving 2 days out (ARI +2.07c,
+  NYJ +1.23c). TNF Oct 15 SEA@DEN (non-divisional) now final. Oct 18–19
+  slate + MNF Oct 19 WAS@SF + TNF Oct 22 NE@CHI in the window
   (through Oct 26). Note: interim uses latest pre-kickoff reads; the
   final verdict uses ~24h-out reads per the Test. Stays TESTING.
 - **Verdict:** —
@@ -709,6 +737,12 @@ Any market counts — sports, awards, weather, Fed, crypto, anything Kalshi list
   predicted direction (≥+0.75c); fit reads now 2 (−5.22c Oct 13,
   +2.18c today), mean −1.52c — still against the hypothesis and far
   too thin for a verdict. Operational note stands. Stays TESTING.
+  2026-10-16 (day 9, via hypothesis_reads.py --h10): KXBTCD-26OCT1612
+  thin again near $81k — kink_fit_c not computable (needs ≥4
+  two-sided), sixth thin day out of nine. Still only two computable
+  fit-residual reads (−5.22c Oct 13, +2.18c Oct 15), mean −1.52c —
+  against the hypothesis and far too thin for a verdict. Operational
+  note stands. Stays TESTING.
 - **Verdict:** —
 
 ### H-011 — Daily BTC ladder overprices at-the-money volatility
@@ -757,6 +791,10 @@ Any market counts — sports, awards, weather, Fed, crypto, anything Kalshi list
   ≈ +0.00 pts — no vol premium read yet (predicts ≥+0.3, n=3).
   Needs ~15 days by Oct 23; the watch's 14:12 PT run owns collection.
   Stays TESTING.
+  2026-10-16: still 3 rows (Oct 12–14) — yesterday's 14:12 PT watch
+  run self-skipped (tomorrow's KXBTCD ladder not listed yet at
+  21:12Z; normal per design, not an error). This cron does not own
+  collection. Needs ~15 days by Oct 23. Stays TESTING.
 - **Verdict:** —
 
 ---
@@ -934,11 +972,23 @@ Any market counts — sports, awards, weather, Fed, crypto, anything Kalshi list
   A Brewers win tonight clinches the pennant and eliminates LAD —
   watch for the first real post-clinch dead-leg read tomorrow.
   Stays TESTING.
+  2026-10-16 (day 5, via hypothesis_reads.py --h14, this cron):
+  Brewers SWEPT the Dodgers 6-4 in NLCS Game 4 last night (Oct 15,
+  verified via press) — LAD eliminated, the first REAL post-clinch
+  dead-leg read. LAD's leg shows an EMPTY order book this morning (no
+  bid, no ask — not even a 1c wall), matching the delisting pattern.
+  Eliminated legs SD/NYY/ATL (Oct 7) + CWS (Oct 10) still EMPTY.
+  0/21 eliminated-leg-days with bid ≥2c — still against the
+  hypothesis (REJECT bar ≤20%; predicts ≥50% stale). ALCS: CLE leads
+  TB 2-1 (Game 3: CLE 3-2 Oct 15); Game 4 tonight 6pm ET, Game 5 Sat
+  Oct 17 — the next elimination (TB or CLE) gives the second
+  post-clinch read. WS26_ELIM map updated (+LAD 2026-10-15;
+  argon-reviewed, no BLOCKERs). Stays TESTING.
 - **Verdict:** —
 
 ### H-015 — Pennant-winner momentum: Kalshi WS legs trade rich vs book outrights after the LCS clinch
 - **Proposed:** 2026-10-12
-- **Status:** PROPOSED
+- **Status:** TESTING (collection active since 2026-10-16 — NLCS clinch fired the day-after-clinch read)
 - **Market(s):** KXMLB-26 (World Series winner)
 - **Hypothesis:** the just-crowned pennant winner's KXMLB-26 YES leg
   trades ≥2c rich vs devigged book World Series outrights the morning
@@ -967,13 +1017,26 @@ Any market counts — sports, awards, weather, Fed, crypto, anything Kalshi list
   fires the day-after-clinch read tomorrow morning (~9am PT) via the
   S-007 path. ALCS 1-1 (Game 3 today 1pm ET). No data yet; stays
   PROPOSED.
+  2026-10-16 (day-1 read, promoted to TESTING): Brewers swept the
+  Dodgers 6-4 in NLCS Game 4 Oct 15 (verified via press) — clinch
+  fired. Kalshi MIL YES mid 65.5c (65/66, this morning's --h14 read)
+  vs devigged book WS outrights 61.85c (5 books quoting, decimal devig;
+  row in results/s7_ws_clinch_reads.jsonl) → dev +3.65c — in the
+  predicted direction (≥+2c day-after-clinch). Cross-venue check via
+  the new S-009 dataset (results/s9_pmus_ws_compare.json): PMUS MIL
+  mid 65.0c (65/65) vs Kalshi 65.5c (+0.5c) — the two exchanges agree;
+  the premium is vs books, not vs PMUS. LESSON: the first pull script
+  used American-odds devig on the /odds endpoint's DECIMAL prices and
+  printed a nonsense MIL 34.11c — corrected; always check oddsFormat.
+  Day-3 decay read (|dev| < 1c?) due Oct 19. ALCS still open (CLE
+  leads TB 2-1); an AL clinch fires the second day-1 read.
+- **Verdict:** —
 
 ---
 
 ### H-016 — World Series futures don't add up
 - **Proposed:** 2026-10-13
-- **Status:** PROPOSED (collection already live via the --h14 reads —
-  bid_c/ask_c for every leg daily, zero new work)
+- **Status:** TESTING (collection active since 2026-10-13 via the --h14 reads)
 - **Market(s):** KXMLB-26 (World Series winner; mutually-exclusive futures
   legs)
 - **Hypothesis:** the sum of the live legs' YES mids on Kalshi's World
@@ -1006,14 +1069,20 @@ Any market counts — sports, awards, weather, Fed, crypto, anything Kalshi list
   TB 22.0; eliminated legs delisted, contributing 0) — still inside
   the 98–102c reject band. NLCS Game 4 tonight could move MIL/LAD
   hard tomorrow.
+  day-3 (2026-10-16): Σ = 100.0c on the 3 live legs (MIL 65.5 +
+  CLE 19.0 + TB 15.5; LAD eliminated Oct 15, delisted → 0) — still
+  inside the 98–102c reject band. Cross-venue read via the new S-009
+  dataset (results/s9_pmus_ws_compare.json, consumed here): PMUS mids
+  MIL 65.0 / TB 15.0 / CLE 20.5 (Σ = 100.5c) vs Kalshi 65.5 / 15.5 /
+  19.0 (Σ = 100.0c) — leg devs ≤1.5c, both books add up, no
+  cross-venue mispricing. WS Game 1 Oct 23.
 - **Verdict:** —
 
 ---
 
 ### H-017 — NBA champion futures don't add up at opening night
 - **Proposed:** 2026-10-14
-- **Status:** PROPOSED (collection already live via the new --h17 read —
-  this cron)
+- **Status:** TESTING (collection active since 2026-10-14 via the --h17 read — this cron)
 - **Market(s):** KXNBA-27 (NBA champion futures; 30 legs, verified
   2026-10-14 via the Kalshi API)
 - **Hypothesis:** the sum of the KXNBA-27 legs' YES mids deviates
@@ -1045,14 +1114,16 @@ Any market counts — sports, awards, weather, Fed, crypto, anything Kalshi list
   mids — still inside the 98–102c reject band. Opening night is
   Tuesday Oct 20 (tripleheader verified today: Celtics@Pistons 3pm ET,
   76ers@Knicks 7pm ET ring night, Thunder@Spurs 9:30pm ET).
+  day-2 (2026-10-16): 15/30 legs two-sided, Σ = 97.5c on two-sided-leg
+  mids — still inside the 98–102c reject band. Opening night Tue
+  Oct 20 (4 days out).
 - **Verdict:** —
 
 ---
 
 ### H-018 — Fed-blackout spreads widen on the October FOMC decision legs
 - **Proposed:** 2026-10-15
-- **Status:** PROPOSED (collection already live via the new --h18 read —
-  this cron)
+- **Status:** TESTING (collection active since 2026-10-15 via the --h18 read — this cron)
 - **Market(s):** KXFEDDECISION-26OCT (legs H25/H0 — the only two-sided
   legs; H26/C25/C26 are ask-only 1c walls; verified 2026-10-15 via the
   Kalshi API)
@@ -1081,4 +1152,45 @@ Any market counts — sports, awards, weather, Fed, crypto, anything Kalshi list
 - **Result:** day-0 (2026-10-15): H25 bid 27 ask 28 (1.0c), H0 bid 71
   ask 72 (1.0c) — baseline day 1 matches the tight Oct 7–8 seed.
   Baseline completes Oct 16; blackout window opens Oct 17.
+  day-1 (2026-10-16): H25 bid 12 ask 13 (1.0c), H0 bid 87 ask 88
+  (1.0c) — baseline complete (Oct 7–8 seeded 1.0c/1.0c; Oct 15–16
+  both 1.0c/1.0c). Blackout window opens tomorrow Oct 17. NOTE: H25
+  mid collapsed 27.5c → 12.5c overnight (H0 71.5 → 87.5) — a ~15c
+  repricing of October hike odds; flagged for the thesis-watch owner
+  (T-010 territory), not this hypothesis's spread metric. Row in
+  results/h18_fed_spreads.jsonl.
+- **Verdict:** —
+
+---
+
+### H-019 — World Series games: Kalshi championship-game moneylines trade rich vs books
+- **Proposed:** 2026-10-16
+- **Status:** PROPOSED (collection starts with ALCS Game 5 Oct 17)
+- **Market(s):** KXMLBGAME (verified 2026-10-16 via the Kalshi API: 4
+  open markets, e.g. KXMLBGAME-26OCT172000TBCLE-TB; WS games list as
+  KXMLBGAME-26OCT23... at first pitch week)
+- **Hypothesis:** in World Series games, the favorite leg's Kalshi YES
+  mid sits systematically above devigged book consensus; the same
+  premium does not appear in LCS games.
+- **Mechanism:** championship attention concentrates recreational money
+  on the favorite (the "story" team — here, the 103-win Brewers coming
+  off a Dodgers sweep) in Kalshi's retail-heavy game book, while books
+  price WS games off pitching matchups and rest days and hold the line.
+  If the premium shows up equally in ALCS Games 5–7, it's a
+  postseason-game effect, not a championship effect — that flat split
+  falsifies the mechanism. (Different cut from H-015's pennant-winner
+  FUTURES level vs books and H-006's NFL divisional underdogs: this is
+  game-level moneylines, championship-specific.)
+- **Test:** anchor World Series Game 1 Fri Oct 23 (Brewers host;
+  Game 7 Sat Oct 31 if needed — verified 2026-10-16 via press).
+  Control: ALCS Games 5–7 (Oct 17–20, if played). Each game morning
+  ~9am PT, read the favorite leg's (consensus ≥ 0.5) Kalshi YES mid
+  via the order book and pull devigged book moneylines via the S-012
+  path. Metric: dev = Kalshi mid − devigged book consensus on the
+  favorite leg, latest pre-first-pitch read per game. Sample: ~4–7 WS
+  games + up to 3 ALCS games. Predicts WS mean dev ≥ +1.5c AND WS mean
+  dev > ALCS mean dev. REJECT if WS mean dev ≤ 0. ~1 Odds API credit
+  per game-day pull (~10 through Oct 31; noted in S-012). Free beyond
+  the credits (Kalshi only).
+- **Result:** —
 - **Verdict:** —
