@@ -155,7 +155,7 @@ Mirrors the hypotheses ledger: propose broadly, test fast, kill cleanly.
 
 ### S-005 — Coinbase public spot API (BTC daily candles, keyless)
 - **Proposed:** 2026-10-09
-- **Status:** TRIAL
+- **Status:** REJECTED (2026-10-17 — trial bar unmet; bar miscalibrated, source works, revivable)
 - **Integration:** SELF — keyless REST (api.exchange.coinbase.com/products/BTC-USD/candles?granularity=86400); wired today into scanner/hypothesis_reads.py --h11 (h11_vol); validated 2026-10-09 (350 daily candles returned, trailing 7d daily vol 1.69 vol pts).
 - **Cost:** free, no key, ~1 request per read.
 - **Feeds:** H-011 (trailing 7-day realized daily vol vs the Kalshi daily BTC ladder's ATM implied vol); any future crypto-vol hypothesis.
@@ -202,6 +202,15 @@ Mirrors the hypotheses ledger: propose broadly, test fast, kill cleanly.
   verdict REJECT due in the Oct 17 run unless the watch backfills.
   The source works — the bar was miscalibrated to the once-daily
   afternoon cadence (self-skips on unlisted ladders).
+  2026-10-17 — REJECTED: the trial bar (≥5 successful daily
+  realized-vol reads into results/h11_btc_vol.jsonl by Oct 16) was not
+  met — 4 rows landed (Oct 12, 13, 14, 16; Oct 15 self-skipped on an
+  unlisted ladder). The bar was miscalibrated to the once-daily
+  afternoon collection cadence: with self-skips on unlisted ladders,
+  5-in-7 was unmeetable. The source itself works fine (keyless
+  Coinbase candles, no errors) and fed 4 H-011 evaluations. Vinny can
+  revive with a recalibrated bar (e.g. ≥8 rows in 14 days). H-011's
+  collection continues regardless via the watch's --h11 reads.
 
 ---
 
@@ -349,7 +358,7 @@ Mirrors the hypotheses ledger: propose broadly, test fast, kill cleanly.
 
 ### S-011 — Official FOMC calendar feed (meetings, decisions, minutes, blackouts)
 - **Proposed:** 2026-10-15
-- **Status:** TRIAL (entered 2026-10-15 under the keyless-SELF exemption; integrated today)
+- **Status:** ACTIVE (promoted 2026-10-17 — trial bar met on entry Oct 15; consumed by H-018's window definitions and H-020's blackout anchor)
 - **Integration:** SELF — seeded from the Fed's published meeting
   calendar (federalreserve.gov/monetarypolicy/fomccalendars.htm,
   verified 2026-10-15) + calendar trackers for 2027 dates; blackout
@@ -382,9 +391,43 @@ Mirrors the hypotheses ledger: propose broadly, test fast, kill cleanly.
 
 ### S-012 — Odds API MLB game moneylines (baseball_mlb)
 - **Proposed:** 2026-10-16
-- **Status:** PROPOSED (paid source — counts against the TRIAL cap; enters TRIAL when H-019's collection starts with ALCS Game 5)
+- **Status:** TRIAL (entered 2026-10-17 — integration working, first dataset live; window to Oct 24)
 - **Integration:** SELF — same key file as the /events and outrights pulls; sport key `baseball_mlb` on the v4 /odds endpoint (`?regions=us&markets=h2h`), devigged the same way clv_tracker handles NFL moneylines. CAUTION (lesson 2026-10-16): /odds returns DECIMAL odds by default — convert with 1/price, not the American formula (an American devig on decimal WS outrights printed a nonsense MIL 34.11c before correction).
 - **Cost:** ~1 Odds API credit per game-day pull (~10 through the World Series).
 - **Feeds:** H-019 (Kalshi KXMLBGAME favorite-leg mids vs devigged book consensus — WS games Oct 23–31 plus the ALCS Games 5–7 control); any future MLB game-level hypothesis.
 - **Trial bar:** within 7 days, pull game moneylines for ALCS Game 5 (Oct 17) and WS Game 1 (Oct 23), devig, and produce the first Kalshi-vs-books MLB game comparison dataset into results/, consumed by H-019's evaluation.
+- **Result / Verdict:** 2026-10-17 — integration live: new
+  scanner/mlb_game_pull.py (argon-reviewed over 8 rounds; all real
+  BLOCKERs fixed — sub-cent precision kept, zero-quantity levels
+  dropped, stale-book freshness filter on market-level last_update,
+  decimal-odds guard, event matching by Kalshi's own yes_sub_title +
+  occurrence_datetime so team-code variants and postponed games can't
+  cross-match; one reviewer claim — "occurrence_datetime doesn't
+  exist" — was empirically refuted 4x against the live API and the
+  working end-to-end runs). First pull OK: ALCS Game 4 TB@CLE
+  (tonight 8pm ET) — TB Kalshi 52.5c vs books 50.92c → dev +1.58c
+  (9 books, 0 stale); rows in results/h19_mlb_games.jsonl (~1 credit).
+  Schedule note: ALCS Game 4 (Oct 16) rained out → Oct 17; the trial
+  bar's "Game 5 (Oct 17)" read becomes Game 5 (Oct 18). Trial in
+  progress; window to Oct 24.
+
+---
+
+### S-013 — ESPN public MLB API (probable pitchers + lineups, keyless)
+- **Proposed:** 2026-10-17
+- **Status:** PROPOSED (keyless-SELF, ~one-sitting integration — enters TRIAL without counting against the cap)
+- **Integration:** SELF — keyless REST (site.api.espn.com; validate the exact probable-pitcher/lineup endpoints at integration, same pattern as S-008's queued ESPN NFL work). No signup, no key.
+- **Cost:** free; ~1 request/game-day.
+- **Feeds:** H-019 (attribute game-level |dev| prints to pitching matchups — the WS-premium story needs the probable-pitcher control; e.g. today's ALCS Game 4 +1.58c TB read needs a Martinez-vs-bullpen-game check), H-024 (Game 1 rest/rust read needs the pitching context to isolate the narrative).
+- **Trial bar:** within 7 days, match probable-pitcher announcements to WS Games 1–3 devs in results/h19_mlb_games.jsonl and show the feed explains ≥1 |dev| ≥2c print; consumed by ≥1 hypothesis evaluation (H-019 or H-024).
+
+---
+
+### S-014 — Odds API NBA game moneylines (basketball_nba)
+- **Proposed:** 2026-10-17
+- **Status:** PROPOSED (paid source — counts against the TRIAL cap; enters TRIAL when the next NBA game-level hypothesis drafts its collection)
+- **Integration:** SELF — same key file as the /events and MLB pulls; sport key `basketball_nba` on the v4 /odds endpoint (`?regions=us&markets=h2h&oddsFormat=american`), devigged the same way mlb_game_pull.py handles MLB (including the decimal-odds guard and market-level freshness filter). CAUTION: /odds returns DECIMAL by default — always request oddsFormat=american.
+- **Cost:** ~1 Odds API credit per game-day pull.
+- **Feeds:** the next NBA game-level hypothesis (H-023's ring-night read was triaged out 2026-10-17 on a flawed premise — Boston, not NYK, raises the banner; a corrected opening-week narrative hypothesis would consume this); any future KXNBAGAME-vs-books screen.
+- **Trial bar:** within 7 days of entering TRIAL, pull opening-week NBA moneylines, devig, and produce the first Kalshi-vs-books NBA game comparison dataset into results/, consumed by ≥1 hypothesis evaluation.
 - **Result / Verdict:** —
