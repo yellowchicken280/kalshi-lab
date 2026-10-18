@@ -86,16 +86,16 @@ for leg, fair in [("B45", round(B45, 4))] + [(f"E{k}", R[k]) for k in range(45, 
     mid = M[leg]
     side = "yes" if fair > mid else "no"  # direction a trigger would imply
     rows.append(("T-002", f"RSENATESEATS-27-{leg}", side, fair, mid,
-                 "2027 Senate R seats", "2026-11-03", "copula rho=0.65"))
+                 f"R seats {leg}", "2026-11-03", "copula rho=0.65 + true sim tails"))
 rows.append(
     ("T-005", "KXNFLCAREERRSHYDS-DHENRY-18356", "no", 0.08, 0.115,
-     "Derrick Henry 18356+ career rush yds", "2030-01-01",
+     "Derrick Henry 18356 rush yds", "2028-01-01",
      "comp-based upper bound 0.08"),
 )
 for sfx, fair, mid in T9:
     side = "yes" if fair > mid else "no"
     rows.append(("T-009", f"KXCPI-26OCT-{sfx}", side, fair, mid,
-                 "Oct 2026 CPI m/m", "2026-11-10", "nowcast 0.2688 2026-10-14"))
+                 "Oct 2026 CPI m/m", "2026-11-10", "nowcast 0.2688 2026-10-16"))
 
 for thesis, ticker, side, fair, market, event, event_date, src in rows:
     calibration.cmd_record(SimpleNamespace(

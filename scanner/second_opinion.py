@@ -35,7 +35,16 @@ LOG = BASE / "results" / "second_opinion.jsonl"
 GEMINI_ASK = Path.home() / "workspace" / "skills" / "gemini" / "bin" / "gemini_ask.py"
 GEMINI_LOGS = BASE.parent / "gemini_logs"  # full prompt/response transcripts
 
-LIVE_ARMED = ["T-001", "T-002", "T-005", "T-007", "T-008", "T-009"]
+# Single source of truth for the armed set: parse the ## LIVE-ARMED section of
+# theses.md via the same function live_trade.check_thesis() uses to gate
+# orders. Never hardcode this list again — doc and code must not drift.
+from live_trade import live_armed
+
+
+def armed_theses():
+    return sorted(live_armed())
+
+
 ABSOLUTE = {"T-001", "T-002", "T-005", "T-009"}
 
 
@@ -215,7 +224,7 @@ def live_yes_mid(ticker):
 def cmd_weekly(_a):
     print("weekly second-opinion pass: redteam on LIVE-ARMED theses, "
           "fair on unsettled absolute-probability rows")
-    for th in LIVE_ARMED:
+    for th in armed_theses():
         try:
             a = argparse.Namespace(thesis=th, context="weekly pass", fair=None,
                                    thinking_level="high")
