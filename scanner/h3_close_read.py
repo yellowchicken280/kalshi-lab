@@ -11,8 +11,11 @@ Usage: python h3_close_read.py   # -> results/h3_lff_close.json
 import json
 import sys
 from datetime import datetime, timezone
+from pathlib import Path
 
-sys.path.insert(0, ".")
+BASE = Path(__file__).resolve().parent
+sys.path.insert(0, str(BASE))
+sys.path.insert(0, str(BASE.parent))
 from live_trade import client  # noqa: E402  (prod-only client)
 
 FILMS = [
@@ -41,7 +44,7 @@ def best_bid(ob, side):
     the max, not index [0]. Mirrors hypothesis_reads.book().
     """
     lvls = ob.get(side + "_dollars") or []
-    px = [(float(p), float(q)) for p, q in lvls if p is not None]
+    px = [(float(p), float(q)) for p, q in lvls if p is not None and float(q or 0) > 0]
     if not px:
         return None, 0
     p, q = max(px, key=lambda x: x[0])
@@ -51,7 +54,7 @@ def best_bid(ob, side):
 def main():
     c = client()
     ts = datetime.now(timezone.utc).isoformat()
-    with open("results/h3_lff_mapping.json") as f:
+    with open(BASE / "results" / "h3_lff_mapping.json") as f:
         base = json.load(f)
     base_map = {f["ticker"]: f for f in base["matched_films"]}
     rows = []
@@ -76,7 +79,7 @@ def main():
         print(f"{ticker} {film}: bid {bid} ask {yes_ask}  "
               f"(baseline bid {b['yes_bid_c']} ask {b['yes_ask_c']})")
     out = {"read": "H-003 (b) festival-close", "ts": ts, "legs": rows}
-    with open("results/h3_lff_close.json", "w") as f:
+    with open(BASE / "results" / "h3_lff_close.json", "w") as f:
         json.dump(out, f, indent=1)
     print("wrote results/h3_lff_close.json")
 

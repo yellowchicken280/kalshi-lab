@@ -77,7 +77,8 @@ def fetch_kalshi_winprob(series, ref):
     """Kalshi win-leg mid for the reference candidate.
 
     Returns (prob_0_1, bid_c, ask_c, ticker) or (None, note).
-    Matches the leg by the reference candidate's surname in yes_sub_title.
+    Matches the leg by the reference candidate's surname in yes_sub_title,
+    then reads the live orderbook endpoint (summary yes_bid/yes_ask come back blank).
     """
     url = ("https://api.elections.kalshi.com/trade-api/v2/markets"
            f"?series_ticker={series}&status=open&limit=100")
@@ -87,11 +88,17 @@ def fetch_kalshi_winprob(series, ref):
     cands = [m for m in mkts if surname in m.get("yes_sub_title", "").lower()]
     if not cands:
         return None, f"no leg matching {ref!r} in series {series}"
-    m = cands[0]
-    b, a = m.get("yes_bid"), m.get("yes_ask")
-    if b is None or a is None:
-        return None, f"{m['ticker']} has no two-sided quote right now"
-    return (b + a) / 200, b, a, m["ticker"]
+    t = cands[0]["ticker"]
+    ob_url = f"https://api.elections.kalshi.com/trade-api/v2/markets/{t}/orderbook?depth=5"
+    ob = json.load(urllib.request.urlopen(
+        urllib.request.Request(ob_url, headers={"User-Agent": "kalshi-lab"}), timeout=20
+    )).get("orderbook_fp") or {}
+    yb = [float(p) for p, q in (ob.get("yes_dollars") or []) if p is not None and float(q or 0) > 0]
+    nb = [float(p) for p, q in (ob.get("no_dollars") or []) if p is not None and float(q or 0) > 0]
+    if not yb or not nb:
+        return None, f"{t} has no two-sided quote right now"
+    b, a = round(max(yb) * 100), round(100 - max(nb) * 100)
+    return (b + a) / 200, b, a, t
 
 
 def analyze(query, ref, poll_margin, bias, sd, kalshi_series=None):

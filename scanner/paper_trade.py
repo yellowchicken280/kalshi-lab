@@ -235,7 +235,7 @@ def balance_cents(c):
 
 def _pos_size(p):
     """Demo API reports size under 'position_fp' (str), not 'position'."""
-    for k in ("position_fp", "position", "position_dollars"):
+    for k in ("position_fp", "position"):
         v = p.get(k)
         if v is not None:
             try:
@@ -293,7 +293,7 @@ def top_of_book(c, ticker):
     ob = c.get_orderbook(ticker, depth=5).get("orderbook_fp") or {}
     def best(side):
         lvls = ob.get(side) or []
-        px = [float(p) for p, _ in lvls if p is not None]
+        px = [float(p) for p, q in lvls if p is not None and float(q or 0) > 0]
         return round(max(px) * 100) if px else None
     yb, nb = best("yes_dollars"), best("no_dollars")
     ya = 100 - nb if nb is not None else None

@@ -177,7 +177,7 @@ def structured_candidates(kal, pmus):
         yy, mon, leg = m.group(1), m.group(2), m.group(3)
         yyyy, mm = "20" + yy, MON2NUM.get(mon, "??")
         legslug = FED_LEG_MAP.get(leg)
-        if not leg:
+        if not legslug:
             continue
         for fslug, p in pmap_fed.get((yyyy, mm), []):
             if fslug == legslug:
@@ -276,13 +276,12 @@ def main():
     new = [c for c in cands if (c["kalshi_ticker"], c["pmus_slug"]) not in existing]
 
     # Enrich rules text for the audit record (only candidate tickers).
-    enrich_rules(kc, {k["ticker"]: k for k in kal
-                      if k["ticker"] in {c["kalshi_ticker"] for c in new}})
+    new_by_ticker = {k["ticker"]: k for k in kal
+                     if k["ticker"] in {c["kalshi_ticker"] for c in new}}
+    enrich_rules(kc, new_by_ticker)
     for c in new:
-        for k in kal:
-            if k["ticker"] == c["kalshi_ticker"]:
-                c["kalshi_rules"] = k["rules"]
-                break
+        if c["kalshi_ticker"] in new_by_ticker:
+            c["kalshi_rules"] = new_by_ticker[c["kalshi_ticker"]]["rules"]
 
     ts = datetime.now(timezone.utc).isoformat()
     CANDIDATES.parent.mkdir(parents=True, exist_ok=True)

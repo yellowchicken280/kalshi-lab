@@ -38,23 +38,28 @@ BANKROLL_CENTS = 10_000  # $100 reference bankroll, fixed for comparability
 KELLY_FRAC = 1 / 3       # fractional Kelly used for the paper reference
 
 
+def _fee_prob(price_paid: float) -> float:
+    return 0.07 * price_paid * (1.0 - price_paid)
+
+
 def kelly_fraction(p_yes: float, yes_price: float, side: str) -> float:
-    """Full-Kelly fraction of bankroll to wager. p_yes and yes_price in 0..1."""
+    """Full-Kelly fraction of bankroll to wager (net of 0.07*p*(1-p) taker fee)."""
     if side == "yes":
         win_prob, price_paid = p_yes, yes_price
     elif side == "no":
         win_prob, price_paid = 1 - p_yes, 1 - yes_price
     else:
         raise ValueError("side must be 'yes' or 'no'")
-    if price_paid >= 1:
+    eff_cost = price_paid + _fee_prob(price_paid)
+    if eff_cost >= 1:
         return 0.0
-    return max(0.0, min((win_prob - price_paid) / (1 - price_paid), 1.0))
+    return max(0.0, min((win_prob - eff_cost) / (1 - eff_cost), 1.0))
 
 
 def edge_cents(p_yes: float, yes_price: float, side: str) -> float:
-    if side == "yes":
-        return (p_yes - yes_price) * 100
-    return ((1 - p_yes) - (1 - yes_price)) * 100
+    price_paid = yes_price if side == "yes" else (1 - yes_price)
+    win_prob = p_yes if side == "yes" else (1 - p_yes)
+    return (win_prob - price_paid - _fee_prob(price_paid)) * 100
 
 
 def paper_size(p_yes: float, yes_price_cents: float, side: str,

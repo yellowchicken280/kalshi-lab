@@ -94,7 +94,14 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 sys.path.insert(0, str(Path.home() / "workspace" / "polymarket_us"))
-from pmus_client import _signed_request, _public  # noqa: E402
+try:
+    from pmus_client import _signed_request, _public  # noqa: E402
+except ModuleNotFoundError as _pmus_imp_err:
+    def _signed_request(*_a, **_kw):
+        raise RuntimeError("pmus_client not found in ~/workspace/polymarket_us") from _pmus_imp_err
+
+    def _public(*_a, **_kw):
+        raise RuntimeError("pmus_client not found in ~/workspace/polymarket_us") from _pmus_imp_err
 
 MAX_CONTRACTS_PER_ORDER = 10
 MAX_NOTIONAL_PER_ORDER_CENTS = 500

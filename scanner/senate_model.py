@@ -97,7 +97,7 @@ def orderbook_mid(ticker):
     fp = d.get("orderbook_fp", {}) or {}
     def best(side):
         lvls = fp.get(side) or []
-        px = [float(p) for p, _ in lvls if p is not None]
+        px = [float(p) for p, q in lvls if p is not None and float(q or 0) > 0]
         return round(max(px) * 100) if px else None
     yb, nb = best("yes_dollars"), best("no_dollars")
     if yb is None or nb is None:

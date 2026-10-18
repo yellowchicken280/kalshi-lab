@@ -97,18 +97,27 @@ def simulate_book(positions, n_paths=MC_PATHS, seed=7):
     """positions: list of dicts with
          name, entry_c (our buy price), contracts, fee_c,
          post_mu_c, post_sd_c (edge posterior), factors [..]
-       Returns P&L percentiles and P(loss > MC_LOSS_LIMIT)."""
+       Returns P&L percentiles and P(loss > MC_LOSS_LIMIT).
+       Positions sharing a factor share the same uniform draw (rho=1 within a factor)."""
     rng = random.Random(seed)
     losses = 0
     pnls = []
     for _ in range(n_paths):
         total = 0.0
+        factor_z = {}
+        factor_u = {}
         for p in positions:
-            theta = rng.gauss(p["post_mu_c"], p["post_sd_c"])  # true edge, c
+            f0 = (p.get("factors") or [None])[0]
+            if f0 is not None:
+                z = factor_z.setdefault(f0, rng.gauss(0.0, 1.0))
+                u = factor_u.setdefault(f0, rng.random())
+            else:
+                z, u = rng.gauss(0.0, 1.0), rng.random()
+            theta = p["post_mu_c"] + p["post_sd_c"] * z  # true edge, c
             # edge = 100*w - entry - fee  =>  w = (theta + entry + fee)/100
             w = (theta + p["entry_c"] + p["fee_c"]) / 100.0
             w = min(0.99, max(0.01, w))
-            win = rng.random() < w
+            win = u < w
             if win:
                 total += p["contracts"] * (100 - p["entry_c"] - p["fee_c"]) / 100.0
             else:
@@ -142,7 +151,7 @@ def factor_exposure(positions):
 
 
 def size_gate(positions):
-    ok = all(p["contracts"] * p["entry_c"] / 100.0 <= PROB_NOTIONAL_MAX
+    ok = all(p["contracts"] * (p["entry_c"] + p.get("fee_c", 0.0)) / 100.0 <= PROB_NOTIONAL_MAX
              and p["contracts"] <= PROB_CONTRACTS_MAX for p in positions)
     return {"half_size_gate": ok,
             "note": f"probationary limits: ${PROB_NOTIONAL_MAX}/order, "

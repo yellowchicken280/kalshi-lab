@@ -111,7 +111,9 @@ def parse_book(ob):
         out = []
         for lvl in levels:
             try:
-                out.append((round(float(lvl[0]) * 100), float(lvl[1])))
+                p, q = round(float(lvl[0]) * 100), float(lvl[1])
+                if q > 0:
+                    out.append((p, q))
             except (TypeError, ValueError, IndexError):
                 continue
         return out
