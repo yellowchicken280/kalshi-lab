@@ -117,6 +117,7 @@ class KalshiClient:
         body = {
             "ticker": ticker,
             "side": v2_side,
+            "type": type,
             "count": f"{count:.2f}",
             "price": f"{price_c / 100:.4f}",
             "time_in_force": "good_till_canceled",
@@ -133,5 +134,4 @@ class KalshiClient:
     def get_order(self, order_id):
         return self._request(
             "GET", f"/trade-api/v2/portfolio/orders/{order_id}")
-        return self._request(
-            "DELETE", f"/trade-api/v2/portfolio/events/orders/{order_id}")
+

@@ -34,27 +34,41 @@ BASE = Path(__file__).resolve().parent
 RESULTS = BASE / "results"
 LEDGER = RESULTS / "paper_kelly.jsonl"
 
+import math
+
 BANKROLL_CENTS = 10_000  # $100 reference bankroll, fixed for comparability
 KELLY_FRAC = 1 / 3       # fractional Kelly used for the paper reference
 
 
-def kelly_fraction(p_yes: float, yes_price: float, side: str) -> float:
-    """Full-Kelly fraction of bankroll to wager. p_yes and yes_price in 0..1."""
+def taker_fee_prob(price_paid: float) -> float:
+    """Kalshi per-contract taker fee in probability units (0..1)."""
+    if price_paid <= 0 or price_paid >= 1:
+        return 0.0
+    return math.ceil(0.07 * price_paid * (1.0 - price_paid) * 100.0) / 100.0
+
+
+def kelly_fraction(p_yes: float, yes_price: float, side: str,
+                   include_fee: bool = True) -> float:
+    """Full-Kelly fraction of bankroll to wager (net of Kalshi taker fee).
+    p_yes and yes_price in 0..1."""
     if side == "yes":
         win_prob, price_paid = p_yes, yes_price
     elif side == "no":
         win_prob, price_paid = 1 - p_yes, 1 - yes_price
     else:
         raise ValueError("side must be 'yes' or 'no'")
-    if price_paid >= 1:
+    eff_cost = price_paid + (taker_fee_prob(price_paid) if include_fee else 0.0)
+    if eff_cost >= 1:
         return 0.0
-    return max(0.0, min((win_prob - price_paid) / (1 - price_paid), 1.0))
+    return max(0.0, min((win_prob - eff_cost) / (1 - eff_cost), 1.0))
 
 
-def edge_cents(p_yes: float, yes_price: float, side: str) -> float:
-    if side == "yes":
-        return (p_yes - yes_price) * 100
-    return ((1 - p_yes) - (1 - yes_price)) * 100
+def edge_cents(p_yes: float, yes_price: float, side: str,
+               include_fee: bool = True) -> float:
+    price_paid = yes_price if side == "yes" else (1 - yes_price)
+    raw = (p_yes - yes_price) * 100 if side == "yes" else ((1 - p_yes) - (1 - yes_price)) * 100
+    fee_c = taker_fee_prob(price_paid) * 100 if include_fee else 0.0
+    return raw - fee_c
 
 
 def paper_size(p_yes: float, yes_price_cents: float, side: str,
@@ -83,7 +97,7 @@ def cmd_calc(a):
     r = paper_size(a.fair, a.market * 100, a.side)
     ec = edge_cents(a.fair, a.market, a.side)
     paid = a.market * 100 if a.side == "yes" else (1 - a.market) * 100
-    print(f"side={a.side} fair_yes={a.fair:.3f} yes_price={a.market:.3f} edge={ec:+.1f}c")
+    print(f"side={a.side} fair_yes={a.fair:.3f} yes_price={a.market:.3f} net_edge={ec:+.1f}c")
     print(f"full Kelly frac: {r['kelly_full_frac']:.3f} | "
           f"1/3 Kelly: ${r['paper_notional_cents']/100:.2f} "
           f"({r['paper_contracts']} contracts @ {paid:.1f}c)")
@@ -121,8 +135,9 @@ def cmd_report(_a):
     print(f"total 1/3-Kelly notional: ${tot_paper:.2f} | total actual: ${tot_actual:.2f}")
     for r in rows[-10:]:
         print(f"  {r['ts'][:10]} {r['thesis']} {r['ticker']} {r['side']}: "
-              f"edge {r['edge_cents']:+.1f}c -> kelly {r['paper_contracts']}c "
-              f"vs actual {r['actual_contracts']}c")
+              f"edge {r['edge_cents']:+.1f}c -> kelly {r['paper_contracts']}x "
+              f"vs actual {r['actual_contracts']}x")
+
 
 
 def main():

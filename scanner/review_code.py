@@ -45,7 +45,7 @@ Diff:
 """
 
 
-def git_diff(staged, rev_range):
+def git_diff(staged, rev_range, paths=None):
     cmd = ["git", "-C", str(REPO), "diff"]
     if rev_range:
         cmd.append(rev_range)
@@ -53,6 +53,9 @@ def git_diff(staged, rev_range):
         cmd.append("--staged")
     else:
         cmd.append("HEAD")
+    if paths:
+        cmd.append("--")
+        cmd.extend(paths)
     r = subprocess.run(cmd, capture_output=True, text=True)
     if r.returncode != 0:
         sys.exit(f"git diff failed: {r.stderr.strip()}")
@@ -66,9 +69,10 @@ def main():
     ap.add_argument("--label", default="wip")
     ap.add_argument("--thinking-level", default="high",
                     choices=["minimal", "low", "medium", "high"])
+    ap.add_argument("paths", nargs="*", help="Optional file paths to scope the diff")
     a = ap.parse_args()
 
-    diff = git_diff(a.staged, a.rev_range)
+    diff = git_diff(a.staged, a.rev_range, a.paths)
     if not diff.strip():
         print("no diff to review")
         return 0
@@ -85,7 +89,7 @@ def main():
     review = r.stdout.strip()
 
     LOGDIR.mkdir(exist_ok=True)
-    ts = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    ts = datetime.now(timezone.utc).strftime("%Y-%m-%d_%H%M%S")
     log = LOGDIR / f"{ts}_{a.label}-codereview.md"
     log.write_text(
         f"# Code review — {a.label} ({ts})\n\n- model: {MODEL}\n"
@@ -95,6 +99,7 @@ def main():
     print(review)
     print(f"\n[transcript: {log}]")
     return 0
+
 
 
 if __name__ == "__main__":

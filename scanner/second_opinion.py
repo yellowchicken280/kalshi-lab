@@ -35,8 +35,39 @@ LOG = BASE / "results" / "second_opinion.jsonl"
 GEMINI_ASK = Path.home() / "workspace" / "skills" / "gemini" / "bin" / "gemini_ask.py"
 GEMINI_LOGS = BASE.parent / "gemini_logs"  # full prompt/response transcripts
 
-LIVE_ARMED = ["T-001", "T-002", "T-005", "T-007", "T-008", "T-009"]
 ABSOLUTE = {"T-001", "T-002", "T-005", "T-009"}
+
+
+def parse_section_theses(section_prefix="LIVE-ARMED"):
+    """Parse thesis IDs from the first bullet list in a ## section of theses.md.
+
+    Looks for bullet lines starting with `- T-NNN` (e.g. `- T-001, T-002, T-005, T-008`
+    or `- T-007 — ...`) and ignores prose notes like `- T-003 is a ... PAIR`.
+    """
+    text = THESES.read_text()
+    m = re.search(rf"^## {re.escape(section_prefix)}\b.*?\n(.*?)(?=^## |\n---\n|\Z)",
+                  text, re.M | re.S)
+    if not m:
+        return []
+    found = []
+    for line in m.group(1).splitlines():
+        line_s = line.strip()
+        if not line_s.startswith("- "):
+            continue
+        # Match either comma-separated list `- T-001, T-002, ...` or `- T-007 — ...`
+        if re.match(r"^-\s+T-\d{3}\s*(?:,|$|\s+[—–-])", line_s):
+            for tid in re.findall(r"\bT-\d{3}\b", line_s):
+                if tid not in found:
+                    found.append(tid)
+    return found
+
+
+def live_armed_theses():
+    return parse_section_theses("LIVE-ARMED")
+
+
+def hold_only_theses():
+    return parse_section_theses("HOLD-ONLY")
 
 
 def thesis_text(thesis_id):
@@ -45,12 +76,16 @@ def thesis_text(thesis_id):
                   text, re.M | re.S)
     if not m:
         raise SystemExit(f"thesis {thesis_id} not found in theses.md")
-    # trim the run-note avalanche: keep the header block (hypothesis, edge,
-    # trigger, size, invalidation) plus the first ~40 lines
+    # Keep the specification block (including indented bullet continuation lines)
+    # and stop if any timestamped watch-run bullet is encountered.
     section = m.group(0).strip()
-    lines = section.splitlines()
-    head = [l for l in lines if l.startswith(("-", "**", "##"))][:14]
+    head = []
+    for l in section.splitlines():
+        if re.match(r"^- \*?\*?20\d{2}-\d{2}-\d{2}", l):
+            break
+        head.append(l)
     return "\n".join(head)[:3000]
+
 
 
 def save_transcript(label, model, thinking_level, prompt, response):
@@ -213,9 +248,10 @@ def live_yes_mid(ticker):
 
 
 def cmd_weekly(_a):
-    print("weekly second-opinion pass: redteam on LIVE-ARMED theses, "
+    armed = live_armed_theses()
+    print(f"weekly second-opinion pass: redteam on LIVE-ARMED theses {armed}, "
           "fair on unsettled absolute-probability rows")
-    for th in LIVE_ARMED:
+    for th in armed:
         try:
             a = argparse.Namespace(thesis=th, context="weekly pass", fair=None,
                                    thinking_level="high")

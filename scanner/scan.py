@@ -111,7 +111,9 @@ def parse_book(ob):
         out = []
         for lvl in levels:
             try:
-                out.append((round(float(lvl[0]) * 100), float(lvl[1])))
+                q = float(lvl[1])
+                if q > 0:
+                    out.append((round(float(lvl[0]) * 100), q))
             except (TypeError, ValueError, IndexError):
                 continue
         return out
@@ -208,12 +210,13 @@ def scan_market(m, series_map):
         trades = tr.get("trades", [])
         if trades:
             t0 = trades[0]
-            price = t0.get("yes_price_dollars") or t0.get("no_price_dollars")
             # normalize: express last trade as a YES-equivalent price
-            if t0.get("yes_price_dollars"):
+            if t0.get("yes_price_dollars") is not None:
                 last_yes = round(float(t0["yes_price_dollars"]) * 100)
-            else:
+            elif t0.get("no_price_dollars") is not None:
                 last_yes = round((1 - float(t0["no_price_dollars"])) * 100)
+            else:
+                last_yes = None
             rec["last_trade"] = {
                 "yes_price": last_yes,
                 "count": f(t0.get("count_fp")),
@@ -282,13 +285,13 @@ def main():
 
     # --- random sample of non-sports markets via paged /markets ---
     others, cursor, pages = [], None, 0
+    random.seed(7)
     while len(others) < NON_SPORTS_TARGET and pages < 20:
         params = {"status": "open", "limit": 200}
         if cursor:
             params["cursor"] = cursor
         d = get("/trade-api/v2/markets", params)
         mkts = d.get("markets", [])
-        random.seed(7)
         random.shuffle(mkts)
         for m in mkts:
             if m["ticker"] in sports_tickers:

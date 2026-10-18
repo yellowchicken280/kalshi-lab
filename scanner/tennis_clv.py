@@ -37,7 +37,14 @@ GAME_PATH = RESULTS / "tennis_games.json"
 
 KALSHI = "https://api.elections.kalshi.com/trade-api/v2"
 ODDS = "https://api.the-odds-api.com/v4"
-KEY = (Path.home() / ".kalshi" / "odds_api_key").read_text().strip()
+KEY_FILE = Path.home() / ".kalshi" / "odds_api_key"
+
+
+def _odds_key():
+    return KEY_FILE.read_text().strip()
+
+
+KEY = _odds_key() if KEY_FILE.exists() else ""
 
 SERIES = ("KXATPMATCH", "KXWTAMATCH")
 FLAG_DEV_C = 6.0
@@ -50,9 +57,16 @@ def norm(name):
 
 
 def names_match(a, b):
-    """Token-set equality, order-insensitive ('Bu Yunchaokete' == 'Yunchaokete Bu')."""
+    """Token-set match ('Bu Yunchaokete' == 'Yunchaokete Bu'), requiring >=2
+    shared tokens (or exact single-token equality) so single-surname subsets
+    cannot cross-match distinct players."""
     na, nb = norm(a), norm(b)
-    return bool(na) and bool(nb) and (na == nb or na < nb or nb < na)
+    if not na or not nb:
+        return False
+    if na == nb:
+        return True
+    shared = na & nb
+    return (na < nb or nb < na) and len(shared) >= 2
 
 
 def kalshi_matches():
@@ -83,13 +97,14 @@ def odds_event_map(need_names):
 
     Discovery (/sports, /events) is free; only matched events get an odds pull.
     """
-    sports = get_json(f"{ODDS}/sports?apiKey={KEY}")
+    key = _odds_key()
+    sports = get_json(f"{ODDS}/sports?apiKey={key}")
     tour_keys = [s["key"] for s in sports
                  if s["key"].startswith("tennis_") and s.get("active")]
     events = []
     for tk in tour_keys:
         try:
-            evs = get_json(f"{ODDS}/sports/{tk}/events?apiKey={KEY}")
+            evs = get_json(f"{ODDS}/sports/{tk}/events?apiKey={key}")
         except Exception:
             continue
         for e in evs:
@@ -107,7 +122,6 @@ def odds_event_map(need_names):
             if names_match(name, oname):
                 for e in evs:
                     matched[e["id"]] = e
-                break
     return matched
 
 
@@ -122,8 +136,9 @@ def cmd_snapshot():
         print("no odds events matched kalshi players; 0 credits spent")
         return
     ids = ",".join(matched)
+    key = _odds_key()
     odds = get_json(
-        f"{ODDS}/sports/upcoming/odds?apiKey={KEY}"
+        f"{ODDS}/sports/upcoming/odds?apiKey={key}"
         f"&regions=us&markets=h2h&oddsFormat=american&eventIds={ids}"
     )
     ev_by_id = {e["id"]: e for e in odds}
@@ -201,13 +216,14 @@ def cmd_settle():
             if s["dev_c"] > 0:
                 pnl = (100 if won else 0) - entry - 1.5
             else:
-                pnl = entry - (100 if won else 0) - 1.5
+                pnl = entry - (0 if won else 100) - 1.5
             trade = {"ts": s["ts"], "player": s["player"], "dev_c": s["dev_c"],
                      "entry": entry, "won": won, "pnl_c": round(pnl, 1)}
             if s.get("watch"):
                 scored["watch"].append(trade)
             if s["flag"]:
                 scored["flag"].append(trade)
+
 
         def band_stats(trades):
             nn = len(trades)

@@ -131,7 +131,7 @@ def structured_candidates(kal, pmus):
         m = sen_k.match(k["ticker"] or "")
         if not m or m.group(2) != "26":
             continue
-        st = m.group(1).rstrip("S")  # SENATEOHS -> OH
+        st = m.group(1)[:2]  # SENATEOHS -> OH without corrupting KS/MS
         key = (st, {"D": "dem", "R": "rep"}[m.group(3)])
         for p in pmap_sen.get(key, []):
             out.append((1.0, k, p, "senate", "politics"))
@@ -177,7 +177,7 @@ def structured_candidates(kal, pmus):
         yy, mon, leg = m.group(1), m.group(2), m.group(3)
         yyyy, mm = "20" + yy, MON2NUM.get(mon, "??")
         legslug = FED_LEG_MAP.get(leg)
-        if not leg:
+        if not legslug:
             continue
         for fslug, p in pmap_fed.get((yyyy, mm), []):
             if fslug == legslug:
@@ -275,9 +275,10 @@ def main():
                 pass
     new = [c for c in cands if (c["kalshi_ticker"], c["pmus_slug"]) not in existing]
 
-    # Enrich rules text for the audit record (only candidate tickers).
+    # Enrich rules text for the audit record (only candidate tickers not yet enriched).
     enrich_rules(kc, {k["ticker"]: k for k in kal
-                      if k["ticker"] in {c["kalshi_ticker"] for c in new}})
+                      if k["ticker"] in {c["kalshi_ticker"] for c in new}
+                      and not k["rules"]})
     for c in new:
         for k in kal:
             if k["ticker"] == c["kalshi_ticker"]:

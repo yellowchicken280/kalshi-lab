@@ -74,7 +74,7 @@ def signed_range(name, lo, hi, ref):
 
 
 def fetch_kalshi_winprob(series, ref):
-    """Kalshi win-leg mid for the reference candidate.
+    """Kalshi win-leg mid for the reference candidate from the live orderbook.
 
     Returns (prob_0_1, bid_c, ask_c, ticker) or (None, note).
     Matches the leg by the reference candidate's surname in yes_sub_title.
@@ -88,10 +88,20 @@ def fetch_kalshi_winprob(series, ref):
     if not cands:
         return None, f"no leg matching {ref!r} in series {series}"
     m = cands[0]
-    b, a = m.get("yes_bid"), m.get("yes_ask")
-    if b is None or a is None:
-        return None, f"{m['ticker']} has no two-sided quote right now"
-    return (b + a) / 200, b, a, m["ticker"]
+    tkr = m["ticker"]
+    ob_url = f"https://api.elections.kalshi.com/trade-api/v2/markets/{tkr}/orderbook?depth=5"
+    ob_req = urllib.request.Request(ob_url, headers={"User-Agent": "kalshi-lab"})
+    fp = json.load(urllib.request.urlopen(ob_req, timeout=20)).get("orderbook_fp") or {}
+
+    def best(side):
+        px = [float(p) for p, q in (fp.get(side) or []) if p is not None and float(q or 0) > 0]
+        return round(max(px) * 100) if px else None
+
+    yb, nb = best("yes_dollars"), best("no_dollars")
+    if yb is None or nb is None:
+        return None, f"{tkr} has no two-sided quote right now"
+    b, a = yb, 100 - nb
+    return (b + a) / 200, b, a, tkr
 
 
 def analyze(query, ref, poll_margin, bias, sd, kalshi_series=None):
@@ -130,11 +140,20 @@ def analyze(query, ref, poll_margin, bias, sd, kalshi_series=None):
     for r in rows:
         r["mkt_p"] = r["mid"] / overround
 
+    # Sort rows by signed lower bound and close continuity gaps at midpoints
+    # between adjacent discrete bucket labels (e.g. [1,4], [5,8] -> [0,4.5], [4.5,8.5])
+    rows_sorted = sorted(rows, key=lambda r: (r["slo"], r["shi"]))
+    n_rows = len(rows_sorted)
+    cont_bounds = []
+    for i, r in enumerate(rows_sorted):
+        clo = float("-inf") if i == 0 else (rows_sorted[i - 1]["shi"] + r["slo"]) / 2.0
+        chi = float("inf") if i == n_rows - 1 else (r["shi"] + rows_sorted[i + 1]["slo"]) / 2.0
+        cont_bounds.append((clo, chi))
+
     mu = poll_margin + bias
-    for r in rows:
-        lo, hi = r["slo"], r["shi"]
-        plo = 0.0 if lo == float("-inf") else phi((lo - mu) / sd)
-        phi_ = 1.0 if hi == float("inf") else phi((hi - mu) / sd)
+    for r, (clo, chi) in zip(rows_sorted, cont_bounds):
+        plo = 0.0 if clo == float("-inf") else phi((clo - mu) / sd)
+        phi_ = 1.0 if chi == float("inf") else phi((chi - mu) / sd)
         r["model_p"] = max(phi_ - plo, 0.0)
         r["edge"] = r["model_p"] - r["mkt_p"]
 
@@ -142,6 +161,7 @@ def analyze(query, ref, poll_margin, bias, sd, kalshi_series=None):
     win_p = sum(r["mkt_p"] for r in rows if r["slo"] >= 0)
     exp_m = sum(r["mkt_p"] * mid_pt(r) for r in rows)
     model_win = phi(mu / sd)
+
 
     print(f"Market overround (sum of mids): {overround:.3f}")
     print(f"Market-implied P({ref} wins): {win_p:.1%}   "

@@ -1,0 +1,1322 @@
+# 2h Thesis Watch Historical Log
+
+Extracted from `theses.md`. New 2h watch runs append structured rows to `results/thesis_watch_log.jsonl` (and optional markdown bullets here via `watch_batch.py --log-md`).
+
+## T-001 — Senate control consistency (parts vs whole)
+- 2026-10-02 14:12 PT first LIVE model run on real quotes: 33/35 races on
+  executable Kalshi quotes (all 14 competitive; KY/NE on priors). Implied
+  P(Dem control, rho=0.65) = 58.4% vs Kalshi CONTROLS-2026-D mid 62.5%
+  (gap 4.1¢ < 8¢ trigger) vs Polymarket 64.5%. Silver FLIPR Deluxe benchmark
+  ~60-65%. T-001 does not fire; stays research.
+- 2026-10-02 16:12 PT re-run: implied P(Dem control, rho=0.65) = 57.9% vs
+  Kalshi 62.5% (gap 4.6c < 8c) vs Polymarket 64.5%. Still does not fire.
+- 2026-10-02 18:12 PT re-run: implied P(Dem control, rho=0.65) = 57.9% vs
+  Kalshi 62.5% (gap 4.6c < 8c) vs Polymarket 64.5%. Still does not fire.
+- 2026-10-02 20:12 PT re-run: implied 57.9% vs Kalshi 62.5% (gap 4.6c < 8c)
+  vs Polymarket 64.5%; coverage 33/35, no competitive races missing. Still
+  does not fire.
+- 2026-10-02 22:12 PT re-run: implied P(Dem control, rho=0.65) = 57.7% vs
+  Kalshi 62.5% (gap 4.8c < 8c) vs Polymarket 64.5%. Still does not fire.
+- 2026-10-03 00:18 PT re-run: implied P(Dem control, rho=0.65) = 57.9% vs
+  Kalshi 62.5% (gap 4.6c < 8c) vs Polymarket 64.5%; coverage 33/35, all 14
+  competitive on market quotes. Still does not fire.
+- 2026-10-03 02:15 PT re-run: implied P(Dem control, rho=0.65) = 57.9% vs
+  Kalshi 62.5% (gap 4.6c < 8c) vs Polymarket 64.5%; coverage 33/35, all 14
+  competitive on market quotes. Still does not fire.
+- 2026-10-03 06:15 PT re-run: implied P(Dem control, rho=0.65) = 59.3% vs
+  Kalshi CONTROLS-2026-D 63.5% (gap 4.2c < 8c) vs Polymarket 64.5%; all
+  states on market quotes. Still does not fire.
+- 2026-10-03 12:15 PT re-run: implied P(Dem control, rho=0.65) = 59.4% vs
+  Kalshi CONTROLS-2026-D 64.5% (gap 5.1c < 8c) vs Polymarket 64.5%.
+  Still does not fire.
+- 2026-10-03 16:12 PT re-run: implied P(Dem control, rho=0.65) = 59.3% vs
+  Kalshi CONTROLS-2026-D 64.5% (gap 5.2c < 8c) vs Polymarket 64.5%;
+  coverage 33/35, all 14 competitive on market quotes. Still does not fire.
+- 2026-10-03 18:12 PT re-run: implied P(Dem control, rho=0.65) = 59.3% vs
+  Kalshi CONTROLS-2026-D 63.5% (gap 4.2c < 8c) vs Polymarket 64.5%;
+  coverage 33/35, all 14 competitive on market quotes. Still does not fire.
+- 2026-10-03 20:12 PT re-run: implied P(Dem control, rho=0.65) = 59.3% vs
+  Kalshi CONTROLS-2026-D 63.5% (gap 4.2c < 8c) vs Polymarket 64.5%;
+  coverage 33/35, all 14 competitive on market quotes. Still does not fire.- 2026-10-03 20:12 PT re-run: implied P(Dem control, rho=0.65) = 59.3% vs
+  Kalshi CONTROLS-2026-D 63.5% (gap 4.2c < 8c) vs Polymarket 64.5%;
+  coverage 33/35, all 14 competitive on market quotes. Still does not fire.
+- 2026-10-04 00:12 PT re-run: implied P(Dem control, rho=0.65) = 59.5% vs
+  Kalshi CONTROLS-2026-D 63.5% (gap 4.0c < 8c) vs Polymarket 64.5%.
+  Still does not fire.
+- 2026-10-04 02:12 PT re-run: implied P(Dem control, rho=0.65) = 59.4% vs
+  Kalshi CONTROLS-2026-D 63.5% (gap 4.1c < 8c) vs Polymarket 64.5%;
+  coverage 33/35, all 14 competitive on market quotes (TX p_D=0.645).
+  Still does not fire.
+- 2026-10-04 08:12 PT: re-run: implied P(Dem control, rho=0.65) = 59.1% vs
+  Kalshi CONTROLS-2026-D 62.5% (gap 3.4c < 8c) vs Polymarket 65.5%;
+  coverage 33/35, all 14 competitive on market quotes (TX p_D=0.635).
+  Still does not fire.
+- 2026-10-04 10:12 PT: re-run: implied P(Dem control, rho=0.65) = 59.5% vs
+  Kalshi CONTROLS-2026-D 62.5% (gap 3.0c < 8c) vs Polymarket 65.5%;
+  coverage 33/35, all 14 competitive on market quotes (TX p_D=0.645).
+  Still does not fire.
+- 2026-10-04 12:25 PT: re-run: implied P(Dem control, rho=0.65) = 59.4% vs
+  Kalshi CONTROLS-2026-D 63.5% (63/64, spread 1c ≤ 6c; gap 4.1c < 8c)
+  vs Polymarket 65.5%; coverage 33/35, all 14 competitive on market
+  quotes (TX p_D=0.635). Still does not fire.
+- 2026-10-04 14:12 PT: re-run: implied P(Dem control, rho=0.65) = 59.7% vs
+  Kalshi CONTROLS-2026-D 63.5% (63/64, spread 1c ≤ 6c; gap 3.8c < 8c)
+  vs Polymarket 65.5%; coverage 33/35, all 14 competitive on market
+  quotes (TX p_D=0.645). Still does not fire.
+- 2026-10-04 16:12 PT: re-run: implied P(Dem control, rho=0.65) = 59.2% vs
+  Kalshi CONTROLS-2026-D 63.5% (63/64, spread 1c ≤ 6c; gap 4.3c < 8c)
+  vs Polymarket 67.5% (up from 65.5); all visible race lines on market
+  quotes (TX p_D=0.645). Still does not fire.
+- 2026-10-04 20:12 PT: re-run: implied P(Dem control, rho=0.65) = 59.1% vs
+  Kalshi CONTROLS-2026-D 63.5% (63/64, spread 1c; gap 4.4c < 8c) vs
+  Polymarket 67.5%; all 14 competitive races on market quotes
+  (TX p_D=0.635). Still does not fire.
+
+- 2026-10-05 10:12 PT: re-run: implied P(Dem control, rho=0.65) = 60.0% vs Kalshi CONTROLS-2026-D 64.5% (gap 4.5c < 8c) vs Polymarket 65.5%; TX p_D=0.665, all 14 competitive races on market quotes. Still does not fire.
+
+## T-002 — Senate seat-count ladder vs simulated distribution
+- 2026-10-02 14:12 PT re-read (all 15 legs two-sided again, 1–2¢ spreads —
+  tighter than this morning): mids B45 7.5, E45 5.5, E46 8.5, E47 14.5,
+  E48 14.5, E49 14.5, E50 11, E51 8.5, E52 5.5, E53 3.5, E54 3.5, E55 3.5,
+  E56 2.5, E57 1.5, A57 2.5 vs model (rho=0.65, 33/35 race inputs): max
+  |model−mid| = 4.5¢ (E49: 9.98 vs 14.5) — still far from the 10¢ flag.
+  T-002 stays research.
+- **2026-10-01 16:20 PT first quotable ladder read (all 15 legs two-sided,
+  1-2c spreads; mids sum 104.5):** B45 7/8, E45 4/5, E46 7/8, E47 15/16,
+  E48 14/15, E49 14/15, E50 10/12, E51 6/8, E52 5/6, E53 3/4, E54 3/4,
+  E55 3/4, E56 2/3, E57 1/2, A57 2/3. Max |model(rho=0.65) - mid| = 4.7c
+  (E47: 10.8 vs 15.5) - no leg within reach of the 10c flag. T-002 stays
+  research; entry trigger still TBD pending a real 10c+ dislocation.
+- 2026-10-02 16:12 PT: all 15 legs two-sided, 1c spreads, mids unchanged
+  except E50 10.5, E51 9. Model (rho=0.65): max |model−mid| = 4.4c (E49:
+  10.06 vs 14.5). No 10c flag; stays research.
+- 2026-10-02 18:12 PT: ladder re-read (all 15 legs two-sided, 1c spreads
+  except E55 2c; mids B45 7.5 E45 5.5 E46 8.5 E47 14.5 E48 14.5 E49 14.5
+  E50 10.5 E51 9.5 E52 5.5 E53 3.5 E54 3.5 E55 3.0 E56 2.5 E57 1.5
+  A57 2.5): max |model(rho=0.65)−mid| = 4.44c (E49). Still far from the
+  10c flag; stays research.
+- 2026-10-02 20:12 PT: ladder re-read (all 15 legs two-sided, 1c spreads;
+  mids B45 7.5 E45 5.5 E46 8.5 E47 14.5 E48 14.5 E49 14.5 E50 11.5 E51 9.5
+  E52 5.5 E53 3.5 E54 3.5 E55 2.5 E56 2.5 E57 1.5 A57 2.5): max
+  |model(rho=0.65)−mid| = 3.89c (E47: 10.61 vs 14.5). No 10c flag; stays
+  research.
+- 2026-10-02 22:12 PT: model --dist (rho=0.65): max |model−mid| = 4.47c
+  (E49: 10.03 vs 14.5) against the 20:12 mids; spreads still ~1c. No 10c
+  flag; stays research.
+- 2026-10-03 00:18 PT: ladder re-read (all 15 legs two-sided, 1c spreads;
+  mids B45 7.5 E45 5.5 E46 8.5 E47 14.5 E48 14.5 E49 14.5 E50 11.5 E51 9.5
+  E52 5.5 E53 3.5 E54 3.5 E55 2.5 E56 2.5 E57 1.5 A57 2.5): max
+  |model(rho=0.65)−mid| = 4.4c (E49: 10.06 vs 14.5). No 10c flag; stays
+  research.
+- 2026-10-03 02:15 PT: ladder re-read (all 15 legs two-sided, 1c spreads;
+  mids B45 7.5 E45 5.5 E46 8.5 E47 14.5 E48 14.5 E49 14.5 E50 11.5 E51 9.5
+  E52 5.5 E53 3.5 E54 3.5 E55 2.5 E56 2.5 E57 1.5 A57 2.5): max
+  |model(rho=0.65)−mid| = 4.4c (E49: 10.06 vs 14.5). No 10c flag; stays research.
+- 2026-10-03 06:15 PT: ladder re-read (all 15 legs two-sided, 1c spreads;
+  E57 no YES bid, ask 1c; mids B45 7.5 E45 5.5 E46 8.5 E47 14.5 E48 14.5
+  E49 14.5 E50 11.5 E51 9.5 E52 5.5 E53 3.5 E54 3.5 E55 2.5 E56 1.5
+  E57 ~0.5 A57 2.5): max |model(rho=0.65)−mid| = 4.6c (E49: 9.92 vs 14.5).
+  No 10c flag; stays research.
+- 2026-10-03 12:15 PT: ladder re-read (all 15 legs two-sided, 1c spreads;
+  mids B45 7.5 E45 5.5 E46 9.5 E47 14.5 E48 14.5 E49 14.5 E50 11.5 E51 8.5
+  E52 5.5 E53 3.5 E54 3.5 E55 1.5 E56 1.5 E57 ~0.5 A57 2.5): max
+  |model(rho=0.65)−mid| = 4.56c (E49: 9.94 vs 14.5). No 10c flag; stays
+  research.
+- 2026-10-03 16:12 PT: ladder re-read (all 15 legs two-sided, spreads 1-3c;
+  mids B45 9.5 E45 5.5 E46 9.5 E47 14.5 E48 14.5 E49 14.5 E50 11.5 E51 8
+  E52 5.5 E53 3.5 E54 3.5 E55 1.5 E56 1.5 E57 ~0.5 A57 2.5): max
+  |model(rho=0.65)−mid| = 5.5c (B45: 3.98 vs 9.5). No 10c flag; stays
+  research.
+- 2026-10-03 18:12 PT: ladder re-read (all 15 legs two-sided, spreads 1-3c;
+  E57 no YES bid, ask 1c x82702; mids B45 9.5 E45 5.5 E46 9.5 E47 14.5
+  E48 14.5 E49 14.5 E50 11.5 E51 8 E52 5.5 E53 3.5 E54 3.5 E55 1.5 E56 1.5
+  E57 ~0.5 A57 2.5): max |model(rho=0.65)−mid| ~4.5c (E49: 9.99 vs 14.5;
+  E48 14.5 vs 10.72, E47 14.5 vs 10.75). No 10c flag; stays research.
+- 2026-10-03 20:12 PT: ladder re-read (all 15 legs two-sided except E57,
+  spreads 1-3c; mids B45 9.5 E45 5.5 E46 9.5 E47 14.5 E48 14.5 E49 14.5
+  E50 11.5 E51 8 E52 5.5 E53 3.5 E54 3.5 E55 1.5 E56 1.5 E57 ~0.5 A57 2.5):
+  max |model(rho=0.65)−mid| ~5.5c (B45: ~4.0 vs 9.5). No 10c flag; stays
+  research.- 2026-10-03 20:12 PT: ladder re-read (all 15 legs two-sided except E57,
+  spreads 1-3c; mids B45 9.5 E45 5.5 E46 9.5 E47 14.5 E48 14.5 E49 14.5
+  E50 11.5 E51 8 E52 5.5 E53 3.5 E54 3.5 E55 1.5 E56 1.5 E57 ~0.5 A57 2.5):
+  max |model(rho=0.65)−mid| ~5.5c (B45: ~4.0 vs 9.5). No 10c flag; stays
+  research.
+- 2026-10-04 00:12 PT: ladder re-read (all 15 legs two-sided except E57
+  (no YES bid, ask 1 x82702), spreads 1-2c; mids B45 9 E45 5.5 E46 9.5
+  E47 14.5 E48 14.5 E49 14.5 E50 11.5 E51 8 E52 5.5 E53 3.5 E54 3.5
+  E55 1.5 E56 1.5 E57 ~0.5 A57 2.5): max |model(rho=0.65)−mid| ~4.6c
+  (E49: 9.93 vs 14.5). No 10c flag; stays research.
+- 2026-10-04 02:12 PT: ladder re-read (all 15 legs two-sided except E57
+  (no YES bid, ask 1 x82702), spreads 1-2c; mids B45 9.5 E45 5.5 E46 9.5
+  E47 14.5 E48 14.5 E49 14.5 E50 11.5 E51 8 E52 5.5 E53 3.5 E54 3.5
+  E55 1.5 E56 1.5 E57 ~0.5 A57 2.5): max |model(rho=0.65)−mid| ~5.4c
+  (B45: ~4.1 vs 9.5). No 10c flag; stays research.
+- 2026-10-04 08:12 PT: ladder re-read (all 15 legs two-sided except E57
+  (no YES bid, NO bid 99 x82702 → implied ask 1c), spreads 1-2c; mids
+  B45 9 E45 5.5 E46 9.5 E47 14.5 E48 14.5 E49 14.5 E50 11.5 E51 8 E52 5.5
+  E53 3.5 E54 3.5 E55 1.5 E56 1.5 E57 ~0.5 A57 2.5): max |model(rho=0.65)
+  −mid| = 5.0c (B45: ~4.0 vs 9.0, spread 2c ≤8c — still far from the 10c
+  flag). Stays research. NOTE: Kalshi /orderbook API response schema
+  changed — now `orderbook_fp` with `yes_dollars`/`no_dollars` in dollars;
+  watch scripts must use the new field names.
+- 2026-10-04 10:12 PT: ladder re-read (14/15 legs two-sided, E57
+  one-sided/empty; spreads 1-2c; mids B45 9.5 E45 5 E46 9 E47 15 E48 16
+  E49 14.5 E50 11.5 E51 7.5 E52 5.5 E53 3.5 E54 3.5 E55 1.5 E56 1.5 A57
+  2.5): max |model(rho=0.65)−mid| = 5.5c (B45: 3.98 vs 9.5, spread 1c).
+  No 10c flag; stays research.
+- 2026-10-04 12:25 PT: ladder re-read (14/15 legs two-sided, E57
+  one-sided/empty; spreads 1-3c; mids B45 8.5 E45 5 E46 9 E47 16.5 E48
+  15.5 E49 14.5 E50 11.5 E51 8 E52 5.5 E53 3.5 E54 3.5 E55 2.5 E56 1.5
+  E57 ~0.5 A57 2.5): max |model(rho=0.65)−mid| = 5.7c (E47: 10.82 vs
+  16.5). No 10c flag; stays research.
+- 2026-10-04 14:12 PT: ladder re-read (14/15 legs two-sided, E57
+  one-sided/empty; spreads 1-3c; mids B45 8.5 E45 5 E46 9 E47 15.5 E48
+  16 E49 14.5 E50 11.5 E51 8 E52 5.5 E53 3.5 E54 3.5 E55 2.5 E56 1.5
+  E57 ~0.5 A57 2.5): max |model(rho=0.65)−mid| ~4.9c (E48: 11.05 vs
+  16.0). No 10c flag; stays research.
+- 2026-10-04 16:12 PT: ladder re-read (13/15 legs two-sided, E56/E57
+  one-sided/empty; spreads 1-3c; mids B45 8.5 E45 5 E46 9 E47 15.5 E48
+  17.5 E49 14.5 E50 11.5 E51 8 E52 5.5 E53 3.5 E54 3.5 E55 2.5 E56 ~0.5
+  E57 ~0.5 A57 2.5): max |model(rho=0.65)−mid| = 6.6c (E48: 10.90 vs
+  17.5, spread 3c ≤ 8c). No 10c flag; stays research.
+- 2026-10-04 20:12 PT: ladder re-read (14/15 legs two-sided, E57
+  one-sided/empty (ask 1 x82485); spreads 1-2c; mids B45 8.5 E45 5.5
+  E46 9.5 E47 15.5 E48 16.5 E49 14.5 E50 13 E51 7.5 E52 5.5 E53 3.5
+  E54 3.5 E55 2.5 E56 1.5 E57 ~0.5 A57 2.5): max |model(rho=0.65)−mid|
+  = 5.6c (E48: 10.88 vs 16.5, spread 1c). No 10c flag; stays research.
+- **2026-10-02 08:15 PT ladder re-read (all 15 legs two-sided, spreads 7-52c —
+  much wider than 10/01):** B45 3/27, E45 1/16, E46 3/14, E47 9/45, E48 10/22,
+  E49 10/39, E50 7/18, E51 2/13, E52 1/45, E53 1/18, E54 1/53, E55 1/8,
+  E56 1/21, E57 1/15, A57 1/9. Only E55 (mid 4.5, |model-mid| 1.8c) and A57
+- 2026-10-05 10:12 PT: ladder re-read on PROD (all 15 legs quoted; E57 one-sided (NO bid 99 x84438, no YES bid); spreads 1-2c; mids B45 8.5 E45 5.5 E46 9.5 E47 14.5 E48 19 E49 14.5 E50 12.5 E51 7.5 E52 4.5 E53 3.5 E54 3.5 E55 2.5 E56 1.5 E57 ~0.5 A57 2.5): max |model(rho=0.65)-mid| = 8.0c (E48: 11.03 vs 19, spread 2c) — the closest to the 10c flag yet, still below it. No trigger; stays research. (Watch reads now on the prod book via live_trade.client(); earlier demo-book reads mirrored the ladder.)
+
+  (mid 5, |model-mid| 4.3c) pass spread<=8c; neither reaches 10c. No trigger.
+
+## T-003 — Kalshi↔Polymarket politics pairs
+- 2026-10-03 06:15 PT: pair re-checked — Kalshi 1.0x2.0 (mid 1.5) vs Poly
+  1.9 [book 1.8x2.0], diff −0.4c. No 5c flag.
+- 2026-10-03 08:15 PT: pair re-checked — Kalshi 1.0x2.0 (mid 1.5) vs Poly
+  1.9 [book 1.8x2.0], diff −0.4c. No 5c flag.
+- 2026-10-03 12:15 PT: pair re-checked — Kalshi 1.0x2.0 (mid 1.5) vs Poly
+  2.2 [book 1.9x2.5], diff −0.7c. No 5c flag.
+- 2026-10-03 14:15 PT: pair re-checked — Kalshi 1.0x2.0 (mid 1.5) vs Poly
+  2.2 [book 1.9x2.5], diff −0.7c. No 5c flag.
+- 2026-10-03 16:12 PT: pair re-checked — Kalshi 1.0x2.0 (mid 1.5) vs Poly
+  2.2 [book 1.9x2.5], diff −0.7c. No 5c flag.
+- 2026-10-03 18:12 PT: pair re-checked — Kalshi 1.0x2.0 (mid 1.5) vs Poly
+  2.2 [book 1.9x2.5], diff −0.7c. No 5c flag.
+- 2026-10-03 20:12 PT: pair re-checked — Kalshi 1.0x2.0 (mid 1.5) vs Poly
+  2.2 [book 1.9x2.5], diff −0.7c. No 5c flag.- 2026-10-03 20:12 PT: pair re-checked — Kalshi 1.0x2.0 (mid 1.5) vs Poly
+  2.2 [book 1.9x2.5], diff −0.7c. No 5c flag.
+- 2026-10-04 00:12 PT: pair re-checked — Kalshi 1.0x2.0 (mid 1.5) vs Poly
+  2.2 [book 1.9x2.5], diff −0.7c. No 5c flag.
+- 2026-10-04 02:12 PT: pair re-checked — Kalshi 1.0x2.0 (mid 1.5) vs Poly
+  2.2 [book 1.9x2.5], diff −0.7c. No 5c flag.
+- 2026-10-04 08:12 PT: pair re-checked — Kalshi 1.0x2.0 (mid 1.5) vs Poly
+  1.9 [book 1.5x2.3], diff −0.4c. No 5c flag.
+- 2026-10-04 10:12 PT: pair re-checked — Kalshi 1.0x2.0 (mid 1.5) vs Poly
+  1.9 [book 1.5x2.3], diff −0.4c. No 5c flag.
+- 2026-10-04 12:25 PT: pair re-checked — Kalshi 1.0x2.0 (mid 1.5) vs Poly
+  1.9 [book 1.5x2.3], diff −0.4c. No 5c flag.
+- 2026-10-04 14:12 PT: pair re-checked — Kalshi 1.0x2.0 (mid 1.5) vs Poly
+  2.8 [book 2.6x3.0], diff −1.3c. No 5c flag.
+- 2026-10-04 16:12 PT: pair re-checked — Kalshi 1.0x2.0 (mid 1.5) vs Poly
+- 2026-10-05 10:12 PT: pair re-checked — Kalshi 1.0x2.0 (mid 1.5) vs Poly 2.8 [book 2.7x3.0], diff -1.3c. No 5c flag.
+
+  2.8 [book 2.6x3.0], diff −1.3c. No 5c flag.
+- 2026-10-04 20:12 PT: pair re-checked — Kalshi 1.0x2.0 (mid 1.5) vs Poly
+  2.8 [book 2.7x3.0], diff −1.3c. No 5c flag.
+
+## T-005 — Record-leg broken-quote fade (career props)
+- 2026-10-02 16:12 PT: resting sell (5x YES @ 47c on KXCPI-26OCT-T0.3,
+  order 01a0fc54) STILL resting, zero fills — demo book has no contra-side
+  liquidity, so it cannot fill regardless of prod. Prod book moved to
+  YES 30 x100 / implied ask 59 x48 (mid 44.5, spread 29c) — spread now
+  exceeds the ≤5c trigger (leg technically invalidated), but dislocation
+  vs nowcast fair (~22%) is intact at ~22.5c. Left resting per the
+  empty-book rule: canceling gains nothing and forfeits the exposure;
+  re-evaluate if the fair gap narrows below the 8c trigger or prod fills
+  appear.
+  2026-10-02 06:15 PT: resting sell 4x@60c (order 01a0f807) now shows
+  status=canceled on demo with zero fills (likely swept by a watch run after
+  the bid pulled). No open T-005 orders; thesis still armed — re-fire if the
+  60c bid returns, and check the DEMO book first (stale prod/demo mismatch
+  bit T-010 this morning).
+- 2026-10-02 16:12 PT: prod book YES 7 x200 / implied ask 61 x297 — bid 7c,
+  still far from the 30c trigger. No action.
+- 2026-10-02 18:12 PT: prod book YES bid 7 / ask 15 (NO bid 85) — no trigger.
+- 2026-10-02 20:12 PT: prod book YES bid 7 x200 / implied ask 15 — bid 7c,
+  no trigger.
+- 2026-10-02 22:12 PT: prod book YES bid 7 x200 / YES-ask 87 x94 — bid 7c,
+  no trigger.
+- 2026-10-03 00:18 PT: prod book YES 7 / implied ask 16 (NO bid 84) — bid
+  7c, no trigger.
+- 2026-10-03 02:15 PT: prod book YES bid 7 / implied ask 16 (NO bid 84) —
+  bid 7c, no trigger.
+- 2026-10-03 06:15 PT: prod book YES bid 7 x200 / ask 15 x5 (spread 8c) —
+  bid 7c, no trigger.
+- 2026-10-03 08:15 PT: prod book YES bid 7 x200 / NO bid 85 x5 (implied ask
+  15) — bid 7c, no trigger.
+- 2026-10-03 12:15 PT: prod book YES bid 7 x200 / ask 16 x200 (spread 9c) —
+  bid 7c, no trigger.
+- 2026-10-03 14:15 PT: prod book YES bid 7 / ask 16 (spread 9c) — bid 7c,
+  no trigger.
+- 2026-10-03 16:12 PT: prod book YES bid 7 x200 / ask 16 x200 (spread 9c) —
+  bid 7c, no trigger.
+- 2026-10-03 18:12 PT: prod book YES bid 7 x200 / ask 16 x200 (spread 9c) —
+  bid 7c, no trigger.
+- 2026-10-03 20:12 PT: prod book YES bid 7 x200 / ask 16 x200 (spread 9c) —
+  bid 7c, no trigger.- 2026-10-03 20:12 PT: prod book YES bid 7 x200 / ask 16 x200 (spread 9c) —
+  bid 7c, no trigger.
+- 2026-10-04 00:12 PT: prod book YES bid 7 x200 / ask 15 x5 (spread 8c) —
+  bid 7c, no trigger.
+- 2026-10-04 02:12 PT: prod book YES bid 7 x200 / ask 15 x5 (spread 8c) —
+  bid 7c, no trigger.
+- 2026-10-04 08:12 PT: prod book YES bid 7 x200 / implied ask 15 (spread
+  8c) — bid 7c, no trigger.
+- 2026-10-04 10:12 PT: prod book YES bid 7 x200 / implied ask 15 (spread
+  8c) — bid 7c, no trigger.
+- 2026-10-04 12:25 PT: prod book YES bid 7 x200 / ask 15 x5 (spread 8c) —
+  bid 7c, no trigger.
+- 2026-10-04 14:12 PT: prod book YES bid 7 x200 / ask 15 x5 (spread 8c) —
+- 2026-10-05 10:12 PT: prod book YES bid 7 x200 / ask 16 x200 (spread 9c) — bid 7c, no trigger.
+
+  bid 7c, no trigger.
+- 2026-10-04 16:12 PT: prod book YES bid 7 x200 / ask 15 x5 (spread 8c) —
+  bid 7c, no trigger.
+- 2026-10-04 20:12 PT: prod book YES bid 7 x200 / ask 15 x5 (spread 8c) —
+  bid 7c, no trigger.
+
+## T-007 — CPI cross-year term-structure consistency
+- 2026-10-02 ~04:16 PT: trigger (a) FIRED on KXCPI-26OCT-T0.3 — Cleveland Fed
+  Oct m/m nowcast 0.25 (updated 10/01) vs leg mid 49.5 (prod book 47/52,
+  spread 5¢). Rules re-verified ("more than 0.3% (single-decimal)" → YES iff
+  rounded print ≥ 0.4 → P(X ≥ 0.35) under N(0.25, σ²); σ≈0.13 → fair ~22%,
+  gap ~27¢; fires for any σ ≤ 0.30). Sold 5x YES @ 47¢
+  (order 01a0fc54-99f0-7638-97cc-a3ca1562aa8a), resting, est fee 9¢.
+  2026-10-02 06:15 PT: order still resting, zero fills — demo book on this
+  leg is empty (my offer is the only quote); leaving it per process rule.
+  Prod book still 49/53 (mid 51) — dislocation intact, demo liquidity absent.
+  2026-10-02 10:12 PT: order status=resting, zero fills; demo book still has
+  no YES bids (only my NO bid @53). Prod book tightened to 49/51 (mid 50) —
+  bid 49 > my 47 offer price, so it would fill on prod; dislocation vs
+  nowcast fair (~22%) persists. Order stays resting per rule.
+  2026-10-02 12:15 PT: trigger (a) FIRED on KXCPI-26OCT-T0.4 — "more than
+  0.4% (single-decimal)" → YES iff rounded ≥ 0.5 → P(X ≥ 0.45) under
+  N(0.25, 0.13²) = fair ~6.2%; prod book 20/25 (mid 22.5, spread 5¢),
+  gap ~16.3¢ ≥ 8¢. Would sell YES @ 20¢ (rich leg). BUT demo book shows
+  YES bid 1¢ / no ask — no contra-side liquidity within the trigger
+  price, so skipped per process fix (no order placed). The whole Oct
+  ladder's mids sit ~10-28¢ above the nowcast-implied curve, yet the
+  demo book can't express any of it; only T0.3's earlier order rests.
+  2026-10-02 12:15 PT: T-007 cross-year SCREEN FIRED but skipped — same
+  strike K=1.5, 2028 (live book YES bid 80 x20 / implied ask 95) vs 2029
+  (YES bid 49 x5 / implied ask 69), mid gap 28.5¢, both spreads ≤25¢.
+  Cheap leg = 2029-T1.5 (pair-avg fair ~73.25); action would be BUY YES @
+  implied ask 69¢. DEMO book EMPTY on both legs — no contra-side (YES ask)
+  liquidity within the trigger price, so no order placed; skip logged per
+  process rule. Prod dislocation stands; demo can't express it.
+  2026-10-02 18:12 PT: cross-year pair FIRED AGAIN — 2028-T1.5 81/95
+  (spread 14, mid 88) vs 2029-T1.5 49/69 (spread 20, mid 59): gap 29c, both
+  ≤25c. Cheap leg 2029-T1.5, action BUY YES @ implied ask 69c. Demo book
+  on 29FEB01-T1.5 EMPTY (no bids at all) — skipped again per process rule.
+  Pattern is now 3-for-3: the dislocation persists but demo has zero
+  contra-side liquidity, so T-007's cross-year arm is currently
+  unexpressible in the demo book.
+  2026-10-02 14:12 PT watch re-check: cross-year pair FIRED AGAIN
+  (2028-T1.5 mid 87.5 vs 2029-T1.5 mid 59, gap 28.5¢, spreads 15/20¢) —
+  demo book still EMPTY on 29FEB01-T1.5, skipped again. T0.3 resting sell
+  (5x@47¢) still unfilled; PROD book moved to YES 42 x5 / implied ask 51
+  x1 (mid 46.5, spread 9¢) — dislocation vs nowcast fair (~22%) intact at
+  ~24.5¢ but prod spread now exceeds the ≤5¢ trigger, so the standing order
+  is technically on an invalidated leg; leaving it resting per empty-book
+  rule (demo can't fill it anyway) — next run: cancel if prod spread stays
+  >5¢ and fair gap narrows, else leave.
+- 2026-10-02 20:12 PT: cross-year screen (7 anchor strikes T0.5–T4.0 × 10
+  years): only qualifying pair is 2028-T1.5 81/95 (mid 88, spread 14) vs
+  2029-T1.5 49/69 (mid 59, spread 20), gap 29c, both ≤25c — 4th straight
+  firing. Demo book on KXUSCPIYEAR-29FEB01-T1.5 EMPTY (no YES bids or asks)
+  — skipped per process rule. No other strike has an adjacent pair meeting
+  gap≥10c with both spreads≤25c.
+- 2026-10-02 22:12 PT: cross-year pair NO LONGER QUALIFIES — 2028-T1.5
+  73/95 (spread 22, mid 84) vs 2029-T1.5 1/88 (spread 87, fails ≤25c).
+  Gap still wide (~25c) but the 2029 leg's book widened out. No trigger,
+  watch only.
+- 2026-10-03 00:18 PT: pair QUALIFIES AGAIN (5th firing) — 2028-T1.5 80/95
+  (spread 15, mid 87.5) vs 2029-T1.5 49/69 (spread 20, mid 59), gap 28.5c,
+  both ≤25c. Cheap leg 2029-T1.5; T-007 is LIVE-ARMED so this went LIVE:
+  bought 2x YES @ 69c (order 01a1009f-2480-7450-b338-79642211a79d, filled
+  immediately; YES ask was 69 x2 — marketable check capped size at 2).
+  Notional $1.38, est fee 3c. Pair-avg fair ~73.25 → edge ~4.25c/contract
+  pre-fee (~2.75c after ~1.5c fee). First T-007 live expression after 4
+  straight demo-skips on the empty demo book.
+- 2026-10-03 02:15 PT: pair FIRED a 6th straight time — 2028-T1.5 80/95
+  (spread 15, mid 87.5) vs 2029-T1.5 52/67 (spread 15, mid 59.5), gap 28c,
+  both ≤25c. Added LIVE: bought 1x YES @ 67c (order 01a1010c-51b8,
+  filled vs contra 67c); live now +3 29FEB01-T1.5 @ ~68.3 avg. No other
+  strike/year pair qualified.
+  VENUE CAVEAT (new finding): the watch reads quotes from the public PROD
+  API (api.elections.kalshi.com) but paper_trade executes on the DEMO book —
+  and for this thin leg the demo book is EMPTY (no YES bids; my offer shows
+  as the only NO bid @ 53). Liquid series (Fed, NFL) mirror prod in demo;
+  thin CPI legs do not. Order rests unfilled; same pattern as T-005's
+  zero-fill rests. Watch should check demo-book executability before firing
+  on thin legs — flagged as a process fix.
+- 2026-10-03 04:15 PT: pair FIRED a 7th time — 2028-T1.5 80/95 (spread 15,
+  mid 87.5) vs 2029-T1.5 54/68 (spread 14, mid 61), gap 26.5c, both ≤25c.
+  Cheap leg 2029-T1.5, action BUY YES @ 68c. HARNESS REFUSED: not
+  marketable — book YES 54x5 / implied ask 68x0 (NO bid 32 x0.03, zero
+  contra-side size at the ask). Live still +3 29FEB01-T1.5 @ ~68.3 avg.
+  No other strike/year pair qualified.
+- 2026-10-03 06:15 PT: pair FIRED an 8th time — 2028-T1.5 80/95 (spread 15,
+  mid 87.5) vs 2029-T1.5 54/68 (spread 14, mid 61), gap 26.5c, both ≤25c.
+  HARNESS REFUSED AGAIN: not marketable — book YES 54x5/68x0, zero
+  contra-side size at the ask. Live still +3 29FEB01-T1.5 @ ~68.3 avg.
+  No other strike/year pair qualified.
+- 2026-10-03 08:15 PT: pair FIRED a 9th time — 2028-T1.5 80/95 (spread 15,
+  mid 87.5) vs 2029-T1.5 54/69 (spread 15, mid 61.5), gap 26c, both ≤25c.
+  Cheap leg 2029-T1.5, action BUY YES @ 69c. HARNESS PLACED this run:
+  contra size present at 69 (vs the two prior refusals at 68) — bought
+  LIVE 1x YES @ 69c (order 01a10257-09c8, filled immediately). Live now
+  +4 29FEB01-T1.5 @ ~68.5 avg. Pair-avg fair 74.5 → edge ~5.5c/contract
+  pre-fee. No other strike/year pair qualified.
+- 2026-10-03 10:15 PT: pair FIRED a 10th time — 2028-T1.5 80/95 (spread 15,
+  mid 87.5) vs 2029-T1.5 57/69 (spread 12, mid 63), gap 24.5c, both ≤25c.
+  Only qualifying pair across the full 8-strike × 10-year screen. Cheap leg
+  2029-T1.5, action BUY YES @ 69c. HARNESS PLACED: contra size 69 x1 present
+  — bought LIVE 1x YES @ 69c (order 01a102c3-44d0-730b-b1aa-fb992167677c,
+  filled immediately). Live now +5 @ ~68.6 avg — at thesis max, no further
+  adds. Pair-avg fair 75.25 → edge ~6.25c/contract pre-fee.
+- 2026-10-03 12:15 PT: pair FIRED an 11th time — 2028-T1.5 80/95 (spread 15,
+  mid 87.5) vs 2029-T1.5 55/67 (spread 12, mid 61), gap 26.5c, both ≤25c.
+  Only qualifying pair in full 8-strike × 10-year screen. Cheap leg
+  2029-T1.5, action BUY YES @ 67c. NO ADD: live already +5 at thesis max;
+  harness would also have refused (ask 67 x0, zero contra-side size).
+  Live stays +5 @ ~68.6 avg.
+- 2026-10-03 14:15 PT: pair FIRED a 12th time — 2028-T1.5 80/95 (spread 15,
+  mid 87.5) vs 2029-T1.5 57/67 (spread 10, mid 62), gap 25.5c, both ≤25c.
+  Only qualifying pair in full 8-strike × 10-year screen. NO ADD: live
+  already +5 at thesis max. Pair-avg fair ~74.75. Live stays +5 @ ~68.6 avg;
+  spread tight, quotes two-sided — invalidation not tripped, hold.
+- 2026-10-03 16:12 PT: pair FIRED a 13th time — 2028-T1.5 80/95 (spread 15,
+  mid 87.5) vs 2029-T1.5 57/68 (spread 11, mid 62.5), gap 25.0c, both ≤25c.
+  Only qualifying pair in full 8-strike × 10-year screen. NO ADD: live
+  already +5 at thesis max. Pair-avg fair ~75.0. Live stays +5 @ ~68.6 avg;
+  invalidation not tripped, hold.
+- 2026-10-03 18:12 PT: pair FIRED a 14th time — 2028-T1.5 80/95 (spread 15,
+  mid 87.5) vs 2029-T1.5 57/67 (spread 10, mid 62), gap 25.5c, both ≤25c.
+  Full 8-strike × 10-year screen: only qualifying pair. NO ADD: live
+  already +5 @ ~68.6 at thesis max (harness would refuse anyway — ask 67 x0,
+  zero contra-side size). Pair-avg fair ~74.75. Live stays +5 @ ~68.6 avg;
+  invalidation not tripped, hold.
+- 2026-10-03 20:12 PT: pair FIRED a 15th time — 2028-T1.5 81/95 (spread 14,
+  mid 88) vs 2029-T1.5 57/67 (spread 10, mid 62), gap 26c, both ≤25c. Full
+  8-strike × 10-year screen: only qualifying pair. NO ADD: live already +5
+  @ ~68.6 at thesis max (ask 67 x0 — zero contra-side size; harness would
+  refuse anyway). Pair-avg fair ~75.0. Live stays +5 @ ~68.6 avg;
+  invalidation not tripped, hold.- 2026-10-03 20:12 PT: pair FIRED a 15th time — 2028-T1.5 81/95 (spread 14,
+  mid 88) vs 2029-T1.5 57/67 (spread 10, mid 62), gap 26c, both ≤25c. Full
+  8-strike × 10-year screen: only qualifying pair. NO ADD: live already +5
+  @ ~68.6 at thesis max (ask 67 x0 — zero contra-side size; harness would
+  refuse anyway). Pair-avg fair ~75.0. Live stays +5 @ ~68.6 avg;
+  invalidation not tripped, hold.
+- 2026-10-03 22:12 PT (from live journal): pair NOT qualifying — 2028-T1.5
+  81/95 (spread 14, mid 88) vs 2029-T1.5 37/69 (spread 32 > 25c, fails) —
+  cheap-leg book collapsed; invalidation for new entry trips but position
+  holds per watch-only precedent (T-009 10-02); pair-avg fair ~75.
+- 2026-10-04 00:12 PT: pair STILL NOT QUALIFYING — 2028-T1.5 81/95
+  (spread 14, mid 88) vs 2029-T1.5 39/69 (spread 30, fails ≤25c; re-read
+  confirmed, bid 37→39). Mid gap 35c, wider than ever. Full 8-strike ×
+  10-year screen: no adjacent pair meets gap≥10c with both spreads≤25c.
+  Notable non-adjacent: T1.0 28 (mid 91, spread 12) vs 34 (mid 59,
+  spread 20), gap 32c — structural signal, not a trigger (requires
+  adjacent). NO ADD: live already +5 @ ~68.6 at thesis max. Position HOLDS
+  per 22:12 precedent — spread-invalid screen is not an exit when the
+  dislocation is intact/wider; exit only if mid gap narrows <10c or the
+  pair-avg fair converges to entry. Pair-avg fair ~71.
+- 2026-10-04 02:12 PT: pair STILL NOT QUALIFYING — 2028-T1.5 81/95
+  (spread 14, mid 88) vs 2029-T1.5 38/69 (spread 31, fails ≤25c), mid gap
+  34.5c, wider than ever. Full 8-strike × 10-year screen: no adjacent pair
+  meets gap≥10c with both spreads≤25c. NO ADD: live already +5 @ ~68.6 at
+  thesis max. Position HOLDS per 22:12 precedent — dislocation intact/wider;
+  exit only if mid gap narrows <10c or the pair-avg fair converges to
+  entry. Pair-avg fair ~71.
+- 2026-10-04 08:12 PT: pair STILL NOT QUALIFYING (4th straight run) —
+  2028-T1.5 81/95 (spread 14, mid 88) vs 2029-T1.5 45/69 (spread 24, mid 57),
+  mid gap 31c, both ≤25c — **TRIGGERED** (16th firing). Cheap leg 2029-T1.5,
+  action would be BUY YES @ implied ask 69c (x117 contra size present). NO
+  ADD: live already +5 @ ~68.6 at thesis max. Position HOLDS — dislocation
+  intact/wider; exit only if mid gap narrows <10c or pair-avg fair (~72.5)
+  converges to entry. Live unrealized vs 57 mid: −58c.
+- 2026-10-04 10:12 PT: pair FIRED a 17th time — 2028-T1.5 81/93 (spread 12,
+  mid 87) vs 2029-T1.5 53/69 (spread 16, mid 61), gap 26c, both ≤25c.
+  Full 8-strike × 10-year screen: only qualifying pair. Cheap leg
+  2029-T1.5, action would be BUY YES @ implied ask 69c (x0.15 — zero
+  contra-side size; harness would refuse anyway). NO ADD: live already +5
+  @ ~68.6 at thesis max. Position HOLDS — dislocation intact; exit only if
+  mid gap narrows <10c or pair-avg fair (~74) converges to entry. Live
+  unrealized vs 61 mid: −38c.
+- 2026-10-04 12:25 PT: pair FIRED an 18th time — 2028-T1.5 81/93 (spread 12,
+  mid 87) vs 2029-T1.5 55/69 (spread 14, mid 62), gap 25c, both ≤25c.
+  Full 8-strike × 10-year screen: only qualifying pair (28/29-T0.5 29 leg
+  one-sided; 29/30-T1.0 29 leg spread 94; 34/35-T1.0 gap only 3.5c; rest
+  wide or one-sided). Cheap leg 2029-T1.5, action would be BUY YES @
+  implied ask 69c (x0 — zero contra-side size; harness would refuse
+  anyway). NO ADD: live already +5 @ ~68.6 at thesis max. Position HOLDS
+  — dislocation intact; exit only if mid gap narrows <10c or pair-avg fair
+  (~74.5) converges to entry. Live unrealized vs 62 mid: −33c.
+- 2026-10-04 14:12 PT: pair FIRED a 19th time — 2028-T1.5 81/93 (spread 12,
+  mid 87) vs 2029-T1.5 58/69 (spread 11, mid 63.5), gap 23.5c, both ≤25c.
+  Full 8-strike × 10-year screen: only qualifying pair. NO ADD: live
+  already +5 @ ~68.6 at thesis max. Position HOLDS — dislocation intact;
+  exit only if mid gap narrows <10c or pair-avg fair (~75.25) converges to
+  entry.
+- 2026-10-04 16:12 PT: pair FIRED a 20th time — 2028-T1.5 81/93 (spread 12,
+  mid 87) vs 2029-T1.5 55/69 (spread 14, mid 62), gap 25.0c, both ≤25c.
+  Full 8-strike × 10-year screen: only qualifying pair. NO ADD: live
+  already +5 @ ~68.6 at thesis max. THIN-LEG JITTER NOTE: ~2 min after the
+  screen read, the leg's book printed YES 58 x1.37 / implied ask 96 (NO
+  bid collapsed to 4c x1674) — the 69c ask had zero contra-side size at
+  the screen read too, so a BUY @ 69 would not have been marketable
+  anyway. Position HOLDS — dislocation intact; exit only if mid gap
+  narrows <10c or pair-avg fair (~74.5) converges to entry. Live
+  unrealized vs 62 mid: −33c.
+- 2026-10-05 10:12 PT: pair FIRED a 27th time — 2028-T1.5 81/95 (spread 14, mid 88) vs 2029-T1.5 60/69 (spread 9, mid 64.5), gap 23.5c, both <=25c. Full 8-strike x 10-year screen: only qualifying pair. NO ADD: live already +5 @ ~68.6 at thesis max (ask 69 x0 — zero contra-side size; harness would refuse anyway). Position HOLDS — dislocation intact; exit only if mid gap narrows <10c or pair-avg fair (~76.25) converges to entry. Live unrealized vs 64.5 mid: -20.5c.
+
+- 2026-10-04 20:12 PT: pair FIRED a 21st time — 2028-T1.5 81/93 (spread 12,
+  mid 87) vs 2029-T1.5 57/69 (spread 12, mid 63), gap 24.0c, both ≤25c.
+  Full 8-strike × 10-year screen: only qualifying pair. NO ADD: live
+  already +5 @ ~68.6 at thesis max (ask 69 x0 — zero contra-side size;
+  harness would refuse anyway). Position HOLDS — dislocation intact;
+  exit only if mid gap narrows <10c or pair-avg fair (~75.0) converges to
+  entry. Live unrealized vs 63 mid: −28c.
+
+## T-008 — NFL moneyline vs sportsbook consensus (Week 5)
+- 2026-10-02 14:12 PT: CLV snapshot (28 legs) — max dev 1.32¢ (TEN leg,
+  14.5 vs 15.8 consensus); all 1¢ spreads. No 6¢ trigger. Learning band:
+  still tracking.
+- 2026-10-02 18:12 PT: CLV snapshot (28 legs) — max dev 1.32¢ (TEN
+  KXNFLGAME-26OCT04TENBAL-TEN 14.5 vs 15.82 consensus); all 1¢ spreads, 0
+  flags. No 6¢ trigger.
+- 2026-10-02 20:12 PT: CLV snapshot (28 legs, 1 Odds API credit) — max dev
+  1.35¢ (TEN 14.5 vs 15.85 consensus); all spreads 1–2¢, 0 flags. No 6¢
+  trigger.
+- 2026-10-02 22:12 PT: CLV snapshot (28 legs, 1 Odds API credit) — max dev
+  1.35¢ (TEN KXNFLGAME-26OCT04TENBAL-TEN 14.5 vs 15.85 consensus);
+  0 flags. No 6¢ trigger.
+- 2026-10-03 00:18 PT: CLV snapshot (28 legs, 1 Odds API credit) — max dev
+  1.41¢ (MIN KXNFLGAME-26OCT04MIAMIN-MIN); 0 flags. No 6¢ trigger.
+- 2026-10-03 14:15 PT: CLV snapshot (28 legs, 1 Odds API credit) — max dev
+  1.49¢ (MIN KXNFLGAME-26OCT04MIAMIN-MIN, spread 1); 0 flags. No 6¢
+  trigger. Learning band: still tracking.
+- 2026-10-03 16:12 PT: CLV snapshot (28 legs, 1 Odds API credit) — max dev
+  1.53¢ (MIN KXNFLGAME-26OCT04MIAMIN-MIN, spread 1); 0 flags, 0 in learning
+  band. No 6¢ trigger. Week 5 slate starts Oct 4.
+- 2026-10-03 18:12 PT: CLV snapshot FAILED — 2 consecutive IncompleteRead
+  errors reading the Odds API response (truncated mid-body); no data this
+  run. No credits burned further; retry next run. (This is a script error
+  per the watch contract — reported.)
+- 2026-10-03 20:12 PT: CLV snapshot OK (28 legs, 1 Odds API credit) — max dev
+  1.65¢ (MIN KXNFLGAME-26OCT04MIAMIN-MIN, spread 1); 0 flags, 0 in learning
+  band. No 6¢ trigger. Week 5 slate starts Oct 4.- 2026-10-03 20:12 PT: CLV snapshot OK (28 legs, 1 Odds API credit) — max dev
+  1.65¢ (MIN KXNFLGAME-26OCT04MIAMIN-MIN, spread 1); 0 flags, 0 in learning
+  band. No 6¢ trigger. Week 5 slate starts Oct 4.
+- 2026-10-04 00:12 PT: CLV snapshot FAILED twice (IncompleteRead, identical
+  32768/46884-byte signature — 3rd straight failing run incl. 22:12), then
+  SUCCEEDED after a get_json retry-on-truncation fix in clv_tracker.py
+  (curl proved the API healthy: HTTP 200, 46884 bytes, 28 events — the fault
+  is Python http.client truncating on this VM). Snapshot OK (28 legs,
+  1 credit): 0 flags ≥6c, 0 in learning band. No 6c trigger.
+- 2026-10-04 02:12 PT: CLV snapshot OK (28 legs, 1 Odds API credit) — max dev
+  1.63c (MIA KXNFLGAME-26OCT04MIAMIN-MIA, spread 1); 0 flags, 0 in learning
+  band. No 6c trigger. Games today.
+- 2026-10-04 08:12 PT: CLV snapshot OK (28 legs, 1 Odds API credit) —
+  0 flags ≥6c, 0 in learning band. No 6c trigger. Week 5 games kick off
+  this morning; settle+report after the slate completes.
+- 2026-10-04 10:12 PT: CLV snapshot OK (26 legs, 1 Odds API credit) — 2
+  flags ≥6c but both are the SAME game (NYJ/CHI, dev 7.34c) which kicked
+  off 10:02 PT (commence 17:02:29Z, snapshot 17:16Z) — in-play divergence
+  between Kalshi's live book (26/27 NYJ) and a stale pre-game book
+  consensus (33.84). Trigger requires "game not started" → no fire.
+  All 8 legs of the four 10am-PT games show elevated dev (2.3–7.3c);
+  pre-game reads (20:05Z/20:25Z/00:15Z/00:20Z kickoffs) all <1.05c —
+  clean. Learning band: 10 legs ≥3c, all in-play. Note for H-002: this
+  is the first multi-game in-play divergence capture by the rig.
+  Settle+report after the slate completes (Mon night game).
+- 2026-10-04 12:25 PT: CLV snapshot OK (23 legs, 1 Odds API credit) — 2
+  flags ≥6c but both are the SAME game (GB/TB, dev 7.09c) which kicked
+  off 10:02 PT (commence 17:02:33Z, snapshot 19:20Z) — in-play divergence
+  between Kalshi's live book (TB 22.5 / GB 77.5) and stale pre-game book
+  consensus (30/70). Trigger requires "game not started" → no fire.
+  Learning band: 8 legs ≥3c, all in-play (LARPHI, ARINYG, NEBUF,
+  dev 3.25–4.58c). Settle+report after the slate completes (Mon night
+  game).
+- 2026-10-04 14:12 PT: CLV snapshot OK (12 legs, 1 Odds API credit) — only
+  pre-game / not-yet-kicked legs logged; 0 flags ≥6c, 0 in learning band.
+  No 6c trigger. Cumulative report: 985 snapshots / 15 games, 4 flagged
+  ≥6c — all in-play (NYJ/CHI, GB/TB), 27 in learning band ≥3c — all
+  in-play. Settle+report after the slate completes (Mon night game).
+- 2026-10-04 16:12 PT: CLV snapshot OK (30 legs, 1 Odds API credit) — 2
+  flags ≥6c but both the SAME game (DEN/SF, dev 8.98c) which has STARTED
+  (1:25pm PT kickoff, in-play at snapshot) — in-play divergence between
+- 2026-10-05 10:12 PT: CLV snapshot OK (26 rows, 1 Odds API credit) — 0 flags >=6c, 0 in learning band >=3c (max abs dev 2.59c). No 6c trigger; measurement only. Settle+report after the Monday night game.
+
+  Kalshi's live book and stale pre-game book consensus. Trigger requires
+  "game not started" → no fire. Settle+report after the slate completes
+  (Mon night game).
+- 2026-10-04 20:12 PT: CLV snapshot — first attempt FAILED
+  (RemoteDisconnected, transient), retry OK (26 legs, 1 Odds API credit).
+  8 flags ≥6c, all in-play vs stale pre-game consensus (DEN/SF 9.0c,
+  NYJ/CHI 7.3c, GB/TB 7.1c) — trigger requires "game not started" →
+  no fire; measurement only. Settle+report after the slate completes
+  (Mon night game).
+
+## T-009 — October CPI ladder vs Cleveland Fed nowcast
+- 2026-10-02 14:12 PT: trigger (a) FIRED on T0.1 (prod YES 89 x2 / implied
+  ask 94, spread 5¢, mid 91.5 vs nowcast fair P(X≥0.15)≈77.8% → gap 13.7¢;
+  rich leg, would sell YES @ 89¢) and RE-FIRED on T0.4 (prod 20 x105 / 25
+  x34, mid 22.5 vs fair ~6.2% → gap 16.3¢; would sell YES @ 20¢). Both
+  SKIPPED: demo books have no contra-side liquidity — T0.1 demo YES bid
+  3¢ (vs 89¢ prod, a fantasy-fill trap), T0.4 demo YES bid 1¢/no ask. T0.2
+  (58/66, spread 8¢) and T0.3 (42/51, spread 9¢) both fail the ≤5¢ spread
+  rule now. Mids: 96/94.5/91.5/62/46.5/22.5/8.5/1.5/... monotone — no (b)
+  inversion. Whole ladder still sits 7–24¢ rich vs the Oct-1 nowcast
+  (0.25 m/m; Cleveland Fed page wouldn't render a fresh number this run).
+- 2026-10-02 16:12 PT: ladder repriced wider — T0.1 85/97 (12c spread),
+  T0.2 56/84 (28c), T0.3 30/59 (29c), T0.4 11/38 (27c). Mids monotone
+  (91/70/44.5/24.5); no (b) inversion. No (a) trigger: every leg now
+  fails the ≤5c spread rule. Ladder still rich vs nowcast, but execution
+  needs tight books; demo can't express any of it. Watch only.
+- 2026-10-02 18:12 PT: trigger (a) FIRED on THREE legs — T0.1 (90/95,
+  spread 5, mid 92.5 vs fair P(X≥0.15)~77.8% → gap 14.7c; would sell YES @
+  90c), T0.3 (49/52, spread 3, mid 50.5 vs fair ~22% → gap 28.5c; would sell
+  YES @ 49c), T0.4 (20/25, spread 5, mid 22.5 vs fair ~6.2% → gap 16.3c;
+  would sell YES @ 20c). ALL SKIPPED: demo orderbooks EMPTY on all three
+  (zero YES bids — no contra-side liquidity within the trigger price),
+  so no orders placed. Fair uses the Oct-1 nowcast (0.25 m/m); Cleveland
+  Fed page still wouldn't render a fresh number.
+  FILL: the 11:16 PT sell 5x YES @ 47c on T0.3 (order 01a0fc54) EXECUTED on
+  demo between 16:12 and 18:12 (positions: -5). Stale-fill guard: fill 47c
+  vs current prod executable bid 49c — 2c WORSE than prod, not better by
+  >2c → honest fill, journal stands. Mark-to-market vs prod mid 50.5:
+  ≈ −17.5c unrealized. Thesis intact (gap 28.5c, spread 3c ≤5c, nowcast
+  unchanged) — hold; no exit trigger. Note: prod bid (49c) now exceeds the
+  fill price (47c), so the fill is already "wrong" by 2c vs live prod —
+  demo/MMs on this leg are thin enough that entries print at stale levels.
+  Mids monotone (95.5/94.5/92.5/69.5/50.5/22.5/8.5/1.5/...) — no (b)
+  inversion; T0.2 (65/74, spread 9c) fails the spread rule.
+- 2026-10-03 02:15 PT: CLV snapshot (28 legs, 1 Odds API credit) — max dev
+  still ~1.4c; 0 flags. No 6c trigger. Week 5 slate starts Oct 4.
+- 2026-10-03 06:15 PT: CLV report (592 snapshots, 15 games) — 0 flagged
+  (≥6c), 1 in learning band ≥3c (26OCT01PITCLE PIT +3.3c). No 6c trigger.
+- 2026-10-03 08:15 PT: CLV snapshot (28 legs, 1 Odds API credit) — max dev
+  2.24c (26OCT08 DAL), 0 flagged (≥6c), 0 in learning band. No 6c trigger.
+- 2026-10-02 20:12 PT: trigger (a) FIRED on T0.3 (49/52, spread 3, mid 50.5
+  vs nowcast fair ~22% → gap 28.5c; would sell YES @ 49c) — already at max
+  thesis size (5 short @ 47c from 11:16 PT), no add. FIRED on T0.4 (20/25,
+  spread 5, mid 22.5 vs fair ~6.2% → gap 16.3c; would sell YES @ 20c) —
+  SKIPPED: demo book YES bid 1c / no ask, no contra-side liquidity within
+  the trigger price. T0.1 (87/94, spread 7) and T0.2 (65/74, spread 9) both
+  fail the ≤5c spread rule. Mids monotone (95.5/94.5/90.5/69.5/50.5/22.5/
+  8.5/1.5/...) — no (b) inversion. T0.3 short mark: 5x @ 47c vs prod mid
+  50.5 → ≈ −17.5c unrealized; exit rules not tripped (nowcast still 0.25
+  m/m from Oct-1, spread 3c ≤5c, no methodology change) — hold.
+- 2026-10-02 22:12 PT STALE-FILL CORRECTION: the 18:12 run's guard compared
+  the wrong price. Demo API (get_positions) reports the T0.3 short's
+  total_traded_dollars = 2.650000 for -5 contracts → the fill was at 53c,
+  not the 47c order price. Prod executable bid at fill time (~17:05 PT)
+  sat 30–49c (16:12 read 30/59, 18:12 read 49/52) → 53c fill is ≥4c better
+  than prod → STALE DEMO-BOOK ARTIFACT per the >2c guard; the 18:12
+  "honest fill" call was wrong. Honest entry = prod executable bid ≈ 49c
+  (18:12 read). Prod book has since repriced to YES 28 x25000 / YES-ask 59
+  (spread 31c, mid 43.5). Whole ladder now spread-invalid: T0.1 80/99
+  (19c), T0.2 56/95 (39c), T0.3 28/59 (31c), T0.4 11/50 (39c), T0.5 1/48
+  (47c) — NO (a) trigger on any leg; mids (89.5/75.5/43.5/30.5/24.5)
+  monotone, no (b) inversion. Short mark: 5x @ 49c (honest entry) vs prod
+  bid 28c → ≈ +105c unrealized. The leg is now spread-invalid, which
+  technically trips the exit rules, but the DEMO book is EMPTY (no YES
+  bid/ask at all) so a cover cannot fill — leaving the position open per
+  the empty-book rule; re-evaluate when the demo book re-quotes. No new
+  orders: demo can't express any T-009 trigger right now.
+- 2026-10-03 00:18 PT: Cleveland Fed page RENDERED this run — Oct m/m
+  nowcast = 0.22 as of 10/02 (was 0.25 on 10/01). Fairs under N(0.22,0.13²):
+  T0.0 ~90.5%, T0.1 ~70.5%, T0.2 ~40.9%, T0.3 ~15.9%, T0.4 ~3.8%. Trigger
+  (a) FIRED on T0.3 (49/50, spread 1, mid 49.5 vs ~15.9% → gap ~33.6c) and
+  T0.4 (21/25, spread 4, mid 23 vs ~3.8% → gap ~19.2c). T0.1 spread 6c and
+  T0.2 spread 21c both fail the ≤5c rule. T0.0 (94/95, mid 94.5 vs ~90.5%
+  → gap 4c) does not fire. T-009 is LIVE-ARMED → both went LIVE: sold 1x
+  YES @ 49c on T0.3 (order 01a1009f-3808-7406-b632-5aff82464a31, filled;
+  live now -2 T0.3 avg 49c) and sold 1x YES @ 21c on T0.4 (order
+  01a1009f-3bf0-78a7-b7e9-1aca88011bdf, filled; live now -1 T0.4). Demo
+  side: -5 T0.3 already at max thesis size, no add. Demo mark: honest
+  entry 49c vs prod bid 49 → ≈ breakeven; exit rules not tripped, hold.
+  Mids monotone (95.5/94.5/92/76.5/49.5/23/14/1.5/...) — no (b) inversion.
+- 2026-10-03 02:15 PT: Cleveland Fed Oct m/m nowcast still 0.22 (updated
+  10/02) — fairs unchanged: T0.3 ~15.9%, T0.4 ~3.8%. Trigger (a) FIRED on
+  both again: T0.3 (49/50, spread 1, mid 49.5 → gap ~33.6c), T0.4 (20/25,
+  spread 5, mid 22.5 → gap ~18.7c). Added LIVE 1 contract each: sold 1x
+  YES @ 49c T0.3 (order 01a1010c-6158, live now -3 @ ~49 avg) and sold 1x
+  YES @ 20c T0.4 (order 01a1010c-6540, live now -2 @ ~20.5 avg). Demo: -5
+  T0.3 at max thesis size, no add; demo mark breakeven vs prod bid 49;
+  exit rules not tripped, hold. T0.1 (88/95, spread 7) and T0.2 (66/87,
+  spread 21) fail the ≤5c rule; T0.0 gap ~4c no fire. Mids monotone
+  (94.5/91.5/76.5/49.5/22.5/14/1.5/1.5/...) — no (b) inversion.
+- 2026-10-03 04:15 PT: trigger (a) FIRED again on both — T0.3 (49/50,
+  spread 1, mid 49.5 → gap ~33.6c), T0.4 (20/25, spread 5, mid 22.5 →
+  gap ~18.7c). Nowcast still 0.22 (10/02; weekend, no update). Added LIVE
+  1x each: sold 1x YES @ 49c T0.3 (order 01a10178-a818, live now -4 @ ~49
+  avg) and sold 1x YES @ 20c T0.4 (order 01a10178-b3d0, live now -3 @
+  ~20.5 avg). Demo: -5 T0.3 at max thesis size, no add. T0.0 mid 94.5 vs
+  ~90.5% → gap 4c no fire; T0.1/T0.2/T0.5 fail spread rule; mids monotone
+  — no (b) inversion. Exit rules not tripped, hold.
+- 2026-10-03 06:15 PT: trigger (a) FIRED again on both — T0.3 (47/50,
+  spread 3, mid 48.5 vs nowcast fair ~15.9% → gap ~32.6c), T0.4 (22/25,
+  spread 3, mid 23.5 vs nowcast fair ~3.8% → gap ~19.7c). Nowcast still
+  0.22 (10/02; weekend, no update). Sold LIVE 1x each: YES @ 47c T0.3
+  (order 01a101e6-9c88, filled; live now -5 @ ~49 avg — at thesis max) and
+  YES @ 22c T0.4 (order 01a101e6-a070, filled; live now -4 @ ~21.25 avg).
+  Demo: -5 T0.3 at max thesis size, no add; demo mark +10c (honest entry
+  49c vs prod bid 47). T0.0 mid 94.5 vs ~90.5% → gap 4c no fire; T0.1
+  (spread 7)/T0.2 (spread 21)/T0.5 (spread 19) fail spread rule; mids
+  monotone — no (b) inversion. Exit rules not tripped, hold.
+- 2026-10-03 08:15 PT: trigger (a) FIRED again on both — T0.3 (47/50,
+  spread 3, mid 48.5 vs ~15.9% → gap ~32.6c), T0.4 (22/25, spread 3,
+  mid 23.5 vs ~3.8% → gap ~19.7c). Nowcast still 0.22 (10/02; Saturday,
+  no update). Sold LIVE 1x YES @ 22c T0.4 (order 01a10256-fa28, filled;
+  live now -5 @ ~21.4 avg — at thesis max). T0.3 live already -5 (thesis
+  max), no add. Demo: -5 T0.3 at max thesis size, no add; demo mark +10c.
+  T0.0 mid 94.5 vs ~90.5% → gap 4c no fire; T0.1 (spread 7)/T0.2
+  (spread 13)/T0.5 (spread 19) fail spread rule; mids monotone — no (b)
+  inversion. Exit rules not tripped, hold.
+- 2026-10-03 10:15 PT: trigger (a) FIRED again on both — T0.3 (47/48,
+  spread 1, mid 47.5 vs ~15.9% → gap ~31.6c), T0.4 (22/25, spread 3,
+  mid 23.5 vs ~3.8% → gap ~19.7c). Nowcast still 0.22 (10/02; Saturday,
+  no update). Both at thesis max on live (-5 each), no add; demo -5 T0.3
+  at max, demo T0.4 book still empty (YES bid 1¢) → no add. Mids monotone
+  — no (b) inversion. Exit rules not tripped, hold.
+- 2026-10-03 12:15 PT: trigger (a) FIRED on T0.2 (64/69, spread 5, mid 66.5
+  vs nowcast fair P(X≥0.25)≈40.9% → gap ~25.6c) and again on T0.3 (44/48,
+  spread 4, mid 46 → gap ~30.1c) and T0.4 (22/25, spread 3, mid 23.5 →
+  gap ~19.7c). Nowcast still 0.22 (10/02; Saturday, no update). Live: T0.3
+  and T0.4 both -5 at thesis max (2-leg limit), no add. Demo: -5 T0.3 at
+  leg max; T0.2's demo book had real contra-side size (YES bid 52 x2) →
+  sold 2x YES @ 52c (order 01a10330-a4d0, FILLED at 48c per demo API —
+  demo book repriced down between read and fill). 48c fill is 16c WORSE
+  than prod executable bid 64c → honest fill, not a >2c-better artifact;
+  journal stands. [CORRECTED 19:27 UTC: a fill worse than its own 52c limit
+  is impossible on a real engine — this is demo matching artifact #2; the
+  'honest fill' label is reversed. Ledger kept at -2 @ 48c as recorded,
+  artifact noted; fills on thin demo books teach nothing about execution.]
+  Demo now -5 T0.3 (honest entry 49c) + -2 T0.2 @ 48c —
+  2 demo legs = thesis leg limit. T0.0 mid 94.5 vs ~90.5% → gap 4c no
+  fire; T0.1 spread 6c fails; mids monotone — no (b) inversion. Exit rules
+  not tripped (nowcast unchanged, spreads tight, no methodology change);
+  all positions hold.
+- 2026-10-03 14:15 PT: trigger (a) FIRED again on all three — T0.2 (64/69,
+  spread 5, mid 66.5 → gap ~25.6c), T0.3 (46/47, spread 1, mid 46 →
+  gap ~30.1c), T0.4 (22/25, spread 3, mid 23.5 → gap ~19.7c). Nowcast still
+  0.22 (10/02; Saturday, no update). NO ADD anywhere: live T0.3/T0.4 both
+  -5 at thesis max with 2-leg limit reached; demo -5 T0.3 at max + -2 T0.2
+  = demo 2-leg limit. Demo mark for the T0.2 leg: the 48c fill is a known
+  below-limit matching artifact (reversed 19:27 UTC — demo fills averaging
+  worse than their own limit teach nothing about execution; ledger kept at
+  -2 @ 48c as recorded). T0.0 gap 4c no fire; T0.1 spread 6c fails; T0.5
+  spread 18 fails; mids monotone (94.5/92/66.5/46/23.5/14) — no (b)
+  inversion. Exit rules not tripped (nowcast unchanged, spreads tight);
+  all positions hold.
+- 2026-10-03 16:12 PT: trigger (a) FIRED again on T0.3 (47/48, spread 1,
+  mid 47.5 vs nowcast fair ~15.9% → gap ~31.6c) and T0.4 (22/25, spread 3,
+  mid 23.5 vs ~3.8% → gap ~19.7c). Nowcast still 0.22 (10/02; Saturday,
+  no update). NO ADD anywhere: live T0.3/T0.4 both -5 at thesis max with
+  2-leg limit reached; demo -5 T0.3 at max + -2 T0.2 = demo 2-leg limit.
+  T0.0 mid 94.5 vs ~90.5% → gap 4c no fire; T0.1 (spread 6)/T0.2 (spread 6)/
+  T0.5 (spread 18) fail spread rule; mids monotone
+  (95.5/94.5/92/65/47.5/23.5/14/1.5/...) — no (b) inversion. Exit rules not
+  tripped (nowcast unchanged, spreads tight); all positions hold.
+- 2026-10-03 18:12 PT: trigger (a) FIRED again on T0.3 (47/48, spread 1,
+  mid 47.5 vs nowcast fair ~15.9% → gap ~31.6c) and T0.4 (22/25, spread 3,
+  mid 23.5 vs ~3.8% → gap ~19.7c), and newly on T0.5 (19/23, spread 4, mid
+  21 vs nowcast fair P(X≥0.55)≈0.6% → gap ~20.4c; previously spread-failed).
+  Nowcast still 0.22 (10/02; Saturday, no update; Cleveland Fed page 403
+  via text fetch). NO ADD anywhere: live T0.3/T0.4 both -5 at thesis max
+  with 2-leg limit reached; demo -5 T0.3 at max + -2 T0.2 = demo 2-leg
+  limit. T0.0 mid 94.5 vs ~90.5% → gap 4c no fire; T0.1 (89/95, spread 6)/
+  T0.2 (62/68, spread 6) fail spread rule; mids monotone
+  (94.5/92/65/47.5/23.5/21/...) — no (b) inversion. Exit rules not tripped
+  (nowcast unchanged, spreads tight); all positions hold.
+- 2026-10-03 20:12 PT: trigger (a) FIRED on T0.2 (65/71 read B: spread 6 —
+  spread-jitter on the edge; read A 66/71 spread 5, mid 68.5 vs nowcast fair
+  ~40.9% → gap ~27.6c), T0.3 (47/48, spread 1, mid 47.5 vs ~15.9% →
+  gap ~31.6c), T0.4 (25/26, spread 1, mid 25.5 vs ~3.8% → gap ~21.7c), and
+  T0.5 (19/23, spread 4, mid 21 vs ~0.6% → gap ~20.4c). Nowcast still 0.22
+  (10/02; Saturday, no update). NO ADD anywhere: live T0.3/T0.4 both -5 at
+  thesis max with 2-leg limit reached; demo -5 T0.3 at max + -2 T0.2 = demo
+  2-leg limit. T0.0 gap 4c no fire; T0.1 spread 6 fails; mids monotone —
+  no (b) inversion. Exit rules not tripped (nowcast unchanged, core-leg
+  spreads 1-4c tight); all positions hold.
+  spread-jitter on the edge; read A 66/71 spread 5, mid 68.5 vs nowcast fair
+  ~40.9% → gap ~27.6c), T0.3 (47/48, spread 1, mid 47.5 vs ~15.9% →
+  gap ~31.6c), T0.4 (25/26, spread 1, mid 25.5 vs ~3.8% → gap ~21.7c), and
+  T0.5 (19/23, spread 4, mid 21 vs ~0.6% → gap ~20.4c). Nowcast still 0.22
+  (10/02; Saturday, no update). NO ADD anywhere: live T0.3/T0.4 both -5 at
+  thesis max with 2-leg limit reached; demo -5 T0.3 at max + -2 T0.2 = demo
+  2-leg limit. T0.0 gap 4c no fire; T0.1 spread 6 fails; mids monotone —
+  no (b) inversion. Exit rules not tripped (nowcast unchanged, core-leg
+  spreads 1-4c tight); all positions hold.
+- 2026-10-04 00:12 PT: trigger (a) FIRED on T0.3 (47/48, spread 1, mid 47.5
+  vs nowcast fair ~15.9% → gap ~31.6c) and T0.4 (25/26, spread 1, mid 25.5
+  vs ~3.8% → gap ~21.7c). T0.2 (70/79, spread 9), T0.5 (11/19, spread 8),
+  T0.1 (87/94, spread 7) all fail the ≤5c rule; T0.0 mid 94.5 vs ~90.5% →
+  gap 4c no fire. Nowcast still 0.22 (10/02; Sunday, no update). NO ADD
+  anywhere: live T0.3/T0.4 both -5 at thesis max with 2-leg limit reached;
+  demo -5 T0.3 at max + -2 T0.2 = demo 2-leg limit. Mids monotone
+  (94.5/90.5/74.5/47.5/25.5/15) — no (b) inversion. Exit rules not tripped
+  (nowcast unchanged, core-leg spreads 1c tight); all positions hold.
+- 2026-10-04 02:12 PT: trigger (a) FIRED on T0.1 (86/90, spread 4, mid 88
+  vs nowcast fair ~70.5% → gap ~17.5c; newly spread-valid after sitting
+  at 6-7c), T0.3 (49/53, spread 4, mid 51 vs ~15.9% → gap ~35.1c), T0.4
+  (25/26, spread 1, mid 25.5 vs ~3.8% → gap ~21.7c), and T0.5 (10/14,
+  spread 4, mid 12 vs ~0.6% → gap ~11.4c). Nowcast still 0.22 (10/02;
+  Sunday, no update). T0.0 mid 94.5 vs ~90.5% → gap 4c no fire; T0.2
+  (69/76, spread 7) fails the ≤5c rule. NO ADD anywhere: live T0.3/T0.4
+  both -5 at thesis max with 2-leg limit reached; demo -5 T0.3 at max +
+  -2 T0.2 = demo 2-leg limit. Mids monotone (94.5/88/72.5/51/25.5/12) —
+  no (b) inversion. Exit rules not tripped (nowcast unchanged, core-leg
+  spreads 1-4c tight); all positions hold.
+- 2026-10-04 08:12 PT: trigger (a) FIRED on T0.1 (88/90, spread 2, mid 89
+  vs nowcast fair ~70.5% → gap ~18.5c; newly spread-valid), T0.2 (72/77,
+  spread 5, mid 74.5 vs ~40.9% → gap ~33.6c; at the ≤5c edge), T0.3 (46/49,
+  spread 3, mid 47.5 vs ~15.9% → gap ~31.6c), T0.4 (21/24, spread 3, mid
+  22.5 vs ~3.8% → gap ~18.7c), and T0.5 (10/14, spread 4, mid 12 vs ~0.6%
+  → gap ~11.4c). Nowcast still 0.22 (10/02; Sunday, no update). T0.0 mid
+  94.5 vs ~90.5% → gap 4c no fire; T0.6 gap 1.3c. NO ADD anywhere: live
+  T0.3/T0.4 both -5 at thesis max with 2-leg limit reached; demo -5 T0.3
+  at max + -2 T0.2 = demo 2-leg limit. Mids monotone
+  (96.5/94.5/89/74.5/47.5/22.5/12/1.5) — no (b) inversion. Exit rules not
+  tripped (nowcast unchanged, core-leg spreads 2-5c tight); all positions
+  hold. Live marks: T0.3 -5 @ ~49 vs bid 46 → +15c unrealized; T0.4 -5 @
+  ~21.4 vs bid 21 → +2c.
+- 2026-10-04 12:25 PT: trigger (a) FIRED on T0.1 (86/90, spread 4, mid 88
+  vs nowcast fair ~70.5% → gap ~17.5c), T0.3 (44/48, spread 3, mid 46 vs
+  ~15.9% → gap ~30.1c), T0.4 (20/25, spread 5 at the edge, mid 22.5 vs
+  ~3.8% → gap ~18.7c). T0.2 (63/72, spread 9) and T0.6 (spread 7) fail
+  the ≤5c rule; T0.5 (4/8, mid 6 vs ~0.6% → gap ~5.4c) does not fire;
+  T0.0 mid 94 vs ~90.5% → gap ~3.5c no fire. Nowcast still 0.22 (10/02;
+  Sunday, no update). NO ADD anywhere: live T0.3/T0.4 both -5 at thesis
+  max with 2-leg limit reached; demo -5 T0.3 at max + -2 T0.2 = demo
+  2-leg limit. Mids monotone (94/88/67.5/46/22.5/6/4.5) — no (b)
+  inversion. Exit rules not tripped (nowcast unchanged, core-leg spreads
+  3-5c tight); all positions hold. Live marks: T0.3 -5 @ ~49 vs bid 44 →
+  +25c unrealized; T0.4 -5 @ ~21.4 vs bid 20 → +7c.
+- 2026-10-04 10:12 PT: trigger (a) FIRED on T0.1 (88/91, spread 3, mid 89.5
+  vs nowcast fair ~70.5% → gap ~19.0c), T0.2 (67/72, spread 5 at the edge,
+  mid 69.5 vs ~40.9% → gap ~28.6c), T0.3 (46/49, spread 3, mid 47.5 vs
+  ~15.9% → gap ~31.6c), T0.4 (20/25, spread 5, mid 22.5 vs ~3.8% →
+  gap ~18.7c), and T0.5 (10/13, spread 3, mid 11.5 vs ~0.6% → gap ~11.4c).
+  T0.0 mid 94.5 vs ~90.5% → gap 4c no fire; T0.6 gap ~1c. Nowcast still
+  0.22 (10/02; Sunday, no update). NO ADD anywhere: live T0.3/T0.4 both -5
+  at thesis max with 2-leg limit reached; demo -5 T0.3 at max + -2 T0.2 =
+  demo 2-leg limit. Mids monotone (94.5/89.5/69.5/47.5/22.5/11.5/6.5/3.0)
+  — no (b) inversion. Exit rules not tripped (nowcast unchanged, spreads
+  1-5c tight); all positions hold. Live marks: T0.3 -5 @ ~49 vs bid 46 →
+  +15c unrealized; T0.4 -5 @ ~21.4 vs bid 20 → +7c.
+- 2026-10-04 14:12 PT: trigger (a) FIRED on T0.3 (47/50, spread 3, mid
+  48.5 vs nowcast fair ~15.9% → gap ~32.6c) and T0.4 (20/25, spread 5 at
+  the edge, mid 22.5 vs ~3.8% → gap ~18.7c). T-0.1 (spread 10), T0.1
+  (spread 9), T0.2 (spread 10), T0.6 (spread 7) fail the ≤5c rule; T0.5
+  (4/9, spread 5, mid 6.5 vs ~0.6% → gap ~5.9c) does not fire; T0.0 mid 94
+  vs ~90.5% → gap ~3.5c no fire. Nowcast still 0.22 (10/02; Sunday, no
+  update). NO ADD anywhere: live T0.3/T0.4 both -5 at thesis max with
+  2-leg limit reached; demo -5 T0.3 at max + -2 T0.2 = demo 2-leg limit.
+  Mids monotone (93/94/90.5/70/48.5/22.5/6.5/5.5) — no (b) inversion.
+  Exit rules not tripped (nowcast unchanged, core-leg spreads 2-5c tight);
+  all positions hold. Live marks: T0.3 -5 @ ~49 vs bid 47 → +10c
+  unrealized; T0.4 -5 @ ~21.4 vs bid 20 → +7c.
+- 2026-10-04 16:12 PT: trigger (a) FIRED on T0.3 (47/50, spread 3, mid
+  48.5 vs nowcast fair ~15.9% → gap ~32.6c) and T0.4 (20/25, spread 5 at
+  the edge, mid 22.5 vs ~3.8% → gap ~18.7c). T-0.1 (spread 10), T0.1
+  (spread 9), T0.2 (spread 8), T0.6 (spread 6) fail the ≤5c rule; T0.5
+  (4/9, spread 5, mid 6.5 vs ~0.6% → gap ~5.9c) does not fire; T0.0 mid
+  93.5 vs ~90.5% → gap ~3c no fire. Nowcast still 0.22 (10/02; Sunday, no
+  update). NO ADD anywhere: live T0.3/T0.4 both -5 at thesis max with
+  2-leg limit reached; demo -5 T0.3 at max + -2 T0.2 = demo 2-leg limit.
+  Mids monotone except 0.5c inversions (T-0.1/T0.0, T0.7/T0.8) — below
+  the 2c (b) trigger. Exit rules not tripped (nowcast unchanged,
+  core-leg spreads 3-5c tight); all positions hold. Live marks: T0.3 -5 @
+  ~49 vs bid 47 → +10c unrealized; T0.4 -5 @ ~21.4 vs bid 20 → +7c.
+- 2026-10-04 20:12 PT: trigger (a) FIRED on T0.3 (47/50, spread 3, mid
+  48.5 vs nowcast fair ~15.9% → gap ~32.6c) and T0.4 (20/25, spread 5 at
+- 2026-10-05 10:12 PT: trigger (a) FIRED on T0.2 (64/69, spread 5, mid 66.5 vs nowcast fair ~40.9% -> gap ~25.6c), T0.3 (40/42, spread 2, mid 41 vs ~15.9% -> gap ~25.1c), T0.4 (20/23, spread 3, mid 21.5 vs ~3.8% -> gap ~17.7c). T-0.1 (92/95, spread 3, mid 93.5 vs ~98% fair -> gap ~4.5c) no fire; T0.1 (88/95, spread 7) fails the <=5c rule; T0.5/T0.6 (5/8, spread 3 -> gap ~6c) no fire; T0.7/T0.8 (4/5, mid 4.5 vs ~0 -> gap ~4.5c) no fire. Nowcast still 0.22 (10/02; Cleveland Fed page renders but shows no numeric nowcast in text; Monday ET update expected). NO ADD anywhere: live T0.3/T0.4 both -5 at thesis max with the 2-leg limit reached (T0.2 would be a 3rd leg); demo -5 T0.3 at max + -2 T0.2 = demo 2-leg limit. Mids show a 0.5c T-0.1/T0.0 inversion — below the 2c (b) trigger. Exit rules not tripped (nowcast unchanged, core-leg spreads 1-5c tight); all positions hold. PROCESS FIX: ad-hoc quote reads used KalshiClient() which defaults to env=demo — thin-leg books read EMPTY on demo; all live watch reads must go through live_trade.client() (prod).
+
+  the edge, mid 22.5 vs ~3.8% → gap ~18.7c). T-0.1 (spread 8), T0.1
+  (spread 7), T0.2 (spread 7), T0.6 (spread 4) fail the ≤5c rule; T0.5
+  (4/8, spread 4, mid 6 vs ~0.6% → gap ~5.4c) does not fire; T0.0
+  (91/93, spread 2, mid 92 vs ~90.5% → gap ~1.5c) no fire. Nowcast still
+  0.22 (10/02; Sunday, no update). NO ADD anywhere: live T0.3/T0.4 both
+  -5 at thesis max with 2-leg limit reached; demo -5 T0.3 at max + -2
+  T0.2 = demo 2-leg limit. Mids monotone (92/92/89.5/70.5/48.5/22.5/6/
+  6/4.5/4.5/3/1.5) — no (b) inversion. Exit rules not tripped (nowcast
+  unchanged, core-leg spreads 2-5c tight); all positions hold. Live
+  marks: T0.3 -5 @ ~49 vs bid 47 → +10c unrealized; T0.4 -5 @ ~21.4 vs
+  bid 20 → +7c.
+- 2026-10-06 16:45 PT: MODEL UPDATE — nowcast sigma 0.13 → 0.19, calibrated
+  off FRED (S-001 trial): 138 months m/m CPI std 0.27, naive forecast-error
+  std 0.27, revision noise 0.02. The 0.13 was less than half of empirical
+  volatility with 5 weeks to go. Revised fairs at nowcast 0.22: T0.3 24.7%
+  (converges with Gemini's independent 26%), T0.4 11.3%. Direction of all
+  past triggers unchanged (ladder still rich under either sigma; gaps still
+  clear the 8c bar); edge SIZE was overstated. No position changes: live
+  T0.3/T0.4 both at thesis max. All future T-009 fairs use N(nowcast, 0.19²).
+- 2026-10-16 04:12 PT: nowcast 0.2688 unchanged (changed=false; sigma 0.19). T-001 implied P(Dem control, rho=0.65)=58.2% vs CONTROLS-2026-D 62/63 (sp1, mid 62.5; gap 4.3c < 8c); Polymarket 64.5 (2c vs Kalshi < 5c, no cross-check note); races on market quotes >=10/14 OK - no fire. T-002: 13/15 two-sided (E56/E57 ask-only excluded; spreads 1-2c all <=8c), max |model-mid| = 4.33c (E48: 0.1067 vs 15.0); true-sim tails B45 0.0853, A57 0.0260 (n=40000, seed 7, live probs via assemble_probs - same path as --dist; drop from 0.1205/0.0258 on 2026-10-15 is overnight race-quote movement, verified against code) - no 10c flag, stays research. T-003 PMUS: 13/13 ok, all edges -2..-7c (books aligned) - no FLAG/NOTE. T-005: 7/16 (sp9, mid 11.5) - bid 7c, no trigger. T-007 pair FIRED again (28-T1.5 87.0 sp12 vs 29-T1.5 68.5 sp3, gap 18.5c, only qualifying pair in 80-leg screen) - NO ADD: live +5 29FEB01-T1.5 @ 68.6 at thesis max + 2026-10-12 EXIT standing decision; HOLDS (exit only if gap <10c or pair-avg fair ~77.75 converges). Live unrealized vs 68.5 mid: ~0.0c. T-009 (a) FIRED mechanically on T0.0 (95/97, sp2, mid 96.0 vs fair 87.53, gap 8.47c, rich), T0.1 (84/87, sp3, mid 85.5 vs fair 73.41, gap 12.09c, rich), T0.3 (20/22, sp2, mid 21.0 vs fair 33.46, gap 12.46c, cheap), T0.4 (8/10, sp2, mid 9.0 vs fair 17.01, gap 8.01c, cheap) - NO ADD: 2026-10-12 EXIT standing decision; live 2/2 legs at thesis max (+5 T0.3, -5 T0.4), demo 2/2 (-2 T0.2 @ -48, -5 T0.3 @ -53). T0.4 spread valid again (sp2) - included in calibration. Mids monotone - no (b) inversion. Invalidation not tripped (nowcast unchanged) - all positions hold. No live/demo orders, fills, or cancels; realized P&L unchanged (live +$1.02, demo +$4.92; daily-loss kill not tripped). No new series. Calibration 24 rows upserted (T-001, 13x T-002 incl true-sim tails, T-005, 9x T-009 incl T0.4); paper-Kelly 24 new rows, 0 contracts actual (no trades); batch scanner/watch_batch_0412_20261016.py (argon review BLOCKER overruled after code verification - assemble_probs live-quote path identical for dist and tails; docstring avg-fair typo fixed). T-008 CLV snapshot OK (24 legs, 1 Odds API credit) - measurement only. Step 6b H-011 skipped (04:xx, not 14:xx). Step 10 skipped - no new LIVE-ARMED theses, no new sprints. No errors.
+- 2026-10-16 16:12 PT: nowcast 0.2688 unchanged (changed=false; sigma 0.19). T-001 implied P(Dem control, rho=0.65)=59.0% vs CONTROLS-2026-D 62/63 (sp1, mid 62.5; gap 3.5c < 8c); Polymarket 64.5 (2c vs Kalshi < 5c, no cross-check note); 31/35 races on market quotes, 14/14 competitive on quotes (>=10/14 OK) - no fire. T-002: 13/15 two-sided (E56/E57 ask-only excluded; spreads 1-2c all <=8c), max |model-mid| = 4.00c (E50: 0.0900 vs 13.0); true-sim tails B45 0.0858, A57 0.0258 (n=40000, seed 7, live probs via assemble_probs - same path as --dist) - no 10c flag, stays research. T-003 PMUS: 13/13 ok, all edges -2..-7c (books aligned) - no FLAG/NOTE. T-005: 7/16 (sp9, mid 11.5) - bid 7c, no trigger. T-007 pair FIRED again (28-T1.5 87.0 sp12 vs 29-T1.5 68.5 sp3, gap 18.5c, only qualifying pair in 80-leg screen) - NO ADD: live +5 29FEB01-T1.5 @ 68.6 at thesis max + 2026-10-12 EXIT standing decision; HOLDS (exit only if gap <10c or pair-avg fair ~77.75 converges). Live unrealized vs 68.5 mid: ~0.0c. T-009 (a) FIRED mechanically on T0.0 (95/98, sp3, mid 96.5 vs fair 87.53, gap 8.97c, rich), T0.3 (23/24, sp1, mid 23.5 vs fair 33.46, gap 9.96c, cheap), T0.4 (5/8, sp3, mid 6.5 vs fair 17.01, gap 10.51c, cheap) - NO ADD: 2026-10-12 EXIT standing decision; live 2/2 legs at thesis max (+5 T0.3, -5 T0.4), demo 2/2 (-2 T0.2 @ -48, -5 T0.3 @ -53). T0.1 spread 8 - excluded this run. Vinny 08:41 PT standing close-trigger on +5 T0.3 (executable YES bid >= fair 33.46): bid is 23 - not met, HOLDS. Mids monotone - no (b) inversion. Invalidation not tripped (nowcast unchanged) - all positions hold. No live/demo orders, fills, or cancels; realized P&L unchanged (live +$1.02, demo +$4.92; daily-loss kill not tripped). No new series. Calibration 23 rows upserted (T-001, 13x T-002 incl true-sim tails, T-005, 8x T-009 excl T0.1/sp8); paper-Kelly 23 new rows, 0 contracts actual (no trades); batch scanner/watch_batch_1612_20261016.py (argon review BLOCKER overruled after code verification - simulate() defaults seed=7 same as --dist, explicit seed=7 now pinned; tie-break MINOR harmless; upsert-in-place known). T-008 CLV snapshot OK (24 legs, 1 Odds API credit) - measurement only. Step 6b H-011 skipped (16:xx, not 14:xx). Step 10 skipped - no new LIVE-ARMED theses, no new sprints. No errors.
+- 2026-10-15 22:12 PT: nowcast 0.2688 unchanged (changed=false; sigma 0.19). T-001 implied P(Dem control, rho=0.65)=58.0% vs CONTROLS-2026-D 62/63 (sp1, mid 62.5; gap 4.5c < 8c); Polymarket 64.5 (2c vs Kalshi < 5c, no cross-check note); 31/35 races on market quotes, 14/14 competitive on quotes (>=10/14 OK) - no fire. T-002: 13/15 two-sided (E56/E57 ask-only excluded; spreads 1-2c all <=8c), max |model-mid| = 4.82c (E48: 0.1068 vs 15.5); true-sim tails B45 0.1220, A57 0.0269 (n=40000, seed 7) - no 10c flag, stays research. T-003 PMUS: 13/13 ok, all edges -2..-6c (books aligned) - no FLAG/NOTE. T-005: 7/15 (sp8, mid 11.0) - bid 7c, no trigger. T-007 pair FIRED a 94th time (28-T1.5 88.5 sp13 vs 29-T1.5 68.5 sp3, gap 20.0c, only qualifying pair) - NO ADD: live +5 29FEB01-T1.5 @ 68.6 at thesis max + 2026-10-12 EXIT standing decision; HOLDS (exit only if gap <10c or pair-avg fair ~78.5 converges). Live unrealized vs 68.5 mid: -0.5c. T-009 (a) FIRED mechanically on T0.0 (95/97, sp2, mid 96.0 vs fair 87.53, gap 8.47c, rich) and T0.1 (83/88, sp5, mid 85.5 vs fair 73.41, gap 12.09c, rich) - NO ADD: 2026-10-12 EXIT standing decision; live 2/2 legs at thesis max (+5 T0.3, -5 T0.4), demo 2/2 (-2 T0.2 @ -48, -5 T0.3 @ -53). T0.3 gap fell to 7.46c (<8c) - no longer fires. T0.4 spread-valid again (16/17, sp1), HOLD per precedent. Mids monotone - no (b) inversion. Invalidation not tripped (nowcast unchanged) - all positions hold. Live marks: T0.3 +5 bid 24 (vs 23 last run), T0.4 short -5: YES bid 16 (vs 11 last run, unrealized narrows to ~+27c total), 29FEB01-T1.5 -0.5c. No live/demo orders, fills, or cancels; realized P&L unchanged (live +$1.02, demo +$4.92; daily-loss kill not tripped). No new series. Calibration 24 rows upserted (T-001, 13x T-002 incl true-sim tails, T-005, 9x T-009 with T0.4 back spread-valid); paper-Kelly 24 new rows, 0 contracts actual (no trades); batch scanner/watch_batch_2212_20261015.py (argon code review CLEAN). T-008 CLV snapshot OK (24 legs, 1 Odds API credit); settle/report deferred (weekend slate not settled). Step 6b H-011 skipped (22:xx, not 14:xx). Step 10 skipped - no new LIVE-ARMED theses, no new sprints. No errors.
+
+## Watch Runs (2026-10-04 22:12 PT onward)
+- 2026-10-04 22:12 PT: re-run: implied P(Dem control, rho=0.65) = 59.1% vs
+  Kalshi CONTROLS-2026-D 63.5% (63/64, spread 1c; gap 4.4c < 8c) vs
+  Polymarket 67.5%. Still does not fire.
+- 2026-10-04 22:12 PT: ladder re-read (14/15 legs two-sided, E57
+  one-sided/empty (ask 1 x82985); spreads 1-2c; mids B45 8.5 E45 5.5
+  E46 9.5 E47 15.5 E48 17 E49 14.5 E50 13 E51 7.5 E52 5.5 E53 3.5
+  E54 3.5 E55 2.5 E56 1.5 E57 ~0.5 A57 2.5): max |model(rho=0.65)−mid|
+  = 6.0c (E48: 10.98 vs 17, spread 2c). No 10c flag; stays research.
+- 2026-10-04 22:12 PT: pair re-checked — Kalshi 1.0x2.0 (mid 1.5) vs Poly
+  2.8 [book 2.7x3.0], diff −1.3c. No 5c flag.
+- 2026-10-04 22:12 PT: prod book YES bid 7 x200 / ask 15 x5 (spread 8c) —
+  bid 7c, no trigger.
+- 2026-10-04 22:12 PT: pair FIRED a 22nd time — 2028-T1.5 81/93 (spread 12,
+  mid 87) vs 2029-T1.5 59/69 (spread 10, mid 64), gap 23.0c, both ≤25c.
+  Full 8-strike × 10-year screen: only qualifying pair. NO ADD: live
+  already +5 @ ~68.6 at thesis max. Position HOLDS — dislocation intact;
+  exit only if mid gap narrows <10c or pair-avg fair (~75.5) converges to
+  entry. Live unrealized vs 64 mid: −26c.
+- 2026-10-04 22:12 PT: CLV snapshot OK (26 legs, 1 Odds API credit) — 0
+  flags ≥6c, 0 in learning band. All Sunday games done; settle+report
+  after the Monday night game.
+- 2026-10-05 00:12 PT: re-run: implied P(Dem control, rho=0.65) = 59.1% vs
+  Kalshi CONTROLS-2026-D 64.5% (64/65, spread 1c; gap 5.4c < 8c) vs
+  Polymarket 67.5%. Still does not fire.
+- 2026-10-05 00:12 PT: ladder re-read (14/15 legs two-sided, E57
+  one-sided/empty (ask 1 x82985); spreads 1-2c; mids B45 8.5 E45 5.5
+  E46 9.5 E47 15.5 E48 17 E49 14.5 E50 13 E51 7.5 E52 5.5 E53 3.5
+  E54 3.5 E55 2.5 E56 1.5 E57 ~0.5 A57 2.5): max |model(rho=0.65)−mid|
+  = 6.0c (E48: 10.99 vs 17, spread 2c). No 10c flag; stays research.
+- 2026-10-05 00:12 PT: pair re-checked — Kalshi 1.0x2.0 (mid 1.5) vs Poly
+  2.8 [book 2.7x3.0], diff −1.3c. No 5c flag.
+- 2026-10-05 00:12 PT: prod book YES bid 7 x200 / ask 15 x5 (spread 8c) —
+  bid 7c, no trigger.
+- 2026-10-05 00:12 PT: pair FIRED a 23rd time — 2028-T1.5 81/93 (spread 12,
+  mid 87) vs 2029-T1.5 59/69 (spread 10, mid 64), gap 23.0c, both ≤25c.
+  Full 8-strike × 10-year screen: only qualifying pair. NO ADD: live
+  already +5 @ ~68.6 at thesis max (ask 69 x0 — zero contra-side size;
+  harness would refuse anyway). Position HOLDS — dislocation intact;
+  exit only if mid gap narrows <10c or pair-avg fair (~75.5) converges to
+  entry. Live unrealized vs 64 mid: −26c.
+- 2026-10-05 00:12 PT: CLV snapshot OK (26 legs, 1 Odds API credit) — 0
+  flags ≥6c, 1 in learning band ≥3c (26OCT11CHIGB CHI, −3.4c, pre-game
+  Week 6 — measurement only). No 6c trigger. Settle+report after the
+  Monday night game.
+- 2026-10-05 00:12 PT: trigger (a) FIRED on T0.1 (89/94, spread 5 at the
+  edge, mid 91.5 vs nowcast fair ~70.5% → gap ~21c), T0.3 (47/48, spread 1,
+  mid 47.5 vs ~15.9% → gap ~31.6c), T0.4 (20/25, spread 5 at the edge,
+  mid 22.5 vs ~3.8% → gap ~18.7c). T-0.1 (spread 7), T0.2 (spread 10) fail
+  the ≤5c rule; T0.5 (5/8, spread 3, mid 6.5 vs ~0.6% → gap ~5.9c) does
+  not fire; T0.0 (91/94, spread 3, mid 92.5 vs ~90.5% → gap ~2c) no fire.
+  Nowcast still 0.22 (10/02; Sunday, no update — Cleveland Fed page
+  rendered but text fetch shows no numeric nowcast; next update expected
+  Monday ET). NO ADD anywhere: live T0.3/T0.4 both -5 at thesis max with
+  2-leg limit reached (T0.1 would be a 3rd leg); demo -5 T0.3 at max +
+  -2 T0.2 = demo 2-leg limit. Mids monotone (92.5/92.5/91.5/69/47.5/
+  22.5/6.5/6.5/4.5/4.5) — no (b) inversion. Exit rules not tripped
+  (nowcast unchanged, core-leg spreads 1-5c tight); all positions hold.
+  Live marks: T0.3 -5 @ ~49 vs bid 47 → +10c unrealized; T0.4 -5 @
+  ~21.4 vs bid 20 → +7c.
+- 2026-10-04 22:12 PT: trigger (a) FIRED on T0.3 (47/50, spread 3, mid
+  48.5 vs nowcast fair ~15.9% → gap ~32.6c) and T0.4 (20/25, spread 5 at
+  the edge, mid 22.5 vs ~3.8% → gap ~18.7c). T-0.1 (spread 9), T0.1
+  (spread 7), T0.2 (spread 6) fail the ≤5c rule; T0.5 (4/9, spread 5,
+  mid 6.5 vs ~0.6% → gap ~5.9c) does not fire; T0.0 (91/94, spread 3,
+  mid 92.5 vs ~90.5% → gap ~2c) no fire. Nowcast still 0.22 (10/02;
+  Sunday, no update). NO ADD anywhere: live T0.3/T0.4 both -5 at thesis
+  max with 2-leg limit reached; demo -5 T0.3 at max + -2 T0.2 = demo
+  2-leg limit. Mids monotone (92.5/92.5/90.5/72/48.5/22.5/6.5/6.5/4.5/
+  4.5/3/1.5) — no (b) inversion. Exit rules not tripped (nowcast
+  unchanged, core-leg spreads 3-5c tight); all positions hold. Live
+  marks: T0.3 -5 @ ~49 vs bid 47 → +10c unrealized; T0.4 -5 @ ~21.4 vs
+  bid 20 → +7c.
+- 2026-10-05 02:12 PT: re-run: implied P(Dem control, rho=0.65) = 58.8% vs
+  Kalshi CONTROLS-2026-D 64.5% (64/65, spread 1c; gap 5.7c < 8c) vs
+  Polymarket 67.5%; TX p_D=0.640, all 14 competitive races on market
+  quotes. Still does not fire.
+- 2026-10-05 02:12 PT: ladder re-read (14/15 legs two-sided, E57
+  one-sided/empty (ask 1 x82985); spreads 1-2c; mids B45 8.5 E45 5.5
+  E46 9.5 E47 15.5 E48 17 E49 14.5 E50 13 E51 7.5 E52 5.5 E53 3.5
+  E54 3.5 E55 2.5 E56 1.5 E57 ~0.5 A57 2.5): max |model(rho=0.65)-mid|
+  = 6.1c (E48: 10.94 vs 17, spread 2c). No 10c flag; stays research.
+- 2026-10-05 02:12 PT: pair re-checked — Kalshi 1.0x2.0 (mid 1.5) vs Poly
+  2.8 [book 2.7x3.0], diff -1.3c. No 5c flag.
+- 2026-10-05 02:12 PT: prod book YES bid 7 x200 / ask 15 x5 (spread 8c) —
+  bid 7c, no trigger.
+- 2026-10-05 02:12 PT: pair FIRED a 24th time — 2028-T1.5 81/97 (spread 16,
+  mid 89) vs 2029-T1.5 59/69 (spread 10, mid 64), gap 25.0c, both <=25c.
+  Full 8-strike x 10-year screen: only qualifying pair. NO ADD: live
+  already +5 @ ~68.6 at thesis max (bid 59 x0 / ask 69 x0 — zero
+  contra-side size on the cheap leg; harness would refuse anyway).
+  Position HOLDS — dislocation intact; exit only if mid gap narrows <10c
+  or pair-avg fair (~76.5) converges to entry. Live unrealized vs 64
+  mid: -23c.
+- 2026-10-05 02:12 PT: CLV snapshot — first attempt FAILED
+  (IncompleteRead, known transient), retry OK (26 legs, 1 Odds API
+  credit). 0 flags >=6c, 1 in learning band >=3c (26OCT11CHIGB CHI, -3.4c,
+  pre-game Week 6). No 6c trigger; measurement only. Settle+report after
+  the Monday night game.
+- 2026-10-05 02:12 PT: trigger (a) FIRED on T0.3 (47/48, spread 1, mid
+  47.5 vs nowcast fair ~15.9% → gap ~31.6c) and T0.4 (20/25, spread 5 at
+  the edge, mid 22.5 vs ~3.8% → gap ~18.7c). T-0.1 (spread 7), T0.1
+  (spread 6), T0.2 (spread 12) fail the <=5c rule; T0.5 (5/8, spread 3,
+  mid 6.5 vs ~0.6% → gap ~5.9c) and T0.6 (5/8, spread 3 → gap ~6.3c) do
+  not fire; T0.0 (91/95, spread 3, mid 93 vs ~90.5% → gap ~2.5c) no fire.
+  Nowcast still 0.22 (10/02; Sunday, no update — Cleveland Fed text fetch
+  shows no numeric nowcast; next update expected Monday ET). NO ADD
+  anywhere: live T0.3/T0.4 both -5 at thesis max with 2-leg limit
+  reached; demo -5 T0.3 at max + -2 T0.2 = demo 2-leg limit. Mids
+  monotone except a 0.5c T-0.1/T0.0 inversion — below the 2c (b) trigger.
+  Exit rules not tripped (nowcast unchanged, core-leg spreads 1-5c
+  tight); all positions hold. Live marks: T0.3 -5 @ ~49 vs bid 47 →
+  +10c unrealized; T0.4 -5 @ ~21.4 vs bid 20 → +7c.
+- 2026-10-05 04:12 PT: re-run: implied P(Dem control, rho=0.65) = 58.8% vs Kalshi CONTROLS-2026-D 64.5% (64/65, spread 1c; gap 5.7c < 8c) vs Polymarket 66.5%; TX p_D=0.640, all 14 competitive races on market quotes. Still does not fire.
+- 2026-10-05 04:12 PT: ladder re-read (14/15 legs two-sided, E57 one-sided/empty (ask 1 x82985); spreads 1-2c; mids B45 8.5 E45 5.5 E46 9.5 E47 15.5 E48 17 E49 14.5 E50 13 E51 7.5 E52 5.5 E53 3.5 E54 3.5 E55 2.5 E56 1.5 E57 ~0.5 A57 2.5): max |model(rho=0.65)-mid| = 6.1c (E48: 10.93 vs 17, spread 2c). No 10c flag; stays research.
+- 2026-10-05 04:12 PT: pair re-checked — Kalshi 1.0x2.0 (mid 1.5) vs Poly 2.8 [book 2.7x3.0], diff -1.3c. No 5c flag.
+- 2026-10-05 04:12 PT: prod book YES bid 7 x200 / ask 15 x5 (spread 8c) — bid 7c, no trigger.
+- 2026-10-05 04:12 PT: pair FIRED a 25th time — 2028-T1.5 81/95 (spread 14, mid 88) vs 2029-T1.5 60/69 (spread 9, mid 64.5), gap 23.5c, both <=25c. Full 8-strike x 10-year screen: only qualifying pair. NO ADD: live already +5 @ ~68.6 at thesis max (ask 69 x0 — zero contra-side size; harness would refuse anyway). Position HOLDS — dislocation intact; exit only if mid gap narrows <10c or pair-avg fair (~76.25) converges to entry. Live unrealized vs 64.5 mid: -20.5c.
+- 2026-10-05 04:12 PT: CLV snapshot — 3 consecutive IncompleteRead failures (known transient), 4th attempt OK after a 45s pause (26 legs, 1 Odds API credit). 0 flags >=6c, 0 in learning band. No 6c trigger; measurement only. Settle+report after the Monday night game.
+- 2026-10-05 04:12 PT: trigger (a) FIRED on T0.3 (47/48, spread 1, mid 47.5 vs nowcast fair ~15.9% -> gap ~31.6c) and T0.4 (20/23, spread 3, mid 21.5 vs ~3.8% -> gap ~17.7c). T-0.1 (spread 7), T0.1 (spread 6), T0.2 (spread 18) fail the <=5c rule; T0.5 (5/8, spread 3, mid 6.5 vs ~0.6% -> gap ~5.9c) and T0.6 (5/8, spread 3 -> gap ~6.4c) do not fire; T0.0 (93/95, spread 3, mid 94 vs ~90.5% -> gap ~3.5c) no fire. Nowcast still 0.22 (10/02; web search confirms no newer Cleveland Fed update published; next update expected Mon ~9am ET). NO ADD anywhere: live T0.3/T0.4 both -5 at thesis max with 2-leg limit reached; demo -5 T0.3 at max + -2 T0.2 = demo 2-leg limit. Mids monotone except a 1.5c T-0.1/T0.0 inversion — below the 2c (b) trigger. Exit rules not tripped (nowcast unchanged, core-leg spreads 1-3c tight); all positions hold. Live marks: T0.3 -5 @ ~49 vs bid 47 -> +10c unrealized; T0.4 -5 @ ~21.4 vs bid 20 -> +7c.
+- 2026-10-05 06:12 PT: re-run: implied P(Dem control, rho=0.65) = 59.1% vs Kalshi CONTROLS-2026-D 64.5% (64/65, spread 1c; gap 5.4c < 8c) vs Polymarket 65.5%; 33/35 races on market quotes, all 14 competitive, TX p_D=0.645. Still does not fire.
+- 2026-10-05 06:12 PT: ladder re-read (14/15 legs two-sided, E57 one-sided/empty (ask 1 x82985); spreads 1-2c; mids B45 8.5 E45 5.5 E46 9.5 E47 15.5 E48 17 E49 14.5 E50 13 E51 7.5 E52 5.5 E53 3.5 E54 3.5 E55 2.5 E56 1.5 E57 ~0.5 A57 2.5): max |model(rho=0.65)-mid| = 6.0c (E48: 10.96 vs 17, spread 2c). No 10c flag; stays research.
+- 2026-10-05 06:12 PT: pair re-checked — Kalshi 1.0x2.0 (mid 1.5) vs Poly 2.8 [book 2.7x3.0], diff -1.3c. No 5c flag.
+- 2026-10-05 06:12 PT: prod book YES bid 7 x200 / ask 16 x200 (spread 9c) — bid 7c, no trigger.
+- 2026-10-05 06:12 PT: pair FIRED a 26th time — 2028-T1.5 81/95 (spread 14, mid 88) vs 2029-T1.5 60/69 (spread 9, mid 64.5), gap 23.5c, both <=25c. Full 8-strike x 10-year screen: only qualifying pair. NO ADD: live already +5 @ ~68.6 at thesis max. Position HOLDS — dislocation intact; exit only if mid gap narrows <10c or pair-avg fair (~76.25) converges to entry. Live unrealized vs 64.5 mid: -20.5c.
+- 2026-10-05 06:12 PT: CLV snapshot — 2 attempts FAILED (IncompleteRead, known VM transient), 3rd attempt OK after 60s pause (26 legs, 1 Odds API credit). 0 flags >=6c, 0 in learning band. No 6c trigger; measurement only. Settle+report after the Monday night game.
+- 2026-10-05 06:12 PT: trigger (a) FIRED on T0.3 (47/48, spread 1, mid 47.5 vs nowcast fair ~15.9% -> gap ~31.6c) and T0.4 (20/23, spread 3, mid 21.5 vs ~3.8% -> gap ~17.7c). T-0.1 (91/95, spread 4, mid 93 vs ~98% fair -> gap ~5c) no fire; T0.1 (spread 6), T0.2 (spread 11) fail the <=5c rule; T0.5 (5/8, spread 3, mid 6.5 vs ~0.6% -> gap ~5.9c) and T0.6 (5/8, spread 3 -> gap ~6.4c) do not fire; T0.0 (93/95, spread 2, mid 94 vs ~90.5% -> gap ~3.5c) no fire. Nowcast still 0.22 (10/02; Cleveland Fed page text fetch shows no numeric nowcast; next update expected Mon ET). NO ADD anywhere: live T0.3/T0.4 both -5 at thesis max with 2-leg limit reached; demo -5 T0.3 at max + -2 T0.2 = demo 2-leg limit. Mids monotone except a 1c T-0.1/T0.0 inversion — below the 2c (b) trigger. Exit rules not tripped (nowcast unchanged, core-leg spreads 1-3c tight); all positions hold. Live marks: T0.3 -5 @ ~49 vs bid 47 -> +10c unrealized; T0.4 -5 @ ~21.4 vs bid 20 -> +7c.
+- 2026-10-05 12:12 PT: re-run: implied P(Dem control, rho=0.65) = 60.0% vs Kalshi CONTROLS-2026-D 64.5% (64/65, spread 1c; gap 4.5c < 8c) vs Polymarket 65.5%; all on market quotes, TX p_D=0.665. Still does not fire.
+- 2026-10-05 12:12 PT: ladder re-read (14/15 legs two-sided, E57 one-sided/empty (ask 1 x84438); spreads 1-2c; mids B45 8.5 E45 5.5 E46 9.5 E47 14.5 E48 18 E49 14.5 E50 12.5 E51 7.5 E52 4.5 E53 3.5 E54 3.5 E55 2.5 E56 1.5 E57 ~0.5 A57 2.5): max |model(rho=0.65)-mid| = 6.9c (E48: 11.12 vs 18, spread 2c). No 10c flag; stays research.
+- 2026-10-05 12:12 PT: pair re-checked — Kalshi 1.0x2.0 (mid 1.5) vs Poly 2.9 [book 2.9x3.0], diff -1.4c. No 5c flag.
+- 2026-10-05 12:12 PT: prod book YES bid 7 x200 / ask 16 x200 (spread 9c) — bid 7c, no trigger.
+- 2026-10-05 12:12 PT: pair FIRED a 27th time — 2028-T1.5 81/95 (spread 14, mid 88) vs 2029-T1.5 60/69 (spread 9, mid 64.5), gap 23.5c, both <=25c. Full 8-strike x 10-year screen: only qualifying pair. NO ADD: live already +5 @ ~68.6 at thesis max (ask 69 x0 — zero contra-side size; harness would refuse anyway). Position HOLDS — dislocation intact; exit only if mid gap narrows <10c or pair-avg fair (~76.25) converges to entry. Live unrealized vs 64.5 mid: -20.5c.
+- 2026-10-05 12:12 PT: CLV snapshot OK (26 legs, 1 Odds API credit) — 0 flags >=6c, 0 in learning band >=3c (max abs dev 2.64c; legs are pre-game Mon-night ATL/NO + Week 6). No 6c trigger; measurement only. Settle+report after the Monday night game (kicks off 5:15pm PT today).
+- 2026-10-05 12:12 PT: trigger (a) FIRED on T0.3 (38/41, spread 3, mid 39.5 vs nowcast fair ~15.9% -> gap ~23.6c) and T0.4 (14/19, spread 5 at the edge, mid 16.5 vs ~3.8% -> gap ~12.7c). T-0.1 (93/97, spread 4, mid 95 vs ~98.1% fair -> gap ~3.1c) and T0.0 (92/97, spread 5, mid 94.5 vs ~90.4% fair -> gap ~4.1c) no fire; T0.1 (spread 7), T0.2 (spread 6) fail the <=5c rule; T0.5/T0.6 (5/8, spread 3, mid 6.5 -> gap ~5.9c/~6.4c) no fire. Nowcast still 0.22 (10/02; no numeric nowcast fetchable from the Cleveland Fed page or secondary sources — Monday ET update not yet confirmed). NO ADD anywhere: live T0.3/T0.4 both -5 at thesis max with 2-leg limit reached; demo -5 T0.3 at max + -2 T0.2 = demo 2-leg limit. Mids monotone — no (b) inversion. Exit rules not tripped (nowcast unchanged, core-leg spreads 3-5c tight); all positions hold. Live marks: T0.3 -5 @ ~49 vs bid 38 -> +55c unrealized; T0.4 -5 @ ~21.4 vs bid 14 -> +37c.
+- 2026-10-05 12:12 PT: calibration snapshot updated — T-001 (fair 0.60 vs 0.645), 15x T-002 legs (E57 one-sided, excluded), T-005 (0.08 vs 0.115), 6x T-009 legs with spread <=5c; T-003/T-007 skipped per rules.
+- 2026-10-05 14:12 PT: re-run: implied P(Dem control, rho=0.65) = 59.6% vs Kalshi CONTROLS-2026-D 64.5% (64/65, spread 1c; gap 4.9c < 8c) vs Polymarket 65.5%; 33/35 races on market quotes, all 14 competitive (TX p_D=0.660). Still does not fire.
+- 2026-10-05 14:12 PT: ladder re-read (14/15 legs two-sided, E57 one-sided/empty (ask 1 x84438); spreads 1-2c, E48 5c; mids B45 8.5 E45 5.5 E46 9.5 E47 14.5 E48 18.5 E49 14.5 E50 12 E51 7.5 E52 5 E53 3.5 E54 3.5 E55 2.5 E56 1.5 E57 ~0.5 A57 2.5): max |model(rho=0.65)-mid| = 7.3c (E48: 11.17 vs 18.5, spread 5c <= 8c) - closest to the 10c flag yet. No trigger; stays research.
+- 2026-10-05 14:12 PT: pair re-checked — Kalshi 1.0x2.0 (mid 1.5) vs Poly 2.9 [book 2.9x3.0], diff -1.4c. No 5c flag.
+- 2026-10-05 14:12 PT: prod book YES bid 7 x200 / ask 16 x200 (spread 9c) — bid 7c, no trigger.
+- 2026-10-05 14:12 PT: pair FIRED a 28th time — 28-T1.5 82/95 (spread 13, mid 88.5) vs 29-T1.5 60/69 (spread 9, mid 64.5), gap 24.0c, both <=25c. Full 8-strike x 10-year screen: only qualifying pair. NO ADD: live already +5 @ ~68.6 at thesis max. Position HOLDS — dislocation intact; exit only if mid gap narrows <10c or pair-avg fair (~76.5) converges to entry. Live unrealized vs 64.5 mid: -20.5c.
+- 2026-10-05 14:12 PT: CLV snapshot OK (26 legs, 1 Odds API credit) — 0 flags >=6c, 0 in learning band >=3c (max abs dev 2.64c). No 6c trigger; measurement only. Settle+report after the Monday night game (ATL/NO kicks 5:15pm PT today).
+- 2026-10-05 14:12 PT: trigger (a) FIRED on T0.1 (86/90, spread 4, mid 88 vs nowcast fair ~70.5% -> gap ~17.5c), T0.3 (37/38, spread 1, mid 37.5 vs ~15.9% -> gap ~21.6c), T0.4 (14/19, spread 5 at the edge, mid 16.5 vs ~3.8% -> gap ~12.7c). T-0.1 (92/95, spread 3, mid 93.5 vs ~98.1% -> gap ~4.6c) no fire; T0.2 (spread 8)/T0.8 (spread 9) fail the <=5c rule; T0.0 (spread 4, gap ~3.5c)/T0.5 (spread 3, gap ~5.9c)/T0.6 (spread 4, gap ~6.9c)/T0.7 (spread 5, gap ~7.5c) no fire; T0.9/T1.0 gaps ~2c/1.5c no fire. Nowcast still 0.22 (10/02; Monday ET update not yet confirmed from the Cleveland Fed page or web search). NO ADD anywhere: live T0.3/T0.4 both -5 at thesis max with 2-leg limit reached; demo -5 T0.3 at max + -2 T0.2 = demo 2-leg limit. Mids show only sub-1c adjacent inversions (T-0.1/T0.0, T0.5-T0.8) - below the 2c (b) trigger. Exit rules not tripped (nowcast unchanged, core-leg spreads 1-5c tight); all positions hold. Live marks: T0.3 -5 @ ~49 vs bid 37 -> +60c unrealized; T0.4 -5 @ ~21.4 vs bid 14 -> +37c.
+- 2026-10-05 14:12 PT: calibration snapshot updated — T-001 (fair 0.596 vs 0.645), 14x T-002 legs (E57 one-sided, excluded), T-005 (0.08 vs 0.115), 10x T-009 legs with spread <=5c (T0.2/T0.8 spread-invalid); T-003/T-007 skipped per rules.
+- 2026-10-05 16:12 PT: re-run: implied P(Dem control, rho=0.65) = 59.4% vs Kalshi CONTROLS-2026-D 64.5% (64/65, spread 1c; gap 5.1c < 8c) vs Polymarket 65.5%; 33/35 races on market quotes, all 14 competitive (TX p_D=0.655). Still does not fire.
+- 2026-10-05 16:12 PT: ladder re-read (14/15 legs two-sided, E57 one-sided/empty (ask 1 x84438); spreads 1-2c (E48 4c); mids B45 8.5 E45 5.5 E46 9.5 E47 14.5 E48 19 E49 14.5 E50 11.5 E51 7.5 E52 5 E53 3.5 E54 3.5 E55 2.5 E56 1.5 E57 ~0.5 A57 2.5): max |model(rho=0.65)-mid| = 7.9c (E48: 11.09 vs 19, spread 4c <=8c) - closest to the 10c flag yet. No trigger; stays research.
+- 2026-10-05 16:12 PT: pair re-checked — Kalshi 1.0x2.0 (mid 1.5) vs Poly 2.9 [book 2.9x3.0], diff -1.4c. No 5c flag.
+- 2026-10-05 16:12 PT: prod book YES bid 7 x200 / ask 15 x5 (spread 8c) — bid 7c, no trigger.
+- 2026-10-05 16:12 PT: pair FIRED a 29th time — 28-T1.5 82/95 (spread 13, mid 88.5) vs 29-T1.5 60/69 (spread 9, mid 64.5), gap 24.0c, both <=25c. Full 8-strike x 10-year screen: only qualifying pair. NO ADD: live already +5 @ ~68.6 at thesis max (ask 69 x0 — zero contra-side size; harness would refuse anyway). Position HOLDS — dislocation intact; exit only if mid gap narrows <10c or pair-avg fair (~76.5) converges to entry. Live unrealized vs 64.5 mid: -20.5c.
+- 2026-10-05 16:12 PT: CLV snapshot OK on first try (26 legs, 1 Odds API credit) — 0 flags >=6c, 0 in learning band >=3c (max abs dev 2.38c). No 6c trigger; measurement only. Settle+report after the Monday night game (ATL/NO kicks 5:15pm PT today).
+- 2026-10-05 16:12 PT: trigger (a) FIRED on T0.1 (86/91, spread 5 at the edge, mid 88.5 vs nowcast fair ~70.5% -> gap ~18c), T0.3 (33/36, spread 3, mid 34.5 vs ~15.9% -> gap ~18.6c), T0.4 (14/18, spread 4, mid 16 vs ~3.8% -> gap ~12.2c). T-0.1 (92/96, spread 4, mid 94 vs ~98.1% fair -> gap ~4.1c) no fire; T0.2 (spread 7)/T0.8 (spread 8) fail the <=5c rule; T0.0 (spread 4, gap ~3.5c)/T0.5 (spread 3, gap ~5.9c)/T0.6 (spread 4, gap ~6.6c)/T0.7 (spread 5, gap ~7.5c) no fire; T0.9/T1.0 gaps ~2c/1.5c no fire. Nowcast still 0.22 (10/02; web search finds no newer Cleveland Fed update — last published update 10/02). NO ADD anywhere: live T0.3/T0.4 both -5 at thesis max with 2-leg limit reached (T0.1 would be a 3rd leg); demo -5 T0.3 at max + -2 T0.2 = demo 2-leg limit. Mids show only 0.5c adjacent inversions (T0.5→T0.6→T0.7→T0.8) — below the 2c (b) trigger. Exit rules not tripped (nowcast unchanged, core-leg spreads 3-5c tight); all positions hold. Live marks: T0.3 -5 @ ~49 vs bid 33 -> +80c unrealized; T0.4 -5 @ ~21.4 vs bid 14 -> +37c.
+- 2026-10-05 16:12 PT: calibration snapshot updated — T-001 (fair 0.594 vs 0.645), 14x T-002 legs (E57 one-sided, excluded), T-005 (0.08 vs 0.11), 10x T-009 legs with spread <=5c (T0.2/T0.8 spread-invalid); T-003/T-007 skipped per rules.
+- 2026-10-05 18:12 PT: re-run: implied P(Dem control, rho=0.65) = 59.4% vs Kalshi CONTROLS-2026-D 64.5% (64/65, spread 1c; gap 5.1c < 8c) vs Polymarket 65.5%; 33/35 races on market quotes, all 14 competitive. Still does not fire.
+- 2026-10-05 18:12 PT: ladder re-read (14/15 legs two-sided, E57 one-sided/empty (ask 1 x84438); spreads 1-2c (E48 3c); mids B45 8.5 E45 5.5 E46 9.5 E47 14.5 E48 19.5 E49 14.5 E50 11.5 E51 7.5 E52 5.5 E53 3.5 E54 3.5 E55 2.5 E56 1.5 E57 ~0.5 A57 2.5): max |model(rho=0.65)-mid| = 8.4c (E48: 11.06 vs 19.5, spread 3c <=8c) - closest to the 10c flag yet. No trigger; stays research.
+- 2026-10-05 18:12 PT: pair re-checked — Kalshi 1.0x2.0 (mid 1.5) vs Poly 2.8 [book 2.6x2.9], diff -1.2c. No 5c flag.
+- 2026-10-05 18:12 PT: prod book YES bid 7 x200 / ask 16 x200 (spread 9c) — bid 7c, no trigger.
+- 2026-10-05 18:12 PT: pair FIRED a 30th time — 28-T1.5 81/95 (spread 14, mid 88) vs 29-T1.5 60/69 (spread 9, mid 64.5), gap 23.5c, both <=25c. Full 8-strike x 10-year screen: only qualifying pair. NO ADD: live already +5 @ ~68.6 at thesis max (ask 69 x0 — zero contra-side size; harness would refuse anyway). Position HOLDS — dislocation intact; exit only if mid gap narrows <10c or pair-avg fair (~76.25) converges to entry. Live unrealized vs 64.5 mid: -20.5c.
+- 2026-10-05 18:12 PT: CLV snapshot OK on first try (24 legs, 1 Odds API credit) — 0 flags >=6c, 0 in learning band >=3c (max abs dev 1.3c). No 6c trigger; measurement only. Settle+report after the Monday night ATL/NO game (in-play, kicked 5:15pm PT).
+- 2026-10-05 18:12 PT: trigger (a) FIRED on T0.1 (87/91, spread 4, mid 89 vs nowcast fair ~70.5% -> gap ~18.5c), T0.3 (33/36, spread 3, mid 34.5 vs ~15.9% -> gap ~18.6c), T0.4 (15/19, spread 4, mid 17 vs ~3.8% -> gap ~13.2c). T0.2 (spread 8) fails the <=5c rule; T0.5 (spread 2, gap ~6.4c)/T0.6 (spread 3, gap ~6.4c)/T0.7 (spread 4, gap ~7c)/T0.8 (spread 1, gap ~4.5c) no fire. Nowcast still 0.22 (10/02; web search + page text find no newer Cleveland Fed October m/m update). NO ADD anywhere: live T0.3/T0.4 both -5 at thesis max with 2-leg limit reached (T0.1 would be a 3rd leg); demo -5 T0.3 at max + -2 T0.2 = demo 2-leg limit. Mids show only a 0.5c T0.6/T0.7 inversion — below the 2c (b) trigger. Exit rules not tripped (nowcast unchanged, core-leg spreads 2-4c tight); all positions hold. Live marks: T0.3 -5 @ ~49 vs bid 33 -> +80c unrealized; T0.4 -5 @ ~21.4 vs bid 15 -> +32c.
+- 2026-10-05 18:12 PT: calibration snapshot updated — T-001 (fair 0.594 vs 0.645), 14x T-002 legs (E57 one-sided, excluded), T-005 (0.08 vs 0.115), 7x T-009 legs with spread <=5c (T0.2 spread-invalid); T-003/T-007 skipped per rules.
+- 2026-10-05 20:12 PT: re-run: implied P(Dem control, rho=0.65) = 59.4% vs Kalshi CONTROLS-2026-D 64.5% (64/65, spread 1c; gap 5.1c < 8c) vs Polymarket 65.5%; 33/35 races on market quotes, all 14 competitive (TX p_D=0.655). Still does not fire.
+- 2026-10-05 20:12 PT: ladder re-read on PROD (14/15 legs two-sided, E57 one-sided/empty (ask 1 x84438); spreads 1c (E48 3c); mids B45 8.5 E45 5.5 E46 9.5 E47 14.5 E48 19.5 E49 14.5 E50 11.5 E51 7.5 E52 5.5 E53 3.5 E54 3.5 E55 2.5 E56 1.5 E57 ~0.5 A57 2.5): max |model(rho=0.65)-mid| = 8.4c (E48: 11.09 vs 19.5, spread 3c <=8c) - closest to the 10c flag yet. No trigger; stays research.
+- 2026-10-05 20:12 PT: pair re-checked — Kalshi 1.0x2.0 (mid 1.5) vs Poly 2.8 [book 2.6x2.9], diff -1.2c. No 5c flag.
+- 2026-10-05 20:12 PT: prod book YES bid 7 x200 / ask 16 x200 (spread 9c) — bid 7c, no trigger.
+- 2026-10-05 20:12 PT: pair FIRED a 31st time — 28-T1.5 81/95 (spread 14, mid 88) vs 29-T1.5 60/69 (spread 9, mid 64.5), gap 23.5c, both <=25c. Full 8-strike x 10-year screen: only qualifying pair. NO ADD: live already +5 @ ~68.6 at thesis max (ask 69 x0 — zero contra-side size; harness would refuse anyway). Position HOLDS — dislocation intact; exit only if mid gap narrows <10c or pair-avg fair (~76.25) converges to entry. Live unrealized vs 64.5 mid: -20.5c.
+- 2026-10-05 20:12 PT: CLV snapshot OK on first try (22 legs, 1 Odds API credit) — 0 flags >=6c, 0 in learning band >=3c (max abs dev 1.23c, Thu-night TB/DAL pre-game). No 6c trigger; measurement only. Settle+report after the Monday night ATL/NO game (in-play, kicked 5:15pm PT).
+- 2026-10-05 20:12 PT: trigger (a) FIRED on T0.1 (88/91, spread 3, mid 89.5 vs nowcast fair ~70.5% -> gap ~19c), T0.2 (63/67, spread 4, mid 65 vs ~40.9% -> gap ~24.1c), T0.3 (33/36, spread 3, mid 34.5 vs ~15.9% -> gap ~18.6c), T0.4 (16/19, spread 3, mid 17.5 vs ~3.8% -> gap ~13.7c). T-0.1 (92/95, spread 3, mid 93.5 vs ~98.1% fair -> gap ~4.6c) and T0.0 (92/94, spread 2, mid 93 vs ~90.4% fair -> gap ~2.6c) no fire; T0.5 (6/8, spread 2, gap ~6.4c)/T0.6 (5/8, spread 3, gap ~6.4c)/T0.7 (5/9, spread 4, gap ~7c)/T0.8 (4/5, spread 1, gap ~4.5c)/T0.9 (gap ~2.5c)/T1.0 (gap ~1.5c) no fire. Nowcast still 0.22 (10/02; web search finds no newer Cleveland Fed update — latest model update remains 2026-10-02). NO ADD anywhere: live T0.3/T0.4 both -5 at thesis max with 2-leg limit reached (T0.1/T0.2 would be new legs); demo -5 T0.3 at max + -2 T0.2 = demo 2-leg limit. Mids monotone except a 0.5c T0.6/T0.7 inversion — below the 2c (b) trigger. Exit rules not tripped (nowcast unchanged, core-leg spreads 2-4c tight); all positions hold. Live marks: T0.3 -5 @ ~49 vs bid 33 -> +80c unrealized; T0.4 -5 @ ~21.4 vs bid 16 -> +27c.
+- 2026-10-05 20:12 PT: calibration snapshot updated — T-001 (fair 0.594 vs 0.645), 14x T-002 legs (E57 one-sided, excluded), T-005 (0.08 vs 0.115), 12x T-009 legs (all spreads <=5c); T-003/T-007 skipped per rules.
+- 2026-10-06 00:12 PT: re-run: implied P(Dem control, rho=0.65) = 59.6% vs Kalshi CONTROLS-2026-D 64.5% (64/65, spread 1c; gap 4.9c < 8c) vs Polymarket 65.5%; 33/35 races on market quotes, all 14 competitive. Still does not fire.
+- 2026-10-06 00:12 PT: ladder re-read (prod): 14/15 legs two-sided (E57 one-sided, excluded), spreads 1-2c; mids B45 8.5 E45 5.5 E46 9.5 E47 14.5 E48 19 E49 14.5 E50 12 E51 7.5 E52 5.5 E53 3.5 E54 3.5 E55 2.5 E56 1.5 A57 2.5; max |model(rho=0.65)-mid| = 7.9c (E48: 11.10 vs 19, spread 2c). No 10c flag; stays research.
+- 2026-10-06 00:12 PT: pair re-checked — Kalshi 1.0x2.0 (mid 1.5) vs Poly 2.8 [book 2.6x2.9], diff -1.2c. No 5c flag.
+- 2026-10-06 00:12 PT: prod book YES bid 7 x200 / ask 16 x200 (spread 9c) — bid 7c, no trigger.
+- 2026-10-06 00:12 PT: pair FIRED a 33rd time — 28-T1.5 81/95 (spread 14, mid 88) vs 29-T1.5 60/69 (spread 9, mid 64.5), gap 23.5c, both <=25c. Full 8-strike x 10-year screen: only qualifying pair. NO ADD: live already +5 @ ~68.6 at thesis max (harness would refuse - no contra size at 69 ask). Position HOLDS — dislocation intact; exit only if mid gap narrows <10c or pair-avg fair (~76.25) converges to entry. Live unrealized vs 64.5 mid: -20.5c.
+- 2026-10-06 00:12 PT: CLV snapshot OK (26 legs, 1 Odds API credit) — 0 flags >=6c, 1 in learning band (26OCT11MINNO MIN -3.32c, pre-game Week 6). No 6c trigger; measurement only. Week 5 settle+report already ran 22:12 PT.
+- 2026-10-06 00:12 PT: trigger (a) FIRED on T0.1 (88/91, sp3, mid 89.5 vs ~70.5% -> gap ~19c), T0.3 (31/32, sp1, mid 31.5 vs ~15.9% -> gap ~15.6c), T0.4 (15/16, sp1, mid 15.5 vs ~3.8% -> gap ~11.7c), T0.7 (6/11, sp5, mid 8.5 vs ~0% -> gap ~8.5c, newly >=8c). T0.2 (sp8) fails the <=5c rule; rest no fire. Nowcast still 0.22 (10/02; no newer Cleveland Fed October m/m update). NO ADD anywhere: live T0.3/T0.4 both -5 at thesis max with 2-leg limit reached (T0.1/T0.7 would be new legs); demo -5 T0.3 at max + -2 T0.2 = demo 2-leg limit. Only sub-2c adjacent inversions - below the (b) trigger. Exit rules not tripped (nowcast unchanged, core-leg spreads 1-5c tight); all positions hold. Live marks: T0.3 -5 @ ~49 vs bid 31 -> +90c unrealized; T0.4 -5 @ ~21.4 vs bid 15 -> +27c.
+- 2026-10-06 00:12 PT: calibration snapshot updated — T-001 (0.596 vs 0.645), 14x T-002 legs (E57 one-sided, excluded), T-005 (0.08 vs 0.115), 11x T-009 legs with spread <=5c (T0.2 spread-invalid).
+- 2026-10-06 02:12 PT: re-run: implied P(Dem control, rho=0.65) = 59.7% vs Kalshi CONTROLS-2026-D 64.5% (gap 4.8c < 8c) vs Polymarket 65.5%; 33/35 races on market quotes, all 14 competitive (TX p_D=0.655). Still does not fire.
+- 2026-10-06 02:12 PT: ladder re-read on PROD (14/15 legs two-sided, E57 one-sided/empty (ask 1 x84438), excluded; spreads 1-2c; mids B45 8.5 E45 5.5 E46 9.5 E47 14.5 E48 19 E49 14.5 E50 12 E51 7.5 E52 5.5 E53 3.5 E54 3.5 E55 2.5 E56 1.5 A57 2.5): max |model(rho=0.65)-mid| = 8.0c (E48: 11.04 vs 19, spread 2c <=8c). No 10c flag; stays research.
+- 2026-10-06 02:12 PT: pair re-checked — Kalshi 1.0x2.0 (mid 1.5) vs Poly 2.8 [book 2.6x2.9], diff -1.2c. No 5c flag.
+- 2026-10-06 02:12 PT: prod book YES bid 7 x200 / ask 16 x200 (spread 9c) — bid 7c, no trigger.
+- 2026-10-06 02:12 PT: pair FIRED a 34th time — 28-T1.5 82/95 (spread 13, mid 88.5) vs 29-T1.5 60/69 (spread 9, mid 64.5), gap 24.0c, both <=25c. Full 8-strike x 10-year screen: only qualifying pair. NO ADD: live already +5 @ ~68.6 at thesis max (ask 69 x0 — zero contra-side size; harness would refuse anyway). Position HOLDS — dislocation intact; exit only if mid gap narrows <10c or pair-avg fair (~76.5) converges to entry. Live unrealized vs 64.5 mid: -20.5c.
+- 2026-10-06 02:12 PT: CLV snapshot OK on 3rd try (2x IncompleteRead transient first, known VM/network quirk; 26 legs, Thu-night TB/DAL + Week 6, 1 Odds API credit) — 0 flags >=6c, 1 in learning band (26OCT11MINNO MIN -3.32c, pre-game). No 6c trigger; measurement only.
+- 2026-10-06 02:12 PT: trigger (a) FIRED on T0.1 (88/91, sp3, mid 89.5 vs ~70.5% -> gap ~19c), T0.2 (62/67, sp5 at the edge, mid 64.5 vs ~40.9% -> gap ~24.1c), T0.3 (31/32, sp1, mid 31.5 vs ~15.9% -> gap ~15.6c), T0.4 (15/16, sp1, mid 15.5 vs ~3.8% -> gap ~11.7c). T0.6 (mid 8.0 vs ~0.05% -> gap ~8.0c) and T0.7 (mid 8.0 vs ~0% -> gap ~8.0c) borderline at the >=8c trigger edge — no fire. T0.5 (sp1, gap ~6.9c)/T-0.1 (sp3, gap ~4.6c)/T0.0 (sp3, gap ~2.1c)/T0.8 (sp1, gap ~4.5c)/T0.9/T1.0 no fire. Nowcast still 0.22 (10/02; web search found no newer Cleveland Fed October m/m update). NO ADD anywhere: live T0.3/T0.4 both -5 at thesis max with 2-leg limit reached (T0.1/T0.2 would be new legs); demo -5 T0.3 at max + -2 T0.2 = demo 2-leg limit. Mids monotone except a 0.5c T0.5->T0.6 wiggle — below the 2c (b) trigger. Exit rules not tripped (nowcast unchanged, core-leg spreads 1-5c tight); all positions hold. Live marks: T0.3 -5 @ ~49 vs bid 31 -> +90c unrealized; T0.4 -5 @ ~21.4 vs bid 15 -> +27c.
+- 2026-10-06 02:12 PT: calibration snapshot updated — T-001 (fair 0.597 vs 0.645), 14x T-002 legs (E57 one-sided, excluded), T-005 (0.08 vs 0.115), 12x T-009 legs with spread <=5c (all legs spread-valid this run); T-003/T-007 skipped per rules.
+- 2026-10-06 04:12 PT: re-run: implied P(Dem control, rho=0.65) = 59.9% vs Kalshi CONTROLS-2026-D 64.5% (64/65, spread 1c; gap 4.6c < 8c) vs Polymarket 64.5%; 33/35 races on market quotes, all 14 competitive (TX p_D=0.655). Still does not fire.
+- 2026-10-06 04:12 PT: ladder re-read on PROD (14/15 legs two-sided, E57 one-sided/empty (ask 1 x84438); spreads 1-2c; mids B45 8.5 E45 5.5 E46 9.5 E47 14.5 E48 19 E49 14.5 E50 12 E51 7.5 E52 5.5 E53 3.5 E54 3.5 E55 2.5 E56 1.5 A57 2.5): max |model(rho=0.65)-mid| = 7.8c (E48: 11.18 vs 19, spread 2c <=8c). No 10c flag; stays research.
+- 2026-10-06 04:12 PT: pair re-checked — Kalshi 1.0x2.0 (mid 1.5) vs Poly 2.7 [book 2.6x2.8], diff -1.2c. No 5c flag.
+- 2026-10-06 04:12 PT: prod book YES bid 7 x200 / ask 15 x5 (spread 8c) — bid 7c, no trigger.
+- 2026-10-06 04:12 PT: pair FIRED a 35th time — 28-T1.5 82/93 (spread 11, mid 87.5) vs 29-T1.5 61/70 (spread 9, mid 65.5), gap 22.0c, both <=25c. Full 8-strike x 10-year screen: only qualifying pair. NO ADD: live already +5 @ ~68.6 at thesis max (ask 70 x69 contra size present; thesis cap stops adds). Position HOLDS — dislocation intact; exit only if mid gap narrows <10c or pair-avg fair (~76.5) converges to entry. Live unrealized vs 65.5 mid: -15.5c.
+- 2026-10-06 04:12 PT: CLV snapshot RECOVERED after 4 consecutive IncompleteRead failures (known VM http.client quirk; Odds API verified healthy via curl HTTP 200) — patched clv_tracker.py get_json with a curl fallback, then OK (26 legs, 1 Odds API credit). 0 flags >=6c, 1 in learning band >=3c (26OCT11MINNO MIN -3.17c, pre-game Week 6). No 6c trigger; measurement only.
+- 2026-10-06 04:12 PT: trigger (a) FIRED on T0.1 (88/91, sp3, mid 89.5 vs nowcast fair ~70.5% -> gap ~19c), T0.2 (60/65, sp5 at the edge, mid 62.5 vs ~40.9% -> gap ~21.6c), T0.3 (31/32, sp1, mid 31.5 vs ~15.9% -> gap ~15.6c), T0.4 (14/16, sp2, mid 15 vs ~3.8% -> gap ~11.2c). T-0.1 (sp3, gap ~4.6c)/T0.0 (sp3, gap ~2c)/T0.5 (sp1, gap ~6.9c)/T0.6 (sp1, gap ~7.5c)/T0.7 (sp1, gap ~6.5c)/T0.8 (sp1, gap ~4.5c)/T0.9 (sp2, gap ~5c)/T1.0 (sp1, gap ~1.5c) no fire. Mids monotone except a 0.5c T0.8/T0.9 inversion - below the 2c (b) trigger. Nowcast still 0.22 (10/02; web search finds no newer October m/m update). NO ADD anywhere: live T0.3/T0.4 both -5 at thesis max with 2-leg limit reached; demo -5 T0.3 at max + -2 T0.2 = demo 2-leg limit. Exit rules not tripped (nowcast unchanged, core-leg spreads 1-5c tight); all positions hold. Live marks: T0.3 -5 @ ~49 vs bid 31 -> +90c unrealized; T0.4 -5 @ ~21.4 vs bid 14 -> +37c.
+- 2026-10-06 04:12 PT: calibration snapshot updated — T-001 (0.599 vs 0.645), 14x T-002 legs (E57 one-sided, excluded), T-005 (0.08 vs 0.11), 12x T-009 legs (all spreads <=5c); T-003/T-007 skipped per rules, T-008 via clv_tracker.
+- 2026-10-06 06:12 PT: re-run: implied P(Dem control, rho=0.65) = 59.8% vs Kalshi CONTROLS-2026-D 64.5% (64/65, spread 1c; gap 4.7c < 8c) vs Polymarket 65.5%; 33/35 races on market quotes, all 14 competitive (TX p_D=0.655). Still does not fire.
+- 2026-10-06 06:12 PT: ladder re-read on PROD (14/15 legs two-sided, E57 one-sided/empty (ask 1 x84438), excluded; spreads 1-2c (E48 2c); mids B45 8.5 E45 5.5 E46 9.5 E47 14.5 E48 19 E49 14.5 E50 11.5 E51 7.5 E52 4.5 E53 3.5 E54 3.5 E55 2.5 E56 1.5 A57 2.5): max |model(rho=0.65)-mid| = 7.8c (E48: 11.17 vs 19, spread 2c <=8c). No 10c flag; stays research. B45 fair P(D>=56)=10.27 vs 8.5 (dev 1.8c); A57 fair P(D<=42)=1.35 vs 2.5 (dev 1.2c).
+- 2026-10-06 06:12 PT: pair re-checked — Kalshi 1.0x2.0 (mid 1.5) vs Poly 2.7 [book 2.6x2.8], diff -1.2c. No 5c flag.
+- 2026-10-06 06:12 PT: prod book YES bid 7 x200 / ask 15 x5 (spread 8c) — bid 7c, no trigger.
+- 2026-10-06 06:12 PT: pair FIRED a 36th time — 28-T1.5 82/93 (spread 11, mid 87.5) vs 29-T1.5 61/70 (spread 9, mid 65.5), gap 22.0c, both <=25c. Full 8-strike x 10-year screen: only qualifying pair. NO ADD: live already +5 @ ~68.6 at thesis max (ask 70 x69 contra size present; thesis cap stops adds). Position HOLDS — dislocation intact; exit only if mid gap narrows <10c or pair-avg fair (~76.5) converges to entry. Live unrealized vs 65.5 mid: -15.5c.
+- 2026-10-06 06:12 PT: CLV snapshot OK (26 legs, 1 Odds API credit; Thu-night TB/DAL + Week 6 slate) — 0 flags >=6c, 1 in learning band (26OCT11MINNO MIN -3.32c, pre-game Week 6). No 6c trigger; measurement only. Week 5 settle+report already ran 22:12 PT.
+- 2026-10-06 06:12 PT: trigger (a) FIRED on T0.1 (89/91, sp2, mid 90 vs nowcast fair ~70.5% -> gap ~19.5c), T0.2 (58/59, sp1, mid 58.5 vs ~40.9% -> gap ~17.6c), T0.3 (31/32, sp1, mid 31.5 vs ~15.9% -> gap ~15.6c), T0.4 (23/27, sp4, mid 25 vs ~3.8% -> gap ~21.2c). T-0.1 (sp3, gap ~4.6c)/T0.0 (sp1, gap ~1.1c)/T0.5 (sp1, gap ~6.9c)/T0.6 (sp1, gap ~7.5c)/T0.7 (sp1, gap ~6.5c)/T0.8 (sp1, gap ~4.5c)/T0.9 (sp5, gap ~4.5c)/T1.0 (sp1, gap ~1.5c) no fire. Mids monotone (93.5/91.5/90/58.5/31.5/25/7.5/7.5/6.5/4.5/4.5/1.5) - no (b) inversion. Nowcast still 0.22 (10/02; web search confirms no newer Cleveland Fed October m/m update). NO ADD anywhere: live T0.3/T0.4 both -5 at thesis max with 2-leg limit reached (T0.1/T0.2 would be new legs); demo -5 T0.3 at max + -2 T0.2 = demo 2-leg limit. Exit rules not tripped (nowcast unchanged, core-leg spreads 1-4c tight); all positions hold. Live marks: T0.3 -5 @ ~49 vs bid 31 -> +90c unrealized; T0.4 -5 @ ~21.4 vs bid 23 -> -8c (bid repriced up 14->23). Demo marks: T0.3 -5 @ -53 vs bid 31 -> +110c unrealized; T0.2 -2 @ -48 vs bid 58 -> -20c unrealized. No live/demo orders, fills, or cancels; realized P&L unchanged ($0 today, daily-loss kill not tripped). No new series.
+- 2026-10-06 06:12 PT: calibration snapshot updated — T-001 (0.598 vs 0.645), 14x T-002 legs (E57 one-sided, excluded; B45/A57 tail fairs from this run's dist), T-005 (0.08 vs 0.11), 12x T-009 legs (all spreads <=5c); T-003/T-007 skipped per rules, T-008 via clv_tracker.
+- 2026-10-06 08:12 PT: re-run: implied P(Dem control, rho=0.65) = 59.8% vs Kalshi CONTROLS-2026-D 64.5% (64/65, spread 1c; gap 4.7c < 8c) vs Polymarket 64.5%; 33/35 races on market quotes, all 14 competitive (TX p_D=0.655). Still does not fire.
+- 2026-10-06 08:12 PT: ladder re-read on PROD (14/15 legs two-sided, E57 one-sided/empty (ask 1 x84438), excluded; spreads 1-4c; mids B45 8.5 E45 5.5 E46 9.5 E47 14.5 E48 18 E49 14.5 E50 12 E51 6.5 E52 4.5 E53 3.5 E54 3.5 E55 2.5 E56 1.5 A57 2.5): max |model(rho=0.65)-mid| = 6.8c (E48: 11.20 vs 18, spread 4c <=8c). No 10c flag; stays research.
+- 2026-10-06 08:12 PT: pair re-checked — Kalshi 1.0x2.0 (mid 1.5) vs Poly 2.7 [book 2.6x2.8], diff -1.2c. No 5c flag.
+- 2026-10-06 08:12 PT: prod book YES bid 7 x200 / ask 16 x200 (spread 9c) — bid 7c, no trigger.
+- 2026-10-06 08:12 PT: pair FIRED a 37th time — 28-T1.5 81/93 (spread 12, mid 87) vs 29-T1.5 61/70 (spread 9, mid 65.5), gap 21.5c, both <=25c. Full 8-strike x 10-year screen: only qualifying pair. NO ADD: live already +5 @ ~68.6 at thesis max (ask 70 x69 contra size present; thesis cap stops adds). Position HOLDS — dislocation intact; exit only if mid gap narrows <10c or pair-avg fair (~76.25) converges to entry. Live unrealized vs 65.5 mid: -15.5c.
+- 2026-10-06 08:12 PT: CLV snapshot OK (26 legs, 1 Odds API credit; Thu-night TB/DAL + Week 6 slate) — 0 flags >=6c, 0 in learning band >=3c (max abs dev 2.49c). No 6c trigger; measurement only. Week 5 settle+report already ran 22:12 PT on 10-05.
+- 2026-10-06 08:12 PT: trigger (a) FIRED on T0.4 only (16/21, sp5 at the edge, mid 18.5 vs nowcast fair ~3.8% -> gap ~14.7c). T0.3 (20/22, sp2, mid 21 vs ~15.9% -> gap 5.1c) no fire; T0.1 (76/79, sp3, mid 77.5 vs ~70.5% -> gap 7.0c) no fire; T0.2 (36/37, sp1, mid 36.5 vs ~40.9% -> gap 4.4c) no fire; T0.5/T0.6/T0.7 (sp1-2, gap ~6.4-7.0c) no fire; T-0.1 (sp1, gap ~3.6c)/T0.0 (sp1, gap ~1.0c)/T0.8 (sp1, gap ~4.5c)/T0.9 (sp5, gap ~4.5c)/T1.0 (sp1, gap ~1.5c) no fire. The whole Oct CPI ladder repriced sharply toward nowcast fairs since 06:12 (T0.2 58.5->36.5, T0.3 31.5->21, T0.1 90->77.5). Mids monotone — no (b) inversion. Nowcast still 0.22 (10/02; no newer Cleveland Fed October m/m update found via page or web search). NO ADD anywhere: live T0.3/T0.4 both -5 at thesis max with 2-leg limit reached; demo -5 T0.3 at max + -2 T0.2 = demo 2-leg limit. Exit rules not tripped (nowcast unchanged, core-leg spreads 1-5c tight); all positions hold. Live marks: T0.3 -5 @ ~49 vs bid 20 -> +145c unrealized; T0.4 -5 @ ~21.4 vs bid 16 -> +27c. Demo marks: T0.3 -5 @ -53 vs bid 20 -> +165c unrealized; T0.2 -2 @ -48 vs bid 36 -> -24c unrealized. No live/demo orders, fills, or cancels; realized P&L unchanged (+0c today, daily-loss kill not tripped). No new series.
+- 2026-10-06 08:12 PT: calibration snapshot updated — T-001 (0.598 vs 0.645), 14x T-002 legs (E57 one-sided, excluded; B45 fair P(D>=56)=0.1028, A57 fair P(D<=42)=0.0134 from this run's dist), T-005 (0.08 vs 0.115), 12x T-009 legs (all spreads <=5c); T-003/T-007 skipped per rules, T-008 via clv_tracker.
+- 2026-10-06 10:12 PT: re-run: implied P(Dem control, rho=0.65) = 60.1% vs Kalshi CONTROLS-2026-D 64.5% (64/65, spread 1c; gap 4.4c < 8c) vs Polymarket 64.5%; 33/35 races on market quotes, all 14 competitive (TX p_D=0.655). Still does not fire.
+- 2026-10-06 10:12 PT: ladder re-read on PROD (14/15 legs two-sided, E57 one-sided/empty (no YES bid), excluded; spreads 1-4c (E48 4c); mids B45 8.5 E45 5.5 E46 9.5 E47 15.5 E48 18 E49 14.5 E50 12.5 E51 7.5 E52 4.5 E53 3.5 E54 3.5 E55 2.5 E56 1.5 A57 2.5): max |model(rho=0.65)-mid| = 6.9c (E48: 0.1111 vs 18, spread 4c <=8c). No 10c flag; stays research. B45 fair 0.1006 vs 8.5 (dev 1.6c); A57 fair 0.0138 vs 2.5 (dev 1.1c).
+- 2026-10-06 10:12 PT: pair re-checked — Kalshi 1.0x2.0 (mid 1.5) vs Poly 2.7 [book 2.6x2.8], diff -1.2c. No 5c flag.
+- 2026-10-06 10:12 PT: prod book YES bid 7 x200 / ask 16 x200 (spread 9c) — bid 7c, no trigger.
+- 2026-10-06 10:12 PT: pair FIRED a 38th time — 28-T1.5 81/93 (spread 12, mid 87) vs 29-T1.5 61/70 (spread 9, mid 65.5), gap 21.5c, both <=25c. Full 8-strike x 10-year screen: only qualifying pair. NO ADD: live already +5 @ ~68.6 at thesis max (ask 70 x69 contra size present; thesis cap stops adds). Position HOLDS — dislocation intact; exit only if mid gap narrows <10c or pair-avg fair (~76.25) converges to entry. Live unrealized vs 65.5 mid: -15.5c.
+- 2026-10-06 10:12 PT: CLV snapshot OK on first try (26 legs, 1 Odds API credit; Thu-night TB/DAL + Week 6 slate) — 0 flags >=6c, 0 in learning band >=3c (max abs dev 2.2c). No 6c trigger; measurement only. Week 5 settle+report already ran 10-05 22:12 PT.
+- 2026-10-06 10:12 PT: trigger (a) FIRED on T0.1 (80/85, sp5 at the edge, mid 82.5 vs nowcast fair ~70.5% -> gap ~12c) and T0.4 (17/21, sp4, mid 19 vs ~3.8% -> gap ~15.2c). T0.3 (20/22, sp2, mid 21 vs ~15.9% -> gap 5.1c) no fire; T0.2 (44/45, sp1, mid 44.5 vs ~40.9% -> gap 3.6c) no fire; T-0.1 (sp2, gap ~3.1c)/T0.0 (sp1, gap ~1c)/T0.5-T0.7 (sp1-2, gaps 6.4-7.5c)/T0.8 (sp1, gap 4.5c)/T0.9 (sp4, gap 5c)/T1.0 (sp1, gap 1.5c) no fire. The whole Oct CPI ladder repriced sharply toward nowcast fairs since 08:12 (T0.3 34.5->21, T0.2 36.5->44.5, T0.1 77.5->82.5) with NO new nowcast — Cleveland Fed October m/m update still 0.22 (10/02); page text fetch and web search find no newer update (Mon 10/05 update apparently not published yet). Mids monotone except a 0.5c T0.8/T0.9 inversion — below the 2c (b) trigger. NO ADD anywhere: live T0.3/T0.4 both -5 at thesis max with 2-leg limit reached (T0.1 would be a new leg); demo -5 T0.3 at max + -2 T0.2 = demo 2-leg limit. Exit rules not tripped (nowcast unchanged, core-leg spreads 1-5c tight); all positions hold. Live marks: T0.3 -5 @ ~49 vs bid 20 -> +145c unrealized; T0.4 -5 @ ~21.4 vs bid 17 -> +22c. Demo marks: T0.3 -5 @ -53 vs bid 20 -> +165c unrealized; T0.2 -2 @ -48 vs bid 44 -> -8c unrealized. No live/demo orders, fills, or cancels; realized P&L unchanged (+0c today, daily-loss kill not tripped). No new series.
+- 2026-10-06 10:12 PT: calibration snapshot updated — T-001 (0.601 vs 0.645), 14x T-002 legs (E57 one-sided, excluded; B45 fair 0.1006, A57 fair 0.0138 from this run's dist), T-005 (0.08 vs 0.115), 12x T-009 legs (all spreads <=5c); T-003/T-007 skipped per rules, T-008 via clv_tracker.
+- 2026-10-06 12:12 PT: re-run: implied P(Dem control, rho=0.65) = 60.3% vs Kalshi CONTROLS-2026-D 64.5% (64/65, spread 1c; gap 4.2c < 8c) vs Polymarket 64.5%; 32/35 races on market quotes, all 14 competitive (missing competitive: []; TX p_D=0.655). Still does not fire.
+- 2026-10-06 12:12 PT: ladder re-read on PROD (14/15 legs two-sided, E57 one-sided/empty (no YES bid), excluded; spreads 1-3c; mids B45 8.5 E45 5.5 E46 9.5 E47 15.5 E48 17.5 E49 14.5 E50 12.5 E51 7.5 E52 4.5 E53 3.5 E54 3.5 E55 2.5 E56 1.5 A57 2.5): max |model(rho=0.65)-mid| = 6.3c (E48: 11.17 vs 17.5, spread 3c <=8c). No 10c flag; stays research. B45 fair P(D>=56)=10.02 vs 8.5 (dev 1.5c); A57 fair P(D<=42)=1.35 vs 2.5 (dev 1.2c).
+- 2026-10-06 12:12 PT: pair re-checked — Kalshi 1.0x2.0 (mid 1.5) vs Poly 2.6 [book 2.6x2.7], diff -1.1c. No 5c flag (excluded from auto).
+- 2026-10-06 12:12 PT: prod book YES bid 7 x200 / ask 16 x200 (spread 9c) — bid 7c, no trigger.
+- 2026-10-06 12:12 PT: pair FIRED a 39th time — 28-T1.5 81/93 (spread 12, mid 87) vs 29-T1.5 61/70 (spread 9, mid 65.5), gap 21.5c, both <=25c. Full 8-strike x 10-year screen: only qualifying pair. NO ADD: live already +5 @ ~68.6 at thesis max (ask 70 x69 contra size present; thesis cap stops adds). Position HOLDS — dislocation intact; exit only if mid gap narrows <10c or pair-avg fair (~76.25) converges to entry. Live unrealized vs 65.5 mid: -15.5c.
+- 2026-10-06 12:12 PT: CLV snapshot OK on first try (26 legs, 1 Odds API credit; Thu-night TB/DAL + Week 6 slate) — 0 flags >=6c, 0 in learning band >=3c (max abs dev 2.17c). No 6c trigger; measurement only. Week 5 settle+report already ran 10-05 22:12 PT.
+- 2026-10-06 12:12 PT: trigger (a) FIRED on T0.1 (80/84, sp4, mid 82 vs nowcast fair ~70.5% -> gap ~11.5c) and T0.4 (18/21, sp3, mid 19.5 vs ~3.8% -> gap ~15.7c). T0.2 (41/43, sp2, mid 42 vs ~40.9% -> gap 1.1c) no fire (ladder converged since 10:12); T0.3 (20/21, sp1, mid 20.5 vs ~15.9% -> gap 4.6c) no fire; T-0.1 (sp1, gap ~2.6c)/T0.0 (sp2, gap ~0.6c)/T0.5-T0.7 (sp1-2, gaps ~6.4-7.5c)/T0.8 (sp1, gap ~4.5c)/T0.9 (sp2, gap ~6c)/T1.0 (sp1, gap ~1.5c) no fire. A 1.5c T0.8/T0.9 mid inversion and 0.5c T0.6/T0.7 wiggle — both below the 2c (b) trigger. Nowcast still 0.22 (10/02; web search confirms no newer Cleveland Fed October headline m/m update published — helious mirrors only the 10/02 quarterly nowcast). NO ADD anywhere: live T0.3/T0.4 both -5 at thesis max with 2-leg limit reached (T0.1 would be a new leg); demo -5 T0.3 at max + -2 T0.2 = demo 2-leg limit. Exit rules not tripped (nowcast unchanged, core-leg spreads 1-4c tight); all positions hold. Live marks: T0.3 -5 @ ~49 vs bid 20 -> +145c unrealized; T0.4 -5 @ ~21.4 vs bid 18 -> +17c; 29FEB01-T1.5 +5 @ ~68.6 vs 65.5 mid -> -15.5c. Demo marks: T0.3 -5 @ -53 vs bid 20 -> +165c unrealized; T0.2 -2 @ -48 vs bid 41 -> +14c unrealized. No live/demo orders, fills, or cancels; realized P&L +0c today (daily-loss kill not tripped). No new series.
+- 2026-10-06 12:12 PT: calibration snapshot updated — T-001 (0.603 vs 0.645), 14x T-002 legs (E57 one-sided, excluded; B45 fair P(D>=56)=0.1002, A57 fair P(D<=42)=0.0135 from this run's dist), T-005 (0.08 vs 0.115), 12x T-009 legs (all spreads <=5c); T-003/T-007 skipped per rules, T-008 via clv_tracker.
+- 2026-10-06 14:12 PT: re-run: implied P(Dem control, rho=0.65) = 60.8% vs Kalshi CONTROLS-2026-D 64.5% (gap 3.7c < 8c) vs Polymarket 64.5%; 33/35 races on market quotes, all 14 competitive (TX p_D=0.675). Still does not fire.
+- 2026-10-06 14:12 PT: ladder re-read on PROD (14/15 legs two-sided, E57 one-sided/empty (no YES bid), excluded; spreads 1-3c; mids B45 8.5 E45 6.5 E46 10.5 E47 15.5 E48 17.5 E49 14.5 E50 12.5 E51 7.5 E52 4.5 E53 3.5 E54 3.5 E55 2.5 E56 1.5 A57 2.5): max |model(rho=0.65)-mid| = 6.3c (E48: 11.21 vs 17.5, spread 3c <=8c). No 10c flag; stays research.
+- 2026-10-06 14:12 PT: pair re-checked — Kalshi 1.0x2.0 (mid 1.5) vs Poly 2.6 [book 2.6x2.7], diff -1.1c. No 5c flag (excluded from auto).
+- 2026-10-06 14:12 PT: prod book YES bid 7 x200 / ask 16 x200 (spread 9c) — bid 7c, no trigger.
+- 2026-10-06 14:12 PT: pair FIRED a 40th time — 28-T1.5 82/93 (spread 11, mid 87.5) vs 29-T1.5 61/70 (spread 9, mid 65.5), gap 22.0c, both <=25c. Full 8-strike x 10-year screen: only qualifying pair. NO ADD: live already +5 @ ~68.6 at thesis max (ask 70 x69 contra size present; thesis cap stops adds). Position HOLDS — dislocation intact; exit only if mid gap narrows <10c or pair-avg fair (~76.5) converges to entry. Live unrealized vs 65.5 mid: -15.5c.
+- 2026-10-06 14:12 PT: CLV snapshot OK (26 legs, 1 Odds API credit; Thu-night TB/DAL + Week 6 slate) — 0 flags >=6c, 0 in learning band >=3c (max abs dev 1.19c). No 6c trigger; measurement only. Week 5 settle+report already ran 10-05 22:12 PT (cumulative: >=6c 4/8 win rate, hypo P&L -158c).
+- 2026-10-06 14:12 PT: trigger (a) FIRED on T0.2 (53/56, sp3, mid 54.5 vs nowcast fair ~40.9% -> gap ~13.6c). T0.3 (22/23, sp1, mid 22.5 vs ~15.9% -> gap 6.6c) no fire; T0.1 (75/79, sp4, mid 77 vs ~70.5% -> gap 6.5c) no fire; T0.7 (7/9, sp2, mid 8 vs ~0% -> gap ~8.0c) borderline at the >=8c edge - no fire per precedent; T-0.1 (sp2, gap ~3.1c)/T0.0 (sp2, gap ~0.5c)/T0.5 (sp3, gap ~6.9c)/T0.6 (sp3, gap ~7.5c)/T0.8 (sp1, gap ~4.5c)/T0.9 (sp3, gap ~4.5c)/T1.0 (sp1, gap ~1.5c) no fire; T0.4 (17/33, sp16) spread-invalid. Sub-1c adjacent wiggles only (T0.5/T0.6/T0.7) - below the 2c (b) trigger. Nowcast still 0.22 (10/02; web search confirms no newer Cleveland Fed October m/m update — latest published model update remains 2026-10-02). NO ADD anywhere: live T0.3/T0.4 both -5 at thesis max with 2-leg limit reached (T0.2 would be a 3rd leg); demo -5 T0.3 at max + -2 T0.2 = demo 2-leg limit. Exit rules not tripped (nowcast unchanged, core-leg spreads 1-4c tight); all positions hold. Live marks: T0.3 -5 @ ~49 vs bid 22 -> +135c unrealized; T0.4 -5 @ ~21.4 vs bid 17 -> +22c; 29FEB01-T1.5 +5 @ ~68.6 vs 65.5 mid -> -15.5c. Demo marks: T0.3 -5 @ -53 vs bid 22 -> +155c unrealized; T0.2 -2 @ -48 vs bid 53 -> -10c unrealized. No live/demo orders, fills, or cancels; realized P&L +0c today (daily-loss kill not tripped). No new series.
+- 2026-10-06 14:12 PT: calibration snapshot updated — T-001 (0.608 vs 0.645), 14x T-002 legs (E57 one-sided, excluded), T-005 (0.08 vs 0.115), 11x T-009 legs (T0.4 spread-invalid, excluded); T-003/T-007 skipped per rules, T-008 via clv_tracker.
+- 2026-10-06 16:12 PT: re-run: implied P(Dem control, rho=0.65) = 60.9% vs Kalshi CONTROLS-2026-D 64.5% (64/65, spread 1c; gap 3.6c < 8c) vs Polymarket 64.5%; 32/35 races on market quotes (ID/KY/NC/NE on priors), 13/14 competitive on market quotes (NC on prior; TX p_D=0.675). Still does not fire.
+- 2026-10-06 16:12 PT: ladder re-read on PROD (14/15 legs two-sided, E57 one-sided/empty (no YES bid), excluded; all spreads 1c; mids B45 8.5 E45 6.5 E46 10.5 E47 15.5 E48 17.5 E49 14.5 E50 12.5 E51 7.5 E52 4.5 E53 3.5 E54 3.5 E55 2.5 E56 1.5 A57 2.5): max |model(rho=0.65)-mid| = 6.3c (E48: 11.18 vs 17.5, spread 1c <=8c). No 10c flag; stays research.
+- 2026-10-06 16:12 PT: pair re-checked — Kalshi 1.0x2.0 (mid 1.5) vs Poly 2.6 [book 2.6x2.7], diff -1.1c. No 5c flag (excluded from auto).
+- 2026-10-06 16:12 PT: prod book YES bid 7 x200 / ask 15 x5 (spread 8c) — bid 7c, no trigger.
+- 2026-10-06 16:12 PT: pair FIRED a 41st time — 28-T1.5 82/93 (spread 11, mid 87.5) vs 29-T1.5 61/70 (spread 9, mid 65.5), gap 22.0c, both <=25c. Full 8-strike x 10-year screen (80 legs): only qualifying pair (29/30-T4.0 pair gap 2.5c; 34/35-T1.0 pair gap 3.5c — both below the 10c trigger). NO ADD: live already +5 @ ~68.6 at thesis max (ask 70 x69 contra size present; thesis cap stops adds). Position HOLDS — dislocation intact; exit only if mid gap narrows <10c or pair-avg fair (~76.5) converges to entry. Live unrealized vs 65.5 mid: -15.5c.
+- 2026-10-06 16:12 PT: CLV snapshot OK on first try (26 legs, 1 Odds API credit; Thu-night TB/DAL + Week 6 slate) — 0 flags >=6c; measurement only. Week 5 settle+report already ran 10-05 22:12 PT (cumulative: >=6c 4/8 win rate, hypo P&L -158c).
+- 2026-10-06 16:12 PT: trigger (a) FIRED on T0.2 only (52/55, sp3, mid 53.5 vs nowcast fair ~40.9% -> gap ~12.6c). T0.3 (21/23, sp2, mid 22 vs ~15.9% -> gap 6.1c) no fire; T0.1 (76/80, sp4, mid 78 vs ~70.5% -> gap ~7.5c) no fire; T0.7 (7/9, sp2, mid 8 vs ~0% -> gap ~8.0c) borderline at the >=8c edge - no fire per precedent; T0.4 (15/29, sp14) spread-invalid; T0.5 (sp3, gap ~6.9c)/T0.6 (sp3, gap ~7.45c)/T-0.1 (sp2, gap ~3c)/T0.0 (sp3, gap ~0c)/T0.8 (sp1, gap ~4.5c)/T0.9 (sp2, gap ~4c)/T1.0 (sp1, gap ~1.5c) no fire. Only a 0.5c T0.6/T0.7 mid inversion (T0.7 bid x4 < 50 depth) - below the 2c (b) trigger. Nowcast still 0.22 (10/02; web search finds no newer Cleveland Fed October m/m update). NO ADD anywhere: live T0.3/T0.4 both -5 at thesis max with 2-leg limit reached (T0.2 would be a 3rd leg); demo -5 T0.3 at max + -2 T0.2 = demo 2-leg limit. Exit rules not tripped (nowcast unchanged, core-leg spreads 1-4c tight); all positions hold. Live marks: T0.3 -5 @ ~49 vs bid 21 -> +140c unrealized; T0.4 -5 @ ~21.4 vs bid 15 -> +27c; 29FEB01-T1.5 +5 @ ~68.6 vs 65.5 mid -> -15.5c. Demo marks: T0.3 -5 @ -53 vs bid 21 -> +160c unrealized; T0.2 -2 @ -48 vs bid 52 -> -8c unrealized. PROD balance $89.84 cash + $11.65 portfolio value. No live/demo orders, fills, or cancels; realized P&L +0c today (daily-loss kill not tripped). No new series.
+- 2026-10-06 16:12 PT: calibration snapshot updated — T-001 (0.609 vs 0.645), 14x T-002 legs (E57 one-sided, excluded), T-005 (0.08 vs 0.11), 11x T-009 legs (T0.4 spread-invalid, excluded); T-003/T-007 skipped per rules, T-008 via clv_tracker.
+- 2026-10-06 18:12 PT: re-run: implied P(Dem control, rho=0.65) = 60.8% vs Kalshi CONTROLS-2026-D 64.5% (64/65, spread 1c; gap 3.7c < 8c) vs Polymarket 64.5%; 32/35 races on market quotes, all 14 competitive (TX p_D=0.675). Still does not fire.
+- 2026-10-06 18:12 PT: ladder re-read on PROD (14/15 legs two-sided, E57 one-sided/empty (ask 1 x80841), excluded; spreads 1-3c (E50 3c); mids B45 8.5 E45 6 E46 10.5 E47 15.5 E48 18 E49 14.5 E50 11.5 E51 7 E52 4.5 E53 3.5 E54 3.5 E55 2.5 E56 1.5 A57 2.5): max |model(rho=0.65)-mid| = 6.9c (E48: 11.12 vs 18, spread 2c <=8c). No 10c flag; stays research.
+- 2026-10-06 18:12 PT: pair re-checked — Kalshi 1.0x2.0 (mid 1.5) vs Poly 2.6 [book 2.6x2.7], diff -1.1c. No 5c flag (excluded from auto).
+- 2026-10-06 18:12 PT: prod book YES bid 7 x200 / ask 15 x5 (spread 8c) — bid 7c, no trigger.
+- 2026-10-06 18:12 PT: pair FIRED a 42nd time — 28-T1.5 82/93 (spread 11, mid 87.5) vs 29-T1.5 61/70 (spread 9, mid 65.5), gap 22.0c, both <=25c. Full 8-strike x 10-year screen (80 legs): only qualifying pair. NO ADD: live already +5 @ ~68.6 at thesis max (ask 70 x69 contra size present; thesis cap stops adds). Position HOLDS — dislocation intact; exit only if mid gap narrows <10c or pair-avg fair (~76.5) converges to entry. Live unrealized vs 65.5 mid: -15.5c.
+- 2026-10-06 18:12 PT: CLV snapshot OK on first try (26 legs, 1 Odds API credit; Thu-night TB/DAL + Week 6 slate) — 0 flags >=6c; measurement only. Week 5 settle+report already ran 10-05 22:12 PT (cumulative: >=6c 4/8 win rate, hypo P&L -158c).
+- 2026-10-06 18:12 PT: trigger (a) FIRED on T0.0 (89/92, sp3, mid 90.5 vs nowcast fair 81.5% (sigma 0.19) -> gap ~9.0c), T0.1 (76/80, sp4, mid 78 vs ~64.4% -> gap ~13.6c), T0.2 (52/55, sp3, mid 53.5 vs ~43.7% -> gap ~9.8c). T0.3 (21/23, sp2, mid 22 vs ~24.7% -> gap 2.7c) no fire; T0.4 (15/29, sp14) spread-invalid; T-0.1 (sp2, gap ~2.8c)/T0.5 (sp3, gap ~3.4c)/T0.6 (sp3, gap ~6.3c)/T0.7 (sp3, gap ~7.2c)/T0.8 (sp1, gap ~4.5c)/T0.9 (sp3, gap ~4.5c)/T1.0 (sp1, gap ~1.5c) no fire. Mids monotone except T0.3/T0.4 tie (22.0/22.0) - not a >=2c (b) inversion. Nowcast still 0.22 (10/02; web search confirms no newer Cleveland Fed October m/m update — helious mirrors only the 10/02 quarterly nowcast). NO ADD anywhere: live T0.3/T0.4 both -5 at thesis max with 2-leg limit reached (T0.0/T0.1/T0.2 would be new legs); demo -5 T0.3 at max + -2 T0.2 = demo 2-leg limit. Exit rules not tripped (nowcast unchanged, core-leg spreads 2-4c tight); all positions hold. Live marks: T0.3 -5 @ ~49 vs bid 21 -> +140c unrealized; T0.4 -5 @ ~21.4 vs bid 15 -> +32c; 29FEB01-T1.5 +5 @ ~68.6 vs 65.5 mid -> -15.5c. Demo marks: T0.3 -5 @ -53 vs bid 21 -> +160c unrealized; T0.2 -2 @ -48 vs bid 52 -> -8c unrealized. No live/demo orders, fills, or cancels; realized P&L +0c today (daily-loss kill not tripped). No new series.
+- 2026-10-06 18:12 PT: calibration snapshot updated — T-001 (0.608 vs 0.645), 14x T-002 legs (E57 one-sided, excluded), T-005 (0.08 vs 0.11), 11x T-009 legs (T0.4 spread-invalid, excluded); T-003/T-007 skipped per rules, T-008 via clv_tracker.
+- 2026-10-06 20:12 PT: re-run: implied P(Dem control, rho=0.65) = 60.6% vs Kalshi CONTROLS-2026-D 64.5% (64/65, spread 1c; gap 3.9c < 8c) vs Polymarket 64.5%; 32/35 races on market quotes, all 14 competitive (ID/KY/NE on priors; TX p_D=0.665). Still does not fire.
+- 2026-10-06 20:12 PT: ladder re-read on PROD (14/15 legs two-sided, E57 one-sided/empty (ask 1 x80841), excluded; spreads 1-3c; mids B45 8.5 E45 5.5 E46 10.5 E47 15.5 E48 18 E49 14.5 E50 11.5 E51 7 E52 4.5 E53 3.5 E54 3.5 E55 2.5 E56 1.5 A57 2.5): max |model(rho=0.65)-mid| = 6.9c (E48: 11.11 vs 18, spread 2c <=8c). No 10c flag; stays research.
+- 2026-10-06 20:12 PT: pair re-checked — Kalshi 1.0x2.0 (mid 1.5) vs Poly 2.6 [book 2.6x2.7], diff -1.1c. No 5c flag (excluded from auto).
+- 2026-10-06 20:12 PT: prod book YES bid 7 x200 / ask 15 x5 (spread 8c) — bid 7c, no trigger.
+- 2026-10-06 20:12 PT: pair FIRED a 43rd time — 28-T1.5 82/93 (spread 11, mid 87.5) vs 29-T1.5 61/70 (spread 9, mid 65.5), gap 22.0c, both <=25c. Full 8-strike x 10-year screen (80 legs): only qualifying pair. NO ADD: live already +5 @ ~68.6 at thesis max. Position HOLDS — dislocation intact; exit only if mid gap narrows <10c or pair-avg fair (~76.5) converges to entry. Live unrealized vs 65.5 mid: -15.5c.
+- 2026-10-06 20:12 PT: CLV snapshot OK (26 legs, 1 Odds API credit) — 0 flags >=6c, 0 in learning band >=3c (max abs dev 2.61c). No 6c trigger; measurement only.
+- 2026-10-06 20:12 PT: trigger (a) FIRED on T0.0 (89/91, sp2, mid 90 vs nowcast fair 81.45% -> gap ~8.6c) and T0.2 (52/55, sp3, mid 53.5 vs ~43.7% -> gap ~9.8c). T0.1 (spread 7)/T0.4 (spread 14) spread-invalid; rest no fire; T0.6/T0.7 0.5c inversion below the 2c (b) trigger. Nowcast still 0.22 (10/02; web search confirms no newer Cleveland Fed October m/m update). NO ADD anywhere: live T0.3/T0.4 both -5 at thesis max with 2-leg limit reached (T0.0/T0.2 would be new legs); demo -5 T0.3 at max + -2 T0.2 = demo 2-leg limit. Exit rules not tripped (nowcast unchanged, core-leg spreads 2-4c tight); all positions hold. Live marks: T0.3 -5 @ ~49 vs bid 25 -> +120c unrealized; T0.4 -5 @ ~21.4 vs bid 15 -> +32c; 29FEB01-T1.5 +5 @ ~68.6 vs 65.5 mid -> -15.5c. Demo marks: T0.3 -5 @ -53 vs bid 25 -> +140c unrealized; T0.2 -2 @ -48 vs bid 52 -> -8c unrealized. No live/demo orders, fills, or cancels; realized P&L +0c today (daily-loss kill not tripped). No new series.
+- 2026-10-06 20:12 PT: calibration snapshot updated — T-001 (0.606 vs 0.645), 14x T-002 legs (E57 one-sided, excluded), T-005 (0.08 vs 0.11), 10x T-009 legs (T0.1/T0.4 spread-invalid, excluded); T-003/T-007 skipped per rules, T-008 via clv_tracker.
+
+- 2026-10-06 22:12 PT: re-run: implied P(Dem control, rho=0.65) = 60.4% vs Kalshi CONTROLS-2026-D 64.5% (64/65, spread 1c; gap 4.1c < 8c) vs Polymarket 64.5%; 33/35 races on market quotes (KY/NE on priors), all 14 competitive on market quotes (TX p_D=0.660). Still does not fire.
+- 2026-10-06 22:12 PT: ladder re-read on PROD (14/15 legs two-sided, E57 one-sided/empty (no YES bid), excluded; spreads 1c (E48 4c); mids B45 7.5 E45 5.5 E46 10.5 E47 15.5 E48 19 E49 14.5 E50 11 E51 6.5 E52 4.5 E53 3.5 E54 3.5 E55 2.5 E56 1.5 A57 2.5): max |model(rho=0.65)-mid| = 7.9c (E48: 0.1114 vs 19, spread 4c <=8c). No 10c flag; stays research.
+- 2026-10-06 22:12 PT: pair re-checked — Kalshi 1.0x2.0 (mid 1.5) vs Poly 2.6 [book 2.6x2.7], diff -1.1c. No 5c flag (excluded from auto).
+- 2026-10-06 22:12 PT: prod book YES bid 7 x200 / ask 15 x5 (spread 8c) — bid 7c, no trigger.
+- 2026-10-06 22:12 PT: pair FIRED a 44th time — 28-T1.5 82/93 (spread 11, mid 87.5) vs 29-T1.5 61/70 (spread 9, mid 65.5), gap 22.0c, both <=25c. Full 8-strike x 10-year screen (80 legs): only qualifying pair. NO ADD: live already +5 @ ~68.6 at thesis max (ask 70 x~70 contra size present; thesis cap stops adds). Position HOLDS — dislocation intact; exit only if mid gap narrows <10c or pair-avg fair (~76.5) converges to entry. Live unrealized vs 65.5 mid: -15.5c.
+- 2026-10-06 22:12 PT: CLV snapshot OK on first try (26 legs, 1 Odds API credit; Thu-night TB/DAL + Week 6 slate) — 0 flags >=6c, 0 in learning band >=3c (max abs dev 2.8c DET/ARI pre-game). No 6c trigger; measurement only.
+- 2026-10-06 22:12 PT: trigger (a) FIRED on T0.0 (89/92, sp3, mid 90.5 vs nowcast fair 81.45% -> gap ~9.1c), T0.1 (77/79, sp2, mid 78 vs ~64.4% -> gap ~13.6c), T0.2 (52/55, sp3, mid 53.5 vs ~43.7% -> gap ~9.8c). T0.3 (28/36, sp8)/T0.4 (16/29, sp13) spread-invalid; T-0.1 (sp1, gap ~2.3c)/T0.5 (sp1, gap ~2.4c)/T0.6 (sp1, gap ~5.3c)/T0.7 (sp2, gap ~6.7c)/T0.8 (sp1, gap ~4.5c)/T0.9 (sp3, gap ~4.5c)/T1.0 (sp1, gap ~1.5c) no fire. No (b) inversion >=2c. Nowcast still 0.22 (10/02; no newer Cleveland Fed October m/m update). NO ADD anywhere: live T0.3/T0.4 both -5 at thesis max with 2-leg limit reached (T0.0/T0.1/T0.2 would be new legs); demo -5 T0.3 at max + -2 T0.2 = demo 2-leg limit. T0.3 leg now spread-invalid (8c) with gap narrowed to 7.3c, but nowcast unchanged and dislocation direction intact — HOLD per 16:12 precedent (spread-invalid legs don't force exits without a nowcast revision); position deeply in-the-money. Exit rules not otherwise tripped; all positions hold. Live marks: T0.3 -5 @ ~49 vs bid 28 -> +105c unrealized; T0.4 -5 @ ~21.4 vs bid 16 -> +27c; 29FEB01-T1.5 +5 @ ~68.6 vs 65.5 mid -> -15.5c. Demo marks: T0.3 -5 @ -53 vs bid 28 -> +125c unrealized; T0.2 -2 @ -48 vs bid 52 -> -8c unrealized. No live/demo orders, fills, or cancels; realized P&L +0c today (daily-loss kill not tripped). No new series.
+- 2026-10-06 22:12 PT: calibration snapshot updated — T-001 (0.604 vs 0.645), 14x T-002 legs (E57 one-sided, excluded), T-005 (0.08 vs 0.11), 10x T-009 legs with spread <=5c (T0.3/T0.4 spread-invalid, excluded); T-003/T-007 skipped per rules, T-008 via clv_tracker.
+- 2026-10-06 22:12 PT: SPR-001 red-team (second_opinion.py, high) — VERDICT: EXIT. (1) FedWatch sampled 4x over 2h can't benchmark sub-minute Kalshi lag; (2) 60s polling misses institutional MMs that reprice off CME futures in seconds (type-II risk); (3) FOMC minutes rarely move implied probs >1-2%, wide spreads on illiquid legs drown the signal. Recommends scrapping/rebuilding with high-frequency CME futures feeds. Sprint is measure-only (no orders), so no money at risk; flag for Vinny before the Oct 7 10:45am window. [REPORT TRIGGER]
+- 2026-10-07 00:12 PT: re-run: implied P(Dem control, rho=0.65) = 60.3% vs Kalshi CONTROLS-2026-D 64.5% (64/65, spread 1c; gap 4.2c < 8c) vs Polymarket 64.5%; 33/35 races on market quotes, all 14 competitive (TX p_D=0.655). Still does not fire.
+- 2026-10-07 00:12 PT: ladder re-read on PROD (14/15 legs two-sided, E57 one-sided/empty (no YES bid), excluded; spreads 1c (E48/E51 4c); mids B45 7.5 E45 5.5 E46 10.5 E47 15.5 E48 19 E49 14.5 E50 10.5 E51 5 E52 4.5 E53 3.5 E54 3.5 E55 2.5 E56 1.5 A57 2.5): max |model(rho=0.65)-mid| = 7.9c (E48: 11.13 vs 19, spread 4c <=8c). No 10c flag; stays research.
+- 2026-10-07 00:12 PT: pair re-checked — Kalshi 1.0x2.0 (mid 1.5) vs Poly 2.6 [book 2.6x2.7], diff -1.1c. No 5c flag (excluded from auto).
+- 2026-10-07 00:12 PT: prod book YES bid 7 x200 / ask 15 x5 (spread 8c) — bid 7c, no trigger.
+- 2026-10-07 00:12 PT: pair FIRED a 45th time — 28-T1.5 (mid 87.5, spread 11) vs 29-T1.5 61/70 (spread 9, mid 65.5), gap 22.0c, both <=25c. Full 8-strike x 10-year screen (80 legs): only qualifying pair. NO ADD: live already +5 @ ~68.6 at thesis max. Position HOLDS — dislocation intact; exit only if mid gap narrows <10c or pair-avg fair (~76.5) converges to entry. Live unrealized vs 65.5 mid: -15.5c.
+- 2026-10-07 00:12 PT: CLV snapshot OK (26 legs, 1 Odds API credit; Thu-night TB/DAL + Week 6 slate) — 0 flags >=6c, 0 in learning band >=3c (max abs dev 2.8c DET/ARI pre-game). No 6c trigger; measurement only.
+- 2026-10-07 00:12 PT: trigger (a) FIRED on T0.1 (77/79, sp2, mid 78 vs nowcast fair ~64.4% -> gap ~13.6c) and T0.2 (52/55, sp3, mid 53.5 vs ~43.7% -> gap ~9.8c). T0.3 (28/37, sp9)/T0.4 (17/30, sp13) spread-invalid; rest no fire; no (b) inversion >=2c. Nowcast still 0.22 (10/02; web search + page fetch find no newer Cleveland Fed October m/m update). NO ADD anywhere: live T0.3/T0.4 both -5 at thesis max with 2-leg limit reached (T0.1/T0.2 would be new legs); demo -5 T0.3 at max + -2 T0.2 = demo 2-leg limit. T0.3/T0.4 legs spread-invalid (9c/13c) but hold per precedent (no nowcast revision; positions deeply in the money). Exit rules not otherwise tripped; all positions hold. Live marks: T0.3 -5 @ ~49 vs bid 28 -> +105c unrealized; T0.4 -5 @ ~21.4 vs bid 17 -> +27c; 29FEB01-T1.5 +5 @ ~68.6 vs 65.5 mid -> -15.5c. Demo marks: T0.3 -5 @ -53 vs bid 28 -> +125c unrealized; T0.2 -2 @ -48 vs bid 52 -> -8c unrealized. No live/demo orders, fills, or cancels; realized P&L +0c today (daily-loss kill not tripped). No new series.
+- 2026-10-07 00:12 PT: calibration snapshot updated — T-001 (0.603 vs 0.645), 14x T-002 legs (E57 one-sided, excluded), T-005 (0.08 vs 0.11), 10x T-009 legs (T0.3/T0.4 spread-invalid, excluded); T-003/T-007 skipped per rules, T-008 via clv_tracker.
+- 2026-10-07 02:12 PT: re-run: implied P(Dem control, rho=0.65) = 60.1% vs Kalshi CONTROLS-2026-D 64.5% (64/65, spread 1c; gap 4.4c < 8c) vs Polymarket 64.5%. Still does not fire.
+- 2026-10-07 02:12 PT: ladder re-read (14/15 legs two-sided, E57 one-sided/empty (ask 1 x79812); spreads 1-2c (E51 5c); mids B45 7.5 E45 5.5 E46 10.5 E47 15 E48 18 E49 14.5 E50 10.5 E51 4.5 E52 4.5 E53 3.5 E54 3.5 E55 2.5 E56 1.5 E57 ~0.5 A57 2.5): max |model(rho=0.65)-mid| = 6.9c (E48: 11.10 vs 18, spread 2c). No 10c flag; stays research.
+- 2026-10-07 02:12 PT: pair re-checked — Kalshi 1.0x2.0 (mid 1.5) vs Poly 2.6 [book 2.6x2.7], diff -1.1c. No 5c flag.
+- 2026-10-07 02:12 PT: prod book YES bid 7 x200 / ask 15 x5 (spread 8c) — bid 7c, no trigger.
+- 2026-10-07 02:12 PT: pair FIRED a 46th time — 28-T1.5 82/97 (mid 89.5, spread 15) vs 29-T1.5 61/70 (mid 65.5, spread 9), gap 24.0c, both <=25c. Full 8-strike x 10-year screen (80 legs): only qualifying pair. NO ADD: live already +5 @ ~68.6 at thesis max. Position HOLDS — dislocation intact; exit only if mid gap narrows <10c or pair-avg fair (~77.5) converges to entry. Live unrealized vs 65.5 mid: -15.5c.
+- 2026-10-07 02:12 PT: CLV snapshot OK (26 legs, 1 Odds API credit) — 0 flags >=6c, 0 in learning band >=3c (max abs dev 2.6c). No 6c trigger; measurement only. CLV settle+report (Week 5 slate fully settled, 14 games incl Mon-night ATL/NO): >=6c band — 8 flagged snapshots, win rate 4/8, hypo P&L -158c, mean CLV +7.27c; learning band — 33 snapshots, win rate 16/33, hypo P&L -260c, mean CLV +18.45c. All flagged snapshots were in-play divergences vs stale pre-game consensus — the positive CLV was a measurement artifact; hypothetical P&L negative. Confirms the banked Week-5 lesson: Kalshi NFL tracks sharp consensus pre-game (max pre-game dev ~1.6-2.8c), no live edge detected, no trades placed.
+- 2026-10-07 02:12 PT: trigger (a) FIRED on T0.1 (75/78, sp3, mid 76.5 vs nowcast fair 64.37% -> gap ~12.1c) and T0.2 (52/55, sp3, mid 53.5 vs fair 43.73% -> gap ~9.8c). T-0.1 (94/95, sp1, gap ~2.3c)/T0.0 (80/85, sp5, gap ~1.1c) no fire; T0.3 (25/41, sp16)/T0.4 (17/30, sp13) spread-invalid; T0.5-T1.0 gaps <8c; no (b) inversion >=2c. Nowcast still 0.22 (10/02; no newer Cleveland Fed update found). NO ADD anywhere: live T0.3/T0.4 both -5 at thesis max with 2-leg limit reached (T0.1/T0.2 would be new legs); demo -5 T0.3 at max + -2 T0.2 = demo 2-leg limit. T0.3/T0.4 legs spread-invalid but hold per precedent (no nowcast revision; positions deeply in the money). Exit rules not otherwise tripped; all positions hold. Live marks: T0.3 -5 @ ~49 vs bid 25 -> +120c unrealized; T0.4 -5 @ ~21.4 vs bid 17 -> +22c; 29FEB01-T1.5 +5 @ ~68.6 vs 65.5 mid -> -15.5c. Demo marks: T0.3 -5 @ -53 vs bid 25 -> +140c unrealized; T0.2 -2 @ -48 vs bid 52 -> -8c unrealized. No live/demo orders, fills, or cancels; realized P&L +0c today (daily-loss kill not tripped). No new series.
+- 2026-10-07 02:12 PT: calibration snapshot updated — T-001 (0.601 vs 0.645), 14x T-002 legs (E57 one-sided, excluded), T-005 (0.08 vs 0.11), 10x T-009 legs (T0.3/T0.4 spread-invalid, excluded); T-003/T-007 skipped per rules, T-008 via clv_tracker.
+- 2026-10-07 04:12 PT: re-run: implied P(Dem control, rho=0.65) = 60.2% vs Kalshi CONTROLS-2026-D 64.5% (64/65, spread 1c; gap 4.3c < 8c) vs Polymarket 64.5%; 33/35 races on market quotes, 0 competitive missing (TX p_D=0.655). No fire.
+- 2026-10-07 04:12 PT: ladder re-read on PROD (14/15 legs two-sided, E57 one-sided/empty (no YES bid), excluded; spreads 1-2c (E51 4c); mids B45 7.5 E45 5.5 E46 10.5 E47 15 E48 18 E49 14.5 E50 10.5 E51 5 E52 4.5 E53 3.5 E54 3.5 E55 2.5 E56 1.5 A57 2.5): max |model(rho=0.65)-mid| = 6.9c (E48: 11.07 vs 18, sp 2c). No 10c flag.
+- 2026-10-07 04:12 PT: pair re-checked — Kalshi 1.0x2.0 (mid 1.5) vs Poly 2.6 [book 2.6x2.7], diff -1.1c. No 5c flag.
+- 2026-10-07 04:12 PT: prod book YES bid 7 x200 / ask 15 x5 (spread 8c) — bid 7c, no trigger.
+- 2026-10-07 04:12 PT: pair FIRED a 47th time — 28-T1.5 (mid 88.5, spread 13) vs 29-T1.5 (mid 66, spread 8), gap 22.5c, both <=25c. Full 8-strike x 10-year screen: only qualifying pair. NO ADD: live already +5 @ ~68.6 at thesis max. Position HOLDS — dislocation intact; exit only if mid gap narrows <10c or pair-avg fair (~77.25) converges to entry.
+- 2026-10-07 04:12 PT: CLV snapshot OK (26 legs, 1 Odds API credit; Week 6 slate) — 0 flags >=6c, 0 in learning band >=3c (max abs dev 2.42c DET). No 6c trigger; measurement only.
+- 2026-10-07 04:12 PT: T0.3 CONVERGED — prod book repriced to YES 22 x9 / 25 x5 (spread 3c, mid 23.5) vs nowcast fair 24.69% (gap ~1.2c, was ~27c at 02:12). Dislocation gone -> CLOSED both books per T-009 invalidation: LIVE bought 5 YES @ 28c (order 01a11615-19a0-7008-815a-9fa45985270a, filled vs contra 28c; ask had moved 25->28 between read and order); sold avg 48.6c -> gross +103c, fees ~18c, net realized +85c. DEMO: no order (empty book); journaled close_pnl at executable prod 28c per stale-fill guard: sold avg 53c -> net +107c demo. Live realized P&L now +$0.85 (was $0).
+- 2026-10-07 04:12 PT: trigger (a) FIRED on T0.1 (75/78, sp3, mid 76.5 vs nowcast fair 64.37% -> gap 12.1c) and T0.2 (52/55, sp3, mid 53.5 vs fair 43.73% -> gap 9.8c). NO ADDS: Cleveland Fed October m/m nowcast still 0.22 (10/02) — 5 days stale, edge source degraded; not opening new risk on a stale anchor (flagged as watch item; thesis assumes a daily nowcast). Live now 1/2 legs (-5 T0.4); demo 1/2 legs (-2 T0.2).
+- 2026-10-07 04:12 PT: T0.4 (mid 19.0 vs fair 11.3, gap 7.7c <8c, spread 6c) — dislocation intact but under trigger; live -5 @ ~21.4 avg HOLDS per precedent. No (b) inversion (mids monotone). Nowcast staleness noted above.
+- 2026-10-07 04:12 PT: calibration snapshot updated — T-001 (0.602 vs 0.645), 14x T-002 legs (E57 one-sided, excluded), T-005 (0.08 vs 0.11), 11x T-009 legs (T0.4 spread 6c, excluded). 29 rows.
+- 2026-10-07 06:12 PT: quiet run (logged to memory/journal only): T-001 gap 4.2c, T-002 max dev 6.9c (E48), T-003 diff -1.1c, T-005 bid 7c — all no-fire. T-007 pair fired 48th time (gap 22.0c), live +5 @ ~68.6 holds at max. CLV snapshot OK (26 legs, 0 flags ≥6c, 0 in band). T-009 (a) fired on T0.1/T0.2 (gaps 13.1c/9.8c) but NO ADDS — nowcast 0.22 (10/02) 5 days stale, edge source degraded (04:12 precedent). Live T0.4 -5 @ ~21.4 holds (spread 7c-invalid but dislocation not converged); demo T0.2 -2 @ -48 holds. No orders/fills/cancels; realized P&L unchanged (live +$0.85, demo +$1.07). Calibration snapshot updated (27 rows). No errors.
+- 2026-10-07 08:12 PT: re-run: implied P(Dem control, rho=0.65) = 60.4% vs Kalshi CONTROLS-2026-D 63.5% (64/65, spread 1c; gap 3.1c < 8c) vs Polymarket 64.5%; 33/35 races on market quotes, all 14 competitive (TX p_D=0.665). Still does not fire.
+- 2026-10-07 08:12 PT: ladder re-read on PROD (14/15 legs two-sided, E57 one-sided/empty (no YES bid), excluded; spreads 1-4c; mids B45 7.5 E45 10 E46 10.5 E47 15 E48 18.5 E49 14.5 E50 12 E51 5 E52 4.5 E53 3.5 E54 3.5 E55 2.5 E56 1.5 A57 2.5): max |model(rho=0.65)-mid| = 7.8c (E48: 11.07 vs 18.5, spread 3c <=8c). No 10c flag; stays research.
+- 2026-10-07 08:12 PT: pair re-checked — Kalshi 1.0x2.0 (mid 1.5) vs Poly 2.6 [book 2.6x2.7], diff -1.1c. No 5c flag (excluded from auto).
+- 2026-10-07 08:12 PT: prod book YES bid 7 x200 / NO bid 84 x200 (implied ask 16, spread 9c) — bid 7c, no trigger.
+- 2026-10-07 08:12 PT: pair FIRED a 49th time — 28-T1.5 81/95 (spread 14, mid 88) vs 29-T1.5 62/70 (spread 8, mid 66), gap 22.0c, both <=25c. Full 8-strike x 10-year screen (80 legs): only qualifying pair. NO ADD: live already +5 @ ~68.6 at thesis max. Position HOLDS — dislocation intact; exit only if mid gap narrows <10c or pair-avg fair (~77) converges to entry. Live unrealized vs 66 mid: -13c.
+- 2026-10-07 08:12 PT: CLV snapshot OK (26 legs, 1 Odds API credit) — 0 flags >=6c, 0 in learning band >=3c (max abs dev 2.2c DET/ARI pre-game). No 6c trigger; measurement only. Week 6 slate starts Oct 8.
+- 2026-10-07 08:12 PT: trigger (a) FIRED on T0.0 (88/92, sp4, mid 90 vs nowcast fair 81.45% -> gap ~8.6c), T0.1 (76/78, sp2, mid 77 vs ~64.4% -> gap ~12.6c), T0.2 (52/54, sp2, mid 53 vs ~43.7% -> gap ~9.3c). T0.3 (sp2, gap ~3.7c)/T0.4 (sp3, gap ~5.2c) no fire; T0.5-T1.0 gaps <8c; mids monotone - no (b) inversion. Nowcast still 0.22 (10/02; page fetch + web search confirm no newer numeric Cleveland Fed October m/m update) - 5 days stale, edge source degraded -> NO ADD (04:12/06:12 precedent); live 1/2 legs (-5 T0.4), demo 1/2 legs (-2 T0.2). T0.4 dislocation intact (gap 5.2c, bid 15), holds per precedent. Live marks: T0.4 -5 @ ~21.4 vs bid 15 -> +32c unrealized; 29FEB01-T1.5 +5 @ ~68.6 vs mid 66 -> -13c. Demo marks: T0.2 -2 @ -48 vs bid 52 -> -8c unrealized. No live/demo orders, fills, or cancels; realized P&L unchanged (live +$0.85, demo +$1.07 from 04:12 exits). No new series.
+- 2026-10-07 08:12 PT: calibration snapshot updated — T-001 (0.604 vs 0.635), 14x T-002 legs (E57 one-sided, excluded), T-005 (0.08 vs 0.115), 12x T-009 legs (all spreads <=5c); T-003/T-007 skipped per rules, T-008 via clv_tracker. 29 rows.
+- 2026-10-07 10:12 PT: re-run: implied P(Dem control, rho=0.65) = 60.3% vs Kalshi CONTROLS-2026-D 63.5% (63/64, spread 1c; gap 3.2c < 8c) vs Polymarket 64.5%; 33/35 races on market quotes, all 14 competitive (TX p_D=0.665). Still does not fire.
+- 2026-10-07 10:12 PT: ladder re-read on PROD (14/15 legs two-sided, E57 one-sided/empty (no YES bid), excluded; spreads 1-5c; mids B45 7.5 E45 9.5 E46 10.5 E47 15 E48 17.5 E49 14.5 E50 12 E51 5.5 E52 4.5 E53 3.5 E54 3.5 E55 2.5 E56 1.5 A57 2.5): max |model(rho=0.65)-mid| = 6.4c (E48: 11.06 vs 17.5, spread 3c <=8c). No 10c flag; stays research.
+- 2026-10-07 10:12 PT: pair re-checked — Kalshi 1.0x2.0 (mid 1.5) vs Poly 2.6 [book 2.6x2.7], diff -1.1c. No 5c flag (excluded from auto).
+- 2026-10-07 10:12 PT: prod book YES bid 7 x200 / NO bid 84 x200 (implied ask 16, spread 9c) — bid 7c, no trigger.
+- 2026-10-07 10:12 PT: pair FIRED a 50th time — 28-T1.5 81/95 (spread 14, mid 88) vs 29-T1.5 62/70 (spread 8, mid 66), gap 22.0c, both <=25c. Full 8-strike x 10-year screen (80 legs): only qualifying pair. NO ADD: live already +5 @ ~68.6 at thesis max. Position HOLDS — dislocation intact; exit only if mid gap narrows <10c or pair-avg fair (~77) converges to entry. Live unrealized vs 66 mid: -13c.
+- 2026-10-07 10:12 PT: CLV snapshot OK (26 legs, 1 Odds API credit) — 0 flags >=6c, 0 in learning band >=3c (max abs dev 2.2c). No 6c trigger; measurement only. Week 6 slate starts Oct 8.
+- 2026-10-07 10:12 PT: trigger (a) FIRED on T0.0 (88/92, sp4, mid 90 vs nowcast fair 81.45% -> gap ~8.6c), T0.1 (75/78, sp3, mid 76.5 vs ~64.4% -> gap ~12.6c), T0.2 (52/54, sp2, mid 53 vs ~43.7% -> gap ~9.3c). T0.3 (sp2, gap ~3.7c)/T0.4 (sp3, gap ~4.7c) no fire; T0.5-T1.0 gaps <8c; mids monotone - no (b) inversion. Nowcast still 0.22 (10/02; page fetch + web search confirm no newer numeric Cleveland Fed October m/m update) - 5 days stale, edge source degraded -> NO ADD (04:12/06:12/08:12 precedent); live 1/2 legs (-5 T0.4), demo 1/2 legs (-2 T0.2). T0.4 dislocation intact (gap 4.7c, bid 14), holds per precedent. Live marks: T0.4 -5 @ ~21.4 vs bid 14 -> +37c unrealized; 29FEB01-T1.5 +5 @ ~68.6 vs mid 66 -> -13c. Demo marks: T0.2 -2 @ -48 vs bid 52 -> -8c unrealized. No live/demo orders, fills, or cancels; realized P&L unchanged (live +$0.85, demo +$1.07 from 04:12 exits). No new series.
+- 2026-10-07 10:12 PT: calibration snapshot updated — T-001 (0.603 vs 0.635), 14x T-002 legs (E57 one-sided, excluded), T-005 (0.08 vs 0.115), 12x T-009 legs (all spreads <=5c); T-003/T-007 skipped per rules, T-008 via clv_tracker. 29 rows.
+- 2026-10-07 12:12 PT: re-run: implied P(Dem control, rho=0.65) = 60.5% vs Kalshi CONTROLS-2026-D 63.5% (63/64, spread 1c; gap 3.0c < 8c) vs Polymarket 64.5%; 33/35 races on market quotes, all 14 competitive (TX p_D=0.665). Still does not fire.
+- 2026-10-07 12:12 PT: ladder re-read on PROD (14/15 legs two-sided, E57 one-sided/empty (no YES bid), excluded; spreads 1-3c (E48/E51 5c); mids B45 7.5 E45 6.5 E46 10.5 E47 15 E48 18.5 E49 14.5 E50 12 E51 5.5 E52 4.5 E53 3.5 E54 3.5 E55 2.5 E56 1.5 A57 2.5): max |model(rho=0.65)-mid| = 7.4c (E48: 11.07 vs 18.5, spread 3c <=8c). No 10c flag; stays research.
+- 2026-10-07 12:12 PT: pair re-checked — Kalshi 1.0x2.0 (mid 1.5) vs Poly 2.6 [book 2.6x2.7], diff -1.1c. No 5c flag (excluded from auto).
+- 2026-10-07 12:12 PT: prod book YES bid 7 x200 / NO bid 84 x200 (implied ask 16, spread 9c) — bid 7c, no trigger.
+- 2026-10-07 12:12 PT: pair FIRED a 51st time — 28-T1.5 81/95 (spread 14, mid 88) vs 29-T1.5 62/70 (spread 8, mid 66), gap 22.0c, both <=25c. Full 8-strike x 10-year screen (80 legs): only qualifying pair. NO ADD: live already +5 @ ~68.6 at thesis max. Position HOLDS — dislocation intact; exit only if mid gap narrows <10c or pair-avg fair (~77) converges to entry. Live unrealized vs 66 mid: -13c.
+- 2026-10-07 12:12 PT: CLV snapshot OK (26 legs, 1 Odds API credit) — 0 flags >=6c, 2 in learning band >=3c (both the completed Oct-3 MIA/CLEM NCAAF game, +/-4.1c — stale post-game rows, measurement only). No 6c trigger; measurement only. Week 6 slate starts Oct 8.
+- 2026-10-07 12:12 PT: trigger (a) FIRED on T0.0 (88/92, sp4, mid 90 vs nowcast fair 81.45% -> gap ~8.6c), T0.1 (75/78, sp3, mid 76.5 vs ~64.4% -> gap ~12.6c), T0.2 (52/54, sp2, mid 53 vs ~43.7% -> gap ~9.3c). T0.3 (sp3, gap ~3.2c)/T0.4 (sp4, gap ~4.7c) no fire; T0.5-T1.0 gaps <8c; mids monotone - no (b) inversion. Nowcast still 0.22 (10/02; page fetch + web search confirm no newer numeric Cleveland Fed October m/m update) - 5 days stale, edge source degraded -> NO ADD (04:12/06:12/08:12/10:12 precedent); live 1/2 legs (-5 T0.4), demo 1/2 legs (-2 T0.2). T0.4 dislocation intact (gap 4.7c, bid 14, in the money), holds per precedent. Live marks: T0.4 -5 @ ~21.4 vs bid 14 -> +37c unrealized; 29FEB01-T1.5 +5 @ ~68.6 vs mid 66 -> -13c. Demo marks: T0.2 -2 @ -48 vs bid 52 -> -8c unrealized. No live/demo orders, fills, or cancels; realized P&L unchanged (live +$0.85, demo +$1.07 from 04:12 exits). No new series.
+- 2026-10-07 12:12 PT: calibration snapshot updated — T-001 (0.605 vs 0.635), 14x T-002 legs (E57 one-sided, excluded), T-005 (0.08 vs 0.115), 12x T-009 legs (all spreads <=5c); T-003/T-007 skipped per rules, T-008 via clv_tracker. 29 rows. Paper-Kelly log: 28 rows, all actual 0 (no trades this run; Kelly stays paper-only per 2026-10-07 decision).
+- 2026-10-07 12:12 PT: SPR-001 WORKER OUTAGE found at run start — Kalshi poller (20s) had been dead since 11:36 PT (last ts 2026-10-07T18:36:01Z; 153 polls, 765 rows), and FedWatch captures at 11:00/11:10/11:15/11:20/11:25/11:30/12:00 were never taken. Per SPR-001.md runbook step 2 (restart the poller once on death), restarted at ~12:16 PT (same 5 tickers, --interval 20, --duration-min 46 -> coverage through ~13:02 PT); first polls verified landing. Spawned a browser task for the two remaining scheduled FedWatch captures (12:30, 13:00 PT). Benchmark move time now has >=45min uncertainty; Kalshi-side gap 11:36-12:16 PT covers part of the post-release hour. Pre-registered null conclusion on the table. Analysis + report at window end (~13:00) in this run.
+- 2026-10-07 ~13:00 PT: SPR-001 window closed. Poller ran 290 polls/leg (17:45-19:59Z; 38-min outage gap 11:36-12:16 PT). Pre-registered analysis: H0 baseline mid 82.5 (spread 1c) and H25 baseline mid 16.5 (spread 1c) — NO repricing event on either (threshold >2c, 3+ polls). C25/C26/H26 had no two-sided baseline quotes — unanalyzable per the pre-registered rule. Benchmark: all FedWatch captures (10:55/11:05/12:30/13:00) identical at 82.8% maintain / 17.2% hike-25 / 0.0% ease — NO benchmark move; lag NA. Pre-registered NULL conclusion stands: no detectable repricing beyond spread on the minutes; H-009 gets no support from minutes-type catalysts — redesign around larger catalysts (CPI prints, FOMC decisions) or drop it. Kalshi H0 82.5 vs FedWatch 82.8 — cross-venue agreement, no dislocation (consistent with T-010 closed). Full writeup in scanner/results/sprint-SPR-001-notes.md. No orders were placed (measure-only, per plan).
+- 2026-10-07 14:12 PT: re-run: implied P(Dem control, rho=0.65) = 60.3% vs Kalshi CONTROLS-2026-D 63.5% (63/64, spread 1c; gap 3.2c < 8c) vs Polymarket 64.5%; 33/35 races on market quotes, all 14 competitive (TX p_D=0.665). Still does not fire.
+- 2026-10-07 14:12 PT: ladder re-read on PROD (14/15 legs two-sided, E57 one-sided/empty (no YES bid), excluded; spreads 1-3c (E48/E51 5c); mids B45 7.5 E45 6.5 E46 10.5 E47 15 E48 18.5 E49 14.5 E50 12 E51 5.5 E52 4.5 E53 3.5 E54 3.5 E55 2.5 E56 1.5 A57 2.5): max |model(rho=0.65)-mid| = 7.4c (E48: 11.12 vs 18.5, spread 3c <=8c). No 10c flag; stays research.
+- 2026-10-07 14:12 PT: pair re-checked — Kalshi 1.0x2.0 (mid 1.5) vs Poly 2.6 [book 2.6x2.7], diff -1.1c. No 5c flag (excluded from auto).
+- 2026-10-07 14:12 PT: prod book YES bid 7 x200 / ask 16 x200 (spread 9c) — bid 7c, no trigger.
+- 2026-10-07 14:12 PT: pair FIRED a 52nd time — 28-T1.5 81/95 (spread 14, mid 88) vs 29-T1.5 62/70 (spread 8, mid 66), gap 22.0c, both <=25c. Full 8-strike x 10-year screen (80 legs): only qualifying pair. NO ADD: live already +5 @ ~68.6 at thesis max. Position HOLDS — dislocation intact; exit only if mid gap narrows <10c or pair-avg fair (~77) converges to entry. Live unrealized vs 66 mid: -13c.
+- 2026-10-07 14:12 PT: CLV snapshot OK (26 legs, 1 Odds API credit) — 0 flags >=6c, 0 in learning band. No 6c trigger; measurement only. Week 6 slate starts Oct 8. WEEK-5 SETTLE+REPORT (run once, this run): >=6c strategy — 14 games, 8 snapshots, win rate 4/8, hypo P&L -158.0c, mean CLV +7.27c; >=3c learning band — 14 games, 33 snapshots, win rate 16/33, hypo P&L -260.0c, mean CLV +18.45c. All flags were in-play vs stale pre-game book consensus (zero pre-game flags all slate); hypothetical trades lost, no real orders placed. Confirms the week-5 lesson: in-play gaps are stale-consensus artifacts, not edges.
+- 2026-10-07 14:12 PT: trigger (a) FIRED on T0.2 only (52/55, sp3, mid 53.5 vs nowcast fair 43.73% -> gap ~9.8c). T0.0 (sp3, gap ~7.1c) no fire; T0.1 (sp6) fails spread rule; T0.3 (sp4, gap ~2.7c)/T0.4 (sp4, gap ~4.7c) no fire; T0.5-T1.0 gaps <8c; mids monotone - no (b) inversion. Nowcast still 0.22 (10/02; web search confirms no newer numeric Cleveland Fed October m/m update) - 5 days stale -> NO ADD per 04:12-12:12 precedent, AND harness refused the dry run anyway: "not marketable: sell 1x KXCPI-26OCT-T0.2 yes @ 52c vs book YES 52x0/55x998" (zero contra-side size at the bid; no blind resting orders in auto mode). Live 1/2 legs (-5 T0.4), demo 1/2 legs (-2 T0.2). T0.4 dislocation narrowed but intact (gap 4.7c, bid 14), holds per precedent. Live marks: T0.4 -5 @ ~21.4 vs bid 14 -> +37c unrealized; 29FEB01-T1.5 +5 @ ~68.6 vs mid 66 -> -13c. Demo marks: T0.2 -2 @ -48 vs bid 52 -> -8c unrealized. No live/demo orders, fills, or cancels; realized P&L unchanged (live +$0.85, demo +$1.07 from 04:12 exits). No new series.
+- 2026-10-07 14:12 PT: calibration snapshot updated — T-001 (0.603 vs 0.635), 14x T-002 legs (E57 one-sided, excluded), T-005 (0.08 vs 0.115), 11x T-009 legs with spread <=5c (T0.1 spread-invalid); T-003/T-007 skipped per rules, T-008 via clv_tracker. 27 rows. Paper-Kelly log: 27 rows, all actual 0 (T0.2 refused by harness; Kelly stays paper-only per 2026-10-07 decision).
+- 2026-10-07 18:12 PT: re-run: implied P(Dem control, rho=0.65) = 60.2% vs Kalshi CONTROLS-2026-D 62.5% (62/63, spread 1c; gap 2.3c < 8c) vs Polymarket 63.5%; 33/35 races on market quotes, all 14 competitive (KY/NE on priors; TX p_D=0.665). Still does not fire.
+- 2026-10-07 18:12 PT: ladder re-read on PROD (14/15 legs two-sided, E57 one-sided/empty (no YES bid), excluded; spreads 1-2c; mids B45 7.5 E45 6.5 E46 10.5 E47 14.5 E48 16.5 E49 14.5 E50 11.5 E51 4 E52 4.5 E53 3.5 E54 3.5 E55 2.5 E56 1.5 A57 2.5): max |model(rho=0.65)-mid| = 5.4c (E48: 0.1115 vs 16.5, spread 1c <=8c; B45: 0.1013 vs 7.5, dev 2.6c). No 10c flag; stays research.
+- 2026-10-07 18:12 PT: pair re-checked — Kalshi 1.0x2.0 (mid 1.5) vs Poly 2.6 [book 2.6x2.7], diff -1.1c. No 5c flag (excluded from auto).
+- 2026-10-07 18:12 PT: prod book YES bid 7 x200 / ask 16 x200 (spread 9c) — bid 7c, no trigger.
+- 2026-10-07 18:12 PT: pair FIRED a 53rd time — 28-T1.5 81/95 (spread 14, mid 88) vs 29-T1.5 62/70 (spread 8, mid 66), gap 22.0c, both <=25c. Full 8-strike x 10-year screen (80 legs): only qualifying pair. NO ADD: live already +5 @ ~68.6 at thesis max. Position HOLDS — dislocation intact; exit only if mid gap narrows <10c or pair-avg fair (~77) converges to entry. Live unrealized vs 66 mid: -13c.
+- 2026-10-07 18:12 PT: CLV snapshot OK (26 legs, 1 Odds API credit) — 0 flags >=6c, 0 in learning band >=3c (max abs dev 1.71c). No 6c trigger; measurement only. Week 6 slate starts Oct 8.
+- 2026-10-07 18:12 PT: trigger (a) — NO legs fire: T0.1 (71/73, sp2, mid 72 vs nowcast fair 64.37% -> gap ~7.6c) just under the 8c bar; T0.4 (13/18, sp5 at the edge, mid 15.5 vs fair 11.3% -> gap ~4.2c); T0.3 (20/22, sp2, mid 21 vs fair 24.69% -> gap ~3.7c); T0.0 (85/89, sp4, gap ~5.6c); T-0.1 (92/95, sp3, gap ~1.3c); T0.2 (40/48, sp8) spread-invalid; T0.5-T1.0 gaps <8c. No (b) inversion >=2c. Nowcast still 0.22 (10/02; web search confirms no newer numeric Cleveland Fed October m/m update — latest published model update 10/02) - 5 days stale -> NO ADD per 04:12-14:12 precedent. Live 1/2 legs (-5 T0.4), demo 1/2 legs (-2 T0.2). T0.4 dislocation intact (gap 4.2c, bid 13, in the money), holds per precedent. Live marks: T0.4 -5 @ ~21.4 vs bid 13 -> +42c unrealized; 29FEB01-T1.5 +5 @ ~68.6 vs mid 66 -> -13c. Demo marks: T0.2 -2 @ -48 vs bid 40 -> +8c unrealized. No live/demo orders, fills, or cancels; realized P&L unchanged (live +$0.85, demo +$1.07 from 04:12 exits). No new series.
+- 2026-10-07 18:12 PT: calibration snapshot updated — T-001 (0.602 vs 0.625), 14x T-002 legs (E57 one-sided, excluded; B45 fair 0.1013, A57 fair 0.0137 from this run's dist), T-005 (0.08 vs 0.115), 11x T-009 legs with spread <=5c (T0.2 spread-invalid); T-003/T-007 skipped per rules, T-008 via clv_tracker. 27 rows. Paper-Kelly log: 27 rows, all actual 0 (no trades this run; Kelly stays paper-only per 2026-10-07 decision).
+- 2026-10-07 20:12 PT: re-run: implied P(Dem control, rho=0.65) = 60.3% vs Kalshi CONTROLS-2026-D 62.5% (62/63, spread 1c; gap 2.2c < 8c) vs Polymarket 63.5%; 33/35 races on market quotes (KY/NE on priors), all 14 competitive (TX p_D=0.665). Still does not fire.
+- 2026-10-07 20:12 PT: ladder re-read on PROD (14/15 legs two-sided, E57 one-sided/empty (no YES bid), excluded; spreads 1-2c; mids B45 7.5 E45 6.5 E46 10.5 E47 14.5 E48 16.5 E49 14.5 E50 11.5 E51 5 E52 4.5 E53 3.5 E54 3.5 E55 2.5 E56 1.5 A57 2.5): max |model(rho=0.65)-mid| = 5.3c (E48: 0.1120 vs 16.5, spread 1c <=8c; B45 fair 0.1015 vs 7.5, dev 2.65c; A57 fair 0.0139 vs 2.5, dev 1.1c). No 10c flag; stays research.
+- 2026-10-07 20:12 PT: pair re-checked — Kalshi 1.0x2.0 (mid 1.5) vs Poly 2.6 [book 2.6x2.7], diff -1.1c. No 5c flag (excluded from auto).
+- 2026-10-07 20:12 PT: prod book YES bid 7 x200 / ask 16 x200 (spread 9c) — bid 7c, no trigger.
+- 2026-10-07 20:12 PT: pair FIRED a 54th time — 28-T1.5 81/95 (spread 14, mid 88) vs 29-T1.5 62/70 (spread 8, mid 66), gap 22.0c, both <=25c. Full 8-strike x 10-year screen (80 legs): only qualifying pair. NO ADD: live already +5 @ ~68.6 at thesis max. Position HOLDS — dislocation intact; exit only if mid gap narrows <10c or pair-avg fair (~77) converges to entry. Live unrealized vs 66 mid: -13c.
+- 2026-10-07 20:12 PT: CLV snapshot OK (26 legs, 1 Odds API credit) — 0 flags >=6c, 0 in learning band >=3c (max abs dev 1.5c). No 6c trigger; measurement only. Week 6 slate starts Oct 8.
+- 2026-10-07 20:12 PT: trigger (a) — NO legs fire: max gap 7.23c (T0.2, fair 43.73 vs mid 36.5, spread 3c) < 8c; all other gaps <7c; all spreads <=5c; no (b) inversion. Nowcast still 0.22 (10/02) — 5 days stale, edge source degraded -> NO ADD per 04:12-18:12 precedent. Live 1/2 legs (-5 T0.4), demo flat (book of record). T0.4 now 13/14 (spread 1c), mid 13.5 vs fair 11.3, gap 2.2c — dislocation narrowed but direction intact, in the money; HOLDS per precedent. Live marks: T0.4 -5 @ ~21.4 vs bid 13 -> +42c unrealized; 29FEB01-T1.5 +5 @ ~68.6 vs mid 66 -> -13c. No live/demo orders, fills, or cancels; realized P&L unchanged (live +$0.85, demo +$1.03 from 04:12/16:12 exits). No new series.
+- 2026-10-07 20:12 PT: calibration snapshot updated — T-001 (0.603 vs 0.625), 14x T-002 legs (E57 one-sided, excluded; B45 fair 0.1015, A57 fair 0.0139 from this run's dist), T-005 (0.08 vs 0.115), 12x T-009 legs (all spreads <=5c); T-003/T-007 skipped per rules, T-008 via clv_tracker. 29 rows. Paper-Kelly log: 138 rows (28 new, all actual 0). Step 10 skipped - no new LIVE-ARMED theses, no new sprints. No errors.
+- 2026-10-07 22:12 PT: T-001 re-run: implied P(Dem control, rho=0.65) = 60.0% vs Kalshi 62.5% (gap 2.5c < 8c) vs Polymarket 63.5%; 33/35 quotes, all 14 competitive. No fire. T-002: max |model-mid| = 4.5c (E48). No 10c flag. T-003 diff -1.1c, no flag. T-005 bid 7c, no trigger. T-007 pair fired 55th (gap 22.0c); live +5 holds. CLV 26 legs: 0 flags. T-009: no legs fire (max gap 7.23c T0.2 < 8c); live -5 T0.4 holds (gap 2.2c). No orders/fills; realized live +$0.85, demo +$1.03. Calibration 28 rows upserted; Kelly +28 rows (all 0).
+
+- 2026-10-08 08:12 PT: T-001 implied P(Dem control, rho=0.65)=59.7% vs Kalshi CONTROLS-2026-D 62.5% (62/63, spread 1c; gap 2.8c < 8c) vs Polymarket 63.5%; 33/35 quotes (KY/NE priors), all 14 competitive - no fire. T-002 ladder (prod): 14/15 two-sided (E57 one-sided/empty, excluded; spreads 1-2c), max |model-mid|=4.4c (E48: 11.10 vs 15.5) - no 10c flag; stays research. T-003 Warsh pair: Kalshi 1.0x2.0 (mid 1.5) vs Poly 2.6 [book 2.6x2.7], diff -1.1c - no 5c flag (excluded from auto). T-005 Henry 18356 leg 7/16, spread 9c, bid 7c - no trigger (needs bid >=30c). T-007 pair FIRED a 60th time (28-T1.5 mid 87 sp12 vs 29-T1.5 mid 68 sp4, gap 19.0c, both <=25c; only qualifying pair in 80-leg screen) - NO ADD, live +5 @ ~68.6 at thesis max; position HOLDS - dislocation narrowing but exit only if mid gap <10c or pair-avg fair (~77.5) converges to entry. Live unrealized vs 68 mid: -0.6c. T-008 CLV snapshot OK (26 legs, 1 Odds API credit): 0 flags >=6c, 0 in learning band >=3c (max dev 1.73c) - no 6c trigger; measurement only (Week 6 slate; TNF tonight). T-009 trigger (a): NO legs fire (max gap 7.55c T0.0 < 8c; all 12 legs spread <=2c; no (b) inversion) - nowcast 0.22 (10/02) 6 days stale -> NO ADD per precedent; live -5 T0.4 @ ~21.4 HOLDS (13/15, sp2c, mid 14.0 vs fair 11.3, gap 2.7c; narrowed but direction intact, in the money). Live marks: T0.4 +42c unrealized; 29FEB01-T1.5 -0.6c. Demo flat (book of record). No live/demo orders, fills, or cancels; realized P&L unchanged (live +$0.85, demo +$1.03; daily-loss kill not tripped). No new series. Calibration 28 rows upserted; paper-Kelly 28 new rows (all actual 0). Step 10 skipped - no new LIVE-ARMED theses, no new sprints. No errors.
+- 2026-10-08 10:12 PT: T-001 implied P(Dem control, rho=0.65)=59.5% vs Kalshi CONTROLS-2026-D 61.5% (61/62, spread 1c; gap 2.0c < 8c) vs Polymarket 63.5%; all 14 competitive on market quotes - no fire. T-002 ladder (prod): 14/15 two-sided (E57 one-sided/empty, excluded; spreads 1-3c), max |model-mid|=4.5c (E48: 10.96 vs 15.5) - no 10c flag; stays research. T-003 Warsh pair: Kalshi 1.0x2.0 (mid 1.5) vs Poly 2.6 [book 2.6x2.7], diff -1.1c - no 5c flag (excluded from auto). T-005 Henry 18356 leg 7/16, spread 9c, bid 7c - no trigger (needs bid >=30c). T-007 pair FIRED 61st time (28-T1.5 mid 87 sp12 vs 29-T1.5 mid 68 sp4, gap 19.0c, both <=25c; only qualifying pair in 80-leg screen) - NO ADD, live +5 @ ~68.6 at thesis max; position HOLDS (exit only if mid gap <10c or pair-avg fair ~77.5 converges to entry). T-008 CLV snapshot OK (26 legs, 1 Odds API credit): 0 flags >=6c, 0 in learning band >=3c (max dev 1.36c) - no 6c trigger. T-009 NOWCAST REFRESHED: Cleveland Fed Oct m/m nowcast 0.27 (updated 10/08, read live this run) vs 0.22 (10/02) - stale-nowcast no-add rule lifted. Trigger (a) FIRED on T0.2 (44/45, sp1, mid 44.5 vs fair 54.19 -> gap 9.69c; cheap leg) and T0.3 (23/25, sp2, mid 24.0 vs fair 33.69 -> gap 9.69c; cheap leg). BOTH WENT LIVE: bought 5x YES @ 45.0c on T0.2 (order 01a11c89-94c8, filled 5 @ 45.0c taker, fee 8.67c) and 5x YES @ 24.0c on T0.3 (order 01a11c89-c3a8, filled 5 @ 24.0c taker, fee 6.39c) - within all guardrails (marketable vs contra 45c/24c). Live positions now: +5 T0.2 @ 45.0, +5 T0.3 @ 24.0, -5 T0.4 @ ~21.4 (fair now 17.2, mid 14.0, gap 3.2c, in the money, holds), +5 29FEB01-T1.5 @ ~68.6. Demo book of record: flat on T0.2/T0.3 (closed 10/07); no demo orders, fills, or cancels; realized P&L unchanged (live +$0.85, demo +$1.03; daily-loss kill not tripped). No new series. Calibration 28 rows upserted (T-009 fairs on fresh nowcast 0.27 sig 0.19); paper-Kelly 28 new rows (T-009 T0.2 5x/$2.25, T0.3 5x/$1.20 actual, rest 0). Step 10 skipped - no new LIVE-ARMED theses, no new sprints. No errors.
+- 2026-10-08 14:12 PT: T-001 implied P(Dem control, rho=0.65)=59.2% vs Kalshi CONTROLS-2026-D 61.5% (61/62, spread 1c; gap 2.3c < 8c) vs Polymarket 63.5%; 33/35 quotes (KY/NE priors), all 14 competitive - no fire. T-002 ladder (prod): 14/15 two-sided (E57 one-sided/empty, excluded; spreads 1-3c), max |model-mid|=5.11c (E48: 10.89 vs 16.0, spread 2c <=8c; full-tail fairs B45 10.0 / A57 1.55) - no 10c flag; stays research. T-003 Warsh pair: Kalshi 1.0x2.0 (mid 1.5) vs Poly 2.6 [book 2.6x2.7], diff -1.1c - no 5c flag (excluded from auto). T-005 Henry 18356 leg 7/16, spread 9c, bid 7c - no trigger (needs bid >=30c). T-007 pair FIRED a 63rd time (28-T1.5 mid 87 sp12 vs 29-T1.5 mid 68 sp4, gap 19.0c, both <=25c; only qualifying pair in 80-leg screen) - NO ADD, live +5 @ ~68.6 at thesis max; position HOLDS (exit only if mid gap <10c or pair-avg fair ~77.5 converges to entry). T-008 CLV snapshot OK (26 legs, 1 Odds API credit): 0 flags >=6c, 0 in learning band >=3c (max dev 2.14c) - no 6c trigger; measurement only (Week 6 slate; TNF tonight). T-009: nowcast 0.2693 (10/08, unchanged this run; fresh). T0.2 CONVERGED - bid 52/ask 54 (mid 53.0) vs fair 54.05 (gap ~1.05c << 8c trigger, spread 2c), down from 9.69c gap at the 10:12 entry -> CLOSED LIVE: sold 5 YES @ 52c (order 01a11d61-f750, filled vs contra 52c x10.64); bought @ 45.0 -> gross +35c, fees ~18c, net realized +17c. Trigger (a) FIRED on T0.3 (20/24, sp4, mid 22.0 vs fair 33.55 -> gap 11.55c, cheap leg) but NO ADD - live already +5 @ 24.0 at per-leg and 2-leg max; position HOLDS (dislocation intact). T0.4 (13/15, sp2, mid 14.0 vs fair 17.08, gap 3.08c) no fire; rest no fire; no (b) inversion >=2c. Live now: +5 T0.3 @ 24.0, -5 T0.4 @ ~21.4 (+$0.42 unrealized vs bid 13, in the money, holds), +5 29FEB01-T1.5 @ ~68.6. Demo flat (book of record; paper_trade.py local state still shows the journal-closed T0.2/T0.3 shorts). Realized P&L: live +$1.02 (was +$0.85), demo +$1.03; daily-loss kill not tripped. PROCESS FIX: thesis_watch_reads.py hardcoded NOWCAST=0.22 - now reads results/nowcast_state.json dynamically. No new series. Calibration 28 rows upserted; paper-Kelly 28 new rows (T0.2 5x/$2.60 actual exit, rest 0). Step 10 skipped - no new LIVE-ARMED theses, no new sprints. No errors.
+- 2026-10-08 16:12 PT: T-001 implied P(Dem control, rho=0.65)=59.3% vs Kalshi CONTROLS-2026-D 61.5% (61/62, spread 1c; gap 2.2c < 8c); 33/35 quotes (KY/NE priors), all 14 competitive on market quotes - no fire
+- 2026-10-08 16:12 PT: T-002 ladder all two-sided (E57 one-sided, excluded; spreads 1c): max |model(rho=0.65)-mid| = 4.6c (E48: 10.94 vs 15.5) - no 10c flag; stays research
+- 2026-10-08 16:12 PT: T-003 PMUS screen 5/6 pairs ok, all edges negative (TX -6c/-5c, ME -7c/-4c, AK -8c/-4c, IA -3c/-7c, MI -5c/-6c) - no FLAG/NOTE; Senate-control pair SKIP on transient PMUS BBO connection error (Remote closed); read-only, no action
+- 2026-10-08 16:12 PT: T-005 Henry 18356 leg 7/16 (spread 9c, bid 7c) - no trigger (needs bid >=30c)
+- 2026-10-08 16:12 PT: T-007 pair FIRED a 64th time (28-T1.5 mid 87 sp12 vs 29-T1.5 mid 68 sp4, gap 19.0c, both <=25c; only qualifying pair in 80-leg screen) - NO ADD, live +5 @ ~68.6 at thesis max; position HOLDS (exit only if mid gap <10c or pair-avg fair ~77.5 converges to entry); unrealized vs 68 mid: -3c
+- 2026-10-08 16:12 PT: T-008 CLV snapshot OK (26 legs, 1 Odds API credit; Week 6 slate) - 0 flags >=6c; measurement only, no trigger (TNF tonight has the separate in-play capture)
+- 2026-10-08 16:12 PT: T-009 nowcast 0.2693 (10/08, unchanged this run; sigma 0.19). Trigger (a) FIRED on T0.3 (20/23, sp3, mid 21.5 vs fair 33.55 -> gap 12.05c, cheap leg) - NO ADD, live already +5 @ 24.0 at per-leg and 2-leg max. T0.4 (13/15, sp2, mid 14.0 vs fair 17.08, gap 3.08c) no fire; rest no fire; no (b) inversion >=2c. Exit rules not tripped (nowcast unchanged, spreads 1-3c tight); all positions hold. Live marks: T0.3 +5 @ 24.0 vs mid 21.5 -> -12.5c unrealized; T0.4 -5 @ ~21.4 vs bid 13 -> +42c unrealized; 29FEB01-T1.5 +5 @ ~68.6 -> -3c. No live/demo orders, fills, or cancels; realized live P&L +$1.02 (unchanged); daily-loss kill not tripped
+- 2026-10-08 16:12 PT: calibration 28 rows upserted (T-001, 14x T-002, T-005, 12x T-009); paper-Kelly 28 new rows, 0 contracts actual (no trades this run). Step 10 skipped - no new LIVE-ARMED theses, no new sprints. No new series. No errors (one transient PMUS BBO skip).
+- 2026-10-08 18:12 PT: T-001 implied P(Dem control, rho=0.65)=59.3% vs Kalshi CONTROLS-2026-D 61.5% (61/62, spread 1c; gap 2.2c < 8c) vs Polymarket 62.5%; 33/35 quotes, all 14 competitive on market quotes - no fire
+- 2026-10-08 18:12 PT: T-002 ladder (prod): 14/15 two-sided (E57 one-sided/empty, excluded; spreads 1-2c), max |model(rho=0.65)-mid| = 7.0c (E48: 11.00 vs 18.0, spread 2c <=8c) - no 10c flag; stays research
+- 2026-10-08 18:12 PT: T-003 PMUS screen 5/6 pairs ok, all edges negative (TX -7c/-5c, ME -7c/-4c, AK -7c/-5c, MI -6c/-5c, ctrl -7c/-2c) - no FLAG/NOTE; IA SKIP on transient PMUS BBO connection error; read-only, no action
+- 2026-10-08 18:12 PT: T-005 Henry 18356 leg 7/15 (spread 8c, bid 7c) - no trigger (needs bid >=30c)
+- 2026-10-08 18:12 PT: T-007 pair FIRED a 65th time (28-T1.5 mid 87.5 sp11 vs 29-T1.5 mid 68.0 sp4, gap 19.5c, both <=25c; only qualifying pair in 80-leg screen) - NO ADD, live +5 @ ~68.6 at thesis max; position HOLDS (exit only if mid gap <10c or pair-avg fair ~76.5 converges to entry); unrealized vs 68 mid: -3c
+- 2026-10-08 18:12 PT: T-008 CLV snapshot OK (28 legs, 1 Odds API credit) - 2 flags >=6c but both TNF in-play (26OCT08TBDAL, commenced 5:15:55pm PT, snapshot 6:14pm PT) vs stale pre-game consensus - trigger requires "game not started" -> no fire; measurement only
+- 2026-10-08 18:12 PT: T-009 nowcast 0.2693 (10/08, unchanged this run; sigma 0.19). Trigger (a) FIRED on T0.3 (23/25, sp2, mid 24.0 vs fair 33.55 -> gap 9.55c, cheap leg) - NO ADD, live already +5 @ 24.0 at per-leg and 2-leg max; position HOLDS (dislocation intact). T0.4 (14/15, sp1, mid 14.5 vs fair 17.08, gap 2.58c) no fire - live -5 @ ~21.4 holds (in the money, bid 14 -> +42c unrealized); T0.2 (sp3, gap 6.55c) no fire; T0.1 (sp6) spread-invalid; rest no fire; no (b) inversion >=2c. Exit rules not tripped (nowcast unchanged, core-leg spreads 1-3c tight); all positions hold. No live/demo orders, fills, or cancels; realized P&L unchanged (live +$1.02, demo +$1.03; daily-loss kill not tripped)
+- 2026-10-08 18:12 PT: calibration 27 rows upserted (T-001, 14x T-002, T-005, 11x T-009; T0.1 spread-invalid excluded); paper-Kelly 27 new rows, 0 contracts actual (no trades this run). Step 10 skipped - no new LIVE-ARMED theses, no new sprints. No new series. No errors (one transient PMUS BBO skip).
+
+- Watch 22:12 PT: T-001 implied P(Dem control, rho=0.65)=59.0% vs Kalshi CONTROLS-2026-D 61.5% (61/62, spread 1c; gap 2.5c < 8c) vs Polymarket 62.5%; 33/35 races on market quotes (KY/NE priors), all 14 competitive (TX p_D=0.655) - no fire. T-002 ladder (prod): 14/15 two-sided (E57 one-sided/empty, excluded; spreads 1-4c), max |model-mid|=6.65c (E48: 10.85 vs 17.5, spread 3c <=8c) - no 10c flag; stays research. T-003 PMUS screen 5/6 ok, all edges negative (TX -7/-5, ME -6/-4, AK -6/-6, IA -3/-7, MI -5/-6) - no FLAG/NOTE; Senate-control pair SKIP on transient PMUS BBO connection error; read-only, no action. T-005 Henry 18356 leg 7/16 (sp9, bid 7c) - no trigger (needs bid >=30c). T-007 pair FIRED a 67th time (28-T1.5 mid 87.0 sp12 vs 29-T1.5 mid 68.0 sp4, gap 19.0c, both <=25c; only qualifying pair in 80-leg screen) - NO ADD, live +5 @ ~68.6 at thesis max; position HOLDS (exit only if mid gap <10c or pair-avg fair ~77.75 converges to entry); unrealized vs 68 mid: -3c. T-008 CLV snapshot OK (26 legs, 1 Odds API credit) - 0 flags >=6c, 0 in learning band >=3c; TNF game over (legs gone from slate), Week 6 legs all pre-game - no 6c trigger; measurement only. T-009 nowcast 0.2693 (10/08, unchanged this run; sigma 0.19). Trigger (a) FIRED on T0.3 (23/25, sp2, mid 24.0 vs fair 33.55 -> gap 9.55c, cheap leg) - NO ADD, live already +5 @ 24.0 at per-leg and 2-leg max; position HOLDS (dislocation intact). T0.4 (14/17, sp3, mid 15.5 vs fair 17.08, gap 1.58c) no fire - live -5 @ ~21.4 holds (in the money, bid 14 -> +37c unrealized); T0.2 (46/49, sp3, mid 47.5 vs fair 54.05, gap 6.55c) no fire; rest no fire; no (b) inversion >=2c. Exit rules not tripped (nowcast unchanged, core-leg spreads 2-3c tight); all positions hold. No live/demo orders, fills, or cancels; realized P&L unchanged (live +$1.02, demo +$1.03; daily-loss kill not tripped). No new series. Calibration 28 rows upserted (T-001, 14x T-002, T-005, 12x T-009; T-002 tail fairs from full dist - B45 10.15%, A57 1.55%); paper-Kelly 28 new rows, 0 contracts actual (no trades this run); caught and fixed a Dem-seats/R-seats mapping bug in the one-shot helper before re-recording. Step 10 skipped - no new LIVE-ARMED theses, no new sprints. No errors.
+
+- Watch 00:12 PT: T-001 implied P(Dem control, rho=0.65)=59.0% vs Kalshi CONTROLS-2026-D 61.5% (61/62, spread 1c; gap 2.5c < 8c) vs Polymarket 62.5%; 33/35 races on market quotes (KY/NE priors), all 14 competitive (TX p_D=0.655) - no fire. T-002 ladder (prod): 14/15 two-sided (E57 one-sided/empty, excluded; spreads 1-4c), max |model-mid|=7.16c (E48: 10.84 vs 18.0, spread 2c <=8c) - no 10c flag; stays research. T-003 PMUS screen 6/6 ok, all edges negative (TX -7/-5, ME -7/-4, AK -6/-6, IA -4/-6, MI -5/-6, ctrl -7/-2) - no FLAG/NOTE; read-only, no action. T-005 Henry 18356 leg 7/16 (sp9, bid 7c) - no trigger (needs bid >=30c). T-007 pair FIRED a 68th time (28-T1.5 mid 87.0 sp12 vs 29-T1.5 mid 68.0 sp4, gap 19.0c, both <=25c; only qualifying pair in 80-leg screen) - NO ADD, live +5 @ ~68.6 at thesis max; position HOLDS (exit only if mid gap <10c or pair-avg fair ~77.75 converges to entry); unrealized vs 68 mid: -3c. T-008 CLV snapshot OK (26 legs, 1 Odds API credit) - 0 flags >=6c, 0 in learning band >=3c (max abs dev 2.10c) - no 6c trigger; measurement only. T-009 nowcast 0.2693 (10/08, unchanged this run; sigma 0.19). Trigger (a) FIRED on T0.3 (23/25, sp2, mid 24.0 vs fair 33.55 -> gap 9.55c, cheap leg) - NO ADD, live already +5 @ 24.0 at per-leg and 2-leg max; position HOLDS (dislocation intact). T0.2 (46/49, sp3, mid 47.5 vs fair 54.05, gap 6.55c) no fire; T0.4 (14/17, sp3, mid 15.5 vs fair 17.08, gap 1.58c) no fire - live -5 @ ~21.4 holds (in the money, bid 14 -> +37c unrealized); rest no fire; no (b) inversion. Exit rules not tripped (nowcast unchanged, core-leg spreads 2-3c tight); all positions hold. Live marks: T0.3 +5 @ 24.0 vs mid 24.0 -> 0c; T0.4 -5 @ ~21.4 vs bid 14 -> +37c; 29FEB01-T1.5 +5 @ ~68.6 -> -3c. No live/demo orders, fills, or cancels; realized P&L unchanged (live +$1.02, demo +$1.03; daily-loss kill not tripped). No new series. Calibration 28 rows upserted (T-001, 14x T-002, T-005, 12x T-009); paper-Kelly 28 new rows, 0 contracts actual (no trades this run). Step 10 skipped - no new LIVE-ARMED theses, no new sprints. No errors.
+- Watch 06:12 PT: T-001 implied P(Dem control, rho=0.65)=59.0% vs Kalshi CONTROLS-2026-D 60.5% (60/61, spread 1c <=6c; gap 1.5c < 8c) vs Polymarket 62.5%; 33/35 races on market quotes (KY/NE priors), all 14 competitive (TX p_D=0.645) - no fire. T-002 ladder (prod): 14/15 two-sided (E57 one-sided/empty, excluded; spreads 1-3c <=8c), max |model-mid|=4.71c (E48: 10.79 vs 15.5, sp1) - no 10c flag; stays research. T-003 PMUS screen 6/6 ok, all edges negative (TX -7/-5, ME -8/-3, AK -6/-6, IA -4/-5, MI -5/-6, ctrl -6/-3) - no FLAG/NOTE; read-only, no action. T-005 Henry 18356 leg 7/15 (sp8, bid 7c) - no trigger (needs bid >=30c). T-007 pair FIRED a 69th time (28-T1.5 mid 88.0 sp14 vs 29-T1.5 mid 68.5 sp3, gap 19.5c, both <=25c; only qualifying pair in 80-leg screen) - NO ADD, live +5 @ ~68.6 at thesis max; position HOLDS (exit only if mid gap <10c or pair-avg fair ~77.75 converges to entry). T-008 CLV snapshot OK (26 legs, 1 Odds API credit) - measurement only; Week 6 slate still pre-game (settle after weekend). T-009 nowcast 0.2693 (10/08, unchanged this run; sigma 0.19). Trigger (a) FIRED on T0.2 (44/47, sp3, mid 45.5 vs fair 54.05 -> gap 8.55c, cheap leg) and on T0.3 (23/24, sp1, mid 23.5 vs fair 33.55 -> gap 10.05c, cheap leg) - NO ADD on either, T-009 already at 2-leg max (live +5 T0.3 @ 24.0, -5 T0.4 @ ~21.4); positions HOLD (T0.3 dislocation intact, T0.4 gap 1.58c, in the money). T0.1 (70/84, sp14) spread-invalid, excluded; rest no fire; no (b) inversion. Exit rules not tripped (nowcast unchanged, core-leg spreads 1-3c tight); all positions hold. Live marks: T0.3 +5 @ 24.0 vs mid 23.5 -> -2.5c; T0.4 -5 @ ~21.4 vs bid 14 -> +37c; 29FEB01-T1.5 +5 @ ~68.6 vs mid 68.5 -> ~-0.5c. No live/demo orders, fills, or cancels; realized P&L unchanged (live +$1.02, demo +$1.03; daily-loss kill not tripped). No new series. Calibration 27 rows upserted (T-001, 14x T-002, T-005, 11x T-009; T0.1 spread-invalid excluded); paper-Kelly 27 new rows, 0 contracts actual (no trades this run); batch script scanner/watch_batch_0612_20261009.py. Step 10 skipped - no new LIVE-ARMED theses, no new sprints. No errors.
+- Watch 18:12 PT: T-001 implied P(Dem control, rho=0.65)=58.5% vs CONTROLS-2026-D 60/61 (sp1, mid 60.5; gap 2.0c < 8c) vs Polymarket 62.5%; 33/35 races on market quotes (KY/NE priors), all 14 competitive - no fire. T-002 ladder (prod): 14/15 two-sided (E57 one-sided/empty, excluded; spreads 1-3c <=8c), max |model-mid|=4.84c (E48: 10.66 vs 15.5, sp1) - no 10c flag; stays research. T-003 PMUS screen 5/6 ok, all edges negative (TX -5/-5, AK -6/-5, IA -5/-5, MI -7/-3, ctrl -6/-3) - no FLAG/NOTE; ME SKIP on transient PMUS BBO IncompleteRead; read-only, no action. T-005 Henry 18356 leg 7/16 (sp9, bid 7c) - no trigger (needs bid >=30c). T-007 pair FIRED a 74th time (28-T1.5 mid 88.0 sp14 vs 29-T1.5 mid 68.5 sp3, gap 19.5c, both <=25c; only qualifying pair in 80-leg screen) - NO ADD, live +5 @ ~68.6 at thesis max; position HOLDS (exit only if mid gap <10c or pair-avg fair ~77.75 converges to entry); unrealized vs 68.5 mid: ~-0.1c. T-008 CLV snapshot OK (26 legs, 1 Odds API credit) - 0 flags >=6c, 0 in learning band >=3c (max abs dev 2.15c); measurement only. T-009 nowcast 0.2693 (10/08, unchanged this run; sigma 0.19): NO (a) triggers (max gap 6.55c T0.2 < 8c); no (b) inversion. Exit rules not tripped (nowcast unchanged, core-leg spreads 1-3c tight); all positions hold. Live marks: T0.3 +5 @ 24.0 vs mid 28.5 -> +22.5c; T0.4 -5 @ ~21.4 vs bid 13 -> +42c; 29FEB01-T1.5 +5 @ ~68.6 vs 68.5 mid -> ~-0.1c. No live/demo orders, fills, or cancels; realized P&L unchanged (live +$1.02, demo journal +$1.03; daily-loss kill not tripped). Calibration 28 rows upserted (T-001 0.585 vs 0.605, 14x T-002 incl full-dist tails B45 0.1000/A57 0.0164, T-005 0.08 vs 0.115, 12x T-009); paper-Kelly 28 rows, 0 contracts actual (no trades this run); batch script scanner/watch_batch_1812_20261009.py. Step 10 skipped - no new LIVE-ARMED theses, no new sprints. No errors, no new series.
+
+- Watch 00:12 PT: T-001 implied P(Dem control, rho=0.65)=58.2% vs CONTROLS-2026-D 60/61 (sp1, mid 60.5; gap 2.3c < 8c) vs Polymarket 62.5%; 33/35 races on quotes (KY/NE priors), all 14 competitive (TX p_D=0.625) - no fire. T-002 ladder (prod): 14/15 two-sided (E57 one-sided/empty, excluded; spreads 1-3c <=8c), max |model-mid|=4.86c (E48: 10.64 vs 15.5) - no 10c flag; stays research. T-003 PMUS screen 6/6 ok, all edges negative (TX -5/-5, ME -8/-3, AK -6/-5, IA -5/-5, MI -7/-4, ctrl -6/-3) - no FLAG/NOTE; read-only, no action. T-005 Henry 18356 leg 7/15 (sp8, bid 7c) - no trigger (needs bid >=30c). T-007 pair FIRED a 77th time (28-T1.5 mid 88.0 sp14 vs 29-T1.5 mid 68.5 sp3, gap 19.5c, both <=25c; only qualifying pair in 80-leg screen) - NO ADD, live already +5 @ ~68.6 at thesis max; position HOLDS (exit only if mid gap <10c or pair-avg fair ~77.75 converges to entry). T-008 CLV snapshot OK (26 legs, 1 Odds API credit) - 0 flags >=6c, 0 in learning band >=3c (max abs dev 2.23c); measurement only; Week 6 slate still pre-game (settle after weekend). T-009 nowcast 0.2693 (10/08, unchanged this run; sigma 0.19): NO (a) triggers - T0.3 gap 9.55c (20/28, sp8, mid 24.0 vs fair 33.55) spread-invalid; max valid-gap 6.55c (T0.2 < 8c); no (b) inversion. Positions HOLD per 20:12/22:12 precedent: live +5 T0.3 @ 24.0, -5 T0.4 @ ~21.4, +5 29FEB01-T1.5 @ ~68.6; exit rules not tripped. Live marks: T0.3 +5 @ 24.0 vs mid 24.0 -> 0c; T0.4 -5 @ ~21.4 vs bid 14 -> +37c; 29FEB01-T1.5 +5 @ ~68.6 vs mid 68.5 -> ~-0.1c. No live/demo orders, fills, or cancels; realized P&L unchanged (live +$1.02, demo +$1.03; daily-loss kill not tripped). No new series. Calibration 27 rows upserted (T-001 0.582 vs 0.605, 14x T-002 incl full-dist tails B45 0.0998/A57 0.0161, T-005 0.08 vs 0.11, 11x T-009 - T0.3 excluded sp8); paper-Kelly 27 new rows, 0 contracts actual (no trades this run); batch script scanner/watch_calib_kelly_0012_20261010.py. Step 10 skipped - no new LIVE-ARMED theses, no new sprints. No errors, no new series.
+
+- Watch 02:12 PT: T-001 implied P(Dem control, rho=0.65)=58.2% vs CONTROLS-2026-D 60/61 (sp1, mid 60.5; gap 2.3c < 8c) vs Polymarket 62.5%; 33/35 races on quotes (KY/NE priors), all 14 competitive (TX p_D=0.625) - no fire. T-002 ladder (prod): 14/15 two-sided (E57 one-sided/empty, excluded; spreads 1-2c <=8c), max |model-mid|=4.87c (E48: 10.63 vs 15.5) - no 10c flag; stays research. T-003 PMUS screen 4/6 ok, all edges negative (ME -8/-3, AK -6/-5, IA -5/-5, MI -7/-4) - no FLAG/NOTE; TX + Senate-control SKIP on transient PMUS BBO errors; read-only, no action. T-005 Henry 18356 leg 7/15 (sp8, bid 7c) - no trigger (needs bid >=30c). T-007 pair FIRED a 78th time (28-T1.5 mid 88.0 sp14 vs 29-T1.5 mid 68.5 sp3, gap 19.5c, both <=25c; only qualifying pair in 80-leg screen) - NO ADD, live already +5 @ ~68.6 at thesis max; position HOLDS (exit only if mid gap <10c or pair-avg fair ~78.25 converges to entry). T-008 CLV snapshot OK (26 legs, 1 Odds API credit) - 0 flags >=6c, 0 in learning band >=3c (max abs dev 2.23c); measurement only; Week 6 slate still pre-game (settle after weekend). T-009 nowcast 0.2693 (10/08, unchanged this run; sigma 0.19): NO (a) triggers - T0.3 gap 9.55c (20/28, sp8, mid 24.0 vs fair 33.55) spread-invalid; max valid-gap 6.55c (T0.2 < 8c); no (b) inversion. Positions HOLD per precedent: live +5 T0.3 @ 24.0, -5 T0.4 @ ~21.4, +5 29FEB01-T1.5 @ ~68.6; exit rules not tripped. Live marks: T0.3 +5 @ 24.0 vs mid 24.0 -> 0c; T0.4 -5 @ ~21.4 vs bid 14 -> +37c; 29FEB01-T1.5 +5 @ ~68.6 vs mid 68.5 -> ~-0.1c. No live/demo orders, fills, or cancels; realized P&L unchanged (live +$1.02, demo +$1.03; daily-loss kill not tripped). No new series. Calibration 27 rows upserted (T-001 0.582 vs 0.605, 14x T-002 incl full-dist tails B45 0.0997/A57 0.0161, T-005 0.08 vs 0.11, 11x T-009 - T0.3 excluded sp8); paper-Kelly 27 new rows, 0 contracts actual (no trades this run); batch script scanner/watch_calib_kelly_0212_20261010.py. Step 10 skipped - no new LIVE-ARMED theses, no new sprints. No errors, no new series.
+- Watch 04:12 PT: T-001 implied P(Dem control, rho=0.65)=58.2% vs Kalshi CONTROLS-2026-D 60/61 (sp1, gap 2.3c < 8c) vs Polymarket 62.5%; all 14 competitive on quotes - no fire. T-002 max |model-mid|=4.87c (E48) - no 10c flag. T-003 PMUS 5/6 ok (ME SKIP transient), all edges negative - no FLAG/NOTE. T-005 bid 7c - no trigger. T-007 pair fired 68th time (gap 19.5c) - NO ADD, +5 holds. T-008 CLV 26 legs, 0 flags. T-009 T0.3 spread-invalid (sp8), no (a); positions hold (+5 T0.3 @24.0, -5 T0.4 @~21.4, +5 29FEB01-T1.5 @~68.6). No trades; realized live +$1.02, demo +$1.03. Calibration 27 rows; Kelly 27 rows, 0 actual. Step 10 skipped. No errors.
+
+- Watch 06:12 PT: T-001 implied P(Dem control, rho=0.65)=58.2% vs Kalshi CONTROLS-2026-D 60/61 (sp1, mid 60.5; gap 2.3c < 8c) vs Polymarket 62.5%; 33/35 races on quotes (KY/NE priors), all 14 competitive (TX p_D=0.625) - no fire. T-002 ladder (prod): 14/15 two-sided (E57 one-sided/empty, excluded; spreads 1-3c <=8c), max |model-mid|=4.88c (E48: 10.62 vs 15.5) - no 10c flag; stays research. T-003 PMUS screen 6/6 ok, all edges negative (TX -5/-5, ME -8/-3, AK -6/-5, IA -5/-5, MI -7/-4, ctrl -6/-3) - no FLAG/NOTE; read-only, no action. T-005 Henry 18356 leg 7/15 (sp8, bid 7c) - no trigger (needs bid >=30c). T-007 pair FIRED a 79th time (28-T1.5 mid 88.0 sp14 vs 29-T1.5 mid 68.5 sp3, gap 19.5c, both <=25c; only qualifying pair in 80-leg screen) - NO ADD, live already +5 @ ~68.6 at thesis max; position HOLDS (exit only if mid gap <10c or pair-avg fair ~77.75 converges to entry). T-008 CLV snapshot OK (26 legs, 1 Odds API credit) - 0 flags >=6c, 0 in learning band >=3c (max abs dev 1.83c); measurement only; Week 6 slate still pre-game (settle after weekend). T-009 nowcast 0.2693 (10/08, unchanged this run; sigma 0.19): NO (a) triggers - T0.3 gap 9.55c (20/28, sp8, mid 24.0 vs fair 33.55) spread-invalid; max valid-gap 6.55c (T0.2 < 8c); no (b) inversion. Positions HOLD per precedent: live +5 T0.3 @ 24.0, -5 T0.4 @ ~21.4, +5 29FEB01-T1.5 @ ~68.6; exit rules not tripped. Live marks: T0.3 +5 @ 24.0 vs mid 24.0 -> 0c; T0.4 -5 @ ~21.4 vs bid 14 -> +37c; 29FEB01-T1.5 +5 @ ~68.6 vs mid 68.5 -> ~-0.1c. No live/demo orders, fills, or cancels; realized P&L unchanged (live +$1.02, demo +$1.03; daily-loss kill not tripped). No new series. Calibration 27 rows upserted (T-001 0.582 vs 0.605, 14x T-002 incl full-dist tails B45 0.1004/A57 0.0160, T-005 0.08 vs 0.11, 11x T-009 - T0.3 excluded sp8); paper-Kelly 27 new rows, 0 contracts actual (no trades this run); batch script scanner/watch_calib_kelly_0612_20261010.py. Step 10 skipped - no new LIVE-ARMED theses, no new sprints. No errors, no new series.
+
+- Watch 08:12 PT: T-001 implied P(Dem control, rho=0.65)=58.0% vs Kalshi CONTROLS-2026-D 60/61 (sp1, mid 60.5; gap 2.5c < 8c) vs Polymarket 62.5%; 33/35 races on quotes (KY/NE priors), all 14 competitive (TX p_D=0.635) - no fire. T-002 ladder (prod): 14/15 two-sided (E57 one-sided/empty, excluded; spreads 1-2c <=8c), max |model-mid|=4.92c (E48: 10.58 vs 15.5, sp1) - no 10c flag; stays research (full-dist tails B45 0.0998 / A57 0.0161). T-003 PMUS screen 6/6 ok, all edges negative (TX -5/-5, ME -8/-3, AK -6/-5, IA -5/-5, MI -6/-5, ctrl -6/-3) - no FLAG/NOTE; read-only, no action. T-005 Henry 18356 leg 7/16 (sp9, mid 11.5, bid 7c) - no trigger (needs bid >=30c). T-007 pair FIRED an 80th time (28-T1.5 mid 88.0 sp14 vs 29-T1.5 mid 68.5 sp3, gap 19.5c, both <=25c; only qualifying pair in 80-leg screen) - NO ADD, live already +5 @ ~68.6 at thesis max; position HOLDS. T-008 CLV snapshot OK (26 legs, 1 Odds API credit) - measurement only; Week 6 slate still pre-game (settle after weekend). T-009 nowcast 0.2693 (10/08, changed=false, unchanged this run; sigma 0.19): NO (a) triggers - max gap 6.55c (T0.2 < 8c); no (b) inversion. T0.3 BOOK REPAIRED: 31/34 (sp3, mid 32.5 vs fair 33.55, gap 1.05c) vs 20/28 sp8 last run - the 9.55c dislocation converged toward fair; live +5 @ 24.0 now +42.5c unrealized vs mid 32.5; re-included in calibration (28 rows this run). T0.4 (14/15, sp1, mid 14.5 vs fair 17.08, gap 2.58c) - live -5 @ ~21.4 holds (bid 14 -> +37c, in the money). Exit rules not tripped (nowcast unchanged, core-leg spreads 1-3c tight); all positions hold: live +5 T0.3 @ 24.0, -5 T0.4 @ ~21.4, +5 29FEB01-T1.5 @ ~68.6. No live/demo orders, fills, or cancels; realized P&L unchanged (live +$1.02, demo +$1.03; daily-loss kill not tripped). No new series. Calibration 28 rows upserted (T-001 0.580 vs 0.605, 14x T-002 incl full-dist tails, T-005 0.08 vs 0.115, 12x T-009); paper-Kelly 28 new rows, 0 contracts actual (no trades this run); batch script scanner/watch_calib_kelly_0812_20261010.py. Step 10 skipped - no new LIVE-ARMED theses, no new sprints. No errors, no new series.
+
+- Watch 10:12 PT: T-001 implied P(Dem control, rho=0.65)=57.9% vs Kalshi CONTROLS-2026-D 60/61 (sp1, mid 60.5; gap 2.6c < 8c) vs Polymarket 62.5%; 33/35 races on quotes (KY/NE priors), all 14 competitive (TX p_D=0.625) - no fire. T-002 ladder (prod): 14/15 two-sided (E57 one-sided/empty, excluded; spreads 1-3c <=8c), max |model-mid|=4.89c (E48: 10.61 vs 15.5, sp1) - no 10c flag; stays research (full-dist tails B45 0.1009 / A57 0.0161). T-003 PMUS screen 6/6 ok, all edges negative (TX -5/-5, ME -8/-4, AK -6/-5, IA -5/-5, MI -6/-5, ctrl -6/-3) - no FLAG/NOTE; read-only, no action. T-005 Henry 18356 leg 7/16 (sp9, mid 11.5, bid 7c) - no trigger (needs bid >=30c). T-007 pair FIRED an 81st time (28-T1.5 mid 88.5 sp13 vs 29-T1.5 mid 68.5 sp3, gap 20.0c, both <=25c; only qualifying pair in 80-leg screen) - NO ADD, live already +5 @ ~68.6 at thesis max; position HOLDS (exit only if mid gap <10c or pair-avg fair ~78.5 converges to entry). T-008 CLV snapshot OK (26 legs, 1 Odds API credit) - 0 flags >=6c, 0 in learning band >=3c (max abs dev 1.79c); measurement only; Week 6 slate pre-game (settle after weekend). T-009 nowcast 0.2693 (10/08, changed=false, unchanged this run; sigma 0.19): NO (a) triggers - max gap 3.05c (T0.3 29/32 sp3 mid 30.5 vs fair 33.55); no (b) inversion. Exit rules not tripped (nowcast unchanged, core-leg spreads 1-3c tight); all positions hold: live +5 T0.3 @ 24.0 (+32.5c unrealized vs mid 30.5), -5 T0.4 @ ~21.4 (bid 14 -> +37c, in the money), +5 29FEB01-T1.5 @ ~68.6 (mid 68.5 -> ~-0.1c). No live/demo orders, fills, or cancels; realized P&L unchanged (live +$1.02, demo +$1.03; daily-loss kill not tripped). No new series. Calibration 28 rows upserted (T-001 0.579 vs 0.605, 14x T-002 incl full-dist tails, T-005 0.08 vs 0.115, 12x T-009); paper-Kelly 28 rows, 0 contracts actual (no trades this run); batch script scanner/watch_calib_kelly_1012_20261010.py. Step 10 skipped - no new LIVE-ARMED theses, no new sprints. No errors, no new series.
+
+- Watch 14:12 PT: T-001 implied P(Dem control, rho=0.65)=58.1% vs CONTROLS-2026-D 60/61 (sp1, mid 60.5; gap 2.4c < 8c) vs Polymarket 62.5%; 33/35 races on quotes (KY/NE priors), all 14 competitive (TX p_D=0.625) - no fire. T-002 ladder (prod): 14/15 two-sided (E57 one-sided/empty, excluded; spreads 1-3c <=8c), max |model-mid|=5.01c (E48: 0.1049 vs 15.5) - no 10c flag; stays research (tails B45 0.1054 / A57 0.0162 exact from this run's dist). T-003 PMUS screen 5/6 ok (ME SKIP on transient PMUS BBO connection error), all edges negative (TX -5/-5, AK -6/-5, IA -5/-5, MI -6/-5, ctrl -6/-3) - no FLAG/NOTE; read-only, no action. T-005 Henry 18356 leg 7/16 (sp9, mid 11.5, bid 7c) - no trigger (needs bid >=30c). T-007 pair FIRED an 83rd time (28-T1.5 mid 87.0 sp12 vs 29-T1.5 mid 68.5 sp3, gap 18.5c, both <=25c; only qualifying pair in 80-leg screen) - NO ADD, live already +5 @ ~68.6 at thesis max; position HOLDS (exit only if mid gap <10c or pair-avg fair ~77.75 converges to entry). T-008 CLV snapshot OK (26 legs, 1 Odds API credit) - 0 flags >=6c, 0 in learning band >=3c (max abs dev 1.69c); measurement only; Week 6 slate still pre-game (settle after weekend). T-009 nowcast 0.2693 (10/08, changed=false, unchanged this run; sigma 0.19): NO (a) triggers - max gap 3.43c (T0.7 < 8c); all 12 legs sp<=2c; no (b) inversion. Exit rules not tripped (nowcast unchanged, core-leg spreads 1-2c tight); all positions hold: live +5 T0.3 @ 24.0 (+40c unrealized vs mid 32.0), -5 T0.4 @ ~21.4 (bid 15 -> +32c, in the money), +5 29FEB01-T1.5 @ ~68.6 (mid 68.5 -> ~-0.1c); demo -2 T0.2 @ -48 / -5 T0.3 @ -53 (book of record). No live/demo orders, fills, or cancels; realized P&L unchanged (live +$1.02, demo +$1.03; daily-loss kill not tripped). No new series. Calibration 28 rows upserted (T-001 0.581 vs 0.605, 14x T-002 incl exact full-dist tails, T-005 0.08 vs 0.115, 12x T-009); paper-Kelly 28 rows, 0 contracts actual (no trades this run); batch script scanner/watch_calib_kelly_1412_20261010.py. Step 10 skipped - no new LIVE-ARMED theses, no new sprints. No errors, no new series.
+
+- Watch 16:12 PT: T-001 implied P(Dem control, rho=0.65)=57.9% vs CONTROLS-2026-D 60/61 (sp1, mid 60.5; gap 2.6c < 8c) vs Polymarket 62.5%; 33/35 races on quotes (KY/NE priors), all 14 competitive (TX p_D=0.625). No fire.
+- Watch 16:12 PT: T-002 ladder re-read (14/15 two-sided, E57 one-sided/empty excluded; spreads 1-3c; mids B45 7.5 E45 7.5 E46 9.5 E47 12.5 E48 15.5 E49 12.5 E50 12.5 E51 7.5 E52 5.5 E53 4.5 E54 3.5 E55 2.5 E56 1.5 A57 2.5): max |model(rho=0.65)-mid| = 4.96c (E48: 0.1054 vs 15.5). No 10c flag; stays research.
+- Watch 16:12 PT: T-003 PMUS screen — 4/6 ok (TX, IA SKIP on transient PMUS BBO errors), all edges negative (best edgeB -4c ME/control); no FLAG/NOTE. Read-only, journals results/pmus_pairs.jsonl.
+- Watch 16:12 PT: T-005 prod book 7/16 (sp 9c) — bid 7c < 30c, no trigger.
+- Watch 16:12 PT: T-007 pair FIRED an 84th time — 28-T1.5 82/94 (sp12, mid 87) vs 29-T1.5 68/71 (sp3, mid 68.5), gap 18.5c, both <=25c. Full 8-strike x 10-year screen: only qualifying pair. NO ADD: live already +5 @ ~68.6 at thesis max. Position HOLDS — exit only if mid gap narrows <10c or pair-avg fair (~77.75) converges to entry.
+- Watch 16:12 PT: T-008 CLV snapshot OK (26 legs, 1 credit) — 0 flags >=6c, 0 in band >=3c (max abs dev 1.75c, 26OCT11CINMIA-MIA, pre-game Week 6). Measurement only; settle+report after the slate completes.
+- Watch 16:12 PT: T-009 nowcast 0.2693 (10/08; changed=false, unchanged) — fairs under N(0.2693, 0.19^2); all 12 legs sp<=2c; no (a) triggers (max gap 3.93c T0.7); mids monotone — no (b) inversion. Positions hold: live +5 T0.3 @24.0 (mid 32.0, +40c unrealized), -5 T0.4 @~21.4 (bid ~16, +27c unrealized), +5 29FEB01-T1.5 @~68.6 (mid 68.5, ~-0.1c); demo -2 T0.2 @48, -5 T0.3 @53. No orders/fills/cancels; realized P&L unchanged (live +$1.02, demo +$1.03). 28 calibration + 28 paper-Kelly rows upserted (watch_calib_kelly_1612_20261010.py). No errors.
+
+- Watch 22:12 PT: T-001 implied P(Dem control, rho=0.65)=58.0% vs CONTROLS-2026-D 60/61 (sp1, mid 60.5; gap 2.5c < 8c) vs Polymarket 62.5%; 33/35 races on quotes (KY/NE priors), all 14 competitive - no fire.
+- Watch 22:12 PT: T-002 ladder re-read (14/15 two-sided, E57 one-sided/empty excluded; spreads 1-3c <=8c); max |model-mid|=4.94c (E48: 0.1056 vs 15.5) - no 10c flag; exact full-dist tails B45 0.1009 / A57 0.0274.
+- Watch 22:12 PT: T-003 PMUS screen - 6/6 ok, all edges negative (TX -5/-5, ME -8/-3, AK -6/-5, IA -5/-5, MI -5/-6, ctrl -6/-4) - no FLAG/NOTE; read-only.
+- Watch 22:12 PT: T-005 prod book 7/15 (sp 8c, mid 11.0) - bid 7c < 30c, no trigger.
+- Watch 22:12 PT: T-007 pair FIRED an 87th time - 28-T1.5 82/93 (sp11, mid 87.5) vs 29-T1.5 66/70 (sp4, mid 68.0), gap 19.5c, both <=25c - NO ADD, live already +5 @ ~68.6 at thesis max; position HOLDS.
+- Watch 22:12 PT: T-008 CLV snapshot OK (26 legs, 1 credit) - 0 flags >=6c, 0 in band >=3c (max abs dev 1.4c).
+- Watch 22:12 PT: T-009 nowcast 0.2693 (10/08; changed=false, unchanged) - fairs under N(0.2693, 0.19^2); all 12 legs sp<=2c; NO (a) triggers (max gap 5.43c T0.7 < 8c); no (b) inversion. Positions hold: live +5 T0.3 @ 24.0 (+45c vs mid 33.0), -5 T0.4 @ ~21.4 (bid 16 -> +27c), +5 29FEB01-T1.5 @ ~68.6 (mid 68.0 -> -3c); realized P&L unchanged (live +$1.02, demo +$1.03). No orders/fills/cancels. Calibration 28 rows + Kelly 28 rows (actual 0); step 10 skipped.
+- Watch 10:12 PT: nowcast 0.2693 unchanged (changed=false). T-001 implied P(Dem control, rho=0.65)=58.2% vs Kalshi CONTROLS-2026-D 60/61 (sp1, mid 60.5; gap 2.3c < 8c) vs Polymarket 63.5%; 32/35 races on Kalshi quotes with all 14 competitive on quotes (3 missing are non-competitive priors) - no fire. T-002 ladder (prod): 14/16 two-sided (E44 empty, E57 ask-only, excluded; spreads 1-2c <=8c), max |model-mid|=5.43c (E48: 0.1057 vs 16) - no 10c flag; stays research (exact full-dist tails B45 0.1035 / A57 0.0188 from this run; corrected R-seats mapping re-verified vs --dist). T-003 PMUS screen 5/6 ok (MI SKIP transient pmus bbo conn error), all edges negative (TX -5/-5, ME -8/-3, AK -6/-5, IA -5/-5, ctrl -6/-4) - no FLAG/NOTE; read-only, no action. T-005 Henry 18356 leg 7/15 (sp8, mid 11, bid 7c) - no trigger (needs bid >=30c). T-007 pair FIRED a 92nd time (28-T1.5 mid 88.5 sp13 vs 29-T1.5 mid 68.5 sp3, gap 20.0c, both <=25c; only qualifying pair in 67-leg screen of 8 strikes x 10 years) - NO ADD, live already +5 @ ~68.6 at thesis max; position HOLDS (exit only if mid gap <10c or pair-avg fair ~78.5 converges to entry). T-008 CLV snapshot OK (24 legs, 2 Odds API credits - ran twice accidentally, self-check on second) - 0 flags >=6c, 6 in learning band >=3c (CHI/GB 5.37c both sides, LV/NE 3.35c, CLE/NYJ 3.32c); measurement only; settle+report after Week 6 slate completes. T-009 nowcast 0.2693 (10/08; changed=false, unchanged this run; sigma 0.19): NO (a) triggers - max gap 4.43c (T0.7 < 8c); 11 legs sp<=3c (T1.1 empty book, excluded); no (b) inversion; mids monotone. Exit rules not tripped (nowcast unchanged, core-leg spreads 1-3c tight); all positions hold: live +5 T0.3 @ 24.0 (+43.5c unrealized vs mid 33.0), -5 T0.4 @ ~21.4 (bid 16 -> +27c, in the money), +5 29FEB01-T1.5 @ ~68.6 (mid 68.5 -> ~-0.1c); demo -2 T0.2 @ -48, -5 T0.3 @ -53 (book of record). No live/demo orders, fills, or cancels; realized P&L unchanged (live +$1.02, demo +$1.03; daily-loss kill not tripped). No new series. Calibration 27 rows upserted (T-001 0.582 vs 0.605, 14x T-002 incl exact tails, T-005 0.08 vs 0.11, 11x T-009 excl T1.1); paper-Kelly 27 new rows, 0 contracts actual (no trades this run); batch script scanner/watch_calib_kelly_1012_20261011.py. Step 10 skipped - no new LIVE-ARMED theses, no new sprints (SPR-001 dated 10/07). No errors.
+- Watch 12:12 PT: nowcast 0.2693 unchanged (changed=false). T-001 implied P(Dem control, rho=0.65)=57.8% vs Kalshi CONTROLS-2026-D 60/61 (sp1, mid 60.5; gap 2.7c < 8c) vs Polymarket 63.5%; 32/35 races on quotes, no missing competitive (TX p_D=0.605) - no fire. T-002 ladder (prod): 14/15 two-sided (E57 one-sided/empty, excluded; spreads 1-3c <=8c), max |model-mid|=6.02c (E48: 0.1048 vs 16.5) - no 10c flag; stays research (exact full-dist tails B45 0.1031 / A57 0.0185 from this run; R-seats mapping verified vs --dist E48=10.48%). T-003 PMUS screen 6/6 ok, all edges negative (TX -6/-4, ME -8/-3, AK -6/-5, IA -5/-5, MI -6/-4, ctrl -7/-4) - no FLAG/NOTE; read-only, no action. T-005 Henry 18356 leg 7/15 (sp8, bid 7c) - no trigger (needs bid >=30c). T-007 pair FIRED a 93rd time (28-T1.5 mid 88.5 sp13 vs 29-T1.5 mid 68.5 sp3, gap 20.0c, both <=25c; only qualifying pair in 80-leg screen) - NO ADD, live already +5 @ ~68.6 at thesis max; position HOLDS (exit only if mid gap <10c or pair-avg fair ~78.5 converges to entry). T-008 CLV snapshot OK (22 legs, 1 Odds API credit) - 0 flags >=6c, 2 in learning band >=3c (INDPIT PIT 4.52c, CHIGB CHI/GB +/-2.89c, pre-game) - measurement only; settle+report after Week 6 slate completes. T-009 nowcast 0.2693 (10/08; changed=false, unchanged this run; sigma 0.19): NO (a) triggers - max gap 4.43c (T0.7 < 8c); all 12 legs two-sided, spreads 1-3c <=5c; mids monotone - no (b) inversion. Exit rules not tripped (nowcast unchanged, core-leg spreads 1-3c tight); all positions hold: live +5 T0.3 @ 24.0 (+45c unrealized vs mid 33.0), -5 T0.4 @ ~21.4 (bid 16 -> +27c, in the money), +5 29FEB01-T1.5 @ ~68.6 (mid 68.5 -> ~-0.1c); demo -2 T0.2 @ -48, -5 T0.3 @ -53 (book of record). No live/demo orders, fills, or cancels; realized P&L unchanged (live +$1.02, demo +$1.03; daily-loss kill not tripped). No new series. Calibration 28 rows upserted (T-001 0.578 vs 0.605, 14x T-002 incl exact tails, T-005 0.08 vs 0.11, 12x T-009); paper-Kelly 28 new rows, 0 contracts actual (no trades this run); batch script scanner/watch_calib_kelly_1212_20261011.py; reads results/watch-reads-20261011-1914Z.json. Step 10 skipped - no new LIVE-ARMED theses, no new sprints. No errors.
+
+- Watch 14:12 PT: nowcast 0.2693 unchanged (changed=false). T-001 implied P(Dem control, rho=0.65)=57.8% vs CONTROLS-2026-D 60/61 (sp1, mid 60.5; gap 2.7c < 8c) vs Polymarket 63.5%; 32/35 races on Kalshi quotes (ID/KY/NE priors), all 14 competitive (TX p_D=0.605) - no fire. T-002 ladder (prod, per watch-reads-20261011-2113Z.json): 14/15 two-sided (E57 ask-only, excluded; spreads 1-3c <=8c), max |model-mid|=6.02c (E48: ~10.4 vs 16.5) - no 10c flag; stays research. T-003 PMUS screen 6/6 ok, all edges negative (TX -8/-4, ME -8/-3, AK -6/-5, IA -5/-5, MI -6/-4, ctrl -7/-4; journal-verified) - no FLAG/NOTE; read-only, no action. T-005 Henry 18356 leg 7/15 (sp8, mid 11.0, bid 7c) - no trigger (needs bid >=30c). T-007 pair FIRED a 94th time (28-T1.5 mid 88.5 sp13 vs 29-T1.5 mid 68.5 sp3, gap 20.0c, both <=25c; only qualifying pair in 80-leg screen) - NO ADD, live +5 @ ~68.6 at thesis max; position HOLDS (exit only if mid gap <10c or pair-avg fair ~78.5 converges to entry). T-008 CLV snapshot OK (10 legs, 1 Odds API credit) - 0 flags >=6c, 0 in learning band >=3c (max |dev| 2.36c DEN/LAC); measurement only; settle+report after Week 6 slate completes (Sunday games in progress). T-009 nowcast 0.2693 unchanged (sigma 0.19): NO (a) triggers - max gap 4.43c (T0.7 < 8c); all 12 legs two-sided, spreads 1-3c <=5c; mids monotone (95/89/75/55.5/33/16.5/8.5/6.5/5/3.5/3/2.5) - no (b) inversion. Exit rules not tripped (nowcast unchanged, core-leg spreads tight); all positions hold. No live/demo orders, fills, or cancels; realized P&L unchanged (live +$1.02, demo +$1.03; daily-loss kill not tripped). No new series. Calibration 28 rows upserted (T-001, 14x T-002, T-005, 12x T-009; correct Kelly sides per fair-vs-mid direction); paper-Kelly 28 new rows, 0 contracts actual (watch_calib_kelly_1412_20261011.py). Step 10 skipped - no new LIVE-ARMED theses, no new sprints. PROCESS ANOMALY (no trading impact): the backgrounded thesis_watch_reads.py run's delivered stdout was CORRUPTED for the T-009 and T-002 sections (T-009 fairs mathematically impossible under any single nowcast; several quotes contradicted by the run's own results/watch-reads-20261011-2113Z.json, while T-001/T-005/T-007 matched). Ground truth re-established via the JSON artifact plus an independent T-009 orderbook re-read (scanner/t009_verify_1412_20261011.py) - no trigger evaluation used corrupted numbers. Recommendation: future watch runs should validate reads against the JSON artifact (or spot-check one leg) before evaluating triggers.
+
+- Watch 14:12 PT addendum: the authoritative final delivery of the thesis_watch_reads.py background run arrived AFTER the entry above was written, and its stdout is CLEAN and matches the JSON artifact exactly (T-009 mids 95/89/75/55.5/33/16.5/8.5/6.5/5/3.5/3/2.5 with correct fairs; T-002 mids 7.5/7.5/8.5/11.5/16.5/12.5/12.5/7.5/6.5/4.5/3.5/2.5/1.5, E57 ask-only, A57 5.0; T-001 60/61; T-005 7/15; T-007 pair gap 20.0c). Conclusion: the script and its data were fine all along — only the interim stdout delivery was garbled. Trigger conclusions in the entry above are confirmed by all three sources (JSON artifact, independent re-read, final stdout). Lesson updated: when a delivered stdout looks mathematically impossible, wait for the final delivery and check the JSON artifact before acting.
+
+- Watch 16:12 PT: nowcast 0.2693 unchanged (changed=false; sigma 0.19). T-001 implied P(Dem control, rho=0.65)=57.8% vs CONTROLS-2026-D 60/61 (sp1, mid 60.5; gap 2.7c < 8c) vs Polymarket 63.5%; 32/35 races on quotes (ID/KY/NE priors), all 14 competitive (TX p_D=0.615) - no fire. T-002 ladder (prod): 14/15 two-sided (E57 ask-only, excluded; spreads 1-4c <=8c), max |model-mid|=4.49c (E48: 10.51 vs 15.0) - no 10c flag; stays research (exact full-dist tails from this run's --dist). T-003 PMUS screen 6/6 ok, all edges negative (TX -6/-4, ME -8/-3, AK -6/-5, IA -4/-6, MI -6/-5, ctrl -7/-4) - no FLAG/NOTE; read-only, no action. T-005 Henry 18356 leg 7/15 (sp8, mid 11.0, bid 7c) - no trigger (needs bid >=30c). T-007 pair FIRED a 95th time (28-T1.5 mid 88.5 sp13 vs 29-T1.5 mid 68.5 sp3, gap 20.0c, both <=25c; only qualifying pair in 80-leg screen) - NO ADD, live already +5 @ ~68.6 at thesis max; position HOLDS (exit only if mid gap <10c or pair-avg fair ~78.5 converges to entry). T-008 CLV snapshot OK (28 legs, 1 Odds API credit) - 0 flags >=6c, 2 in learning band >=3c (26OCT18LACKC LAC +3.25/KC -3.25, pre-game Week 6); measurement only; settle+report after Week 6 slate completes. T-009: NO (a) triggers - max gap 4.43c (T0.7 < 8c); all 12 legs two-sided, spreads 1-3c <=5c; mids monotone - no (b) inversion. Exit rules not tripped (nowcast unchanged, core-leg spreads tight); all positions hold: live +5 T0.3 @ 24.0 (+45c unrealized vs mid 33.0), -5 T0.4 @ ~21.4 (bid 16 -> +27c, in the money), +5 29FEB01-T1.5 @ ~68.6 (mid 68.5 -> ~-0.1c); demo -2 T0.2 @ -48, -5 T0.3 @ -53 (book of record). No live/demo orders, fills, or cancels; realized P&L unchanged (live +$1.02, demo +$1.03; daily-loss kill not tripped). No new series. Calibration 28 rows upserted (T-001 0.578 vs 0.605, 14x T-002 incl exact full-dist tails, T-005 0.08 vs 0.11, 12x T-009); paper-Kelly 28 new rows, 0 contracts actual (no trades this run); batch script scanner/watch_calib_kelly_1612_20261011.py; reads results/watch-reads-20261011-2314Z.json (stdout clean, matched JSON). Step 10 skipped - no new LIVE-ARMED theses, no new sprints. No errors.
+
+- Watch 18:12 PT: nowcast 0.2693 unchanged (changed=false; sigma 0.19). T-001 implied P(Dem control, rho=0.65)=58.1% vs CONTROLS-2026-D 61/62 (sp1, mid 61.5; gap 3.4c < 8c) vs Polymarket 63.5%; 32/35 races on quotes (ID/KY/NE priors), all 14 competitive - no fire. T-002 ladder (prod): 14/15 two-sided (E57 ask-only, excluded; spreads 1-3c <=8c), max |model-mid|=5.96c (E48: 10.54 vs 16.5) - no 10c flag; stays research (exact full-dist tails from this run's seat_distribution). T-003 PMUS screen 5/6 ok (AK SKIP on transient PMUS BBO connection error), all edges negative (TX -6/-3, ME -8/-3, IA -5/-5, MI -6/-5, ctrl -8/-3) - no FLAG/NOTE; read-only, no action. T-005 Henry 18356 leg 7/15 (sp8, mid 11.0, bid 7c) - no trigger (needs bid >=30c). T-007 pair FIRED a 96th time (28-T1.5 mid 88.5 sp13 vs 29-T1.5 mid 68.5 sp3, gap 20.0c, both <=25c; only qualifying pair in 80-leg screen) - NO ADD, live already +5 @ ~68.6 at thesis max; position HOLDS (exit only if mid gap <10c or pair-avg fair ~78.5 converges to entry). T-008 CLV snapshot OK (24 legs, 1 Odds API credit) - 0 flags >=6c, 0 in learning band >=3c (max |dev| 2.03c BAL/ATL); measurement only; settle+report after Week 6 slate completes. T-009 nowcast 0.2693 unchanged (sigma 0.19): NO (a) triggers - max gap 4.24c (T0.6 < 8c); all 12 legs two-sided, spreads 1-3c <=5c; mids monotone (95/89/75.5/55.5/32.5/16.5/9.5/6.5/4.5/3.5/3.0/2.5) - no (b) inversion. Exit rules not tripped (nowcast unchanged, core-leg spreads tight); all positions hold: live +5 T0.3 @ 24.0 (+42.5c unrealized vs mid 32.5), -5 T0.4 @ ~21.4 (bid 16 -> +27c, in the money), +5 29FEB01-T1.5 @ ~68.6 (mid 68.5 -> ~-0.1c); demo -2 T0.2 @ -48, -5 T0.3 @ -53 (book of record). No live/demo orders, fills, or cancels; realized P&L unchanged (live +$1.02, demo +$1.03; daily-loss kill not tripped). No new series. Calibration 28 rows upserted (T-001 0.581 vs 0.615, 14x T-002 incl exact full-dist tails, T-005 0.08 vs 0.11, 12x T-009); paper-Kelly 28 new rows, 0 contracts actual (no trades this run); batch script scanner/watch_calib_kelly_1812_20261011.py; reads results/watch-reads-20261012-0113Z.json (stdout clean, matched JSON). Step 10 skipped - no new LIVE-ARMED theses, no new sprints. No errors.
+
+- Watch 20:12 PT: nowcast 0.2693 unchanged (changed=false; sigma 0.19). T-001 implied P(Dem control, rho=0.65)=57.9% vs CONTROLS-2026-D 61/62 (sp1, mid 61.5; gap 3.6c < 8c) vs Polymarket 63.5%; 32/35 races on quotes (ID/KY/NE priors), all 14 competitive - no fire. T-002 ladder (prod): 14/15 two-sided (E57 ask-only, excluded; spreads 1-3c <=8c), max |model-mid|=5.90c (E48: 0.1060 vs 16.5) - no 10c flag; stays research (R-seats mapping re-verified vs --dist E48=10.60%; tails B45 0.1015 / A57 0.0180). T-003 PMUS screen 5/6 ok (ME SKIP on transient PMUS BBO error), all edges negative (TX -5/-5, AK -6/-5, IA -4/-6, MI -6/-4, ctrl -8/-3) - no FLAG/NOTE; read-only. T-005 Henry 18356 leg 7/15 (sp8, mid 11.0) - bid 7c < 30c, no trigger. T-007 pair FIRED 88th time (28-T1.5 mid 88.5 sp13 vs 29-T1.5 mid 68.5 sp3, gap 20.0c, both <=25c) - NO ADD, live +5 @ ~68.6 at thesis max; position HOLDS (exit only if mid gap <10c). T-008 CLV snapshot OK (24 legs, 1 credit): the only >=6c flags (BALATL both sides, 6.24c) are on a game already started (invalidation); pre-game legs all |dev| <= 1.42c, 0 in 3c learning band - no trigger; measurement only. T-009 nowcast 0.2693 unchanged: all 12 legs sp<=3c; NO (a) triggers (max gap 4.2c T0.6 < 8c); no (b) inversion. Positions hold: live +5 T0.3 @24.0 (bid 31 -> +35c unrealized), -5 T0.4 @~21.4 (bid 16 -> +27c), +5 29FEB01-T1.5 @~68.6 (mid 68.5 -> -0.5c); demo -2 T0.2 @48, -5 T0.3 @53. No orders/fills/cancels; realized P&L unchanged (live +$1.02, demo +$1.03; daily-loss kill not tripped). Calibration 28 rows + paper-Kelly 28 rows (all actual 0) via watch_calib_kelly_2012_20261011.py. Step 10 skipped - no new LIVE-ARMED theses, no new sprints. No errors.
+- Watch 22:12 PT: nowcast 0.2693 unchanged (changed=false; sigma 0.19). T-001 implied P(Dem control, rho=0.65)=57.7% vs CONTROLS-2026-D 61/62 (sp1, mid 61.5; gap 3.8c < 8c) vs Polymarket 63.5%; 32/35 races on quotes (ID/KY/NE priors), all 14 competitive (TX p_D=0.625) - no fire. T-002 ladder (prod): 14/15 two-sided (E57 ask-only, excluded; spreads 1-4c <=8c), max |model-mid|=5.39c (E48: 0.1061 vs 16.0, sp4) - no 10c flag; stays research (R-seats mapping re-verified vs --dist). T-003 PMUS screen 5/6 ok (ME SKIP on transient PMUS BBO conn error), all edges negative (TX -6/-5, AK -6/-5, IA -4/-6, MI -6/-5, ctrl -8/-3) - no FLAG/NOTE; read-only, no action. T-005 Henry 18356 leg 7/15 (sp8, mid 11.0, bid 7c) - no trigger (needs bid >=30c). T-007 pair FIRED a 98th time (28-T1.5 mid 88.5 sp13 vs 29-T1.5 mid 68.5 sp3, gap 20.0c, both <=25c; only qualifying pair in 80-leg screen) - NO ADD, live already +5 @ ~68.6 at thesis max; position HOLDS (exit only if mid gap <10c or pair-avg fair ~78.5 converges to entry). T-008 CLV snapshot OK (26 legs, 1 Odds API credit) - measurement only; settle+report after Week 6 slate completes (MNF tomorrow). T-009: NO (a) triggers (max gap 4.24c T0.6 < 8c); all 12 legs two-sided, spreads 1-3c <=5c; mids monotone, no (b) inversion. Exit rules not tripped (nowcast unchanged, core-leg spreads tight); all positions hold: live +5 T0.3 @ 24.0 (+42.5c unrealized vs mid 32.5), -5 T0.4 @ ~21.4 (bid 16 -> +27c, in the money), +5 29FEB01-T1.5 @ ~68.6 (mid 68.5 -> ~-0.1c); demo -2 T0.2 @ -48, -5 T0.3 @ -53 (book of record). No live/demo orders, fills, or cancels; realized P&L unchanged (live +$1.02, demo +$1.03; daily-loss kill not tripped). No new series. Calibration 28 rows upserted (T-001 0.577 vs 0.615, 14x T-002 incl exact full-dist tails, T-005 0.08 vs 0.11, 11x T-009); paper-Kelly 28 rows, 0 contracts actual (no trades this run); batch script scanner/watch_calib_kelly_2212_20261011.py; reads results/watch-reads-20261012-0513Z.json. Step 10 skipped - no new LIVE-ARMED theses, no new sprints. No errors.
+
+- Watch 08:12 PT: nowcast 0.2693 unchanged (changed=false; sigma 0.19). T-001 implied P(Dem control, rho=0.65)=58.2% vs CONTROLS-2026-D 61/62 (sp1, mid 61.5; gap 3.3c < 8c) vs Polymarket 63.5%; 32/35 races on quotes (ID/KY/NE priors), all 14 competitive - no fire. T-002 ladder (prod): 15/16 two-sided (E57 ask-only, excluded; spreads 1-4c <=8c), max |model-mid|=5.34c (E48: 0.1066 vs 16.0, sp4) - no 10c flag; stays research (exact full-dist tails from this run's seat_distribution; R-seats mapping re-verified). T-003 PMUS screen 6/6 ok, all edges negative (TX -6/-4, ME -8/-3, AK -6/-5, IA -4/-6, MI -5/-4, ctrl -8/-3) - no FLAG/NOTE; read-only, no action. T-005 Henry 18356 leg 7/16 (sp9, mid 11.5, bid 7c) - no trigger (needs bid >=30c). T-007 pair FIRED a 101st time (28-T1.5 mid 87.0 sp12 vs 29-T1.5 mid 69.0 sp2, gap 18.0c, both <=25c; only qualifying pair in 80-leg screen) - NO ADD, live already +5 @ ~68.6 at thesis max; position HOLDS (exit only if mid gap <10c or pair-avg fair ~78 converges to entry). T-008 CLV snapshot OK (26 legs, 1 Odds API credit) - 0 flags >=6c, 0 in learning band >=3c (max |dev| 2.32c NYJNE, pre-game); measurement only; settle+report after Week 6 slate completes (MNF tonight). T-009 nowcast 0.2693 unchanged: NO (a) triggers (max gap 4.93c T0.7 < 8c); all 12 legs two-sided, spreads 1-3c <=5c; mids monotone - no (b) inversion. Exit rules not tripped (nowcast unchanged, core-leg spreads tight); all positions hold: live +5 T0.3 @ 24.0 (+47.5c unrealized vs mid 33.5), -5 T0.4 @ ~21.4 (bid 16 -> +27c, in the money), +5 29FEB01-T1.5 @ ~68.6 (mid 69.0 -> +0.4c); demo -2 T0.2 @ -48, -5 T0.3 @ -53 (book of record). No live/demo orders, fills, or cancels; realized P&L unchanged (live +$1.02, demo +$4.92; daily-loss kill not tripped). No new series. Calibration 28 rows upserted (T-001 0.582 vs 0.615, 15x T-002 incl exact tails, T-005 0.08 vs 0.115, 12x T-009); paper-Kelly 28 new rows, 0 contracts actual (no trades this run); batch script scanner/watch_calib_kelly_0812_20261012.py; reads results/watch-reads-20261012-1513Z.json (stdout clean, matched JSON). Step 10 skipped - no new LIVE-ARMED theses, no new sprints. No errors.
+
+- Watch 12:12 PT: nowcast 0.2693 unchanged (changed=false; sigma 0.19). T-001 implied P(Dem control, rho=0.65)=58.0% vs CONTROLS-2026-D 61/62 (sp1, mid 61.5; gap 3.5c < 8c) vs Polymarket 63.5 (2c vs Kalshi, no note); 14/14 competitive on quotes - no fire. T-002 ladder (prod): 14/16 two-sided (E57 ask-only, excluded; spreads 1-3c <=8c), max |model-mid|=4.9c (E48: 0.1064 vs 15.5, sp1; R-seats mapping re-verified vs --dist rho=0.65 block) - no 10c flag; stays research. T-003 PMUS screen 5/6 ok (TX/ME/IA/MI/ctrl ok, edges all negative; AK SKIPPED - pmus bbo gateway error) - no FLAG/NOTE; read-only, no action. T-005 Henry 18356 leg 7/16 (sp9, mid 11.5, bid 7c) - no trigger (needs bid >=30c). T-007 pair FIRED a 103rd time (28-T1.5 mid 87.5 sp11 vs 29-T1.5 mid 69.0 sp2, gap 18.5c, both <=25c; only qualifying pair in 80-leg screen) - NO ADD, live already +5 @ ~68.6 at thesis max; position HOLDS (exit only if mid gap <10c). T-008 CLV snapshot OK (26 legs, 1 Odds API credit) - 0 flags >=6c, 0 in band >=3c (max |dev| 2.42c NYJNE, pre-game); measurement only; settle+report after Week 6 slate completes (MNF tonight). T-009: NO (a) triggers (max gap 4.93c T0.7 < 8c); all 12 legs two-sided, spreads 1-3c <=5c; mids monotone - no (b) inversion; no new entries per standing decision. Exit rules not tripped (nowcast unchanged, core-leg spreads tight); all positions hold: live +5 T0.3 @ 24.0 (mid 34.0 -> +50c unrealized), -5 T0.4 @ ~21.4 (mid 16.5 -> in the money), +5 29FEB01-T1.5 @ ~68.6 (mid 69.0 -> +0.4c); demo -2 T0.2 @ -48, -5 T0.3 @ -53. No live/demo orders, fills, or cancels; realized P&L unchanged (live +$1.02, demo +$4.92; daily-loss kill not tripped). No new series. Calibration 28 rows upserted (T-001 0.580 vs 0.615, 14x T-002 incl exact tails, T-005 0.08 vs 0.115, 12x T-009); paper-Kelly 28 rows, 0 contracts actual (no trades this run); batch script scanner/watch_calib_kelly_1212_20261012.py. Step 10 skipped - no new LIVE-ARMED theses, no new sprints. No errors except 1 PMUS bbo gateway skip.
+
+- Watch 16:12 PT: nowcast 0.2693 unchanged (changed=false; sigma 0.19). T-001 implied P(Dem control, rho=0.65)=58.2% vs CONTROLS-2026-D 61/62 (sp1, mid 61.5; gap 3.3c < 8c); Polymarket 63.5 (2c vs Kalshi, no note); 32/35 races on quotes, 14/14 competitive - no fire. T-002 ladder (prod): 14/15 two-sided (E57 ask-only, excluded; spreads 1-3c <=8c), max |model-mid|=5.33c (E48: 0.1067 vs 16.0, sp2); E45 mid moved 7.5->10.0 but model fair 6.26 (gap 3.74c) - no 10c flag; research. T-003 PMUS screen 5/6 ok (TX/ME/AK/MI/ctrl ok, edges all negative; IA SKIPPED - pmus bbo conn reset) - no FLAG/NOTE; read-only, no action. T-005 Henry 18356 leg 7/16 (sp9, mid 11.5), bid 7c - no trigger (needs bid >=30c). T-007 pair FIRED a 104th time (28-T1.5 mid 87.0 sp12 vs 29-T1.5 mid 69.0 sp2, gap 18.0c, both <=25c; only qualifying pair in 80-leg screen) - NO ADD, live already +5 @ ~68.6 at thesis max; position HOLDS (exit only if mid gap <10c). T-008 CLV snapshot OK (26 legs, 1 Odds API credit) - 0 flags >=6c, 0 in band >=3c (max |dev| 2.13c TENIND-TEN, pre-game); measurement only; settle+report after Week 6 slate completes (MNF tonight). T-009: NO (a) triggers (max gap 4.50c T0.1 < 8c); all 12 legs two-sided, spreads 1-3c <=5c; mids monotone - no (b) inversion; no new entries per standing decision. Exit rules not tripped (nowcast unchanged, core-leg spreads tight); all positions hold: live +5 T0.3 @ 24.0 (mid 34.5 -> +52.5c unrealized), -5 T0.4 @ ~21.4 (mid 15.5 -> in the money), +5 29FEB01-T1.5 @ ~68.6 (mid 69.0 -> +0.4c); demo -2 T0.2 @ -48, -5 T0.3 @ -53. No live/demo orders, fills, or cancels; realized P&L unchanged (live +$1.02, demo +$4.92; daily-loss kill not tripped). No new series. Calibration 28 rows upserted (T-001 0.582 vs 0.615, 14x T-002 incl exact full-dist tails, T-005 0.08 vs 0.115, 12x T-009); paper-Kelly 28 rows, 0 contracts actual (no trades this run); batch script scanner/watch_calib_kelly_1612_20261012.py; reads results/watch-reads-20261012-2313Z.json. Step 10 skipped - no new LIVE-ARMED theses, no new sprints. No errors except 1 PMUS bbo skip.
+- Watch 20:12 PT (2026-10-12): nowcast 0.2693 unchanged (changed=false; sigma 0.19). T-001 implied P(Dem control, rho=0.65)=58.1% vs CONTROLS-2026-D 61/62 (sp1, mid 61.5; gap 3.4c < 8c) vs Polymarket 63.5% (PMUS gap 2c < 5c, no note); 33/35 races on market quotes (KY/NE priors), all 14 competitive - no fire. T-002 ladder (prod): 14/15 two-sided (E57 one-sided/empty, excluded; spreads 1-2c <=8c), max |model-mid|=5.30c (E48: 10.70 vs 16.0, sp2) - no 10c flag; stays research. T-003 PMUS screen 12/13 ok, all edges negative (TX -5/-5, ME -8/-3, AK -6/-5, IA -4/-6, MI -5/-4, ctrl -7/-4, FOMC-hike -4/-5, FOMC-nc -5/-5, GA -2/-3, MN -3/-3, NH -2/-4, CA-gov -3/-2) - no FLAG/NOTE; OH special SKIP on transient PMUS BBO connection error; read-only, no action. T-005 Henry 18356 leg 7/16 (sp9, bid 7c) - no trigger (needs bid >=30c). T-007 pair FIRED a 75th time (28-T1.5 mid 87.0 sp12 vs 29-T1.5 mid 69.0 sp2, gap 18.0c, both <=25c; only qualifying pair in 80-leg screen) - NO ADD, live +5 @ ~68.6 at thesis max; position HOLDS (exit only if mid gap <10c or pair-avg fair ~77.75 converges to entry). T-008 CLV snapshot OK (22 legs, 1 Odds API credit) - measurement only; settle+report after weekend slate. T-009 nowcast 0.2693 unchanged (sigma 0.19): NO (a) triggers (max gap 3.92c T0.0 < 8c); no (b) inversion. Exit rules not tripped (nowcast unchanged, core-leg spreads 1-3c tight); all positions hold. Live marks: T0.3 +5 @ 24.0 vs bid 30 -> +30c; T0.4 -5 @ ~21.4 vs bid 15 -> +32c; 29FEB01-T1.5 +5 @ ~68.6 vs mid 69 -> +0.4c. No live/demo orders, fills, or cancels; realized P&L unchanged (live +$1.02, demo journal +$1.03; daily-loss kill not tripped). No new series. Calibration 28 rows upserted (T-001 0.581 vs 0.615, 14x T-002 incl full-dist tails, T-005 0.08 vs 0.115, 12x T-009); paper-Kelly 28 rows, 0 contracts actual (no trades this run); batch script scanner/watch_calib_kelly_2012_20261012.py; reads results/watch-reads-20261013-0313Z.json. Step 10 skipped - no new LIVE-ARMED theses, no new sprints. No errors.
+- Watch 04:12 PT (2026-10-13): nowcast 0.2693 unchanged (changed=false; CPI print ~5:30am PT Wed 10/14). T-001 implied P(Dem control, rho=0.65)=58.4% vs CONTROLS-2026-D 61/62 (sp1, mid 61.5; gap 3.1c < 8c); Polymarket 63.5 (2c vs Kalshi < 5c, no note); all 14 competitive on quotes - no fire. T-002 ladder (prod): 14/15 two-sided (E57 ask-only, excluded; spreads 1-2c), max |model-mid|=5.2c (E48: 10.77 vs 16.0) - no 10c flag; stays research. T-003 PMUS screen 13/13 pairs ok, all edges negative (closest OH special dir B -2c) - no FLAG/NOTE; read-only, no action. T-005 Henry 18356 leg 7/16 (spread 9c, bid 7c) - no trigger (needs bid >=30c). T-007 pair FIRED a 108th time (28-T1.5 mid 88.0 sp14 vs 29-T1.5 mid 68.5 sp3, gap 19.5c, both <=25c) - NO ADD, live +5 @ ~68.6 at thesis max; position HOLDS (exit only if mid gap <10c or spreads >25c); unrealized vs 68.5 mid: -0.5c. T-008 CLV snapshot OK (24 legs, 1 Odds API credit): 0 flags >=6c, 0 in learning band >=3c (max dev -2.3c) - no 6c trigger; measurement only (Week 6 slate). T-009 trigger (a): NO legs fire (max gap 4.0c T0.1 < 8c; all 12 legs spreads <=3c; no (b) inversion) - nowcast unchanged -> HOLD; live +5 T0.3 @ ~24.0 (mid 31.5 -> +7.5c), -5 T0.4 @ ~21.4 (mid 15.5 -> +5.9c); exit per invalidation rules only. No live/demo orders, fills, or cancels; realized P&L unchanged; daily-loss kill not tripped. No new series. Calibration 28 rows upserted (T-001 0.584 vs 0.615, 14x T-002 incl tails B45 0.1006/A57 0.0191, T-005 0.08 vs 0.115, 12x T-009); paper-Kelly 28 new rows, 0 contracts actual (no trades this run); batch script scanner/watch_calib_kelly_0412_20261013.py; reads results/watch-reads-20261013-1114Z.json. Step 10 skipped - no new LIVE-ARMED theses, no new sprints. No errors.
+- Watch 00:12 PT (2026-10-13): nowcast 0.2693 unchanged (changed=false; sigma 0.19; CPI print ~5:30am PT Wed 10/14). T-001 implied P(Dem control, rho=0.65)=58.2% vs CONTROLS-2026-D 61/62 (sp1, mid 61.5; gap 3.3c < 8c); Polymarket 63.5 (2c vs Kalshi < 5c, no note); 32/35 races on quotes (ID/KY/NE priors), all 14 competitive - no fire. T-002 ladder (prod): 14/15 two-sided (E57 ask-only, excluded; spreads 1-2c), max |model-mid|=5.2c (E48: 10.76 vs 16.0) - no 10c flag; stays research. T-003 PMUS screen 13/13 pairs ok, all edges negative (closest OH special dir B -2c) - no FLAG/NOTE; read-only, no action. T-005 Henry 18356 leg 7/16 (spread 9c, bid 7c) - no trigger (needs bid >=30c). T-007 pair FIRED a 107th time (28-T1.5 mid 87.5 sp11 vs 29-T1.5 mid 68.5 sp3, gap 19.0c, both <=25c) - NO ADD, live +5 @ ~68.6 at thesis max; position HOLDS (exit only if mid gap <10c or spreads >25c); unrealized vs 68.5 mid: -0.5c. T-008 CLV snapshot OK (24 legs, 1 Odds API credit): 0 flags >=6c, 0 in learning band >=3c (max dev -2.12c) - no 6c trigger; measurement only (Week 6: TNF + Sunday slate). T-009 trigger (a): NO legs fire (max gap 3.5c T0.1 < 8c; all 12 legs spreads <=3c; no (b) inversion) - nowcast unchanged -> HOLD; live +5 T0.3 @ 24.0 (mid 31.5 -> +7.5c), -5 T0.4 @ ~21.4 (mid 15.5 -> +5.9c); exit per invalidation rules only. Live marks: T0.3 +37.5c, T0.4 +29.5c unrealized; 29FEB01-T1.5 -0.5c; demo API view -2 T0.2 @ -48, -5 T0.3 @ -53 (journal book-of-record flat from Oct-8 convergence exits). No live/demo orders, fills, or cancels; realized P&L unchanged (live +$1.02, demo +$4.92; daily-loss kill not tripped). No new series. Calibration 28 rows upserted; paper-Kelly 28 new rows, 0 contracts actual (no trades this run); batch script scanner/watch_calib_kelly_0012_20261013.py; reads results/watch-reads-20261013-0713Z.json. Step 10 skipped - no new LIVE-ARMED theses, no new sprints. No errors.
+- Watch 08:12 PT (2026-10-13): nowcast 0.2693 unchanged (changed=false; sigma 0.19; CPI print ~5:30am PT Wed 10/14 - T-009 legs settle tomorrow). T-001 implied P(Dem control, rho=0.65)=58.2% vs CONTROLS-2026-D 61/62 (sp1, mid 61.5; gap 3.3c < 8c); Polymarket 63.5 (2c vs Kalshi < 5c, no note); 32/35 races on quotes, all 14 competitive - no fire. T-002 ladder (prod): 14/15 two-sided (E57 ask-only, excluded; spreads 1-3c <=8c), max |model-mid|=5.2c (E48: 0.1077 vs 16.0, sp2) - no 10c flag; research. T-003 PMUS screen 12/13 ok, all edges negative (closest OH special dir B -2c); FOMC no-change SKIP on transient PMUS BBO IncompleteRead - no FLAG/NOTE; read-only, no action. T-005 Henry 18356 leg 7/16 (sp9, mid 11.5, bid 7c) - no trigger (needs bid>=30c). T-007 pair FIRED again (28-T1.5 81/95 mid 88.0 sp14 vs 29-T1.5 67/70 mid 68.5 sp3, gap 19.5c, both <=25c; only qualifying pair in 80-leg screen) - NO ADD, live +5 @ ~68.6 at thesis max; HOLDS (exit only if gap <10c or spreads >25c); -0.5c unrealized. T-008 CLV snapshot OK (24 legs, 1 Odds API credit) - measurement only; settle+report after Week 6 slate completes (MNF tonight). T-009: NO (a) triggers (max gap 3.5c T0.1 < 8c; all 12 legs two-sided, spreads 1-3c <=5c; mids monotone, no inversion); nowcast unchanged -> HOLD per 2026-10-12 standing decision. Exit rules not tripped; all positions hold: live +5 T0.3 @ 24.0 (mid 30.5 -> +6.5c/ct), -5 T0.4 @ ~21.4 (mid 15.5 -> +5.9c/ct in the money), +5 29FEB01-T1.5 @ ~68.6 (mid 68.5 -> -0.5c); demo -2 T0.2 @ -48, -5 T0.3 @ -53. No live/demo orders, fills, or cancels; realized P&L unchanged (live +$1.02, demo +$4.92; daily-loss kill not tripped). No new series. Calibration 28 rows upserted (T-001 0.582 vs 0.615, 14x T-002 incl tails B45 0.1011/A57 0.0189, T-005 0.08 vs 0.115, 12x T-009); paper-Kelly 28 rows, 0 actual (no trades); batch script scanner/watch_batch_0812_20261013.py; reads results/watch-reads-20261013-1514Z.json. Step 10 skipped - no new LIVE-ARMED theses, no new sprints. No errors.
+
+- Watch 10:12 PT (2026-10-13): nowcast 0.2693 unchanged (changed=false; sigma 0.19; CPI print ~5:30am PT Wed 10/14 - T-009 legs settle tomorrow). T-001 implied P(Dem control, rho=0.65)=58.2% vs CONTROLS-2026-D 61/62 (sp1, mid 61.5; gap 3.3c < 8c); Polymarket 63.5 (2c vs Kalshi < 5c, no note); 32/35 races on quotes (ID/KY/NE priors), all 14 competitive - no fire. T-002 ladder (prod, watch-reads-20261013-1714Z.json): 14/15 two-sided (E57 ask-only, excluded; spreads 1-4c <=8c), max |model-mid|=5.22c (E48: 0.1078 vs 16.0, sp2) - no 10c flag; research (R-seats mapping verified vs --dist). T-003 PMUS screen 13/13 ok, all edges negative (TX -6/-4, ME -8/-3, AK -7/-4, IA -4/-6, MI -5/-5, ctrl -7/-4, FOMC-hike -5/-5, FOMC-nc -5/-5, OH -9/-2, GA -2/-3, MN -3/-3, NH -2/-4, CA -3/-2) - no FLAG/NOTE; read-only, no action. T-005 Henry 18356 leg 7/16 (sp9, mid 11.5, bid 7c) - no trigger (needs bid>=30c). T-007 pair FIRED (28-T1.5 mid 88.5 sp13 vs 29-T1.5 mid 68.5 sp3, gap 20.0c, both <=25c; only qualifying pair in 80-leg screen) - NO ADD, live already +5 @ ~68.6 at thesis max; HOLDS (exit only if gap <10c or spreads >25c); -0.5c unrealized. T-008 CLV snapshot OK (24 legs, 1 Odds API credit) - measurement only. WEEK-6 SETTLE+REPORT (run once, this run): >=6c strategy - 27 games, 18 snapshots, win rate 6/18, hypo P&L +29.0c, mean CLV +17.30c; >=3c learning band - 27 games, 61 snapshots, win rate 28/61, hypo P&L +71.0c, mean CLV +15.53c. Note: flagged snapshots still dominated by in-play-vs-stale-consensus artifacts; mean CLV >> realized (win rate 33%) - no trigger change (pre-game 6c+ flags never materialize). T-009: NO (a) triggers (max gap 3.39c T0.8 < 8c; all 12 legs two-sided, spreads 1-2c <=5c; mids monotone - no (b) inversion); nowcast unchanged -> HOLD per 2026-10-12 standing decision. Exit rules not tripped; all positions hold: live +5 T0.3 @ 24.0 (mid 30.5 -> +6.5c/ct), -5 T0.4 @ ~21.4 (mid 15.5 -> +5.9c/ct in the money), +5 29FEB01-T1.5 @ ~68.6 (mid 68.5 -> -0.5c); demo -2 T0.2 @ -48, -5 T0.3 @ -53. No live/demo orders, fills, or cancels; realized P&L unchanged (live +$1.02, demo +$4.92; daily-loss kill not tripped). No new series. Calibration 28 rows upserted (T-001 0.582 vs 0.615, 14x T-002 incl exact tails B45 0.0385/A57 0.0200, T-005 0.08 vs 0.115, 12x T-009); paper-Kelly 28 rows, 0 actual (no trades); batch script scanner/watch_batch_1012_20261013.py. Step 10 skipped - no new LIVE-ARMED theses, no new sprints. No errors.
+
+- Watch 12:12 PT (2026-10-13): nowcast 0.2693 unchanged (changed=false; sigma 0.19; CPI print ~5:30am PT Wed 10/14). T-001 implied P(Dem control, rho=0.65)=57.9% vs CONTROLS-2026-D 61/62 (sp1, mid 61.5; gap 3.6c < 8c); Polymarket 63.5 (2c vs Kalshi < 5c, no note); 32/35 races on quotes (ID/KY/NE priors), all 14 competitive - no fire. T-002 ladder (prod): 14/15 two-sided (E57 ask-only, excluded; spreads 1-2c <=8c), max |model-mid|=5.2c (E48: 0.1077 vs 16.0, sp2) - no 10c flag; research. TAIL-MAPPING FIX: the 10:12 run recorded B45 fair as the R=44 point mass (3.85%); correct fair per the AGENTS.md mapping is the tail sum P(R<=44)=9.98% (R<=43 carries 6.17%, verified against seat_distribution directly). A57 1.93% was already correct. Max |model-mid| still 5.2c (E48); conclusion unchanged - no trigger. T-003 PMUS screen 13/13 ok, all edges negative (closest OH special dir B -2c) - no FLAG/NOTE; read-only, no action. T-005 Henry 18356 leg 7/15 (sp8, mid 11, bid 7c) - no trigger (needs bid >=30c). T-007 pair FIRED (28-T1.5 mid 88.5 sp13 vs 29-T1.5 mid 68.5 sp3, gap 20.0c, both <=25c; only qualifying pair in 80-leg screen) - NO ADD, live already +5 @ ~68.6 at thesis max; HOLDS (exit only if gap <10c or spreads >25c); -0.1c unrealized. T-008 CLV snapshot OK (24 legs, 1 Odds API credit) - measurement only; Week-6 settle+report already done at the 10:12 run (this run's snapshot is routine). T-009: NO (a) triggers (max gap 7.55c T0.3 < 8c; all 12 legs two-sided, spreads 1-2c <=5c; mids monotone - no (b) inversion); nowcast unchanged -> HOLD per 2026-10-12 standing decision. Exit rules not tripped; all positions hold: live +5 T0.3 @ 24.0 (mid 26.0 -> +2c/ct), -5 T0.4 @ ~21.4 (mid 15.5 -> +5.9c/ct in the money), +5 29FEB01-T1.5 @ ~68.6 (mid 68.5 -> -0.1c); demo -2 T0.2 @ -48, -5 T0.3 @ -53. No live/demo orders, fills, or cancels; realized P&L unchanged (live +$1.02, demo +$4.92; daily-loss kill not tripped). No new series. Calibration 27 rows upserted (T-001 0.579 vs 0.615, 14x T-002 incl corrected B45 tail, T-005 0.08 vs 0.11, 11x T-009); paper-Kelly 27 rows, 0 actual (no trades); batch script scanner/watch_batch_1212_20261013.py; reads results/watch-reads-20261013-1914Z.json. Step 10 skipped - no new LIVE-ARMED theses, no new sprints. No errors.
+- Watch 16:12 PT: T-001 implied P(Dem control, rho=0.65)=57.8% vs CONTROLS-2026-D 61/62 (sp1, mid 61.5; gap 3.7c < 8c); Polymarket 63.5 (2c vs Kalshi < 5c, no note); 32/35 races on quotes (ID/KY/NE priors), all 14 competitive - no fire. T-002 ladder (prod): 14/15 two-sided (E57 ask-only, excluded; spreads 1-2c <=8c), max |model-mid|=4.63c (E48: 0.1087 vs 15.5, sp1) - no 10c flag; research; tails programmatic B45 P(R<=44)=0.1002, A57 P(R>=58)=0.0193. T-003 PMUS screen 13/13 ok, all edges negative (closest OH special dir B -2c, GA -2/-3) - no FLAG/NOTE; read-only. T-005 Henry 18356 leg 7/16 (sp9, mid 11.5, bid 7c) - no trigger (needs bid>=30c). T-007 pair FIRED again (28-T1.5 mid 88.0 sp14 vs 29-T1.5 mid 68.5 sp3, gap 19.5c, both <=25c; only qualifying pair in 80-leg screen) - NO ADD, live +5 @ ~68.6 at thesis max; HOLDS (exit only if gap <10c or spreads >25c). T-008 CLV snapshot OK (24 legs, 1 Odds API credit) - 0 flags >=6c, 0 band >=3c (max dev 2.01c); measurement only. T-009: books EXTREMELY jittery into the print - batch read T0.2 21/42 (sp21, spread-invalid), T0.3 21/58 (sp37, spread-invalid), T0.4 5/6 (sp1, mid 5.5 vs fair 17.08 -> (a) FIRES mechanically, gap 11.58c); 5-min re-read T0.3 21/28 (sp7), T0.4 5/11 (sp6). -8.0c T0.2/T0.3 mid-inversion but depth_ok=False (<50 ct) -> no (b) trigger. NO NEW ENTRY per 2026-10-12 standing decision + print ~13h away (default-deny). T0.3 long HELD: 21/58 -> 21/28 is a pulled book (both bids collapsed), not a repricing - exiting into it would be punting (thin-book precedent 10-03); nowcast unchanged = the invalidation that matters. Positions: live +5 T0.3 @ 24.0, -5 T0.4 @ ~21.4, +5 29FEB01-T1.5 @ ~68.6; demo -2 T0.2 @ -48, -5 T0.3 @ -53. No live/demo orders, fills, or cancels; realized P&L unchanged (live +$1.02, demo +$4.92; daily-loss kill not tripped). No new series. Calibration 24 rows upserted (T-001 0.578 vs 0.615, 14x T-002 incl programmatic tails, T-005 0.08 vs 0.115, 8x T-009; T0.1/T0.2/T0.3/T1.0 excluded); paper-Kelly 24 rows, 0 actual (no trades); batch scanner/watch_batch_1612_20261013.py; reads results/watch-reads-20261013-2316Z.json. Step 10 skipped - no new LIVE-ARMED theses, no new sprints. No errors.
+- Watch 02:12 PT: T-001 implied P(Dem control, rho=0.65)=57.6% vs Kalshi CONTROLS-2026-D 61.5% (61/62, sp1; gap 3.9c < 8c) vs Polymarket 63.5% (2c off Kalshi mid < 5c - no cross-check note); all 14 competitive on market quotes - no fire. T-002 ladder (prod): 14/15 two-sided (E57 ask-only, excluded; spreads 1-2c <=8c), max |model-mid|=5.3c (E48: 0.1074 vs 16.0, sp2) - no 10c flag; stays research; tails programmatic B45/A57. T-003 PMUS screen 13/13 ok, all edges negative (closest OH special dir B -2c, GA -3c) - no FLAG/NOTE; read-only, no action. T-005 Henry 18356 leg 7/15 (sp8, mid 11.0, bid 7c) - no trigger (needs bid>=30c). T-007 pair FIRED 112th time (28-T1.5 mid 88.5 sp13 vs 29-T1.5 mid 68.5 sp3, gap 20.0c, both <=25c; only qualifying pair in 80-leg screen) - NO ADD, live +5 @ ~68.6 at thesis max; HOLDS (exit only if mid gap <10c or spreads >25c). T-008 CLV snapshot OK (24 legs, 1 Odds API credit) - measurement only. T-009 nowcast 0.2693 (10/08, unchanged this run; sigma 0.19; CPI print ~5:30am PT Wed 10/14, ~3h out). Trigger (a) FIRED mechanically on T0.3 (22/27, sp5, mid 24.5 vs fair 33.55, gap 9.05c) - NO NEW ENTRY per 2026-10-12 standing decision + print ~3h away (default-deny); T0.3 already at thesis max (live +5 @ 24.0). T0.2 (27/46, sp19) spread-invalid; T0.4 (8/11, sp3, mid 9.5 vs fair 17.08, gap 7.58c) no fire; rest no fire; no (b) inversion (T0.5/T0.6 -9.0c mid inversion fails 50ct depth rule). Invalidation rules not tripped (nowcast unchanged, core-leg spreads 1-5c tight); all positions hold. Live marks: T0.3 +5 @ 24.0 vs mid 24.5 -> +2.5c; T0.4 -5 @ ~21.4 vs bid 8 -> +67c unrealized; 29FEB01-T1.5 +5 @ ~68.6 vs mid 68.5 -> ~-0.5c. Demo: -2 T0.2 @ -48 (vs ask 46, +2c), -5 T0.3 @ -53 (vs ask 27, +130c unrealized) - hold. No live/demo orders, fills, or cancels; realized P&L unchanged (live +$1.02, demo +$4.92; daily-loss kill not tripped). No new series. Calibration 24 rows upserted (T-001, 14x T-002, T-005, 8x T-009; T-0.1/T0.2/T0.6/T1.0 excluded); paper-Kelly 24 new rows, 0 contracts actual (no trades this run); batch scanner/watch_batch_0212_20261014.py; reads results/watch-reads-20261014-0913Z.json. Step 10 skipped - no new LIVE-ARMED theses, no new sprints. No errors.
+- 2026-10-14 06:12 PT: re-run: implied P(Dem control, rho=0.65) = 57.7% vs Kalshi CONTROLS-2026-D 61.5% (61/62, spread 1c; gap 3.8c < 8c) vs Polymarket 63.5% (2c off Kalshi mid < 5c -> no cross-check note); 31/35 races on market quotes, all 14 competitive (missing competitive: []). Still does not fire.
+- 2026-10-14 06:12 PT: ladder re-read on PROD (14/15 legs two-sided, E57 ask-only excluded; spreads 1c; mids B45 6.5 E45 8.5 E46 9.5 E47 12.5 E48 15.5 E49 12.5 E50 11.5 E51 9.5 E52 6.5 E53 4.5 E54 3.5 E55 1.5 E56 1.5 A57 2.5): max |model(rho=0.65)-mid| = 4.79c (E48: 0.1071 vs 15.5, sp1). No 10c flag; stays research.
+- 2026-10-14 06:12 PT: T-003 PMUS screen 13/13 ok, all edges negative (closest GA dir A -2c, OH special dir B -2c) - no FLAG/NOTE; read-only, no action. FOMC legs repricing post-print: hike-25bp K 48/49 vs P 46/49, no-change K 50/51 vs P 49/50.
+- 2026-10-14 06:12 PT: T-005 Henry 18356 leg 7/16 (sp9, mid 11.5, bid 7c) - no trigger (needs bid>=30c).
+- 2026-10-14 06:12 PT: T-007 pair FIRED 113th time on batch read (28-T1.5 mid 87.0 sp12 vs 29-T1.5 mid 68.5 sp3, gap 18.5c, both <=25c) - NO ADD, live +5 @ ~68.6 at thesis max; HOLDS (verification re-read: 28-T1.5 80/94 sp14, 29-T1.5 66/85 sp19, gap 11.5c; exit only if mid gap <10c or spreads >25c). Second pair (28-T4.0 vs 29-T4.0, gap 30c on batch read) did NOT survive verification (28-T4.0 39/68 sp29, 29-T4.0 8/39 sp31, both fail <=25c) -> transient, no entry; 10-12 HOLD decision covers it regardless. Live unrealized vs 75.5 mid: +44.5c (pair converging).
+- 2026-10-14 06:12 PT: T-008 CLV snapshot OK (24 legs, 1 Odds API credit) - measurement only.
+- 2026-10-14 06:12 PT: SEPTEMBER CPI PRINTED HOT at 5:30am PT (+0.6% m/m vs +0.4% Aug, +3.7% y/y vs 3.6% est; core +0.3% m/m vs 0.2% est) - ladder books flickering. Batch reads (13:15Z) showed T0.3 5/8 sp3 / T0.4 2/3 sp1 (fire_a=True on stale nowcast 0.2693), but verification re-read ~10 min later showed T0.3 YES 1c x1001 / NO 62c (implied 1/38, sp37) and T0.4 1/15 (sp14); T0.1 sp23, T0.2 sp41 - the tight batch quotes were transient. Nowcast still 0.2693 (changed=false; pre-print, stale - expect an upward revision when Cleveland Fed ingests the hot print). NO NEW ENTRIES per 2026-10-12 standing decision + default-deny on the flickering book. Invalidation not tripped (nowcast unchanged, no methodology change; wide spreads are book disruption 45 min post-print, not a quotable exit - selling the live long into a 1c stub bid would be the artifact, not the rule). All positions hold. Live marks (unreliable mids, book flickering): T0.3 +5 @ ~24 vs verified mid 19.5 -> -22.5c; T0.4 -5 @ ~21.4 vs mid 8 -> +67c. Demo: -2 T0.2 @ -48, -5 T0.3 @ -53 - hold.
+- 2026-10-14 06:12 PT: No live/demo orders, fills, or cancels; realized P&L unchanged (live +$1.02, demo +$4.92; daily-loss kill not tripped). No new series. Calibration 16 rows upserted (T-001, 14x T-002, T-005; T-009 SKIPPED - flickering mids would overwrite the good 04:12 rows with noise, 04:12 rows stand); paper-Kelly 16 new rows, 0 contracts actual (no trades this run); batch scanner/watch_batch_0612_20261014.py; reads results/watch-reads-20261014-1315Z.json. Step 10 skipped - no new LIVE-ARMED theses, no new sprints. No errors.
+- 2026-10-14 08:12 PT: T-001 implied P(Dem control, rho=0.65)=57.7% vs Kalshi CONTROLS-2026-D 61/62 (sp1, mid 61.5; gap 3.8c < 8c) vs Polymarket 63.5% (2c off Kalshi < 5c, no cross-check note); 31/35 races on quotes, all 14 competitive (TX p_D=0.635) - no fire. T-002 ladder (prod): 14/15 two-sided (E57 one-sided/empty, excluded; spreads 1-2c <=8c), max |model-mid|=5.29c (E48: 0.1071 vs 16.0, sp2) - no 10c flag; stays research (B45 tail 0.0987, A57 0.0192 programmatic). T-003 PMUS screen 13/13 ok, all edges negative (closest GA dir A -2c, OH special dir B -2c, CA gov dir B -2c) - no FLAG/NOTE; read-only, no action. T-005 Henry 18356 leg 7/16 (sp9, mid 11.5, bid 7c) - no trigger (needs bid >=30c). T-007 pair FIRED again (28-T1.5 mid 87.5 sp11 vs 29-T1.5 mid 68.5 sp3, gap 19.0c, both <=25c; only qualifying pair in 80-leg screen) - NO ADD, live already +5 @ ~68.6 at thesis max; position HOLDS (exit only if mid gap <10c or spreads >25c). T-008 CLV snapshot OK (24 legs, 1 Odds API credit) - measurement only; Week 6 settle+report done (all 27 games settled): >=6c band 18 flagged snaps, 6/18 wins, hypo P&L +29.0c, mean CLV +17.30c; learning band 61 snaps, 28/61, +71.0c, mean CLV +15.53c - flagged snaps remain in-play artifacts per Week-5 analysis, no live edge. T-009 NOWCAST REVISED FRESH to 0.2785 (changed=true, +0.92bp on the hot Sep CPI print +0.6% m/m 5:30am PT; stale-nowcast no-add rule lifted per step 0). Books stable with real depth this run (06:12 flicker resolved). Trigger (a) FIRED CHEAP-SIDE on T0.2 (34/36, sp2, mid 35.0 vs fair 55.96, gap 20.96c), T0.3 (16/18, sp2, mid 17.0 vs fair 35.33, gap 18.33c), T0.4 (2/4, sp2, mid 3.0 vs fair 18.34, gap 15.34c); no (b) inversion. NO ADD anywhere: live 2/2 legs at thesis max (+5 T0.3 @ 25, -5 T0.4 @ ~21.4; T0.2 would be a 3rd leg), demo 2/2 (-2 T0.2 @ -48, -5 T0.3 @ -53). Invalidation NOT tripped (nowcast revised to widen gaps, not close; core-leg spreads 1-2c; no methodology change). REGIME FLIP noted: ladder moved from rich-vs-fair to cheap-vs-fair since the 10-08 entries; live +5 T0.3 long (-40c vs mid 17) now aligned with the cheap-side trigger, demo shorts (-2 T0.2 +26c, -5 T0.3 +180c in the money) sit against it. Written exit rules don't fire on a flip -> HOLD per default-deny; flagged in record, not auto-closed. Live marks: T0.3 +5 @ 25 vs mid 17 -> -40c; T0.4 -5 @ ~21.4 vs bid 2 -> +97c; 29FEB01-T1.5 +5 @ ~68.6 vs mid 68.5 -> -0.5c. No live/demo orders, fills, or cancels; realized P&L unchanged (live +$1.02, demo +$4.92; daily-loss kill not tripped). No new series. Calibration 28 rows upserted (T-001 0.577 vs 0.615, 14x T-002 incl full-dist tails, T-005 0.08 vs 0.115, 12x T-009 on the fresh nowcast); paper-Kelly 28 new rows, 0 contracts actual (no trades this run); batch scanner/watch_batch_0812_20261014.py; reads results/watch-reads-20261014-1516Z.json. Step 10 skipped - no new LIVE-ARMED theses, no new sprints. No errors.
+- 2026-10-14 20:12 PT: nowcast 0.2785 unchanged (changed=false; sigma 0.19). T-001 implied P(Dem control, rho=0.65)=57.9% vs CONTROLS-2026-D 61/62 (sp1, mid 61.5; gap 3.6c < 8c); Polymarket 63.5 (2c vs Kalshi < 5c, no note); 31/35 races on quotes, 13/14 competitive on quotes (ME on prior; >=10/14 OK) - no fire. T-002 ladder (prod): 13/15 two-sided (E56, E57 one-sided excluded; spreads 1-2c <=8c), max |model-mid|=5.23c (E48: 0.1077 vs 16.0) - no 10c flag; tails TRUE sim tails B45 P(R<=44)=0.1098, A57 P(R>=58)=0.0279; stays research. T-003 PMUS screen 13/13 ok, all edges negative (worst dir A -8c FOMC-hike, dir B -7c FOMC-nc) - no FLAG/NOTE; read-only. T-005 Henry 18356 leg 7/16 (sp9, bid 7c) - no trigger (needs bid>=30c). T-007 pair FIRED again (28-T1.5 mid 87.0 sp12 vs 29-T1.5 mid 68.5 sp3, gap 18.5c, both <=25c; only qualifying pair in 80-leg screen) - NO ADD: live +5 @ ~68.6 at thesis max + 2026-10-12 EXIT standing decision; HOLDS (exit only if gap <10c or pair-avg fair ~77.75 converges to entry). T-009: (a) FIRED mechanically on T0.0 (97/98 sp1, mid 97.5 vs fair 88.54, gap 8.96c, rich side), T0.2 (44/47 sp3, mid 45.5 vs fair 55.96, gap 10.46c, cheap side), T0.3 (19/21 sp2, mid 20.0 vs fair 35.33, gap 15.33c, cheap side); T0.4 (8/15 sp7, gap 6.84c) no fire; no (b) inversions - NO ADD anywhere (2026-10-12 no-new-entries standing decision; live 2/2 legs at thesis max: +5 T0.3 @ ~25, -5 T0.4 @ ~21.4; demo 2/2: -5 T0.3 @ -53, -2 T0.2 @ -48); invalidation not tripped (nowcast unchanged, core-leg spreads 1-3c tight) - all positions hold. Live marks: T0.3 +5 @ ~25 vs bid 19 (-30c), T0.4 -5 @ ~21.4 vs bid 8 (+67c); net ~+37c unrealized. T-008 CLV snapshot OK (24 legs, 1 Odds API credit; 0 flags >=6c) - measurement only. Step 6b H-011 skipped (20:12 hour, not 14:12). No live/demo orders, fills, or cancels; realized P&L unchanged (live +$1.02, demo +$4.92; daily-loss kill not tripped). No new series. Calibration 26 rows upserted (T-001 0.579 vs 0.615, 13x T-002 incl true-sim tails, T-005 0.08 vs 0.115, 11x T-009; T0.4 excluded, spread 7c > 5c rule); paper-Kelly 26 new rows, 0 contracts actual (no trades); batch scanner/watch_batch_2012_20261014.py; reads results/watch-reads-20261015-0313Z.json. Step 10 skipped - no new LIVE-ARMED theses, no new sprints. No errors.
+- 2026-10-14 22:12 PT: nowcast 0.2785 unchanged (changed=false; sigma 0.19). T-001 implied P(Dem control, rho=0.65)=57.9% vs CONTROLS-2026-D 61/62 (sp1, mid 61.5; gap 3.6c < 8c); Polymarket 63.5 (2c vs Kalshi < 5c, no note); 31/35 races on quotes, all 14 competitive on quotes (TX p_D=0.635) - no fire. T-002 ladder (prod): 13/15 two-sided (E56, E57 one-sided excluded; spreads 1-2c <=8c), max |model-mid|=5.22c (E48: 0.1078 vs 16.0) - no 10c flag; tails TRUE sim tails B45 P(R<=44)=0.1208, A57 P(R>=58)=0.0271; stays research. T-003 PMUS screen 13/13 ok, all edges negative (worst dir A -7c OH/control, dir B -6c FOMC-nc) - no FLAG/NOTE; read-only. T-005 Henry 18356 leg 7/15 (sp8, bid 7c) - no trigger (needs bid>=30c). T-007 pair FIRED again (28-T1.5 mid 87.0 sp12 vs 29-T1.5 mid 68.5 sp3, gap 18.5c, both <=25c; only qualifying pair in 80-leg screen) - NO ADD: live +5 @ ~68.6 at thesis max + 2026-10-12 EXIT standing decision; HOLDS (exit only if gap <10c or pair-avg fair ~77.75 converges to entry). T-009: (a) FIRED mechanically on T0.0 (97/98 sp1, mid 97.5 vs fair 88.54, gap 8.96c, rich side), T0.2 (43/46 sp3, mid 44.5 vs fair 55.96, gap 11.46c, cheap side), T0.3 (19/22 sp3, mid 20.5 vs fair 35.33, gap 14.83c, cheap side); T0.4 (14/15 sp1, mid 14.5 vs fair 18.34, gap 3.84c) no fire; no (b) inversions - NO ADD anywhere (2026-10-12 no-new-entries standing decision; live 2/2 legs at thesis max: +5 T0.3 @ ~25, -5 T0.4 @ ~21.4; demo 2/2: -5 T0.3 @ -53, -2 T0.2 @ -48); invalidation not tripped (nowcast unchanged, core-leg spreads 1-3c tight) - all positions hold. Live marks: T0.3 +5 @ ~25 vs bid 19 (-30c), T0.4 -5 @ ~21.4 vs bid 14 (+37c); net ~+7c unrealized. T-008 CLV snapshot OK (24 legs, 1 Odds API credit; 0 flags >=6c) - measurement only. Step 6b H-011 skipped (22:12 hour, not 14:12). No live/demo orders, fills, or cancels; realized P&L unchanged (live +$1.02, demo +$4.92; daily-loss kill not tripped). No new series. Calibration 27 rows upserted (T-001 0.579 vs 0.615, 13x T-002 incl true-sim tails, T-005 0.08 vs 0.110, 12x T-009); paper-Kelly 27 new rows, 0 contracts actual (no trades); batch scanner/watch_batch_2212_20261014.py; reads results/watch-reads-20261015-0513Z.json. Step 10 skipped - no new LIVE-ARMED theses, no new sprints. No errors.
+- 2026-10-15 06:12 PT: nowcast 0.2785 unchanged. T-001 57.9% vs CONTROLS-2026-D 61.5 (gap 3.6c < 8c) vs Polymarket 63.5 (2c off Kalshi, no note); all 14 competitive on quotes - no fire. T-002: 13/15 two-sided (E56/E57 ask-only excluded; sp 1-3c), max |model-mid| 5.71c (E48) - no 10c flag; tails true-sim (B45 12.04%, A57 2.63%). T-003 PMUS 13/13 ok, all edges negative - no FLAG/NOTE. T-005 bid 7c - no trigger. T-007 pair FIRED (gap 20.0c) - NO ADD, +5 @ 68.6 at thesis max, HOLDS per 10/12 standing decision. T-009 (a) FIRED mechanically on T0.3 (gap 15.83c, sp1) - NO ADD, 2-leg max; T0.4 spread-invalid (sp7) excluded from calibration, HOLD per precedent; invalidation not tripped. Live marks: T0.3 -22.5c, T0.4 +72c, 29FEB01-T1.5 ~-0.5c. No orders/fills/cancels; realized P&L unchanged (live +$1.02, demo +$4.92). Calibration 26 rows + paper-Kelly 26 rows (actual 0); step 10 skipped. No errors, no new series.
+- 2026-10-15 14:12 PT: nowcast 0.2688 unchanged (changed=false; sigma 0.19). T-001 implied P(Dem control, rho=0.65)=57.8% vs CONTROLS-2026-D 61/62 (sp1, mid 61.5; gap 3.7c < 8c); Polymarket 63.5 (2c vs Kalshi < 5c, no cross-check note); 31/35 races on market quotes, all 14 competitive on quotes - no fire. T-002: 13/15 two-sided (E56/E57 ask-only excluded; spreads 1-2c all <=8c), max |model-mid| = 5.3c (E48: 10.70 vs 16.0); true-sim tails B45 11.93%, A57 2.60% - no 10c flag, stays research. T-003 PMUS: 13/13 ok, all edges -2..-7c (books aligned) - no FLAG/NOTE. T-005: 7/16 (sp9, mid 11.5) - bid 7c, no trigger.
+- 2026-10-15 14:12 PT: T-007 pair FIRED (28-T1.5 88.0 sp14 vs 29-T1.5 68.5 sp3, gap 19.5c, only qualifying pair in 80-leg screen) - NO ADD: live +5 29FEB01-T1.5 @ 68.6 at thesis max + 2026-10-12 EXIT standing decision; HOLDS (exit only if gap <10c or pair-avg fair ~78.25 converges). Live unrealized vs 68.5 mid: -0.5c.
+- 2026-10-15 14:12 PT: T-009 (a) FIRED mechanically on T0.0 (95/98, sp3, mid 96.5 vs fair 87.53, gap 8.97c, rich), T0.1 (85/86, sp1, mid 85.5 vs fair 73.41, gap 12.09c, rich), T0.3 (23/26, sp3, mid 24.5 vs fair 33.46, gap 8.96c, cheap) - NO ADD: 2026-10-12 EXIT standing decision; live 2/2 legs at thesis max (+5 T0.3, -5 T0.4), demo 2/2 (-2 T0.2 @ -48, -5 T0.3 @ -53). T0.4 gap narrowed to 1.01c (15/17, sp2) - no fire. Mids monotone - no (b) inversion. Invalidation not tripped (nowcast unchanged, core-leg spreads 1-3c tight) - all positions hold. Live marks: T0.3 +5 @ ~25 vs bid 23 (-10c), T0.4 -5 @ ~21.4 vs bid 15 (+32c). DATA NOTE: the 06:12 entry says nowcast 0.2785 but state has been 0.2688 since at least 12:12 (both batches + reads compute fairs from 0.2688; step-0 changed=false) - the 06:12 line looks stale, no trading impact.
+- 2026-10-15 14:12 PT: T-008 CLV snapshot OK (24 legs, 1 Odds API credit) - measurement only. Step 6b H-011 self-skipped (no two-sided legs on KXBTCD-26OCT1617 yet; normal, not an error). No live/demo orders, fills, or cancels; realized P&L unchanged (live +$1.02, demo +$4.92; daily-loss kill not tripped). No new series. Calibration 24 rows upserted (T-001, 13x T-002 incl true-sim tails, T-005, 9x T-009 legs); paper-Kelly 24 new rows, 0 contracts actual (no trades); batch scanner/watch_batch_1412_20261015.py; reads results/watch-reads-20261015-2112Z.log. Step 10 skipped - no new LIVE-ARMED theses, no new sprints. No errors.
+- 2026-10-16 02:12 PT: nowcast 0.2688 unchanged (changed=false; sigma 0.19). T-001 implied P(Dem control, rho=0.65)=58.2% vs CONTROLS-2026-D 62/63 (sp1, mid 62.5; gap 4.3c < 8c); Polymarket 64.5 (2c vs Kalshi < 5c, no cross-check note); 30/35 races on market quotes, 14/14 competitive (>=10/14 OK) - no fire. T-002: 13/15 two-sided (E56/E57 ask-only excluded; spreads 1-2c <=8c), max |model-mid| = 4.86c (E48: 0.1064 vs 15.5); true-sim tails B45 0.1218, A57 0.0263 (n=40000, seed 7) - no 10c flag, stays research. T-003 PMUS: 13/13 ok, all edges -2..-7c (books aligned) - no FLAG/NOTE. T-005: 7/16 (sp9, mid 11.5) - bid 7c, no trigger. T-007 pair FIRED a 96th time (28-T1.5 88.0 sp14 vs 29-T1.5 68.5 sp3, gap 19.5c, only qualifying pair) - NO ADD: live +5 29FEB01-T1.5 @ 68.6 at thesis max + 2026-10-12 EXIT standing decision; HOLDS (exit only if gap <10c or pair-avg fair ~78.5 converges). Live unrealized vs 68.5 mid: -0.5c. T-009 (a) FIRED mechanically on T0.0 (95/97, sp2, mid 96.0 vs fair 87.53, gap 8.47c, rich), T0.1 (83/87, sp4, mid 85.0 vs fair 73.41, gap 11.59c, rich), T0.3 (20/22, sp2, mid 21.0 vs fair 33.46, gap 12.46c, cheap), T0.4 (8/10, sp2, mid 9.0 vs fair 17.01, gap 8.01c, rich) - NO ADD: 2026-10-12 EXIT standing decision; live 2/2 legs at thesis max (+5 T0.3, -5 T0.4), demo 2/2 (-2 T0.2 @ -48, -5 T0.3 @ -53). Mids monotone - no (b) inversion. Invalidation not tripped (nowcast unchanged) - all positions hold. No live/demo orders, fills, or cancels; realized P&L unchanged (live +$1.02, demo +$4.92; daily-loss kill not tripped). No new series. Calibration 24 rows upserted (T-001, 13x T-002 incl true-sim tails, T-005, 9x T-009); paper-Kelly 24 new rows, 0 contracts actual (no trades). T-008 CLV snapshot OK (24 legs, 1 Odds API credit). Step 6b H-011 skipped (02:xx, not 14:xx). Step 10 skipped - no new LIVE-ARMED theses, no new sprints. No errors.
+- 2026-10-16 06:12 PT: nowcast 0.2688 unchanged (changed=false; sigma 0.19). T-001 implied P(Dem control, rho=0.65)=58.3% vs CONTROLS-2026-D 62/63 (sp1, mid 62.5; gap 4.2c < 8c); Polymarket 64.5 (2c vs Kalshi < 5c, no cross-check note); live model run this run - no fire. T-002: --dist rho=0.65 (exact R45-55), true-sim tails B45/A57 from live probs (n=40000, seed 7); 13/15 two-sided (E56/E57 one-sided excluded; spreads 1-2c <=8c); max |model-mid| ~4.3c (E48) - no 10c flag, stays research. T-003 PMUS: 13/13 ok, all edges -2..-8c (books aligned) - no FLAG/NOTE. T-005: 7/15 (sp8, mid 11.0) - bid 7c, no trigger. T-007 pair FIRED a 97th time (28-T1.5 87.0 sp12 vs 29-T1.5 68.5 sp3, gap 18.5, only qualifying pair in 80-leg screen) - NO ADD: live +5 29FEB01-T1.5 @ 68.6 at thesis max + 2026-10-12 EXIT standing decision; HOLDS (exit only if gap <10c or pair-avg fair ~77.75 converges). Live unrealized vs 68.5 mid: -0.1c. T-009 (a) FIRED mechanically on T0.0 (mid 97.5 vs fair 87.53, gap 9.97c, rich), T0.1 (85.0 vs 73.41, gap 11.59c, rich), T0.3 (22.0 vs 33.46, gap 11.46c, cheap) - NO ADD: 2026-10-12 EXIT standing decision; live 2/2 legs at thesis max (+5 T0.3, -5 T0.4), demo 2/2 (-2 T0.2 @ -48, -5 T0.3 @ -53). T0.4 back under fire line (mid 10.0 vs fair 17.01, gap 7.01c). Mids monotone - no (b) inversion. Invalidation not tripped (nowcast unchanged) - all positions hold. No live/demo orders, fills, or cancels; realized P&L unchanged (live +$1.02, demo +$4.92; daily-loss kill not tripped). No new series. Calibration 24 rows upserted (T-001, 13x T-002 incl true-sim tails, T-005, 9x T-009); paper-Kelly 24 new rows, 0 contracts actual (no trades). T-008 CLV snapshot OK (24 legs, 1 Odds API credit). Step 6b H-011 skipped (06:xx, not 14:xx). Step 10 skipped - no new LIVE-ARMED theses, no new sprints. No errors.
+- 2026-10-16 12:12 PT: nowcast 0.2688 unchanged (changed=false; sigma 0.19). T-001 implied P(Dem control, rho=0.65)=59.1% vs CONTROLS-2026-D 62/63 (sp1, mid 62.5; gap 3.4c < 8c); Polymarket 64.5 (2c vs Kalshi < 5c, no cross-check note); 31/35 quotes, 14/14 competitive on quotes - no fire. T-002: --dist rho=0.65 (exact R45-55), true-sim tails B45/A57 from live probs (n=40000, seed 7); 13/15 two-sided (E56/E57 ask-only excluded; spreads 1-2c <=8c); max |model-mid| = 4.27c (E48: 0.1073 vs 15.0) - no 10c flag, stays research. T-003 PMUS: 13/13 ok, all edges -2..-8c (books aligned) - no FLAG/NOTE. T-005: 7/16 (sp9, mid 11.5) - bid 7c, no trigger. T-007 pair FIRED a 98th time (28-T1.5 87.0 sp12 vs 29-T1.5 68.5 sp3, gap 18.5c, only qualifying pair in 80-leg screen) - NO ADD: live +5 29FEB01-T1.5 @ 68.6 at thesis max + 2026-10-12 EXIT standing decision; HOLDS (exit only if gap <10c or pair-avg fair ~77.75 converges). T-009 (a) FIRED mechanically on T0.0 (96/98, sp2, mid 97.0 vs fair 87.53, gap 9.47c rich), T0.1 (85/90, sp5, mid 87.5 vs fair 73.41, gap 14.09c rich), T0.4 (5/8, sp3, mid 6.5 vs fair 17.01, gap 10.51c cheap) - NO ADD: 2026-10-12 EXIT standing decision; live 2/2 legs at thesis max (+5 T0.3, -5 T0.4), demo 2/2 (-2 T0.2 @ -48, -5 T0.3 @ -53). T0.3 gap 4.46c (28/30) - no fire; Vinny 08:41 PT standing close-trigger on +5 T0.3 (YES bid >= fair 33.46): bid 28 - not met, HOLDS. Mids monotone - no (b) inversion. Invalidation not tripped (nowcast unchanged) - all positions hold. No live/demo orders, fills, or cancels; realized P&L unchanged (live +$1.02, demo +$4.92; daily-loss kill not tripped). No new series. Calibration 24 rows upserted (T-001, 13x T-002 incl true-sim tails, T-005, 9x T-009); paper-Kelly 24 new rows, 0 contracts actual (no trades); batch scanner/watch_batch_1212_20261016.py (argon review: no BLOCKERs, 2 MINORs judged non-blocking - simulate seed fixed at 7, B45/A57 intentionally from this run's live probs, one-shot script needs no __main__ guard). One runtime hiccup: service restarted during first batch run before any rows were written (verified 0 rows landed), re-ran cleanly. T-008 CLV snapshot OK (24 legs, 1 Odds API credit). Step 6b H-011 skipped (12:xx, not 14:xx). Step 10 skipped - no new LIVE-ARMED theses, no new sprints. No errors.
+- 2026-10-16 18:12 PT: nowcast 0.2688 unchanged (changed=false; sigma 0.19). T-001 implied P(Dem control, rho=0.65)=59.0% vs CONTROLS-2026-D 62/63 (sp1, mid 62.5; gap 3.5c < 8c); Polymarket 64.5 (2c vs Kalshi mid < 5c, no cross-check note); 31/35 races on market quotes, 14/14 competitive on quotes (>=10/14 OK) - no fire. T-002: 13/15 two-sided (E56/E57 ask-only excluded; spreads 1-2c all <=8c), max |model-mid| = 4.03c (E50: 0.0897 vs 13.0); true-sim tails B45 0.1194, A57 0.0244 (n=40000, seed 7, live probs via assemble_probs - same path as --dist) - no 10c flag, stays research. T-003 PMUS: 13/13 ok, all edges -2..-7c (books aligned) - no FLAG/NOTE. T-005: 7/16 (sp9, mid 11.5) - bid 7c, no trigger. T-007 pair FIRED again mechanically (28-T1.5 87.0 sp12 vs 29-T1.5 68.5 sp3, gap 18.5c, only qualifying pair in 80-leg screen) - NO ADD: live +5 29FEB01-T1.5 @ 68.6 at thesis max + 2026-10-12 EXIT standing decision; HOLDS (exit only if gap <10c or pair-avg fair converges). Live unrealized vs 68.5 mid: -0.5c. T-009 (a) FIRED mechanically on T0.0 (96/99, sp3, mid 97.5 vs fair 87.53, gap 9.97c, rich), T0.1 (83/87, sp4, mid 85.0 vs fair 73.41, gap 11.59c, rich), T0.2 (63/64, sp1, mid 63.5 vs fair 53.94, gap 9.56c, rich) - NO ADD: 2026-10-12 EXIT standing decision; live 2/2 legs at thesis max (+5 T0.3, -5 T0.4), demo 2/2 (-2 T0.2 @ -48, -5 T0.3 @ -53). T0.3 (21/31 sp10, 1.0/1.98ct) and T0.4 (12/27 sp15) spread-invalid - excluded from calibration this run. Vinny 08:41 PT standing close-trigger on +5 T0.3 (executable YES bid >= fair 33.46): bid is 21 - not met, HOLDS (book pulled again 23/24 -> 21/31; exiting into the stub would be punting per 10-13 precedent). Mids monotone - no (b) inversion. Invalidation not tripped (nowcast unchanged) - all positions hold. Live marks: T0.3 +5 @ 24.0 vs mid 26.0 (+10c), T0.4 -5 @ ~21.4 vs bid 12 (+47c), 29FEB01-T1.5 +5 @ ~68.6 vs mid 68.5 (-0.5c). No live/demo orders, fills, or cancels; realized P&L unchanged (live +$1.02, demo +$4.92; daily-loss kill not tripped). No new series. Calibration 22 rows upserted (T-001, 13x T-002 incl true-sim tails, T-005, 7x T-009 excl T0.3/T0.4 spread-invalid + T0.8+ ask-only); paper-Kelly 22 new rows, 0 contracts actual (no trades); batch scanner/watch_batch_1812_20261016.py (argon review: no BLOCKERs; 2 MINORs - mixed live-sim/hardcoded dist pattern established, T-007 note wording fixed; Missing-Context items judged non-blocking, mids/fairs verified against watch-reads-20261017-0113Z.json). T-008 CLV snapshot OK (24 legs, 1 Odds API credit) - measurement only. Step 6b H-011 skipped (18:xx, not 14:xx). Step 10 skipped - no new LIVE-ARMED theses, no new sprints. No errors.
+- 2026-10-16 20:12 PT: nowcast 0.2688 unchanged (changed=false; sigma 0.19). T-001 implied P(Dem control, rho=0.65)=59.0% vs CONTROLS-2026-D 62/63 (sp1, mid 62.5; gap 3.5c < 8c); Polymarket 64.5 (2c vs Kalshi mid < 5c, no cross-check note); 31/35 races on market quotes, 14/14 competitive on quotes (>=10/14 OK) - no fire. T-002: 13/15 two-sided (E56/E57 ask-only excluded; spreads 1-2c all <=8c), max |model-mid| = 4.07c (E50: 0.0893 vs 13.0); true-sim tails B45 0.1210, A57 0.0245 (n=40000, seed 7, live probs via assemble_probs - same path as --dist) - no 10c flag, stays research. T-003 PMUS: 13/13 ok, all edges -2..-7c (books aligned) - no FLAG/NOTE. T-005: 7/16 (sp9, mid 11.5) - bid 7c, no trigger. T-007 pair FIRED again mechanically (28-T1.5 87.0 sp12 vs 29-T1.5 68.5 sp3, gap 18.5c, only qualifying pair in 80-leg screen) - NO ADD: live +5 29FEB01-T1.5 @ 68.6 at thesis max + 2026-10-12 EXIT standing decision; HOLDS (exit only if gap <10c or pair-avg fair converges). Live unrealized vs 68.5 mid: -0.5c. T-009 (a) FIRED mechanically on T0.0 (96/97, sp1, mid 96.5 vs fair 87.53, gap 8.97c, rich), T0.1 (85/87, sp2, mid 86.0 vs fair 73.41, gap 12.59c, rich), T0.2 (64/65, sp1, mid 64.5 vs fair 53.94, gap 10.56c, rich) - NO ADD: 2026-10-12 EXIT standing decision; live 2/2 legs at thesis max (+5 T0.3, -5 T0.4), demo 2/2 (-2 T0.2 @ -48, -5 T0.3 @ -53). T0.3 book widened to 26/35 (sp9) - spread-invalid, excluded from calibration this run; HOLD per 10/10 precedent. Vinny 08:41 PT standing close-trigger on +5 T0.3 (executable YES bid >= fair 33.46): bid is 26 - not met, HOLDS. Mids monotone - no (b) inversion. Invalidation not tripped (nowcast unchanged) - all positions hold. Live marks: T0.3 +5 @ 24.0 vs mid 30.5 (+32.5c), T0.4 -5 @ ~21.4 vs bid 12 (+47c), 29FEB01-T1.5 +5 @ ~68.6 vs mid 68.5 (-0.5c). No live/demo orders, fills, or cancels; realized P&L unchanged (live +$1.02, demo +$4.92; daily-loss kill not tripped). No new series. Calibration 23 rows upserted (T-001, 13x T-002 incl true-sim tails, T-005, 8x T-009 excl T0.3 spread-invalid + T0.8+ ask-only); paper-Kelly 23 new rows, 0 contracts actual (no trades); batch scanner/watch_batch_2012_20261016.py (argon review: no BLOCKERs; 2 MINORs - mixed live-sim/hardcoded dist pattern established, one-shot script needs no __main__ guard; Missing-Context items judged non-blocking, mids/fairs verified against watch-reads-20261017-0313Z.json). T-008 CLV snapshot OK (24 legs, 1 Odds API credit) - measurement only. Step 6b H-011 skipped (20:xx, not 14:xx). Step 10 skipped - no new LIVE-ARMED theses, no new sprints. No errors.
+- 2026-10-17 10:12 PT: nowcast 0.2688 unchanged (changed=false; sigma 0.19). T-001 implied P(Dem control, rho=0.65)=58.9% vs CONTROLS-2026-D 62/63 (sp1, mid 62.5; gap 3.6c < 8c); Polymarket 64.5 (2c vs Kalshi mid < 5c, no cross-check note); 31/35 races on market quotes, 14/14 competitive on quotes (>=10/14 OK) - no fire. T-002: --dist rho=0.65 exact R45-55, true-sim tails B45 0.1209 / A57 0.0244 (n=40000, seed 7, D-seat sim, R=100-D); 13/15 two-sided (E56/E57 ask-only excluded; spreads 1-2c all <=8c); max |model-mid| = 4.77c (E48: 0.1073 vs 15.5) - no 10c flag, stays research. T-003 PMUS: 13/13 ok, all edges -2..-7c (books aligned) - no FLAG/NOTE; read-only. T-005: 7/16 (sp9, mid 11.5) - bid 7c, no trigger. T-007 pair FIRED (28-T1.5 89.0 sp16 vs 29-T1.5 68.5 sp3, gap 20.5c, only qualifying pair in 80-leg screen) - NO ADD: live +5 29FEB01-T1.5 @ 68.6 at thesis max + 2026-10-12 EXIT standing decision; HOLDS (exit only if gap <10c or pair-avg fair ~77.75 converges); unrealized vs 68.5 mid: -0.5c. T-009 (a) FIRED mechanically on T0.0 (96/97, sp1, mid 96.5 vs fair 87.53, gap 8.97c, rich) and T0.1 (85/87, sp2, mid 86.0 vs fair 73.41, gap 12.59c, rich) - NO ADD: 2026-10-12 EXIT standing decision; live 2/2 legs at thesis max (+5 T0.3, -5 T0.4), demo 2/2 (-2 T0.2 @ -48, -5 T0.3 @ -53). T0.3 (27/32, sp5, mid 29.5 vs fair 33.46, gap 3.96c, cheap) no fire; Vinny 08:41 PT standing close-trigger on +5 T0.3 (executable YES bid >= fair 33.46): bid 27 - not met, HOLDS. T0.4 (12/17, sp5, mid 14.5 vs fair 17.01, gap 2.51c, cheap) no fire. Mids monotone - no (b) inversion. Invalidation not tripped (nowcast unchanged) - all positions hold. Live marks: T0.3 +5 @ 24.0 vs bid 27 (+15c); T0.4 -5 @ ~21.4 vs YES bid 12 (+47c); 29FEB01-T1.5 -0.5c. No live/demo orders, fills, or cancels; realized P&L unchanged (live +$1.02, demo +$4.92; daily-loss kill not tripped). No new series. Calibration 24 rows upserted (T-001, 13x T-002 incl true-sim tails, T-005, 9x T-009); paper-Kelly 24 new rows, 0 contracts actual (no trades); batch scanner/watch_calib_kelly_1012_20261017.py (argon review: no BLOCKERs, 3 MINORs judged non-blocking - cwd pinned by body, kelly sides verified fair>mkt, non-atomic log checked for dupes; 2 cannot-judge resolved by code check - kelly.py complements side=no per docstring, constants verified vs reads JSON). T-008 CLV snapshot OK (24 legs, 1 Odds API credit) - measurement only; weekend slate in progress, settle after. Step 6b H-011 skipped (10:xx, not 14:xx). Step 10 skipped - no new LIVE-ARMED theses, no new sprints. No errors.

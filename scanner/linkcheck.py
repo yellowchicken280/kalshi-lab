@@ -49,22 +49,22 @@ def parse_threshold(title):
     increasing=True: P(YES) should rise as value rises (cumulative dates,
     'below X'). increasing=False: P(YES) falls as value rises ('N+', 'above X')."""
     t = title or ""
-    m = re.search(r"([\d,]+)\+", t)
-    if m:
-        return (float(m.group(1).replace(",", "")), False)
-    m = re.search(r"[Oo]ver\s+([\d.]+)", t)
+    m = re.search(r"[Oo]ver\s+(-?[\d.]+)", t)
     if m:
         return (float(m.group(1)), False)
-    m = re.search(r"[Aa]bove\s+([\d.]+)%?", t)
+    m = re.search(r"[Aa]bove\s+(-?[\d.]+)%?", t)
     if m:
         return (float(m.group(1)), False)
-    m = re.search(r"[Bb]elow\s+([\d.]+)%?", t)
+    m = re.search(r"[Bb]elow\s+(-?[\d.]+)%?", t)
     if m:
         return (float(m.group(1)), True)
     m = DATE_RE.search(t)
     if m:
         v = int(m.group(3)) * 10000 + MONTHS[m.group(1)[:3].upper()] * 100 + int(m.group(2))
         return (v, True)
+    m = re.search(r"(-?[\d,]+)\+", t)
+    if m:
+        return (float(m.group(1).replace(",", "")), False)
     return None
 
 
@@ -84,9 +84,10 @@ def is_bracket(title):
 def liquid(m):
     try:
         b, a = m["yes_bid"], m["yes_ask"]
-        return b is not None and a is not None and (a - b) <= MAX_SPREAD_C
+        return b is not None and a is not None and 0 <= (a - b) <= MAX_SPREAD_C
     except (TypeError, KeyError):
         return False
+
 
 
 def mid(m):

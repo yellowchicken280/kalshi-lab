@@ -65,7 +65,13 @@ import urllib.error
 from datetime import datetime, timezone
 from pathlib import Path
 
-sys.path.insert(0, str(Path.home() / "workspace" / "polymarket_us"))
+import os
+from zoneinfo import ZoneInfo
+
+sys.path.insert(
+    0,
+    os.environ.get("PMUS_CLIENT_DIR", str(Path.home() / "workspace" / "polymarket_us")),
+)
 from pmus_client import _signed_request, _public  # noqa: E402
 
 MAX_CONTRACTS_PER_ORDER = 10
@@ -74,6 +80,7 @@ MAX_POSITION_PER_SLUG = 15
 MAX_DAY_REALIZED_LOSS_CENTS = 1000
 KILL_SWITCH = Path.home() / ".kalshi" / "kill_switch"  # global: all venues
 KEY_ROTATED = Path.home() / ".polymarket_us" / "key_rotated"
+NY = ZoneInfo("America/New_York")
 
 BASE = Path(__file__).resolve().parent
 JOURNAL = BASE / "results" / "pmus_trades.jsonl"
@@ -132,13 +139,92 @@ def check_thesis(tid):
         die(f"thesis {tid} is not LIVE-ARMED (see theses.md)")
 
 
+def trading_today():
+    return datetime.now(NY).date().isoformat()
+
+
+def _et_date(ts_str):
+    if not ts_str:
+        return ""
+    try:
+        dt = datetime.fromisoformat(ts_str.replace("Z", "+00:00"))
+        if dt.tzinfo is None:
+            dt = dt.replace(tzinfo=timezone.utc)
+        return dt.astimezone(NY).date().isoformat()
+    except Exception:
+        return ts_str[:10]
+
+
+def _compute_journal_pnl_events(rows=None):
+    """Compute realized P&L events from pmus_trades.jsonl ('order' + 'close_pnl')."""
+    if rows is None:
+        rows = journal_read()
+    lots = {}  # slug -> {"qty": float, "avg_px_c": float, "fee_per_c": float}
+    events = []
+    for e in rows:
+        kind = e.get("kind")
+        if kind == "close_pnl":
+            events.append((
+                _et_date(e.get("ts", "")),
+                e.get("slug", ""),
+                float(e.get("pnl_cents", 0.0)),
+                e.get("note", ""),
+            ))
+            continue
+        if kind != "order":
+            continue
+        slug = e.get("slug")
+        count = float(e.get("count") or 0)
+        price_c = float(e.get("price_c") or 0)
+        if not slug or count <= 0 or price_c <= 0:
+            continue
+        dq = count if e.get("action") == "buy" else -count
+        fee_c = float(
+            e.get("est_fee_cents")
+            if e.get("est_fee_cents") is not None
+            else taker_fee_cents(count, price_c)
+        )
+        fee_per_c = fee_c / count
+        st = lots.setdefault(slug, {"qty": 0.0, "avg_px_c": 0.0, "fee_per_c": 0.0})
+        if st["qty"] != 0.0 and (st["qty"] > 0) != (dq > 0):
+            closed = min(abs(st["qty"]), abs(dq))
+            gross_per_c = (
+                (price_c - st["avg_px_c"])
+                if st["qty"] > 0
+                else (st["avg_px_c"] - price_c)
+            )
+            net_pnl = closed * (gross_per_c - st["fee_per_c"] - fee_per_c)
+            events.append((
+                _et_date(e.get("ts", "")),
+                slug,
+                round(net_pnl, 2),
+                "auto-computed from order",
+            ))
+            rem_open = abs(st["qty"]) - closed
+            rem_new = abs(dq) - closed
+            if rem_open > 0:
+                st["qty"] = rem_open if st["qty"] > 0 else -rem_open
+            elif rem_new > 0:
+                st["qty"] = rem_new if dq > 0 else -rem_new
+                st["avg_px_c"] = price_c
+                st["fee_per_c"] = fee_per_c
+            else:
+                st["qty"] = 0.0
+                st["avg_px_c"] = 0.0
+                st["fee_per_c"] = 0.0
+        else:
+            old_q = abs(st["qty"])
+            new_q = old_q + abs(dq)
+            st["avg_px_c"] = (old_q * st["avg_px_c"] + abs(dq) * price_c) / new_q
+            st["fee_per_c"] = (old_q * st["fee_per_c"] + abs(dq) * fee_per_c) / new_q
+            st["qty"] += dq
+    return events, lots
+
+
 def day_realized_pnl_cents():
-    today = datetime.now(timezone.utc).date().isoformat()
-    pnl = 0
-    for e in journal_read():
-        if e.get("kind") == "close_pnl" and e.get("ts", "")[:10] == today:
-            pnl += e.get("pnl_cents", 0)
-    return pnl
+    today = trading_today()
+    events, _ = _compute_journal_pnl_events()
+    return sum(pnl for dt, _, pnl, _ in events if dt == today)
 
 
 def positions_map():
@@ -159,7 +245,11 @@ def positions_map():
         if not isinstance(p, dict):
             continue
         slug = p.get("marketSlug") or p.get("slug")
-        qty = p.get("quantity") or p.get("size") or p.get("shares")
+        qty = None
+        for k in ("quantity", "size", "shares"):
+            if p.get(k) is not None:
+                qty = p.get(k)
+                break
         if slug is None or qty is None:
             continue
         try:
@@ -172,14 +262,30 @@ def positions_map():
 def bbo(slug):
     """(bid_c, ask_c, bid_sz, ask_sz) in cents; sizes may be None."""
     d = _public(f"/v1/markets/{slug}/bbo")
+    md = d.get("marketData") if isinstance(d.get("marketData"), dict) else d
+
     def cents(x):
+        if x is None:
+            return None
+        if isinstance(x, dict):
+            x = x.get("value") or x.get("price")
         return None if x is None else round(float(x) * 100)
-    # shape varies; try common keys
-    bid = d.get("bid") or d.get("bestBid") or (d.get("bids") or [{}])[0].get("price")
-    ask = d.get("ask") or d.get("bestAsk") or (d.get("asks") or [{}])[0].get("price")
-    bsz = d.get("bidSize") or d.get("bid_size")
-    asz = d.get("askSize") or d.get("ask_size")
-    return cents(bid), cents(ask), bsz, asz
+
+    def size_val(x):
+        if x is None:
+            return None
+        if isinstance(x, dict):
+            x = x.get("value") or x.get("size") or x.get("quantity")
+        try:
+            return float(x) if x is not None else None
+        except (TypeError, ValueError):
+            return None
+
+    bid = md.get("bestBid") or md.get("bid") or (md.get("bids") or [{}])[0].get("price")
+    ask = md.get("bestAsk") or md.get("ask") or (md.get("asks") or [{}])[0].get("price")
+    bsz = md.get("bestBidSize") or md.get("bidSize") or md.get("bid_size")
+    asz = md.get("bestAskSize") or md.get("askSize") or md.get("ask_size")
+    return cents(bid), cents(ask), size_val(bsz), size_val(asz)
 
 
 def place_order(slug, action, count, price_c):
@@ -231,7 +337,8 @@ def cmd_trade(slug, action, count, price_c, thesis, live, marketable):
     if abs(projected) > MAX_POSITION_PER_SLUG:
         die(f"projected {projected:+g} shares on {slug} exceeds "
             f"{MAX_POSITION_PER_SLUG} (have {pos:+g})")
-    notional = count * price_c
+    risk_price_c = price_c if action == "buy" else (100 - price_c)
+    notional = count * risk_price_c
     if abs(projected) > abs(pos) and notional > MAX_NOTIONAL_PER_ORDER_CENTS:
         die(f"notional ${notional/100:.2f} exceeds "
             f"${MAX_NOTIONAL_PER_ORDER_CENTS/100:.0f}/order")
@@ -243,14 +350,16 @@ def cmd_trade(slug, action, count, price_c, thesis, live, marketable):
     if marketable:
         bid, ask, bsz, asz = bbo(slug)
         if action == "buy":
-            ok = ask is not None and ask <= price_c
+            sz_ok = (asz is None) or (asz >= count)
+            ok = ask is not None and ask <= price_c and sz_ok
             contra = ask
         else:
-            ok = bid is not None and bid >= price_c
+            sz_ok = (bsz is None) or (bsz >= count)
+            ok = bid is not None and bid >= price_c and sz_ok
             contra = bid
         if not ok:
             die(f"not marketable: {action} {count}x {slug} @ {price_c}c "
-                f"vs BBO {bid}/{ask}")
+                f"vs BBO {bid}x{bsz}/{ask}x{asz}")
     fee = taker_fee_cents(count, price_c)
     desc = (f"{action} {count}x {slug} YES @ {price_c}c "
             f"[thesis {thesis}] notional ${notional/100:.2f} est fee {fee}c"
@@ -271,13 +380,15 @@ def cmd_trade(slug, action, count, price_c, thesis, live, marketable):
 def cmd_journal(pnl=False):
     rows = journal_read()
     if pnl:
-        total = sum(e.get("pnl_cents", 0) for e in rows
-                    if e.get("kind") == "close_pnl")
-        print(f"PMUS realized total: {total:+d}c over "
-              f"{sum(1 for e in rows if e.get('kind')=='close_pnl')} closes")
+        events, _ = _compute_journal_pnl_events(rows)
+        total = sum(p for _, _, p, _ in events)
+        today_tot = sum(p for dt, _, p, _ in events if dt == trading_today())
+        print(f"PMUS realized total: {total:+.0f}c  (today ET: {today_tot:+.0f}c) over "
+              f"{len(events)} closes")
         return
     for e in rows[-20:]:
         print(json.dumps(e)[:220])
+
 
 
 def main():

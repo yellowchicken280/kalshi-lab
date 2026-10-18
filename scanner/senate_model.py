@@ -97,7 +97,7 @@ def orderbook_mid(ticker):
     fp = d.get("orderbook_fp", {}) or {}
     def best(side):
         lvls = fp.get(side) or []
-        px = [float(p) for p, _ in lvls if p is not None]
+        px = [float(p) for p, q in lvls if p is not None and float(q or 0) > 0]
         return round(max(px) * 100) if px else None
     yb, nb = best("yes_dollars"), best("no_dollars")
     if yb is None or nb is None:
@@ -186,6 +186,21 @@ def seat_distribution(probs, rho, n_sims=N_SIMS, seed=7):
     return {k: Counter(totals)[k] / n for k in range(40, 61)}
 
 
+def r_seat_ladder_fairs(probs, rho=0.65, n_sims=N_SIMS, seed=7):
+    """Return exact T-001 Dem control fair and T-002 R-seat ladder fairs
+    (B45: R<=44, E45..E57: R==k, A57: R>=58) from a single simulation draw."""
+    from collections import Counter
+    totals = simulate(probs, rho, n_sims=n_sims, seed=seed)
+    n = len(totals)
+    counts = Counter(totals)
+    control_dem = sum(1 for s in totals if s >= CONTROL_NEED) / n
+    ladder = {"B45": sum(1 for s in totals if (100 - s) <= 44) / n}
+    for rk in range(45, 58):
+        ladder[f"E{rk}"] = counts[100 - rk] / n
+    ladder["A57"] = sum(1 for s in totals if (100 - s) >= 58) / n
+    return control_dem, ladder
+
+
 def assemble_probs():
     """Market probs where quotable, holder-priors elsewhere. Returns
     (probs, detail, missing_competitive)."""
@@ -248,13 +263,14 @@ def main():
         print(f"# coverage: {n_mkt}/{len(SEATS_UP)} Kalshi quotes "
               f"(missing competitive: {sorted(missing)})")
         for rho in (0.5, 0.65, 0.8):
-            d = seat_distribution(probs, rho)
-            print(f"# rho={rho} -> P(R seats=k) [R = 100 - D]:")
-            for k in range(40, 61):
-                rk = 100 - k
-                if 44 <= rk <= 58:
-                    print(f"  R={rk}: {d[k]:6.2%}")
+            ctrl, ladder = r_seat_ladder_fairs(probs, rho=rho)
+            print(f"# rho={rho} (P(Dem control)={ctrl:.4f}) -> P(R seats=k) [R = 100 - D]:")
+            print(f"  B45 (R<=44): {ladder['B45']:6.2%}")
+            for rk in range(45, 58):
+                print(f"  R={rk}:        {ladder[f'E{rk}']:6.2%}")
+            print(f"  A57 (R>=58): {ladder['A57']:6.2%}")
         return
+
     probs, detail, missing = assemble_probs()
     n_mkt = sum(1 for st in SEATS_UP if "kalshi mid" in detail.get(st, ""))
     print(f"Race inputs: {n_mkt}/{len(SEATS_UP)} from Kalshi quotes, "

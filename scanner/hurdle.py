@@ -8,7 +8,7 @@ rate instead (methodology.md section 2c).
 
   required_edge = max(noise_floor, (price + fee) * hurdle * T / 365)
 
-- hurdle: annualized expected-return hurdle, default 0.50 (50%).
+- hurdle: annualized expected-return hurdle, default 0.25 (25%).
   Demanding enough to cover model risk; tunable per thesis with a
   written justification.
 - noise_floor: 2.0c. Below this it's model noise no matter how fast
@@ -86,6 +86,8 @@ def main():
     a = ap.parse_args()
     if a.demo or a.edge is None:
         return demo()
+    if a.price is None or a.days is None:
+        ap.error("--price and --days are required when --edge is specified")
     import json
     print(json.dumps(evaluate(a.edge, a.price, a.fee, a.days,
                               a.hurdle, a.floor), indent=1))

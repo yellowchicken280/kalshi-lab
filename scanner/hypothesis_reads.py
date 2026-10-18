@@ -13,8 +13,10 @@ import json
 import math
 import sys
 from datetime import datetime, timezone
+from pathlib import Path
 
-sys.path.insert(0, ".")
+BASE_DIR = Path(__file__).resolve().parent
+sys.path.insert(0, str(BASE_DIR))
 from live_trade import client  # noqa: E402  (prod-only client)
 
 OCT26 = [f"KXCPI-26OCT-T{t}" for t in
@@ -98,7 +100,8 @@ def book(c, ticker):
 
     def best(side):
         lvls = ob.get(side) or []
-        px = [(float(p), float(q)) for p, q in lvls if p is not None]
+        px = [(float(p), float(q)) for p, q in lvls
+              if p is not None and float(q or 0) > 0]
         if not px:
             return None
         return round(max(p for p, _ in px) * 100)
@@ -110,7 +113,11 @@ def book(c, ticker):
 
 
 def append(path, rows):
-    with open(path, "a") as f:
+    p = Path(path)
+    if not p.is_absolute():
+        p = BASE_DIR / p
+    p.parent.mkdir(parents=True, exist_ok=True)
+    with open(p, "a") as f:
         for r in rows:
             f.write(json.dumps(r) + "\n")
 
@@ -155,6 +162,37 @@ def thresh_of(ticker):
     return float(ticker.rsplit("-T", 1)[1])
 
 
+def _pick_today_kxbtcd_event():
+    """Find today's nearest open KXBTCD event (e.g. 13h or 17h ET close)."""
+    import re
+    import urllib.request
+    from zoneinfo import ZoneInfo
+    et = datetime.now(ZoneInfo("America/New_York"))
+    url = ("https://api.elections.kalshi.com/trade-api/v2/events"
+           "?series_ticker=KXBTCD&status=open&limit=50")
+    req = urllib.request.Request(url, headers={"User-Agent": "kalshi-lab"})
+    events = json.load(urllib.request.urlopen(req, timeout=20)).get("events", [])
+    best, best_h = None, None
+    for e in events:
+        t = e.get("event_ticker", "")
+        m = re.match(r"KXBTCD-(\d{2})([A-Z]{3})(\d{2})(\d{2})$", t)
+        if not m:
+            continue
+        yy, mon, day, hh = int(m.group(1)), m.group(2), int(m.group(3)), int(m.group(4))
+        try:
+            close = datetime.strptime(f"{mon}{day:02d}", "%b%d").replace(
+                year=2000 + yy, hour=hh, minute=0,
+                tzinfo=ZoneInfo("America/New_York"))
+        except ValueError:
+            continue
+        if close <= et:
+            continue
+        h = (close - et).total_seconds() / 3600
+        if best_h is None or h < best_h:
+            best, best_h = t, h
+    return best
+
+
 def h10_kink(c):
     """Round-thousand kink for today's KXBTCD ladder (H-010).
 
@@ -164,11 +202,12 @@ def h10_kink(c):
     Positive = round-thousand threshold leg trades rich vs neighbors.
     """
     import urllib.request
-    from zoneinfo import ZoneInfo
-    et = datetime.now(ZoneInfo("America/New_York"))
-    event = f"KXBTCD-26{et.strftime('%b%d').upper()}12"
+    event = _pick_today_kxbtcd_event()
+    if not event:
+        print("H-010: no open KXBTCD event found")
+        return None
     url = ("https://api.elections.kalshi.com/trade-api/v2/markets"
-           f"?series_ticker=KXBTCD&limit=200&status=open")
+           f"?event_ticker={event}&limit=200&status=open")
     req = urllib.request.Request(url, headers={"User-Agent": "kalshi-lab"})
     mk = json.load(urllib.request.urlopen(req, timeout=20)).get("markets", [])
     legs = {}
@@ -243,7 +282,6 @@ def h11_pick_event():
     """
     import re
     import urllib.request
-    from datetime import timedelta
     from zoneinfo import ZoneInfo
     et = datetime.now(ZoneInfo("America/New_York"))
     url = ("https://api.elections.kalshi.com/trade-api/v2/events"
@@ -253,13 +291,13 @@ def h11_pick_event():
     best, best_h = None, None
     for e in events:
         t = e.get("event_ticker", "")
-        m = re.match(r"KXBTCD-\d{2}([A-Z]{3})(\d{2})(\d{2})$", t)
+        m = re.match(r"KXBTCD-(\d{2})([A-Z]{3})(\d{2})(\d{2})$", t)
         if not m:
             continue
-        mon, day, hh = m.group(1), int(m.group(2)), int(m.group(3))
+        yy, mon, day, hh = int(m.group(1)), m.group(2), int(m.group(3)), int(m.group(4))
         try:
             close = datetime.strptime(f"{mon}{day:02d}", "%b%d").replace(
-                year=et.year, hour=hh, minute=0,
+                year=2000 + yy, hour=hh, minute=0,
                 tzinfo=ZoneInfo("America/New_York"))
         except ValueError:
             continue
@@ -283,14 +321,13 @@ def h11_vol(c):
     tomorrow's event is not listed yet.
     """
     import urllib.request
-    from zoneinfo import ZoneInfo
     event, hours_out = h11_pick_event()
     if not event:
         print("H-011: no KXBTCD event 16-30h out (tomorrow's ladder not "
               "listed yet) — self-skip")
         return None
     url = ("https://api.elections.kalshi.com/trade-api/v2/markets"
-           f"?series_ticker=KXBTCD&limit=200&status=open")
+           f"?event_ticker={event}&limit=200&status=open")
     req = urllib.request.Request(url, headers={"User-Agent": "kalshi-lab"})
     mk = json.load(urllib.request.urlopen(req, timeout=20)).get("markets", [])
     legs = {}

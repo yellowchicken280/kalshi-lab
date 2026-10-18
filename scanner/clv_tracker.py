@@ -46,7 +46,15 @@ LIVE_PATH = RESULTS / "clv_live.jsonl"
 
 KALSHI = "https://api.elections.kalshi.com/trade-api/v2"
 ODDS = "https://api.the-odds-api.com/v4"
-KEY = (Path.home() / ".kalshi" / "odds_api_key").read_text().strip()
+KEY_FILE = Path.home() / ".kalshi" / "odds_api_key"
+
+
+def _odds_key():
+    return KEY_FILE.read_text().strip()
+
+
+# Backward-compatible module attribute if key file exists at import time
+KEY = _odds_key() if KEY_FILE.exists() else ""
 
 FLAG_DEV_C = 6.0   # T-008 trade trigger: |consensus - kalshi_mid| >= 6c
 WATCH_DEV_C = 3.0  # learning band: log looser deviations to answer
@@ -82,6 +90,11 @@ LEAGUES = {
 }
 
 
+def _redact(msg):
+    k = KEY or (KEY_FILE.read_text().strip() if KEY_FILE.exists() else "")
+    return str(msg).replace(k, "***") if k else str(msg)
+
+
 def get_json(url, timeout=30):
     # 2026-10-04: the Odds API whole-slate response intermittently truncates
     # mid-body under urllib (IncompleteRead at exactly 32768/46884 bytes;
@@ -108,7 +121,7 @@ def get_json(url, timeout=30):
             return json.loads(out.stdout)
     except Exception as e:
         last = e
-    raise last
+    raise RuntimeError(_redact(last)) from None
 
 
 def american_to_prob(o):
@@ -134,7 +147,10 @@ def devig_consensus(bookmakers):
     if not per_book:
         return {}, 0
     teams = list(per_book[0].keys())
-    return {t: sum(b[t] for b in per_book) / len(per_book) for t in teams}, len(per_book)
+    valid = [b for b in per_book if all(t in b for t in teams)]
+    if not valid:
+        return {}, 0
+    return {t: sum(b[t] for b in valid) / len(valid) for t in teams}, len(valid)
 
 
 def kalshi_legs(series="KXNFLGAME", teams=TEAMS):
@@ -145,7 +161,7 @@ def kalshi_legs(series="KXNFLGAME", teams=TEAMS):
     out = {}
     cursor = None
     while True:
-        url = f"{KALSHI}/markets?series_ticker={series}&limit=200"
+        url = f"{KALSHI}/markets?series_ticker={series}&status=open&limit=200"
         if cursor:
             url += f"&cursor={cursor}"
         d = get_json(url)
@@ -172,7 +188,11 @@ def orderbook_mid(ticker, depth=3):
     fp = d.get("orderbook_fp", {}) or {}
 
     def best(side):
-        px = [float(p) for p, _ in (fp.get(side) or []) if p is not None]
+        px = [
+            float(p)
+            for p, q in (fp.get(side) or [])
+            if p is not None and float(q or 0) > 0
+        ]
         return max(px) if px else None
 
     yb, nb = best("yes_dollars"), best("no_dollars")
@@ -186,20 +206,23 @@ def cmd_snapshot():
     if not games:
         print("no active KXNFLGAME legs; 0 credits spent")
         return
-    # Whole-slate odds in ONE request (1 credit).
-    odds = get_json(
-        f"{ODDS}/sports/americanfootball_nfl/odds"
-        f"?apiKey={KEY}&regions=us&markets=h2h&oddsFormat=american"
-    )
+    key = _odds_key()
     now = datetime.now(timezone.utc)
-    upcoming = [
-        e for e in odds
+    # Free /events check first so 0 credits are spent if no game is within lookahead
+    events = get_json(f"{ODDS}/sports/americanfootball_nfl/events?apiKey={key}")
+    upcoming_evs = [
+        e for e in events
         if (datetime.fromisoformat(e["commence_time"].replace("Z", "+00:00")) - now)
         < timedelta(days=LOOKAHEAD_DAYS)
     ]
-    if not upcoming:
+    if not upcoming_evs:
         print("no games within lookahead; 0 credits spent")
         return
+    # Whole-slate odds in ONE request (1 credit).
+    odds = get_json(
+        f"{ODDS}/sports/americanfootball_nfl/odds"
+        f"?apiKey={key}&regions=us&markets=h2h&oddsFormat=american"
+    )
     # Index odds events by team-code pair.
     name_to_code = {v: k for k, v in TEAMS.items()}
     ev_by_codes = {}
@@ -300,7 +323,7 @@ def cmd_settle():
             if s["dev_c"] > 0:
                 pnl = (100 if won else 0) - entry - 1.5
             else:
-                pnl = entry - (100 if won else 0) - 1.5
+                pnl = entry - (0 if won else 100) - 1.5
             close_p = closing.get(s["code"], s["consensus_p"])
             clv = (close_p * 100 - entry) * (1 if s["dev_c"] > 0 else -1)
             trade = {"ts": s["ts"], "team": s["team"], "dev_c": s["dev_c"],
@@ -310,6 +333,7 @@ def cmd_settle():
                 scored["watch"].append(trade)
             if s["flag"]:
                 scored["flag"].append(trade)
+
 
         def band_stats(trades):
             n = len(trades)

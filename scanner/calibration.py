@@ -127,7 +127,7 @@ def cmd_settle(a):
                 print(f"{r['ticker']}: lookup failed ({e})")
                 continue
             result = (m.get("result") or "").lower()
-            if m.get("status") == "settled" and result in ("yes", "no"):
+            if m.get("status") in ("settled", "finalized") and result in ("yes", "no"):
                 r["outcome"] = 1 if result == "yes" else 0
                 r["settled_at"] = datetime.now(timezone.utc).astimezone().isoformat(
                     timespec="seconds"
@@ -138,6 +138,8 @@ def cmd_settle(a):
         save(rows)
         print(f"auto-settle done: {changed} newly settled")
         return
+    if not a.ticker:
+        raise SystemExit("--ticker is required when not using --auto")
     if a.outcome not in (0, 1):
         raise SystemExit("--outcome must be 0 or 1")
     # Settle EVERY matching row (a ticker can have companion -gemini rows);
@@ -160,10 +162,14 @@ def cmd_settle(a):
 
 
 def brier(ps, os_):
+    if not ps:
+        return 0.0
     return sum((p - o) ** 2 for p, o in zip(ps, os_)) / len(ps)
 
 
 def logloss(ps, os_):
+    if not ps:
+        return 0.0
     eps = 1e-9
     tot = 0.0
     for p, o in zip(ps, os_):
@@ -174,6 +180,8 @@ def logloss(ps, os_):
 
 def ece(ps, os_, n_bins=10):
     n = len(ps)
+    if n == 0:
+        return 0.0
     err = 0.0
     for b in range(n_bins):
         lo, hi = b / n_bins, (b + 1) / n_bins
@@ -184,6 +192,7 @@ def ece(ps, os_, n_bins=10):
         acc = sum(os_[i] for i in idx) / len(idx)
         err += (len(idx) / n) * abs(acc - conf)
     return err
+
 
 
 def cmd_report(_a):

@@ -97,27 +97,38 @@ def simulate_book(positions, n_paths=MC_PATHS, seed=7):
     """positions: list of dicts with
          name, entry_c (our buy price), contracts, fee_c,
          post_mu_c, post_sd_c (edge posterior), factors [..]
+       Within a shared primary risk factor, rho = 1 (shared latent z and
+       uniform u draw so correlated positions win/lose together).
        Returns P&L percentiles and P(loss > MC_LOSS_LIMIT)."""
+    if not positions or n_paths <= 0:
+        return {"p05": 0.0, "p25": 0.0, "p50": 0.0, "p75": 0.0, "p95": 0.0,
+                "mean": 0.0, "p_loss_gt_10": 0.0, "mc_gate": True}
     rng = random.Random(seed)
     losses = 0
     pnls = []
     for _ in range(n_paths):
         total = 0.0
-        for p in positions:
-            theta = rng.gauss(p["post_mu_c"], p["post_sd_c"])  # true edge, c
+        factor_draws = {}
+        for idx, p in enumerate(positions):
+            factors = p.get("factors") or [f"_pos_{idx}"]
+            primary_factor = factors[0]
+            if primary_factor not in factor_draws:
+                factor_draws[primary_factor] = (rng.gauss(0.0, 1.0), rng.random())
+            z_f, u_f = factor_draws[primary_factor]
+            theta = p["post_mu_c"] + p["post_sd_c"] * z_f  # true edge, c
             # edge = 100*w - entry - fee  =>  w = (theta + entry + fee)/100
-            w = (theta + p["entry_c"] + p["fee_c"]) / 100.0
+            w = (theta + p["entry_c"] + p.get("fee_c", 0.0)) / 100.0
             w = min(0.99, max(0.01, w))
-            win = rng.random() < w
+            win = u_f < w
             if win:
-                total += p["contracts"] * (100 - p["entry_c"] - p["fee_c"]) / 100.0
+                total += p["contracts"] * (100 - p["entry_c"] - p.get("fee_c", 0.0)) / 100.0
             else:
-                total -= p["contracts"] * (p["entry_c"] + p["fee_c"]) / 100.0
+                total -= p["contracts"] * (p["entry_c"] + p.get("fee_c", 0.0)) / 100.0
         pnls.append(total)
         if total < -MC_LOSS_LIMIT:
             losses += 1
     pnls.sort()
-    q = lambda f: pnls[int(f * n_paths)]
+    q = lambda f: pnls[min(len(pnls) - 1, max(0, int(f * n_paths)))]
     return {"p05": round(q(0.05), 2), "p25": round(q(0.25), 2),
             "p50": round(q(0.50), 2), "p75": round(q(0.75), 2),
             "p95": round(q(0.95), 2),
@@ -142,7 +153,7 @@ def factor_exposure(positions):
 
 
 def size_gate(positions):
-    ok = all(p["contracts"] * p["entry_c"] / 100.0 <= PROB_NOTIONAL_MAX
+    ok = all(p["contracts"] * (p["entry_c"] + p.get("fee_c", 0.0)) / 100.0 <= PROB_NOTIONAL_MAX
              and p["contracts"] <= PROB_CONTRACTS_MAX for p in positions)
     return {"half_size_gate": ok,
             "note": f"probationary limits: ${PROB_NOTIONAL_MAX}/order, "
@@ -157,12 +168,13 @@ def brief(plan):
                                 pr.get("sigma", PRIOR_SIGMA),
                                 plan.get("observations", []))
     ac = arm_check(m_n, s_n)
-    for p in plan["positions"]:
-        p.setdefault("post_mu_c", m_n)
-        p.setdefault("post_sd_c", s_n)
-    mc = simulate_book(plan["positions"])
-    fe = factor_exposure(plan["positions"])
-    sg = size_gate(plan["positions"])
+    positions = [
+        {"post_mu_c": m_n, "post_sd_c": s_n, **p}
+        for p in plan.get("positions", [])
+    ]
+    mc = simulate_book(positions)
+    fe = factor_exposure(positions)
+    sg = size_gate(positions)
     gates = [ac["arm"], mc["mc_gate"], fe["factor_gate"], fe["book_gate"],
              sg["half_size_gate"]]
     return {"thesis": plan.get("thesis"), "catalyst": plan.get("catalyst"),
@@ -170,6 +182,7 @@ def brief(plan):
             "posterior": ac, "monte_carlo": mc, "factors": fe,
             "sizing": sg,
             "PROBATIONARY_ARM": all(gates)}
+
 
 
 def demo():
