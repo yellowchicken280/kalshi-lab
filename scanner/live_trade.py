@@ -302,7 +302,7 @@ def balance_cents(c):
 
 
 def _pos_size(p):
-    for k in ("position_fp", "position", "position_dollars"):
+    for k in ("position_fp", "position"):
         v = p.get(k)
         if v is not None:
             try:
@@ -334,7 +334,7 @@ def top_of_book(c, ticker):
 
     def best(side):
         lvls = ob.get(side) or []
-        px = [(float(p), float(q)) for p, q in lvls if p is not None]
+        px = [(float(p), float(q)) for p, q in lvls if p is not None and float(q or 0) > 0]
         if not px:
             return None, 0
         top = max(p for p, _ in px)

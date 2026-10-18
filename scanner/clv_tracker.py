@@ -46,7 +46,16 @@ LIVE_PATH = RESULTS / "clv_live.jsonl"
 
 KALSHI = "https://api.elections.kalshi.com/trade-api/v2"
 ODDS = "https://api.the-odds-api.com/v4"
-KEY = (Path.home() / ".kalshi" / "odds_api_key").read_text().strip()
+KEY_PATH = Path.home() / ".kalshi" / "odds_api_key"
+
+
+def _odds_key() -> str:
+    return KEY_PATH.read_text().strip()
+
+
+def _redact(msg: str) -> str:
+    import re
+    return re.sub(r"apiKey=[^&\s\"']+", "apiKey=REDACTED", str(msg))
 
 FLAG_DEV_C = 6.0   # T-008 trade trigger: |consensus - kalshi_mid| >= 6c
 WATCH_DEV_C = 3.0  # learning band: log looser deviations to answer
@@ -108,7 +117,7 @@ def get_json(url, timeout=30):
             return json.loads(out.stdout)
     except Exception as e:
         last = e
-    raise last
+    raise RuntimeError(f"GET failed: {_redact(last)}") from None
 
 
 def american_to_prob(o):
@@ -172,7 +181,11 @@ def orderbook_mid(ticker, depth=3):
     fp = d.get("orderbook_fp", {}) or {}
 
     def best(side):
-        px = [float(p) for p, _ in (fp.get(side) or []) if p is not None]
+        px = [
+            float(p)
+            for p, q in (fp.get(side) or [])
+            if p is not None and float(q or 0) > 0
+        ]
         return max(px) if px else None
 
     yb, nb = best("yes_dollars"), best("no_dollars")
@@ -186,19 +199,30 @@ def cmd_snapshot():
     if not games:
         print("no active KXNFLGAME legs; 0 credits spent")
         return
+    now = datetime.now(timezone.utc)
+    key = _odds_key()
+    # Free /events pre-check (0 credits) before calling paid /odds (1 credit).
+    evs = get_json(f"{ODDS}/sports/americanfootball_nfl/events?apiKey={key}")
+    upcoming_evs = [
+        e for e in evs
+        if (datetime.fromisoformat(e["commence_time"].replace("Z", "+00:00")) - now)
+        < timedelta(days=LOOKAHEAD_DAYS)
+    ]
+    if not upcoming_evs:
+        print("no games within lookahead; 0 credits spent")
+        return
     # Whole-slate odds in ONE request (1 credit).
     odds = get_json(
         f"{ODDS}/sports/americanfootball_nfl/odds"
-        f"?apiKey={KEY}&regions=us&markets=h2h&oddsFormat=american"
+        f"?apiKey={key}&regions=us&markets=h2h&oddsFormat=american"
     )
-    now = datetime.now(timezone.utc)
     upcoming = [
         e for e in odds
         if (datetime.fromisoformat(e["commence_time"].replace("Z", "+00:00")) - now)
         < timedelta(days=LOOKAHEAD_DAYS)
     ]
     if not upcoming:
-        print("no games within lookahead; 0 credits spent")
+        print("no games with odds within lookahead (1 credit spent)")
         return
     # Index odds events by team-code pair.
     name_to_code = {v: k for k, v in TEAMS.items()}
@@ -300,7 +324,7 @@ def cmd_settle():
             if s["dev_c"] > 0:
                 pnl = (100 if won else 0) - entry - 1.5
             else:
-                pnl = entry - (100 if won else 0) - 1.5
+                pnl = entry - (0 if won else 100) - 1.5
             close_p = closing.get(s["code"], s["consensus_p"])
             clv = (close_p * 100 - entry) * (1 if s["dev_c"] > 0 else -1)
             trade = {"ts": s["ts"], "team": s["team"], "dev_c": s["dev_c"],
@@ -408,7 +432,7 @@ def cmd_live():
         try:
             odds = get_json(
                 f"{ODDS}/sports/{sport}/odds"
-                f"?apiKey={KEY}&regions=us&markets=h2h&oddsFormat=american"
+                f"?apiKey={_odds_key()}&regions=us&markets=h2h&oddsFormat=american"
             )
         except Exception as e:
             print(f"live {ts}: odds api error: {str(e)[:80]}")

@@ -37,7 +37,11 @@ GAME_PATH = RESULTS / "tennis_games.json"
 
 KALSHI = "https://api.elections.kalshi.com/trade-api/v2"
 ODDS = "https://api.the-odds-api.com/v4"
-KEY = (Path.home() / ".kalshi" / "odds_api_key").read_text().strip()
+KEY_PATH = Path.home() / ".kalshi" / "odds_api_key"
+
+
+def _odds_key() -> str:
+    return KEY_PATH.read_text().strip()
 
 SERIES = ("KXATPMATCH", "KXWTAMATCH")
 FLAG_DEV_C = 6.0
@@ -50,9 +54,13 @@ def norm(name):
 
 
 def names_match(a, b):
-    """Token-set equality, order-insensitive ('Bu Yunchaokete' == 'Yunchaokete Bu')."""
+    """Token-set equality or subset with >=2 shared tokens ('Bu Yunchaokete' ==
+    'Yunchaokete Bu', 'Carlos Alcaraz Garfia' == 'Carlos Alcaraz', without
+    colliding on single surnames)."""
     na, nb = norm(a), norm(b)
-    return bool(na) and bool(nb) and (na == nb or na < nb or nb < na)
+    if not na or not nb:
+        return False
+    return na == nb or ((na < nb or nb < na) and len(na & nb) >= 2)
 
 
 def kalshi_matches():
@@ -83,13 +91,14 @@ def odds_event_map(need_names):
 
     Discovery (/sports, /events) is free; only matched events get an odds pull.
     """
-    sports = get_json(f"{ODDS}/sports?apiKey={KEY}")
+    key = _odds_key()
+    sports = get_json(f"{ODDS}/sports?apiKey={key}")
     tour_keys = [s["key"] for s in sports
                  if s["key"].startswith("tennis_") and s.get("active")]
     events = []
     for tk in tour_keys:
         try:
-            evs = get_json(f"{ODDS}/sports/{tk}/events?apiKey={KEY}")
+            evs = get_json(f"{ODDS}/sports/{tk}/events?apiKey={key}")
         except Exception:
             continue
         for e in evs:
@@ -123,7 +132,7 @@ def cmd_snapshot():
         return
     ids = ",".join(matched)
     odds = get_json(
-        f"{ODDS}/sports/upcoming/odds?apiKey={KEY}"
+        f"{ODDS}/sports/upcoming/odds?apiKey={_odds_key()}"
         f"&regions=us&markets=h2h&oddsFormat=american&eventIds={ids}"
     )
     ev_by_id = {e["id"]: e for e in odds}
@@ -201,7 +210,7 @@ def cmd_settle():
             if s["dev_c"] > 0:
                 pnl = (100 if won else 0) - entry - 1.5
             else:
-                pnl = entry - (100 if won else 0) - 1.5
+                pnl = entry - (0 if won else 100) - 1.5
             trade = {"ts": s["ts"], "player": s["player"], "dev_c": s["dev_c"],
                      "entry": entry, "won": won, "pnl_c": round(pnl, 1)}
             if s.get("watch"):

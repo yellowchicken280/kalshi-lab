@@ -98,7 +98,7 @@ def book(c, ticker):
 
     def best(side):
         lvls = ob.get(side) or []
-        px = [(float(p), float(q)) for p, q in lvls if p is not None]
+        px = [(float(p), float(q)) for p, q in lvls if p is not None and float(q or 0) > 0]
         if not px:
             return None
         return round(max(p for p, _ in px) * 100)
@@ -110,7 +110,12 @@ def book(c, ticker):
 
 
 def append(path, rows):
-    with open(path, "a") as f:
+    from pathlib import Path
+    p = Path(path)
+    if not p.is_absolute():
+        p = Path(__file__).resolve().parent / p
+    p.parent.mkdir(parents=True, exist_ok=True)
+    with open(p, "a") as f:
         for r in rows:
             f.write(json.dumps(r) + "\n")
 

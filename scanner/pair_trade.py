@@ -51,7 +51,11 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import live_trade as kalshi
 import pmus_trade as pmus
 sys.path.insert(0, str(Path.home() / "workspace" / "polymarket_us"))
-from pmus_client import AmbiguousOrder  # noqa: E402
+try:
+    from pmus_client import AmbiguousOrder  # noqa: E402
+except ModuleNotFoundError:
+    class AmbiguousOrder(RuntimeError):
+        pass
 from pmus_pairs import pmus_fee_cents
 
 BASE = Path(__file__).resolve().parent

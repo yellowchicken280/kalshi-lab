@@ -13,8 +13,11 @@ Usage: python h26_tail_read.py   # -> results/h26_tail_reads.jsonl
 import json
 import sys
 from datetime import datetime, timezone
+from pathlib import Path
 
-sys.path.insert(0, ".")
+BASE = Path(__file__).resolve().parent
+sys.path.insert(0, str(BASE))
+sys.path.insert(0, str(BASE.parent))
 from live_trade import client  # noqa: E402  (prod-only client)
 import senate_model as sm  # noqa: E402
 
@@ -26,7 +29,7 @@ def best_bid(ob, side):
     best bid is the max, not index [0]. Mirrors hypothesis_reads.book().
     """
     lvls = ob.get(side + "_dollars") or []
-    px = [float(p) for p, _ in lvls if p is not None]
+    px = [float(p) for p, q in lvls if p is not None and float(q or 0) > 0]
     return round(max(px) * 100, 2) if px else None
 
 
@@ -71,7 +74,9 @@ def main():
                 else "n/a (one-sided)")
         print(f"{leg}: model {row[f'model_{key}_c']:.2f}c, Kalshi bid {bid} "
               f"ask {ask} mid {m}, premium {prem}")
-    with open("results/h26_tail_reads.jsonl", "a") as f:
+    out_path = BASE / "results" / "h26_tail_reads.jsonl"
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    with open(out_path, "a") as f:
         f.write(json.dumps(row) + "\n")
     print("appended results/h26_tail_reads.jsonl")
 

@@ -49,18 +49,18 @@ def parse_threshold(title):
     increasing=True: P(YES) should rise as value rises (cumulative dates,
     'below X'). increasing=False: P(YES) falls as value rises ('N+', 'above X')."""
     t = title or ""
+    m = re.search(r"[Bb]elow\s+([\d,.]+)%?", t)
+    if m:
+        return (float(m.group(1).replace(",", "")), True)
+    m = re.search(r"[Aa]bove\s+([\d,.]+)%?", t)
+    if m:
+        return (float(m.group(1).replace(",", "")), False)
+    m = re.search(r"[Oo]ver\s+([\d,.]+)", t)
+    if m:
+        return (float(m.group(1).replace(",", "")), False)
     m = re.search(r"([\d,]+)\+", t)
     if m:
         return (float(m.group(1).replace(",", "")), False)
-    m = re.search(r"[Oo]ver\s+([\d.]+)", t)
-    if m:
-        return (float(m.group(1)), False)
-    m = re.search(r"[Aa]bove\s+([\d.]+)%?", t)
-    if m:
-        return (float(m.group(1)), False)
-    m = re.search(r"[Bb]elow\s+([\d.]+)%?", t)
-    if m:
-        return (float(m.group(1)), True)
     m = DATE_RE.search(t)
     if m:
         v = int(m.group(3)) * 10000 + MONTHS[m.group(1)[:3].upper()] * 100 + int(m.group(2))
