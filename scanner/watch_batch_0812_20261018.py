@@ -57,7 +57,7 @@ rows = [
     ("T-009", "KXCPI-26OCT-T0.5", "Oct 2026 CPI m/m", "2026-11-10",
      0.0694, 0.015, "nowcast 0.2688 2026-10-18", "yes"),
     ("T-009", "KXCPI-26OCT-T1.0", "Oct 2026 CPI m/m", "2026-11-10",
-     0.0000, 0.015, "nowcast 0.2688 2026-10-18", "no"),
+     0.00002, 0.015, "nowcast 0.2688 2026-10-18", "no"),  # true tail Phi((0.2688-1.05)/0.19)~1.96e-5; never 0.0 (log-loss domain)
 ]
 
 n_cal = n_kel = 0
