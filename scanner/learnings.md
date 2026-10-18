@@ -1,0 +1,75 @@
+# Learnings Journal
+
+Distilled lessons from dead hypotheses (REJECTED / INCONCLUSIVE / STALE).
+The ledger (`hypotheses.md`) holds the full numbers; this file holds what
+they taught us. Updated whenever a hypothesis gets a verdict. Read this
+before drafting new candidates — it is the "don't repeat this" list.
+
+## Meta
+
+- **A rejected hypothesis is a win; it cost measurement, not money.**
+  (H-007). The verdict bar doing its job is the system working.
+- **Attention is overrated as a mechanism.** Two attention-based hypotheses
+  died cleanly: H-007 (primetime games track consensus no tighter than
+  Sunday slate, 0.05c vs ≥1c predicted) and H-008 (CPI-week spreads flat
+  at 1.0c into the print, no tightening). "More eyeballs → tighter prices"
+  has a 0-2 record. New attention hypotheses need a sharper mechanism than
+  "people are watching."
+- **Thin books are the perennial caveat.** H-005's fits were noisy on
+  4–6/14 two-sided legs. If the book is thin, say so in the verdict and
+  discount accordingly — but a clean directional miss still kills.
+
+## Pricing
+
+- **No lottery premium on CPI tails (H-005, REJECTED 2026-10-14).** Both
+  tails traded *below* the interior-implied normal CDF (−0.40c high,
+  −1.21c low). Retail does not overpay inflation lottery tickets, at
+  least not on the CPI ladder. Note the tension with H-026 (Senate tails):
+  if Senate tails also print flat/negative, the "retail loves lottery
+  tickets" story is probably wrong everywhere on Kalshi, not just CPI.
+- **The book can underprice the realized outcome (H-005).** Sept CPI
+  printed 0.59% vs 0.52% fit-implied mu. Fitted-distribution fairs are
+  only as good as the interior legs' information.
+
+## Structure
+
+- **In-play sports arb is saturated (H-002, INCONCLUSIVE → faded).**
+  Vinny's read 2026-10-08: effort belongs elsewhere. Do not revive
+  in-play divergence hypotheses without new evidence the regime changed.
+- **FOMC minutes windows are short (H-009, STALE).** The Oct 7 window
+  closed with no verdict (no intraday read owner). Revivable ~Nov 18
+  (after Oct 27–28 meeting) — but only with a named read owner upfront.
+
+## Method
+
+- **Worst-bid indexing bug (2026-10-18).** A new close-read script indexed
+  worst bids wrong and faked a uniform +9c repricing across 14 legs.
+  Caught by Argon before commit. Lesson: any "everything moved together"
+  result is guilty until the indexing is verified.
+- **Decimal vs American odds (2026-10-16).** Odds API returns decimal by
+  default; devigging with the American formula silently printed 34c
+  instead of 62c. Always pass oddsFormat=american; sanity-check devigged
+  totals ≈ 100c per book.
+- **Use true sim tails, not binned distributions (2026-10-14).** For
+  tail legs, sum raw simulate() totals — the 40–60 binning understated
+  B45/A57 fairs by ~2c.
+
+---
+
+*Entries below are newest-first. Each: hypothesis, verdict date, one-line
+lesson, and what it constrains going forward.*
+
+- **H-026 baseline (2026-10-18, day-0):** B45 trading 2.5c *below* model —
+  if the panel confirms, it extends H-005's "no lottery premium" to Senate
+  tails and the longshot-bias story needs rethinking venue-wide.
+- **H-008 (REJECTED 2026-10-14):** CPI-week spreads flat — attention does
+  not compress spreads. Constrains: no more "attention tightens X" without
+  a mechanism beyond eyeballs.
+- **H-007 (REJECTED):** primetime ≠ tighter. Constrains: same as above.
+- **H-005 (REJECTED 2026-10-14):** no CPI tail premium; book underpriced
+  the print. Constrains: H-026 is the direct follow-up on a different
+  ladder.
+- **H-009 (STALE 2026-10-08):** minutes window needs a read owner.
+  Constrains: H-018/H-020 (Fed blackout) must name their read cadence.
+- **H-002 (INCONCLUSIVE 2026-10-08):** in-play saturated per Vinny.
+  Constrains: no in-play hypotheses without regime-change evidence.

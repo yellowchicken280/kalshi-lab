@@ -7,12 +7,13 @@ Mirrors the hypotheses ledger: propose broadly, test fast, kill cleanly.
 
 - PROPOSED → TRIAL → ACTIVE → DEPRECATED
 - PROPOSED → REJECTED (declined before trial, with reason)
-- At most 6 sources in TRIAL at once; past the cap, new proposals wait as
-  PROPOSED. A source that is keyless, free, SELF-integrated, and about one
-  sitting of marginal integration work may enter TRIAL without counting
-  against the cap — the cap was never meant to block near-zero-cost
-  integrations. (Cap raised 4 → 6 on 2026-10-16: breadth is deliberate;
-  the binding constraint is trial-bar discipline, not slot count.)
+- No cap on sources in TRIAL (cap removed 2026-10-18 — Vinny: resources
+  are not the constraint and hypothesis velocity is steady; the old 6-cap
+  was a WIP limit from when trials needed his time for API keys). The
+  binding constraints are: at most 2 new proposals/day (inflow throttle),
+  every TRIAL source must meet its 7-day trial bar (auto-evaluated), and
+  anything needing Vinny's action or money waits as PROPOSED until he acts.
+  Deprecation rules below do the cleanup the cap used to do.
 - TRIAL: 7 days to meet its trial bar (must feed at least one hypothesis
   evaluation). Miss → REJECTED with reason.
 - ACTIVE → DEPRECATED when: unused by any hypothesis evaluation for 21 days,
