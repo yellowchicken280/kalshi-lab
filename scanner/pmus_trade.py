@@ -351,7 +351,11 @@ def cmd_trade(slug, action, count, price_c, thesis, live, marketable):
     if abs(projected) > MAX_POSITION_PER_SLUG:
         die(f"projected {projected:+g} shares on {slug} exceeds "
             f"{MAX_POSITION_PER_SLUG} (have {pos:+g})")
-    notional = count * price_c
+    # Risk-based notional: the $5/order limit caps max loss, not premium
+    # flow. Buy: max loss is the premium paid (price_c). Sell: max loss
+    # is (100 - price_c).
+    risk_c = price_c if action == "buy" else (100 - price_c)
+    notional = count * risk_c
     if abs(projected) > abs(pos) and notional > MAX_NOTIONAL_PER_ORDER_CENTS:
         die(f"notional ${notional/100:.2f} exceeds "
             f"${MAX_NOTIONAL_PER_ORDER_CENTS/100:.0f}/order")

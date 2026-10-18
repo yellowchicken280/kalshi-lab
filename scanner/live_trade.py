@@ -13,7 +13,8 @@ Revoke/rotate from Kalshi Settings -> API Keys at any time.
 
 Limits (hard-coded, change only with Vinny's explicit approval):
   MAX_CONTRACTS_PER_ORDER = 10
-  MAX_NOTIONAL_PER_ORDER_CENTS = 500   ($5 per order)
+  MAX_NOTIONAL_PER_ORDER_CENTS = 500   ($5 max loss per order, risk-based:
+                                   premium on buys, 100-premium on sells)
   MAX_POSITION_PER_TICKER = 15 contracts
   MAX_DAY_REALIZED_LOSS_CENTS = 1000   ($10 of the $100 bankroll)
   Kill switch: if ~/.kalshi/kill_switch exists, no orders are placed.
@@ -420,7 +421,12 @@ def place(c, ticker, side, action, count, price_c, thesis, live, marketable):
     if abs(projected) > MAX_POSITION_PER_TICKER:
         die(f"projected {projected:+g} contracts on {ticker} exceeds "
             f"{MAX_POSITION_PER_TICKER} (have {cur_pos:+g})")
-    notional = count * price_c
+    # Risk-based notional: the $5/order limit caps max loss, not premium
+    # flow. Buy: max loss is the premium paid (price_c). Sell: max loss
+    # is (100 - price_c) — e.g. selling 10 YES @ 90c moves $9.00 premium
+    # but risks only $1.00.
+    risk_c = price_c if action == "buy" else (100 - price_c)
+    notional = count * risk_c
     if abs(projected) > abs(cur_pos) and notional > MAX_NOTIONAL_PER_ORDER_CENTS:
         die(f"notional ${notional/100:.2f} exceeds "
             f"${MAX_NOTIONAL_PER_ORDER_CENTS/100:.0f}/order")
