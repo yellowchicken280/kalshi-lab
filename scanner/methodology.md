@@ -89,7 +89,8 @@ spread policy, per-side inventory cap, and stale-quote cancel conditions.
 The plan clears the normal arming gates like any other strategy change —
 no separate permission needed. The hard risk guardrails ($5/order,
 10/order, 15/ticker, $10/day loss kill, kill switch) apply to quoting
-too.
+too. Template: `scanner/quoting.md` — copy it per thesis, fill in every
+section, get it reviewed before the first resting order.
 Rationale: "marketable-only" was a capability gap (no quoting engine,
 no real-time fair-value feed, no inventory controls), not a principle.
 Real-time fair-value feeds are an open exploration track, not a
