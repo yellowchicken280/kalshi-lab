@@ -6,6 +6,13 @@ thesis before every trade, and let the harness enforce the guardrails.
 Live auto-trading is ARMED (approved 2026-10-02): the 2h thesis watch may
 place real-money orders on LIVE-ARMED theses, inside coded limits.
 
+## Agent context vault
+
+`vault/` holds portable agent context (profile, working norms, project
+briefs, communication style configs for Claude Code / Antigravity). Any AI
+agent can read it to pick up context; see `vault/README.md` and
+`vault/AGENTS.md` for the read/write-back rules. No secrets ever go in it.
+
 ## Setup
 
 ```bash
