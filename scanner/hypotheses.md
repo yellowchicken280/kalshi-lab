@@ -162,14 +162,15 @@ Any market counts — sports, awards, weather, Fed, crypto, anything Kalshi list
   (Zverev vs Davidovich Fokina 08:30Z, Medvedev vs Jodar 11:00Z) +
   Wuhan SFs Oct 17 (Ostapenko vs Kartal, Chwalinska vs Swiatek);
   Shanghai final Oct 18, Wuhan final ~Oct 19. Stays TESTING.
-  2026-10-17: 189 rows across 14 snapshots (+4 today, 1 credit; this
-  cron's run). 63 underdog legs (consensus_p < 0.40); mean dev_c
-  +1.13c, 60/63 positive — still the opposite direction of the
-  hypothesis. Timing buckets: 0 <2h, 4 in 2–4h, 58 >4h, 1 post-commence
-  — the <2h window is still empty (flagged an eighth time; needs an
-  evening-PT read). Today's 4 rows are the Shanghai/Wuhan finals
-  (16.7–18.7h out); after the Oct 18–19 finals, tour-level volume
-  dries up and this test starves without a new event. Stays TESTING.
+  2026-10-18: 205 rows across 15 snapshots (+16 today, 1 credit; this
+  cron's run). 67 underdog legs (consensus_p < 0.40); mean dev_c
+  +1.12c, 63/67 positive — still the opposite direction of the
+  hypothesis. Timing buckets: 0 <2h, 4 in 2–4h, 62 >4h, 1 post-commence
+  — the once-daily ~8:46am PT snapshot still can't catch the <2h window
+  (flagged a ninth time; needs an evening-PT read). Today's 16 rows are
+  the Shanghai final (16.7–18.7h out) + Wuhan SFs (12–14h out). Volume
+  continues: WTA Ningbo Open R1 starts Oct 19 (12 matches in today's
+  Odds API /events pull) + ATP Almaty. Stays TESTING.
 - **Verdict:** pending.
 
 ### H-002 — Books and Kalshi diverge more in-play than pre-game
@@ -315,6 +316,23 @@ Any market counts — sports, awards, weather, Fed, crypto, anything Kalshi list
   today — the (b) festival-close read fires TOMORROW Oct 18 (this
   cron). Last data Oct 6 (day 11) — remains STALLED (administrative;
   the scheduled read resolves it). Stays TESTING.
+  2026-10-18: (b) FESTIVAL-CLOSE READ FIRED — STALLED flag cleared.
+  New scanner/h3_close_read.py read all 14 mapped legs
+  (results/h3_lff_close.json). CORRECTED READ: the first version of
+  this script had an orderbook-indexing bug (read lvls[0], the WORST
+  bid, instead of the best — caught by the Argon code review, BLOCKER
+  fixed before commit). The true (b) read: 12/14 legs UNCHANGED —
+  still no YES bid with the 1c ask wall intact (164k–204k NO-bid size
+  at 0.99, e.g. Elsinore). The Debut faded (baseline bid 1/ask 2 →
+  now no bid/ask 1); Wild Horse Nine unchanged (bid 2/ask 3). The ONE
+  mover: Artificial gained a 1c YES bid (37,780 size; ask 1→2c) —
+  the only leg with any festival-window buying interest. Net: the
+  (a)→(b) buzz read is essentially FLAT — festival buzz did not
+  shorten the gala films' Best Picture legs (13/14 no repricing).
+  Direction is against phase 1 of the hypothesis on this sample.
+  Next reads: (c) wide release dates, (d) +14d — the give-back phase
+  is now moot for 13/14 legs (nothing to give back), but the design
+  holds: any post-release drift gets recorded. Stays TESTING.
 ### H-006 — Divisional underdog premium on Kalshi NFL moneylines
 - **Proposed:** 2026-10-03
 - **Status:** TESTING
@@ -428,18 +446,24 @@ Any market counts — sports, awards, weather, Fed, crypto, anything Kalshi list
   slate + MNF Oct 19 WAS@SF + TNF Oct 22 NE@CHI in the window
   (through Oct 26). Note: interim uses latest pre-kickoff reads; the
   final verdict uses ~24h-out reads per the Test. Stays TESTING.
-  2026-10-17 (interim, latest pre-kickoff read per leg from
-  clv_snapshots.jsonl): 11 divisional underdog legs — mean dev +0.75c,
-  median +0.80c; 29 non-divisional underdog legs — mean +0.16c, median
-  +0.31c. Gap (div − nondiv) = +0.60c mean / +0.49c median — direction
-  still matches the predicted divisional premium but remains far below
-  the predicted ≥+2c, and still below the ≥15 div / ≥30 nondiv bar.
-  New: TNF Oct 22 NE@CHI divisional in the set (NE −0.35c, against);
-  CLE (BAL@CLE) flipped back under 0.5 and rejoined (+0.80c). Big
-  reads: ARI +1.86c, LAC +1.62c (Oct 18 divisionals, 1 day out). Oct 18
-  slate kicks tomorrow (6 divisionals). Note: interim uses latest
-  pre-kickoff reads; the final verdict uses ~24h-out reads per the
-  Test. Stays TESTING.
+  2026-10-18 (interim, latest pre-kickoff read per leg from
+  clv_snapshots.jsonl; Oct 18 10am-PT games' final pre-kickoff reads):
+  10 divisional underdog legs — mean dev +0.69c, median +0.77c; 31
+  non-divisional underdog legs — mean +0.28c, median +0.41c. Gap
+  (div − nondiv) = +0.41c mean / +0.36c median — direction still
+  matches the predicted divisional premium but remains far below the
+  predicted ≥+2c, and still below the ≥15 div / ≥30 nondiv bar.
+  CORRECTION: the Oct 17 note coded TNF Oct 22 NE@CHI as divisional —
+  it is not (NE = AFC East, CHI = NFC North); removed from the
+  divisional set (its −0.35c read moves to non-div). Today's
+  divisional set: NE +0.87c, LV +0.77c, ATL +0.70c, TEN +0.74c
+  (Oct 4–11 games), ARI +1.54c, TEN +0.98c, LAC +0.81c, NYJ +0.49c,
+  CLE +0.45c (Oct 18 games). NYG@WAS (Oct 11) and HOU@JAX (Oct 18
+  London) have no tracker rows. Oct 18 slate kicks 10am PT today
+  (HOU@JAX kicked 6:30am PT — post-kickoff, excluded from pre-kickoff
+  reads); MNF Oct 19 WAS@SF + TNF Oct 22 NE@CHI still in the window
+  (through Oct 26). Note: interim uses latest pre-kickoff reads; the
+  final verdict uses ~24h-out reads per the Test. Stays TESTING.
 - **Verdict:** —
 
 ### H-004 — Daily weather ladders overprice warmth
@@ -456,7 +480,6 @@ Any market counts — sports, awards, weather, Fed, crypto, anything Kalshi list
   Free (Kalshi + NWS).
 - **Result:** —
 - **Verdict:** —
-
 
 ### H-005 — September CPI ladder overprices the high tail
 - **Proposed:** 2026-10-02
@@ -769,13 +792,13 @@ Any market counts — sports, awards, weather, Fed, crypto, anything Kalshi list
   fit-residual reads (−5.22c Oct 13, +2.18c Oct 15), mean −1.52c —
   against the hypothesis and far too thin for a verdict. Operational
   note stands. Stays TESTING.
-  2026-10-17 (day 10, via hypothesis_reads.py --h10): KXBTCD-26OCT1712
-  thin again near $81k — kink_fit_c not computable (needs ≥4
-  two-sided), seventh thin day out of ten. Still only two computable
-  fit-residual reads (−5.22c Oct 13, +2.18c Oct 15), mean −1.52c —
-  against the hypothesis and far too thin for a verdict. The ~12-read
-  sample will not materialize at this thin-book rate without the
-  earlier/twice-daily read fix. Stays TESTING.
+  2026-10-18 (day 11, via hypothesis_reads.py --h10): KXBTCD-26OCT1812
+  round $81k leg — fit-residual kink −8.50c (raw neighbor-kink −4.50c,
+  curvature above spot). Fit reads now 3 (−5.22c Oct 13, +2.18c Oct 15,
+  −8.50c today), mean −3.85c — against the predicted ≥+0.75c and far
+  too thin for a verdict. The ~12-read sample will not materialize at
+  this thin-book rate without the earlier/twice-daily read fix
+  (flagged since 10-10). Stays TESTING.
 - **Verdict:** —
 
 ### H-011 — Daily BTC ladder overprices at-the-money volatility
@@ -828,11 +851,11 @@ Any market counts — sports, awards, weather, Fed, crypto, anything Kalshi list
   run self-skipped (tomorrow's KXBTCD ladder not listed yet at
   21:12Z; normal per design, not an error). This cron does not own
   collection. Needs ~15 days by Oct 23. Stays TESTING.
-  2026-10-17: 4 rows now (Oct 12, 13, 14, 16 — yesterday's 14:12 PT
-  watch run wrote a row: implied 0.862 vs realized 1.496, diff
-  −0.634). Diffs −0.103 / −0.194 / +0.306 / −0.634, mean ≈ −0.16
-  vol pts — against the predicted ≥+0.3 premium (n=4). Pace is ~4
-  rows in 5 days with self-skips; ~15 by Oct 23 is unlikely at this
+  2026-10-18: 5 rows now (Oct 12, 13, 14, 16, 17 — yesterday's 14:12 PT
+  watch run wrote a row: implied 0.986 vs realized 1.483, diff −0.497).
+  Diffs −0.103 / −0.193 / +0.306 / −0.634 / −0.497, mean ≈ −0.22
+  vol pts — against the predicted ≥+0.3 premium (n=5). Pace is ~5
+  rows in 6 days with self-skips; ~15 by Oct 23 is unlikely at this
   cadence. This cron does not own collection. Stays TESTING.
 - **Verdict:** —
 
@@ -1023,16 +1046,16 @@ Any market counts — sports, awards, weather, Fed, crypto, anything Kalshi list
   Oct 17 — the next elimination (TB or CLE) gives the second
   post-clinch read. WS26_ELIM map updated (+LAD 2026-10-15;
   argon-reviewed, no BLOCKERs). Stays TESTING.
-  2026-10-17 (day 6, via hypothesis_reads.py --h14, this cron): no new
-  eliminations — ALCS Game 4 (Oct 16) was RAINED OUT, rescheduled to
-  tonight 8pm ET; Game 5 Sun Oct 18 5pm ET (both at CLE); G6 Mon /
-  G7 Tue at TB if needed. CLE still leads 2-1. Live legs this
-  morning: MIL 65/66, CLE 20/20, TB 15/15. Eliminated legs
-  SD/NYY/ATL (Oct 7) + CWS (Oct 10) + LAD (Oct 15) still EMPTY order
-  books. 0/26 eliminated-leg-days with bid ≥2c — still against the
-  hypothesis (REJECT bar ≤20%; predicts ≥50% stale). The next
-  elimination (TB or CLE) gives the second post-clinch read, now
-  earliest tomorrow. Stays TESTING.
+  2026-10-18 (day 7, via hypothesis_reads.py --h14, this cron): no new
+  eliminations — ALCS Game 4 went to TB 7-3 last night (series tied
+  2-2; verified via press). Live legs repriced on the result: TB
+  15/15 → 22/22, CLE 20/20 → 13/13, MIL 65/66 → 64/65. Eliminated
+  legs SD/NYY/ATL (Oct 7) + CWS (Oct 10) + LAD (Oct 15) still EMPTY
+  order books. 0/31 eliminated-leg-days with bid ≥2c — still against
+  the hypothesis (REJECT bar ≤20%; predicts ≥50% stale). ALCS Game 5
+  today 5pm ET (Rasmussen vs Messick), G6 Mon Oct 19 / G7* Tue Oct 20
+  at TB — the next elimination gives the second post-clinch read,
+  earliest tonight. Stays TESTING.
 - **Verdict:** —
 
 ### H-015 — Pennant-winner momentum: Kalshi WS legs trade rich vs book outrights after the LCS clinch
@@ -1079,12 +1102,12 @@ Any market counts — sports, awards, weather, Fed, crypto, anything Kalshi list
   printed a nonsense MIL 34.11c — corrected; always check oddsFormat.
   Day-3 decay read (|dev| < 1c?) due Oct 19. ALCS still open (CLE
   leads TB 2-1); an AL clinch fires the second day-1 read.
-  2026-10-17 (clinch watch): no AL clinch — ALCS Game 4 (Oct 16) was
-  RAINED OUT; rescheduled to tonight 8pm ET, Game 5 Sun Oct 18 5pm ET
-  (both at CLE), G6 Mon / G7 Tue at TB if needed. CLE still leads 2-1.
-  MIL day-1 read stands (dev +3.65c Oct 16, in the predicted ≥+2c
-  direction); MIL day-3 decay read (|dev| < 1c?) due Oct 19. An AL
-  clinch fires the second day-1 read, earliest tomorrow. Stays TESTING.
+  2026-10-18 (clinch watch): no AL clinch — ALCS Game 4 went to TB 7-3
+  last night (series tied 2-2). Game 5 today 5pm ET, G6 Mon Oct 19,
+  G7* Tue Oct 20 (both at TB) — an AL clinch fires the second day-1
+  read, earliest tonight. MIL day-1 read stands (dev +3.65c Oct 16, in
+  the predicted ≥+2c direction); MIL day-3 decay read (|dev| < 1c?) due
+  Oct 19. Stays TESTING.
 - **Verdict:** —
 
 ---
@@ -1136,6 +1159,10 @@ Any market counts — sports, awards, weather, Fed, crypto, anything Kalshi list
   20.0 + TB 15.5; LAD eliminated Oct 15, delisted → 0) — still inside
   the 98–102c reject band. ALCS Game 4 rained out (tonight 8pm ET);
   WS Game 1 Fri Oct 23.
+  day-5 (2026-10-18, via the --h14 reads, this cron): Σ = 99.5c on the
+  3 live legs (MIL 64.5 + TB 22.0 + CLE 13.0 — repriced on last night's
+  TB 7-3 Game 4 win) — still inside the 98–102c reject band. ALCS
+  Game 5 today 5pm ET; WS Game 1 Fri Oct 23.
 - **Verdict:** —
 
 ---
@@ -1183,6 +1210,10 @@ Any market counts — sports, awards, weather, Fed, crypto, anything Kalshi list
   98–102c reject band. Opening night Tue Oct 20 (3 days out:
   BOS@DET, PHI@NYK, OKC@SAS — all three games' KXNBAGAME legs verified
   listed today). Stays TESTING.
+  day-4 (2026-10-18, via hypothesis_reads.py --h17, this cron): 15/30
+  legs two-sided, Σ = 97.5c on two-sided-leg mids — still inside the
+  98–102c reject band. Opening night Tue Oct 20 (2 days out). Stays
+  TESTING.
 - **Verdict:** —
 
 ---
@@ -1226,15 +1257,12 @@ Any market counts — sports, awards, weather, Fed, crypto, anything Kalshi list
   (T-010 territory), not this hypothesis's spread metric. Row in
   results/h18_fed_spreads.jsonl.
 - **Verdict:** —
-  day-2 (2026-10-17, BLACKOUT DAY 1, via hypothesis_reads.py --h18,
-  this cron): H25 bid 13 ask 14 (1.0c), H0 bid 86 ask 87 (1.0c) —
+  day-3 (2026-10-18, BLACKOUT DAY 2, via hypothesis_reads.py --h18,
+  this cron): H25 bid 12 ask 13 (1.0c), H0 bid 86 ask 87 (1.0c) —
   spreads still 1.0c on both two-sided legs, matching the full
   baseline (Oct 7–8 seeded + Oct 15–16, all 1.0c). No blackout
-  widening on day 1. Blackout window runs Oct 17–27; decision Oct 28
-  2pm ET. Context: FedWatch Oct-28 hike prob 15.5% (trade_date Oct 16
-  settle, via S-003 fedwatch_pull.py today); Kalshi H25 mid 13.5c →
-  dev −2.0c (the H-020 baseline). Row in results/h18_fed_spreads.jsonl.
-  Stays TESTING.
+  widening on day 2. Blackout window runs Oct 17–27; decision Oct 28
+  2pm ET. Row in results/h18_fed_spreads.jsonl. Stays TESTING.
 - **Verdict:** —
 
 ---
@@ -1278,15 +1306,23 @@ Any market counts — sports, awards, weather, Fed, crypto, anything Kalshi list
   Schedule shift: ALCS Game 4 (Oct 16) rained out → tonight; Game 5
   Sun Oct 18 5pm ET; G6 Mon / G7 Tue if needed. WS Game 1 Fri Oct 23.
   S-012 entered TRIAL on this pull. Stays TESTING.
+  2026-10-18 (ALCS Game 5 TB@CLE, first pitch 5:10pm ET): NO Kalshi
+  game event listed at the 8:48am PT read — the only open KXMLBGAME
+  event is yesterday's KXMLBGAME-26OCT172000TBCLE (expired
+  2026-10-18T03:00Z; Kalshi relabeled its title "Game 5" but its legs
+  are last night's). The morning pre-game read can't fire until Kalshi
+  lists the Game 5 event — FLAGGED for the 2h thesis watch's later
+  cycle to pick up the favorite-leg read (dev = Kalshi mid − devigged
+  book consensus, ~1 Odds credit) when the event appears. Probable
+  pitchers: Rasmussen (TB) vs Messick (CLE) per press. WS Game 1 Fri
+  Oct 23. Stays TESTING.
 - **Verdict:** —
 
 ---
 
 ### H-020 — Fed-blackout dovish drift on the hike leg's level
 - **Proposed:** 2026-10-17
-- **Status:** PROPOSED (Flash-triage winner #2, 2026-10-17: 15/20 —
-  cleanest test design, zero marginal cost; mechanism scored 2/5, the
-  verdict bar does the killing)
+- **Status:** TESTING (collection active since 2026-10-18 — this cron, via the --h18 reads + S-003 fedwatch series)
 - **Market(s):** KXFEDDECISION-26OCT (H25 leg)
 - **Hypothesis:** during the Fed blackout (Oct 17–27), Kalshi's H25
   (hike 25bp) YES mid drifts DOWN relative to CME FedWatch, as retail
@@ -1309,7 +1345,85 @@ Any market counts — sports, awards, weather, Fed, crypto, anything Kalshi list
   flat or rises into the decision. ~11 daily reads. Free (Kalshi +
   S-003). Collection starts tomorrow's run (this cron owns the daily
   H25 read; the FedWatch side rides the existing S-003 series).
+- **Result:** day-1 (2026-10-18, blackout day 2, via the --h18 read +
+  S-003 fedwatch_daily.jsonl, this cron): Kalshi H25 mid 12.5c
+  (12/13); FedWatch Oct-28 hike prob 15.5% (trade_date Oct 16 settle —
+  no weekend settle) → dev = −3.0c vs the Oct 17 baseline dev of −2.0c.
+  Day-1 move −1.0c, in the predicted direction (drifts down). Metric:
+  dev_Oct27 − dev_Oct17 ≤ −3c; REJECT if the dev is flat or rises.
+  Blackout window runs Oct 17–27; decision Oct 28 2pm ET. Stays
+  TESTING.
+- **Verdict:** —
+
+---
+
+### H-025 — NBA champion cross-venue opening-night premium
+- **Proposed:** 2026-10-18
+- **Status:** PROPOSED (Flash-triage winner #1, 2026-10-18: cross-venue
+  relative-value rather than re-treading MLB/Fed themes, clean 3-day
+  kill condition; red-team notes a possible 1–1.5c structural
+  Kalshi-vs-PMUS fee/settlement baseline gap to control for)
+- **Market(s):** KXNBA-27 (Kalshi) vs PMUS NBA champion futures
+- **Hypothesis:** Kalshi KXNBA-27 featured-team legs trade ≥2c rich vs
+  Polymarket US NBA champion mids on Oct 20–22, while non-featured
+  legs stay ≤0.5c apart.
+- **Mechanism:** opening-night narrative money (ring night, tripleheader)
+  hits Kalshi's retail-heavy futures book; PMUS flagship books are
+  deeper and hold the line. If featured legs don't diverge, the
+  venue-segmentation story dies — that flat result falsifies it.
+  (Different cut from H-017's Kalshi-internal adding-up read: this is
+  cross-venue leg-level, not Σ=100.)
+- **Test:** anchor NBA opening night Tue Oct 20 (tripleheader). Daily
+  ~9am PT Oct 20–22: dev = Kalshi YES mid − PMUS mid per leg (Kalshi
+  side from the --h17 reads, PMUS side via the new S-010 path).
+  Featured teams: the 6 opening-night teams (BOS, DET, PHI, NYK, OKC,
+  SAS). Metric: mean dev on featured-team legs vs non-featured legs,
+  ~18 leg-days. Predicts featured mean dev ≥ +2c AND non-featured ≤
+  +0.5c. REJECT if featured mean dev ≤ +0.5c. Free (keyless PMUS
+  gateway + Kalshi). Collection starts Oct 20 (this cron); consumes
+  S-010 — helps its trial bar.
 - **Result:** —
+- **Verdict:** —
+
+---
+
+### H-026 — Senate tail-lottery premium vs the copula model
+- **Proposed:** 2026-10-18
+- **Status:** PROPOSED (Flash-triage winner #2, 2026-10-18: classic
+  longshot behavioral bias over a 14-day multi-leg panel, zero ledger
+  overlap; red-team notes the joint test caveat — a "premium" could be
+  a Gaussian-copula tail misspecification rather than retail
+  mispricing — and wide half-spreads on deep OTM legs)
+- **Market(s):** RSENATESEATS-27 (tail legs B45 = R≤44 seats,
+  A57 = R≥58 seats)
+- **Hypothesis:** Kalshi's extreme-tail legs trade ≥3c rich vs the
+  Gaussian-copula model's true sim-tail probabilities, daily Oct
+  19–Nov 2.
+- **Mechanism:** retail overpays lottery tail legs (prospect-theory
+  longshot bias); makers shade deep-OTM tails to harvest rather than
+  tightening to the model. If Kalshi ≤ model on both tails, the
+  lottery story dies — that flat result falsifies it. (Different cut
+  from T-002's standing ladder trades: this is a tail-specific
+  lottery measurement, paper only.)
+- **Test:** anchor the Nov 3 midterms. Daily ~9am PT Oct 19–Nov 2
+  (this cron): model-implied tail probs from senate_model.py TRUE sim
+  tails (sum of raw simulate() totals for R≤44 / R≥58 — NOT the binned
+  seat_distribution, per the 2026-10-14 T-002 lesson) vs Kalshi B45/A57
+  YES mids (order book). Metric: mean(Kalshi mid − model prob) per
+  tail, ~28 leg-days. Predicts ≥ +3c on both tails. REJECT if mean ≤
+  0 on both. Free (Kalshi + existing model). Day-0 baseline read
+  today; panel starts Oct 19.
+- **Result:** day-0 baseline (2026-10-18, via new scanner/h26_tail_read.py,
+  this cron; argon-reviewed over 4 rounds — fixed a worst-bid
+  indexing bug, sub-cent truncation, and added a fail-loud guard for
+  missing competitive states): model rho=0.65 seed=7 — B45 fair 12.50c
+  vs Kalshi mid 10.0c (9/11) → premium −2.50c; A57 fair 2.38c vs
+  Kalshi mid 2.5c (2/3) → premium +0.12c. B45 trades below the model,
+  A57 dead on it — no lottery premium on day 0 (predicts ≥+3c on
+  both). Caveat stands (Flash red-team): a negative "premium" could
+  be model tail overfatness (Gaussian copula) as much as market
+  cheapness — the panel tests the persistence of the gap, not just
+  its sign. Row in results/h26_tail_reads.jsonl. Panel starts Oct 19.
 - **Verdict:** —
 
 ---

@@ -295,6 +295,12 @@ Mirrors the hypotheses ledger: propose broadly, test fast, kill cleanly.
 - 2026-10-16 — integration still queued (endpoint validation not yet
   done); window to Oct 20. Candidate first use: attribute the Oct 18
   divisional |dev| prints (ARI +2.07c, NYJ +1.23c) in H-006.
+- 2026-10-18 — AT RISK: window closes Oct 20, integration still
+  queued (4th day running). The ESPN NFL injury/news endpoints were
+  never validated; without a wired dataset by Oct 20 this trial
+  REJECTs. Natural first use remains the Oct 18 divisional |dev|
+  prints in H-006 (ARI +1.54c, TEN +0.98c, LAC +0.81c) — or concede
+  the slot.
 
 
 ### S-009 — Polymarket US World Series winner book (public gateway, keyless)
@@ -338,22 +344,27 @@ Mirrors the hypotheses ledger: propose broadly, test fast, kill cleanly.
 
 ### S-010 — Polymarket US NBA champion futures book (public gateway, keyless)
 - **Proposed:** 2026-10-14
-- **Status:** PROPOSED (keyless-SELF, ~one-sitting integration via the
-  S-009 pattern — enters TRIAL without counting against the cap)
+- **Status:** TRIAL (entered 2026-10-18 — H-025 drafted its collection; window to Oct 25)
 - **Integration:** SELF — PMUS public gateway REST, same enumeration +
   BBO pattern as S-009 (scanner/pmus_markets.py with the
   exponential-backoff retry fix); resolve the NBA champion market slug
   at integration (verify the market exists — if PMUS doesn't list NBA
   futures, the trial fails cleanly at this step). No signup, no key.
 - **Cost:** free, no API credits (unlike the paid Odds API /odds path).
-- **Feeds:** H-017 (Kalshi-vs-PMUS NBA champion adding-up comparison
-  and cross-venue mispricing at opening night — zero credits);
-  any future Kalshi-futures vs PMUS screens (NFL champion KXNFL-27
-  around the Super Bowl window).
+- **Feeds:** H-025 (Kalshi-vs-PMUS NBA champion cross-venue premium at
+  opening night — zero credits); H-017 (cross-venue context for the
+  adding-up read); any future Kalshi-futures vs PMUS screens (NFL
+  champion KXNFL-27 around the Super Bowl window).
 - **Trial bar:** within 7 days, resolve the NBA champion slug, pull
   BBOs, and build the first Kalshi-vs-PMUS NBA comparison dataset
   into results/, consumed by H-017's evaluation (opening-night reads
   start Oct 20, inside the window).
+- **Result / Verdict:** 2026-10-18 — integration started: the cached
+  Oct 13 enumeration only has last season's
+  `tec-nba-champ-2026-07-01-*` slugs; the current-season slug needs a
+  fresh gateway query. Two attempts hit the bursty Cloudflare
+  IncompleteRead flakiness (S-009's known issue); retrying later
+  today. H-017's Oct 20 opening-night window is the forcing function.
 
 
 ### S-011 — Official FOMC calendar feed (meetings, decisions, minutes, blackouts)
@@ -415,10 +426,14 @@ Mirrors the hypotheses ledger: propose broadly, test fast, kill cleanly.
 
 ### S-013 — ESPN public MLB API (probable pitchers + lineups, keyless)
 - **Proposed:** 2026-10-17
-- **Status:** PROPOSED (keyless-SELF, ~one-sitting integration — enters TRIAL without counting against the cap)
-- **Integration:** SELF — keyless REST (site.api.espn.com; validate the exact probable-pitcher/lineup endpoints at integration, same pattern as S-008's queued ESPN NFL work). No signup, no key.
+- **Status:** TRIAL (entered 2026-10-18 — endpoint validated today; window to Oct 25)
+- **Integration:** SELF — keyless REST (site.api.espn.com; validated
+  2026-10-18: the /scoreboard endpoint returns "probables" with
+  probableStartingPitcher + athlete fullName — today's ALCS Game 5
+  read returned Parker Messick (CLE) and Drew Rasmussen (TB), matching
+  press). No signup, no key.
 - **Cost:** free; ~1 request/game-day.
-- **Feeds:** H-019 (attribute game-level |dev| prints to pitching matchups — the WS-premium story needs the probable-pitcher control; e.g. today's ALCS Game 4 +1.58c TB read needs a Martinez-vs-bullpen-game check), H-024 (Game 1 rest/rust read needs the pitching context to isolate the narrative).
+- **Feeds:** H-019 (attribute game-level |dev| prints to pitching matchups — the WS-premium story needs the probable-pitcher control; e.g. today's ALCS Game 5 read needs the Rasmussen-vs-Messick check), H-024 (Game 1 rest/rust read needs the pitching context to isolate the narrative).
 - **Trial bar:** within 7 days, match probable-pitcher announcements to WS Games 1–3 devs in results/h19_mlb_games.jsonl and show the feed explains ≥1 |dev| ≥2c print; consumed by ≥1 hypothesis evaluation (H-019 or H-024).
 
 ---
@@ -430,4 +445,26 @@ Mirrors the hypotheses ledger: propose broadly, test fast, kill cleanly.
 - **Cost:** ~1 Odds API credit per game-day pull.
 - **Feeds:** the next NBA game-level hypothesis (H-023's ring-night read was triaged out 2026-10-17 on a flawed premise — Boston, not NYK, raises the banner; a corrected opening-week narrative hypothesis would consume this); any future KXNBAGAME-vs-books screen.
 - **Trial bar:** within 7 days of entering TRIAL, pull opening-week NBA moneylines, devig, and produce the first Kalshi-vs-books NBA game comparison dataset into results/, consumed by ≥1 hypothesis evaluation.
+- **Result / Verdict:** —
+
+---
+
+### S-015 — Cleveland Fed inflation nowcast feed (nowcast_month.json, keyless)
+- **Proposed:** 2026-10-18
+- **Status:** ACTIVE (trial bar met on entry — the feed has been consumed since Oct 9; formalizing a source the lab already depends on)
+- **Integration:** SELF — the Cleveland Fed publishes its nowcast as a machine-readable nowcast_month.json; scanner/nowcast_watch.py reads it directly every 2h (step 0 of the thesis watch), flagging ≥0.5bp moves vs results/nowcast_state.json. Validated in production since 2026-10-08. No signup, no key.
+- **Cost:** free; ~12 requests/day from the existing watch cadence.
+- **Feeds:** T-009 (the nowcast is the fair-value anchor — the Oct CPI print's 0.59% vs the frozen 0.2693 September nowcast was the S-004 rejection's key evidence); H-012 (four pre-print YoY reads Oct 10–13 all consumed the nowcast m/m for the staleness metric); any future CPI hypothesis.
+- **Trial bar:** within 7 days, show the feed's nowcast m/m series consumed by ≥1 hypothesis evaluation.
+- **Result / Verdict:** 2026-10-18 — bar met on entry: H-012's verdict (|3.60−3.74|=0.14c → REJECT, Oct 14) consumed four nowcast reads, and the nowcast's freeze at 0.2693 m/m through a −2.3% w/w gasoline swing plus a hot print is itself a standing finding (S-004's rejection note asks whether the feed's gasoline component is lagged — worth one question, not a new source).
+
+---
+
+### S-016 — ESPN public MLB scoreboard (final scores, keyless)
+- **Proposed:** 2026-10-18
+- **Status:** TRIAL (entered 2026-10-18 — endpoint validated today alongside S-013; window to Oct 25; keyless-SELF, no cap slot)
+- **Integration:** SELF — keyless REST (site.api.espn.com/apis/site/v2/sports/baseball/mlb/scoreboard?dates=YYYYMMDD; validated 2026-10-18 returning today's ALCS Game 5 event). Parse final scores + status for settlement. No signup, no key.
+- **Cost:** free; ~1 request/day.
+- **Feeds:** T-008 (the CLV measurement rig settles games for hypothetical P&L — needs an authoritative final-score feed); H-019 (WS/ALCS game outcomes for the championship-premium sample); H-002's captured games (settlement context for the in-play divergence reads).
+- **Trial bar:** within 7 days, build results/mlb_final_scores.jsonl with final scores for the Oct 18–24 postseason games and show it consumed by ≥1 hypothesis or thesis evaluation (T-008 settlement or H-019).
 - **Result / Verdict:** —
