@@ -42,4 +42,13 @@ live trading with scored calibration.
   log the reasoning — rather than queuing silently.
 - New venues and pair execution go live autonomously once the required
   infrastructure (harness, journal, guardrails, keys) exists.
+- Arming (2026-10-17): the LIVE-ARMED list in theses.md is the single
+  source of truth — `live_trade.check_thesis()` parses it to gate every
+  live order, and `second_opinion.py` imports that same function (never
+  hardcode the list). T-001/T-002 Status fixed research→armed (neither
+  has fired yet, so no paper history behind the arming). T-007/T-009 are
+  annotated NO NEW ENTRIES per the 2026-10-12 EXIT standing decision but
+  STAY listed — check_thesis() gates exits too, so delisting them would
+  trap the open positions (+5 T0.3/-5 T0.4, +5 29FEB01-T1.5). No-new-entry
+  is enforced at the watch layer by the standing decision.
 - Full detail lives in `scanner/methodology.md`; don't duplicate it here.
