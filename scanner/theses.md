@@ -23,6 +23,10 @@ PMUS live orders additionally require the key-rotation interlock
 exposed Oct-2026 key is rotated.
 
 - T-001, T-002, T-005, T-007, T-008, T-009
+- T-007, T-009: NO NEW ENTRIES per the 2026-10-12 EXIT standing decision —
+  positions held and exited per invalidation rules only. They stay listed here
+  because check_thesis() in live_trade.py gates ALL live orders including
+  exits; removing them would trap the open positions.
 - T-003 is a Kalshi↔Polymarket PAIR — never trade either leg alone.
   Paired execution goes live autonomously once a reviewed paired-trade
   harness exists (both legs placed atomically, within per-venue
@@ -32,7 +36,7 @@ exposed Oct-2026 key is rotated.
 ---
 
 ## T-001 — Senate control consistency (parts vs whole)
-- **Status:** research
+- **Status:** armed
 - **Hypothesis:** Kalshi's per-race Senate markets (SENATE\<ST\>-26-D) and its
   aggregate control market (CONTROLS-2026-D) are priced by different crowds and
   can disagree with each other beyond what correlation justifies.
@@ -120,7 +124,7 @@ exposed Oct-2026 key is rotated.
 - 2026-10-05 10:12 PT: re-run: implied P(Dem control, rho=0.65) = 60.0% vs Kalshi CONTROLS-2026-D 64.5% (gap 4.5c < 8c) vs Polymarket 65.5%; TX p_D=0.665, all 14 competitive races on market quotes. Still does not fire.
 
 ## T-002 — Senate seat-count ladder vs simulated distribution
-- **Status:** research
+- **Status:** armed
 - **Hypothesis:** RSENATESEATS-27 legs (exact R seats E45–E57 + B45/A57 tails)
   form a full distribution that can be compared leg-by-leg against the
   senate_model simulated seat distribution. Tails are usually mispriced
