@@ -95,8 +95,130 @@ def check_thesis(tid):
         die(f"{tid} not found in theses.md — write the thesis first")
 
 
-DAY_BAL_STATE = BASE / "results" / "day_balance.json"
 NY = ZoneInfo("America/New_York")
+
+
+def _et_date(ts_str):
+    """ET calendar date for a journal timestamp (the trading day)."""
+    if not ts_str:
+        return ""
+    try:
+        dt = datetime.fromisoformat(ts_str.replace("Z", "+00:00"))
+        if dt.tzinfo is None:
+            dt = dt.replace(tzinfo=timezone.utc)
+        return dt.astimezone(NY).date().isoformat()
+    except Exception:
+        return ts_str[:10]
+
+
+def _compute_journal_pnl_events(rows=None):
+    """Realized P&L events from the paper journal only.
+
+    Same lot-tracking design as live_trade: average-cost YES-exposure
+    lots per ticker from 'order' rows (skipping canceled orders); an
+    event per lot close/reduction. Explicit 'close_pnl' rows are honored
+    once — linked by order_id, or unlinked rows suppress auto-computed
+    events for the same ticker+day (covers historical closes and
+    settlements written without an order_id).
+    Returns (events, lots); each event is (et_date, ticker, pnl_cents, note).
+    """
+    if rows is None:
+        rows = journal_read()
+    canceled_ids = {
+        e.get("order_id") for e in rows
+        if e.get("kind") == "cancel" and e.get("order_id")
+    }
+    explicit_oids = {
+        e.get("order_id") for e in rows
+        if e.get("kind") == "close_pnl" and e.get("order_id")
+    }
+    explicit_unlinked = {
+        (e.get("ticker", ""), _et_date(e.get("ts", "")))
+        for e in rows
+        if e.get("kind") == "close_pnl" and not e.get("order_id")
+    }
+    lots = {}
+    events = []
+    for e in rows:
+        kind = e.get("kind")
+        if kind == "close_pnl":
+            events.append((
+                _et_date(e.get("ts", "")),
+                e.get("ticker", ""),
+                float(e.get("pnl_cents", 0.0)),
+                e.get("note", ""),
+            ))
+            continue
+        if kind != "order":
+            continue
+        oid = e.get("order_id")
+        if (oid and oid in canceled_ids) or e.get("status") == "canceled":
+            continue
+        ticker = e.get("ticker")
+        count = float(e.get("count") or 0)
+        price_c = float(e.get("price_c") or 0)
+        if not ticker or count <= 0 or price_c <= 0:
+            continue
+        is_yes = (e.get("side") == "yes")
+        is_buy = (e.get("action") == "buy")
+        dq = count if (is_buy == is_yes) else -count
+        yes_px = price_c if is_yes else (100.0 - price_c)
+        fee_c = float(
+            e.get("est_fee_cents")
+            if e.get("est_fee_cents") is not None
+            else taker_fee_cents(count, price_c)
+        )
+        fee_per_c = fee_c / count
+        st = lots.setdefault(
+            ticker, {"qty": 0.0, "avg_yes_c": 0.0, "fee_per_c": 0.0})
+        if st["qty"] != 0.0 and (st["qty"] > 0) != (dq > 0):
+            closed = min(abs(st["qty"]), abs(dq))
+            gross_per_c = (
+                (yes_px - st["avg_yes_c"])
+                if st["qty"] > 0
+                else (st["avg_yes_c"] - yes_px)
+            )
+            net_pnl = closed * (gross_per_c - st["fee_per_c"] - fee_per_c)
+            day = _et_date(e.get("ts", ""))
+            if not (oid and oid in explicit_oids) and \
+                    (ticker, day) not in explicit_unlinked:
+                events.append((
+                    day, ticker, round(net_pnl, 2),
+                    f"auto: closed {closed:g}x {ticker}",
+                ))
+            rem_open = abs(st["qty"]) - closed
+            rem_new = abs(dq) - closed
+            if rem_open > 0:
+                st["qty"] = rem_open if st["qty"] > 0 else -rem_open
+            elif rem_new > 0:
+                st["qty"] = rem_new if dq > 0 else -rem_new
+                st["avg_yes_c"] = yes_px
+                st["fee_per_c"] = fee_per_c
+            else:
+                st["qty"] = 0.0
+                st["avg_yes_c"] = 0.0
+                st["fee_per_c"] = 0.0
+        else:
+            old_q = abs(st["qty"])
+            new_q = old_q + abs(dq)
+            st["avg_yes_c"] = \
+                (old_q * st["avg_yes_c"] + abs(dq) * yes_px) / new_q
+            st["fee_per_c"] = \
+                (old_q * st["fee_per_c"] + abs(dq) * fee_per_c) / new_q
+            st["qty"] += dq
+    return events, lots
+
+
+def day_realized_pnl_cents(c=None):
+    """Realized paper P&L today (ET) in cents, position-based.
+
+    From the paper journal only — the demo $10/day gate measures the
+    paper harness, never demo-account cash movement. Client arg kept
+    for caller compatibility (unused).
+    """
+    today = trading_today()
+    events, _ = _compute_journal_pnl_events()
+    return sum(pnl for dt, _, pnl, _ in events if dt == today)
 
 
 def trading_today():
@@ -109,24 +231,6 @@ def balance_cents(c):
     if b.get("balance") is not None:
         return int(b["balance"])
     return int(round(float(b.get("balance_dollars", 0)) * 100))
-
-
-def day_realized_pnl_cents(c):
-    """Realized P&L today in cents, from cash-balance movement.
-
-    Demo cash only moves on fills, so balance-now minus balance-at-day-start
-    is realized P&L net of fees. The old journal-based version never saw a
-    close_pnl row and always returned 0 — the $10 kill never fired.
-    """
-    today = trading_today()
-    try:
-        st = json.loads(DAY_BAL_STATE.read_text())
-    except Exception:
-        st = {}
-    if st.get("date") != today or "start_cents" not in st:
-        st = {"date": today, "start_cents": balance_cents(c)}
-        DAY_BAL_STATE.write_text(json.dumps(st))
-    return balance_cents(c) - st["start_cents"]
 
 
 def _pos_size(p):
@@ -288,8 +392,10 @@ def cmd_journal(pnl=False):
             print(f"{e['ts'][:16]} CLOSE {e['ticker']}: "
                   f"{e['pnl_cents']:+.0f}c net [{e['thesis']}] {e.get('note','')}")
     if pnl:
-        tot = sum(e["pnl_cents"] for e in rows if e.get("kind") == "close_pnl")
-        print(f"total realized: {tot:+.0f}c")
+        events, _ = _compute_journal_pnl_events(rows)
+        tot = sum(p for _, _, p, _ in events)
+        today_tot = sum(p for dt, _, p, _ in events if dt == trading_today())
+        print(f"total realized: {tot:+.0f}c  (today ET: {today_tot:+.0f}c)")
 
 
 def main():

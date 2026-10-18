@@ -64,6 +64,7 @@ import urllib.request
 import urllib.error
 from datetime import datetime, timezone
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 sys.path.insert(0, str(Path.home() / "workspace" / "polymarket_us"))
 from pmus_client import _signed_request, _public  # noqa: E402
@@ -132,13 +133,132 @@ def check_thesis(tid):
         die(f"thesis {tid} is not LIVE-ARMED (see theses.md)")
 
 
+NY = ZoneInfo("America/New_York")
+
+
+def trading_today():
+    # Trading day in US Eastern: UTC midnight is 7-8pm ET, mid-session.
+    return datetime.now(NY).date().isoformat()
+
+
+def _et_date(ts_str):
+    """ET calendar date for a journal timestamp (the trading day)."""
+    if not ts_str:
+        return ""
+    try:
+        dt = datetime.fromisoformat(ts_str.replace("Z", "+00:00"))
+        if dt.tzinfo is None:
+            dt = dt.replace(tzinfo=timezone.utc)
+        return dt.astimezone(NY).date().isoformat()
+    except Exception:
+        return ts_str[:10]
+
+
+def _compute_journal_pnl_events(rows=None):
+    """Realized P&L events from the PMUS journal only.
+
+    PMUS orders are all YES shares (no side field): buys add exposure,
+    sells reduce it. Average-cost lots per slug from 'order' rows;
+    an event per lot close/reduction. Explicit 'close_pnl' rows are
+    honored once — linked by order_id, or unlinked rows suppress
+    auto-computed events for the same slug+day (historical closes and
+    settlements written without an order_id).
+    Returns (events, lots); each event is (et_date, slug, pnl_cents, note).
+    """
+    if rows is None:
+        rows = journal_read()
+    canceled_ids = {
+        e.get("order_id") for e in rows
+        if e.get("kind") == "cancel" and e.get("order_id")
+    }
+    explicit_oids = {
+        e.get("order_id") for e in rows
+        if e.get("kind") == "close_pnl" and e.get("order_id")
+    }
+    explicit_unlinked = {
+        (e.get("slug", ""), _et_date(e.get("ts", "")))
+        for e in rows
+        if e.get("kind") == "close_pnl" and not e.get("order_id")
+    }
+    lots = {}
+    events = []
+    for e in rows:
+        kind = e.get("kind")
+        if kind == "close_pnl":
+            events.append((
+                _et_date(e.get("ts", "")),
+                e.get("slug", ""),
+                float(e.get("pnl_cents", 0.0)),
+                e.get("note", ""),
+            ))
+            continue
+        if kind != "order":
+            continue
+        oid = e.get("order_id")
+        if (oid and oid in canceled_ids) or e.get("status") == "canceled":
+            continue
+        slug = e.get("slug")
+        count = float(e.get("count") or 0)
+        price_c = float(e.get("price_c") or 0)
+        if not slug or count <= 0 or price_c <= 0:
+            continue
+        dq = count if e.get("action") == "buy" else -count
+        fee_c = float(
+            e.get("est_fee_cents")
+            if e.get("est_fee_cents") is not None
+            else taker_fee_cents(count, price_c)
+        )
+        fee_per_c = fee_c / count
+        st = lots.setdefault(
+            slug, {"qty": 0.0, "avg_px_c": 0.0, "fee_per_c": 0.0})
+        if st["qty"] != 0.0 and (st["qty"] > 0) != (dq > 0):
+            closed = min(abs(st["qty"]), abs(dq))
+            gross_per_c = (
+                (price_c - st["avg_px_c"])
+                if st["qty"] > 0
+                else (st["avg_px_c"] - price_c)
+            )
+            net_pnl = closed * (gross_per_c - st["fee_per_c"] - fee_per_c)
+            day = _et_date(e.get("ts", ""))
+            if not (oid and oid in explicit_oids) and \
+                    (slug, day) not in explicit_unlinked:
+                events.append((
+                    day, slug, round(net_pnl, 2),
+                    f"auto: closed {closed:g}x {slug}",
+                ))
+            rem_open = abs(st["qty"]) - closed
+            rem_new = abs(dq) - closed
+            if rem_open > 0:
+                st["qty"] = rem_open if st["qty"] > 0 else -rem_open
+            elif rem_new > 0:
+                st["qty"] = rem_new if dq > 0 else -rem_new
+                st["avg_px_c"] = price_c
+                st["fee_per_c"] = fee_per_c
+            else:
+                st["qty"] = 0.0
+                st["avg_px_c"] = 0.0
+                st["fee_per_c"] = 0.0
+        else:
+            old_q = abs(st["qty"])
+            new_q = old_q + abs(dq)
+            st["avg_px_c"] = \
+                (old_q * st["avg_px_c"] + abs(dq) * price_c) / new_q
+            st["fee_per_c"] = \
+                (old_q * st["fee_per_c"] + abs(dq) * fee_per_c) / new_q
+            st["qty"] += dq
+    return events, lots
+
+
 def day_realized_pnl_cents():
-    today = datetime.now(timezone.utc).date().isoformat()
-    pnl = 0
-    for e in journal_read():
-        if e.get("kind") == "close_pnl" and e.get("ts", "")[:10] == today:
-            pnl += e.get("pnl_cents", 0)
-    return pnl
+    """Realized PMUS harness P&L today (ET) in cents, position-based.
+
+    From the PMUS journal only — personal trades on the account never
+    affect the $10/day gate. (Previously UTC-date + explicit-rows-only,
+    which silently returned 0 since place() never wrote close_pnl rows.)
+    """
+    today = trading_today()
+    events, _ = _compute_journal_pnl_events()
+    return sum(pnl for dt, _, pnl, _ in events if dt == today)
 
 
 def positions_map():
