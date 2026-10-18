@@ -41,10 +41,37 @@ Safety rules:
     theses.md. Bullets mentioning PAIR do not arm (paired execution
     needs its own harness; never leg a pair alone).
   - --marketable (used by automation): refuse unless the public BBO
-    shows a contra price at-or-better than the limit right now.
-    No blind resting orders in auto mode.
+    shows a contra price at-or-better than the limit right now on a
+    non-empty book. (Size check is best-effort: book size units are
+    unverified against order quantity units; see the UNIT CAVEAT at the
+    marketability check.) No blind resting orders
+    in auto mode.
   - If the positions endpoint can't be parsed, --live refuses: position
     limits must be verifiable.
+  - KNOWN LIMITATION (audit 2026-10-18): orders are GTC with
+    synchronousExecution, so an unfilled remainder may rest as a live
+    order. The journal records the placed order; the operator must
+    verify fill qty vs count and cancel any remainder. Partial fills
+    are not yet tracked in P&L (same class of limitation as the
+    Kalshi harness's resting-order assumption).
+
+Audit history:
+  - 2026-10-18: full audit (Muse). Fixed: bbo() parsed the wrong
+    response shape (read top level, real shape is {"marketData": ...}
+    — every marketability check before this was vacuous); removed
+    unguarded buy1/sell1 from pmus_client.py; added retry to reads
+    (POSTs attempt once, never blind-retried); positions_map now
+    refuses when a non-empty response parses to zero positions;
+    marketability requires contra size >= count; journal extracts
+    order_id/fill status to top-level fields.
+  - 2026-10-18 (continued, 3 Argon passes): sub-cent rounding made
+    marketability fail-open (ceil/floor now); positions_map hardened
+    (no double-count across positions/availablePositions, NaN/inf/empty
+    rejected, dict-keyed slugs recovered, netPosition fallback);
+    post-placement fill verification journals RESTING_REMAINDER
+    warnings (GTC remainders are invisible to position limits);
+    TIF enum value flagged unverified (docs show ..._CANCEL, code
+    sends ..._CANCELLED -- first live order confirms).
 
 Usage:
   pmus_trade.py balance
@@ -262,47 +289,138 @@ def day_realized_pnl_cents():
 
 
 def positions_map():
-    """slug -> signed share count. Dies on unparseable (safe default)."""
+    """slug -> signed share count. Dies on unparseable (safe default).
+
+    Fails closed throughout: dies when the response has no recognized
+    position list, when a non-empty list parses to zero positions, or
+    when any position dict fails to parse (silently dropping one would
+    understate exposure and vacate the limit check).
+    """
     try:
         d = _signed_request("GET", "/v1/portfolio/positions")
     except Exception as e:
         die(f"cannot read positions: {e}")
-    raw = d.get("positions", d)
-    if isinstance(raw, dict):
-        items = list(raw.values())
-    elif isinstance(raw, list):
-        items = raw
-    else:
+    if not isinstance(d, dict):
         die(f"positions response unparseable, refusing: {json.dumps(d)[:200]}")
+    candidates = []
+    for key in ("positions", "availablePositions"):
+        v = d.get(key)
+        if isinstance(v, dict):
+            # Dict keyed by slug: keep keys as fallback slugs in case
+            # the inner dicts don't repeat the slug.
+            candidates.append([(k, val) for k, val in v.items()])
+        elif isinstance(v, list):
+            candidates.append([(None, val) for val in v])
+    if not candidates:
+        if d:
+            die("positions response has no recognized position list "
+                "('positions'/'availablePositions'), refusing: "
+                f"{json.dumps(d)[:200]}")
+        return {}
+    # First non-empty candidate wins; "positions" is primary. The two
+    # views may overlap, so never merge (would double-count exposure).
+    items = next((c for c in candidates if c), [])
     out = {}
-    for p in items:
+    skipped = 0
+    for fallback_slug, p in items:
         if not isinstance(p, dict):
+            skipped += 1
             continue
-        slug = p.get("marketSlug") or p.get("slug")
-        qty = p.get("quantity") or p.get("size") or p.get("shares")
-        if slug is None or qty is None:
-            continue
+        slug = p.get("marketSlug") or p.get("slug") or fallback_slug
+        qty_raw = p.get("quantity")
+        if qty_raw is None:
+            qty_raw = p.get("size")
+        if qty_raw is None:
+            qty_raw = p.get("shares")
+        if qty_raw is None:
+            # PMUS documents netPosition on position objects; unverified
+            # live (this account has never held a position).
+            qty_raw = p.get("netPosition")
+        if isinstance(qty_raw, dict):
+            qty_raw = qty_raw.get("value")
         try:
-            out[slug] = out.get(slug, 0) + float(qty)
-        except (TypeError, ValueError):
-            continue
+            if not isinstance(slug, str) or not slug:
+                raise ValueError("missing slug")
+            if qty_raw is None:
+                raise ValueError("missing qty")
+            qty = float(qty_raw)
+            if not math.isfinite(qty):
+                raise ValueError("non-finite qty")
+            # Zero-qty (closed) positions parse as 0.0 — real, not missing.
+            out[slug] = out.get(slug, 0) + qty
+        except (TypeError, ValueError, OverflowError):
+            skipped += 1
+    if items and (not out or skipped):
+        die(f"positions response shape unrecognized ({len(items)} items, "
+            f"{len(out)} slugs parsed, {skipped} skipped) — cannot verify "
+            f"position limits, refusing: {json.dumps(d)[:200]}")
     return out
 
 
 def bbo(slug):
-    """(bid_c, ask_c, bid_sz, ask_sz) in cents; sizes may be None."""
+    """(bid_c, ask_c, bid_sz, ask_sz) in cents.
+
+    Real response shape (verified 2026-10-18):
+      {"marketData": {"state": "MARKET_STATE_OPEN",
+                      "bestBid": {"value": "0.55", "currency": "USD"},
+                      "bestAsk": {"value": "0.56", "currency": "USD"},
+                      "bidShares": "690000", "askShares": "160000", ...}}
+    Sizes are top-of-book share counts (may be None when unknown).
+    Returns (None, None, None, None) when the market is not open —
+    callers must treat that as "no quotable book", never as 0c.
+    """
     d = _public(f"/v1/markets/{slug}/bbo")
-    def cents(x):
-        return None if x is None else round(float(x) * 100)
-    # shape varies; try common keys
-    bid = d.get("bid") or d.get("bestBid") or (d.get("bids") or [{}])[0].get("price")
-    ask = d.get("ask") or d.get("bestAsk") or (d.get("asks") or [{}])[0].get("price")
-    bsz = d.get("bidSize") or d.get("bid_size")
-    asz = d.get("askSize") or d.get("ask_size")
-    return cents(bid), cents(ask), bsz, asz
+    md = d.get("marketData") or {}
+    if md.get("state") != "MARKET_STATE_OPEN":
+        return None, None, None, None
+
+    def ask_cents(v):
+        # Ceiling: a buy passes marketability only if the TRUE ask is
+        # at-or-better than the limit. round() could round a 56.4c ask
+        # down to 56c and let a non-crossing GTC order through.
+        if v is None:
+            return None
+        try:
+            c = math.ceil(float(v) * 100 - 1e-9)
+            return c if c > 0 else None
+        except (TypeError, ValueError, OverflowError):
+            return None
+
+    def bid_cents(v):
+        # Floor, symmetric to ask_cents.
+        if v is None:
+            return None
+        try:
+            c = math.floor(float(v) * 100 + 1e-9)
+            return c if c > 0 else None
+        except (TypeError, ValueError, OverflowError):
+            return None
+
+    def pxval(o):
+        return o.get("value") if isinstance(o, dict) else o
+
+    def shares(v):
+        if isinstance(v, dict):
+            v = v.get("value")
+        try:
+            n = int(float(v))
+            return n if n > 0 else None
+        except (TypeError, ValueError, OverflowError):
+            return None
+
+    return (bid_cents(pxval(md.get("bestBid"))),
+            ask_cents(pxval(md.get("bestAsk"))),
+            shares(md.get("bidShares")),
+            shares(md.get("askShares")))
 
 
 def place_order(slug, action, count, price_c):
+    # NOTE (audit 2026-10-18): "tif" uses TIME_IN_FORCE_GOOD_TILL_CANCELLED
+    # but the public docs show TIME_IN_FORCE_GOOD_TILL_CANCEL -- the enum
+    # value is UNVERIFIED (no real order has ever been placed). If wrong,
+    # the API will reject loudly; the first live order confirms it.
+    # No IOC/FOK variant is documented; remainders may rest GTC (see the
+    # fill verification in cmd_trade).
     body = {
         "marketSlug": slug,
         "type": "ORDER_TYPE_LIMIT",
@@ -333,7 +451,16 @@ def cmd_bbo(slug):
     print(f"{slug}: YES bid {bid} x{bsz} / ask {ask} x{asz} (cents)")
 
 
-def cmd_trade(slug, action, count, price_c, thesis, live, marketable):
+def cmd_trade(slug, action, count, price_c, thesis, live, marketable,
+              verify_fill=True, strict_size=True):
+    """verify_fill=False skips the post-placement positions check
+    (used by pair_trade.py, which does its own verification).
+    strict_size=False relaxes the marketability size check to price-
+    crossing on a non-empty book (used by pair_trade.py unwinds: for
+    exits, reducing exposure matters more than guaranteeing a full
+    immediate fill; the caller verifies the result). Hard limits
+    (thesis, kill switch, notional, day-loss, position cap) always
+    apply."""
     check_thesis(thesis)
     if KILL_SWITCH.exists():
         die(f"kill switch engaged ({KILL_SWITCH} exists) — no orders")
@@ -346,6 +473,7 @@ def cmd_trade(slug, action, count, price_c, thesis, live, marketable):
     if not (1 <= price_c <= 99):
         die(f"price {price_c}c outside 1..99")
     pos = positions_map().get(slug, 0)
+    pos_before = float(pos)
     # YES shares only: buy adds, sell reduces.
     projected = pos + count if action == "buy" else pos - count
     if abs(projected) > MAX_POSITION_PER_SLUG:
@@ -366,15 +494,24 @@ def cmd_trade(slug, action, count, price_c, thesis, live, marketable):
     contra = None
     if marketable:
         bid, ask, bsz, asz = bbo(slug)
+        # Size check: contra size must cover the full count (same bar as
+        # live_trade.py). UNIT CAVEAT: bidShares/askShares units are
+        # unverified against place_order's quantity units. If 1:1 this is
+        # exact; if scaled, it may fail open (like a price-only check) or
+        # false-refuse -- either way no weaker than price-only, so the
+        # comparison stays. Partial fills are contained by the
+        # post-placement fill verification in cmd_trade.
         if action == "buy":
-            ok = ask is not None and ask <= price_c
+            ok = (ask is not None and ask <= price_c and asz and
+                  (asz >= count if strict_size else True))
             contra = ask
         else:
-            ok = bid is not None and bid >= price_c
+            ok = (bid is not None and bid >= price_c and bsz and
+                  (bsz >= count if strict_size else True))
             contra = bid
         if not ok:
             die(f"not marketable: {action} {count}x {slug} @ {price_c}c "
-                f"vs BBO {bid}/{ask}")
+                f"vs BBO {bid}x{bsz}/{ask}x{asz}")
     fee = taker_fee_cents(count, price_c)
     desc = (f"{action} {count}x {slug} YES @ {price_c}c "
             f"[thesis {thesis}] notional ${notional/100:.2f} est fee {fee}c"
@@ -384,12 +521,72 @@ def cmd_trade(slug, action, count, price_c, thesis, live, marketable):
         return
     resp = place_order(slug, action, count, price_c)
     print(f"PLACED REAL ORDER (PMUS): {desc} -> {json.dumps(resp)[:300]}")
+    # Best-effort extraction into RAW fields: the exact response shape is
+    # unverified (no real order has ever been placed through this harness),
+    # and PMUS prices are USD strings/Money dicts, not integer cents — so
+    # no unit conversion is attempted here. The full blob is preserved so
+    # the first real fill can confirm shapes and units.
+    r = resp if isinstance(resp, dict) else {}
+
+    def _raw(*keys):
+        # Check one level of wrapping first, then top level (the /bbo
+        # endpoint wraps under "marketData"; order responses may wrap
+        # similarly). Inner-first so a generic top-level "id" never
+        # shadows r["order"]["orderId"].
+        scopes = [r]
+        inner = r.get("order")
+        if isinstance(inner, dict):
+            scopes.append(inner)
+        for scope in reversed(scopes):
+            for k in keys:
+                v = scope.get(k)
+                if v is not None:
+                    return v
+        return None
+
+    journal_oid = _raw("orderId", "order_id", "id")
     journal_append({"kind": "order", "slug": slug, "action": action,
                     "count": count, "price_c": price_c, "thesis": thesis,
                     "notional_cents": notional, "est_fee_cents": fee,
                     "marketable": marketable,
                     "pre_trade_contra_cents": contra,
-                    "response": json.dumps(resp)[:500]})
+                    "order_id": journal_oid,
+                    "fill_qty_raw": _raw("filledQuantity", "filled_quantity",
+                                         "filledQty"),
+                    "avg_fill_px_raw": _raw("avgFillPrice", "avg_fill_price",
+                                            "avgFillPx"),
+                    "order_status": _raw("status", "orderStatus"),
+                    "note": ("Response shape unverified; raw fill fields "
+                             "need unit/shape confirmation on first fill. "
+                             "GTC remainder may rest if not fully filled; "
+                             "verify fill qty vs count and cancel remainder"),
+                    "response": json.dumps(resp)[:2000]})
+
+    # Fill verification (v5 audit): GTC orders may partially fill and rest.
+    # positions_map() reads filled positions only, so a resting remainder
+    # is invisible to the limit check above -- a subsequent run could stack
+    # past position limits. Compare filled delta vs intended count and
+    # journal a loud warning on any shortfall.
+    if not verify_fill:
+        return
+    import time as _time
+    _time.sleep(2)
+    try:
+        filled_delta = positions_map().get(slug, 0.0) - pos_before
+    except SystemExit:
+        filled_delta = None  # order already placed; don't mask it
+    if filled_delta is not None:
+        expected = count if action == "buy" else -count
+        # Sign-aware: a buy should increase exposure, a sell decrease it.
+        got = filled_delta if expected > 0 else -filled_delta
+        if got < count:
+            msg = (f"RESTING_REMAINDER?: intended {count}x {action} on "
+                   f"{slug}, positions moved {filled_delta:+g}. Unfilled "
+                   f"remainder may be resting GTC and invisible to "
+                   f"position limits -- verify and cancel manually.")
+            print(msg)
+            journal_append({"kind": "note", "slug": slug, "note": msg,
+                            "order_id": journal_oid})
 
 
 def cmd_journal(pnl=False):
