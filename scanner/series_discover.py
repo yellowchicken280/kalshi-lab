@@ -10,12 +10,13 @@ not full enumeration.
 
 Usage:
     from series_discover import find_series
-    hits = find_series(["house"], must=["house"], limit_pages=20)
+    hits = find_series(["house"], must_all=True, limit_pages=20)
     # -> [("CONTROLH", "Which party will win the U.S. House?"), ...]
 """
 
 import sys
 import time
+import urllib.parse
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -28,6 +29,10 @@ def find_series(keywords, must_all=False, limit_pages=20, limit_per_page=200):
     must_all: if True, ALL keywords must appear; else ANY.
     limit_pages: max event pages to scan (rate-limit safety).
     """
+    # Normalize: lowercase, drop empties. Empty keyword list matches nothing.
+    keywords = [k.lower() for k in keywords if k]
+    if not keywords:
+        return []
     # Lazy import so this module doesn't require keys at import time.
     import live_trade as kalshi
 
@@ -39,7 +44,7 @@ def find_series(keywords, must_all=False, limit_pages=20, limit_per_page=200):
     for page in range(limit_pages):
         url = f"/trade-api/v2/events?status=open&limit={limit_per_page}"
         if cursor:
-            url += f"&cursor={cursor}"
+            url += f"&cursor={urllib.parse.quote(cursor, safe='')}"
         try:
             d = c._request("GET", url)
         except RuntimeError as e:

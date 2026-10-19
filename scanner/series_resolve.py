@@ -37,8 +37,8 @@ def resolve(concept):
     """
     reg = load_registry()
     entry = reg.get(concept)
-    if entry:
-        return entry["series"]
+    if isinstance(entry, dict):
+        return entry.get("series")
     return None
 
 
