@@ -30,7 +30,7 @@ def find_series(keywords, must_all=False, limit_pages=20, limit_per_page=200):
     limit_pages: max event pages to scan (rate-limit safety).
     """
     # Normalize: lowercase, drop empties. Empty keyword list matches nothing.
-    keywords = [k.lower() for k in keywords if k]
+    keywords = [k.strip().lower() for k in keywords if k and k.strip()]
     if not keywords:
         return []
     # Lazy import so this module doesn't require keys at import time.
