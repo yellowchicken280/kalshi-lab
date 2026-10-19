@@ -1643,16 +1643,11 @@ Any market counts — sports, awards, weather, Fed, crypto, anything Kalshi list
   that flat result falsifies it. (Different cut from H-025's NBA
   cross-venue level read and T-001's Senate cross-check: this is
   House control, lead-lag timing, not level.)
-- **Test:** anchor Nov 3 midterms. INTEGRATION BLOCKER (2026-10-19):
-  NO Kalshi House-control market found — series probes (HOUSESEATS,
-  KXHOUSESEATS, HOUSECONTROL, HOUSE) all returned empty and title
-  searches return nothing; the CONTROLS series lists only Senate
-  (2026) and President (2028). Collection CANNOT start until/unless
-  Kalshi lists a House-control market; recheck the listing at each
-  run. If still unlisted by Nov 3, mark STALE (integration failed —
-  administrative, not a verdict). PMUS side unverified (gateway
-  flaked on the search; retry at integration). If the listing
-  appears: daily ~9am PT both venues' House-control mids (Kalshi
+- **Test:** anchor Nov 3 midterms. BLOCKER CLEARED 2026-10-19: Vinny
+  pointed out the market exists under series CONTROLH (not the four
+  probed variants) — CONTROLH-2026-D/R live and quotable. Lesson:
+  probe the CONTROLS-family naming pattern before declaring absence.
+  Collection can start. Daily ~9am PT both venues' House-control mids (Kalshi
   order book + PMUS gateway BBO); metric = sign concordance of
   Kalshi's day-t+1 change with PMUS's day-t change on ≥2c PMUS-move
   days; predicts ≥70%; REJECT if ≤50%. Free (Kalshi + PMUS gateway).

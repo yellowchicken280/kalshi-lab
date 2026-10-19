@@ -59,6 +59,11 @@ before drafting new candidates — it is the "don't repeat this" list.
 *Entries below are newest-first. Each: hypothesis, verdict date, one-line
 lesson, and what it constrains going forward.*
 
+- **H-028 probe miss (2026-10-19):** declared "no Kalshi House market"
+  after probing HOUSESEATS/KXHOUSESEATS/HOUSECONTROL/HOUSE — the market
+  exists under CONTROLH (the CONTROLS-family pattern). Constrains: probe
+  naming-family variants before declaring absence; a "not found" needs the
+  same diligence as the Oct 13 absence-of-evidence rule.
 - **H-026 baseline (2026-10-18, day-0):** B45 trading 2.5c *below* model —
   if the panel confirms, it extends H-005's "no lottery premium" to Senate
   tails and the longshot-bias story needs rethinking venue-wide.

@@ -3,6 +3,16 @@
 Up to two new sources proposed every day, trialed honestly, deprecated when stale.
 Mirrors the hypotheses ledger: propose broadly, test fast, kill cleanly.
 
+## Proposal bar (2026-10-19 — Vinny: stop proposing endpoint slices)
+
+A "new source" means a genuinely novel data supply — a provider, dataset,
+or feed we don't already tap. Calling another endpoint on an API we already
+use (ESPN, PMUS, Kalshi) is not a new source, it's just doing the job —
+do it as part of normal work, don't burn a proposal slot on it. The two
+daily slots are for creative, non-obvious supplies: new providers, scraped
+datasets, alternative data, feeds nobody else in the lab is using. If the
+proposal is "same API, different endpoint," it's lazy — skip it.
+
 ## Lifecycle
 
 - PROPOSED → TRIAL → ACTIVE → DEPRECATED
