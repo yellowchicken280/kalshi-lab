@@ -274,13 +274,19 @@ Mirrors the hypotheses ledger: propose broadly, test fast, kill cleanly.
   34.11c; corrected, lesson logged) → results/s7_ws_clinch_reads.jsonl
   row (MIL dev +3.65c vs books, in the predicted ≥+2c direction).
   Trial bar in progress; window to Oct 21.
+  2026-10-19 — QUOTA BLOCK: the Odds API free tier is EXHAUSTED
+  (500/500 used, 0 remaining as of this morning) — all paid pulls
+  pause until the monthly reset. H-015's MIL day-3 decay read and
+  H-019's ALCS Game 6 pre-game read both missed today for this
+  reason; they fire on the first day quota returns. Trial window to
+  Oct 21 stands.
 
 ---
 
 
 ### S-008 — ESPN public NFL API (injuries + news, keyless)
 - **Proposed:** 2026-10-12
-- **Status:** TRIAL (entered 2026-10-13 under the keyless-SELF exemption; integration queued)
+- **Status:** ACTIVE (trial bar met 2026-10-19 — attribution dataset built + consumed by H-006)
 - **Integration:** SELF — keyless REST (site.api.espn.com; validate the
   exact injury/news endpoints at integration). No signup, no key.
 - **Cost:** free; ~1 request/day.
@@ -302,6 +308,29 @@ Mirrors the hypotheses ledger: propose broadly, test fast, kill cleanly.
   REJECTs. Natural first use remains the Oct 18 divisional |dev|
   prints in H-006 (ARI +1.54c, TEN +0.98c, LAC +0.81c) — or concede
   the slot.
+- 2026-10-19 — TRIAL BAR MET, PROMOTED ACTIVE: built
+  scanner/s8_espn_attribution.py (validates endpoints, pulls
+  team-filtered news, matches Week 6–7 news timestamps to the
+  largest |dev| prints in clv_snapshots.jsonl, writes
+  results/s8_espn_attribution.jsonl). Endpoint findings: the
+  `/teams/{id}/injuries` endpoint returns `{}` (dead end — the
+  injuries leg of this source does not exist on the public API);
+  the team-filtered NEWS feed (`/news?team={id}`) is the working
+  leg. First dataset: 62 attribution rows (peak-print selection —
+  max |dev| per game pre-kickoff, per the Argon review); it EXPLAINS
+  ≥1 outlier — the file's largest |dev| print (MIN −3.52c,
+  26OCT11MINNO, snapshot Oct 6 05:15Z) came 8.6h after ESPN's
+  "Vikings LG Jackson likely out for season, LT Darrisaw has
+  concussion": Kalshi's MIN leg had priced the gutted O-line 3.52c
+  more severely than the multi-book consensus at that timestamp
+  (consumed by H-006's Oct 19 interim). Argon review caught and
+  fixed two BLOCKERs pre-commit: lookahead bias (the first build
+  matched up to 6h of post-snapshot in-game news — 53 contaminated
+  rows removed) and latest-vs-peak print selection. Caveat: the news
+  feed only covers the last few days, so historical attribution is
+  not retrievable — the source is a live-news matcher, not an
+  archive. Opponent-team news not yet fetched (MINOR, future
+  enhancement).
 
 
 ### S-009 — Polymarket US World Series winner book (public gateway, keyless)
@@ -422,6 +451,10 @@ Mirrors the hypotheses ledger: propose broadly, test fast, kill cleanly.
   Schedule note: ALCS Game 4 (Oct 16) rained out → Oct 17; the trial
   bar's "Game 5 (Oct 17)" read becomes Game 5 (Oct 18). Trial in
   progress; window to Oct 24.
+  2026-10-19 — QUOTA BLOCK: the Odds API free tier is EXHAUSTED
+  (500/500 used, 0 remaining) — the Game 5 pre-game read never fired
+  and the Game 6 read (tonight 8pm ET) can't fire today. Both ride
+  the first day quota returns. Trial window to Oct 24 stands.
 
 ---
 
@@ -468,4 +501,47 @@ Mirrors the hypotheses ledger: propose broadly, test fast, kill cleanly.
 - **Cost:** free; ~1 request/day.
 - **Feeds:** T-008 (the CLV measurement rig settles games for hypothetical P&L — needs an authoritative final-score feed); H-019 (WS/ALCS game outcomes for the championship-premium sample); H-002's captured games (settlement context for the in-play divergence reads).
 - **Trial bar:** within 7 days, build results/mlb_final_scores.jsonl with final scores for the Oct 18–24 postseason games and show it consumed by ≥1 hypothesis or thesis evaluation (T-008 settlement or H-019).
+- **Result / Verdict:** —
+
+---
+
+### S-017 — PMUS midterm control markets (public gateway, keyless)
+- **Proposed:** 2026-10-19
+- **Status:** PROPOSED
+- **Integration:** SELF — PMUS public gateway REST, same enumeration +
+  BBO pattern as S-009/S-010 (scanner/pmus_markets.py with the
+  exponential-backoff retry fix); resolve the House-control and
+  Senate-control market slugs at integration (verify both exist —
+  the Kalshi House leg is currently UNLISTED (H-028's blocker), so
+  this source's House value is gated on Kalshi listing one; the
+  Senate leg is immediately usable as a T-001 cross-check via
+  executable BBOs rather than the Gamma search API). No signup, no
+  key.
+- **Cost:** free, no API credits (unlike the paid Odds API /odds path).
+- **Feeds:** H-028 (Kalshi-vs-PMUS House-control lag — blocked until
+  Kalshi lists the market); T-001 (Senate control cross-venue check
+  with executable quotes).
+- **Trial bar:** within 7 days, resolve the control-market slugs, pull
+  BBOs, and build the first Kalshi-vs-PMUS control comparison dataset
+  into results/, consumed by ≥1 hypothesis or thesis evaluation.
+- **Result / Verdict:** —
+
+---
+
+### S-018 — ESPN public NFL scoreboard (final scores, keyless)
+- **Proposed:** 2026-10-19
+- **Status:** PROPOSED
+- **Integration:** SELF — keyless REST
+  (site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=YYYYMMDD;
+  validated 2026-10-19 returning 12 Week-6 events with status, scores,
+  and records). Parse final scores + winners for settlement. No
+  signup, no key.
+- **Cost:** free; ~1 request/day.
+- **Feeds:** T-008 (the CLV measurement rig settles NFL games for
+  hypothetical P&L — S-016 covered MLB finals only; the NFL side has
+  no authoritative final-score feed); H-006 (game outcomes for the
+  divisional-premium sample's settlement context).
+- **Trial bar:** within 7 days, build results/nfl_final_scores.jsonl
+  with final scores for Weeks 6–8 and show it consumed by ≥1
+  hypothesis or thesis evaluation (T-008 settlement or H-006).
 - **Result / Verdict:** —

@@ -8,44 +8,48 @@ via web search. Hypotheses in hypotheses.md must name a catalyst from here
 ## Sports (auto)
 
 Run `../.venv/bin/python catalysts.py` for the full list. Headliners
-(pulled 2026-10-18):
+(pulled 2026-10-19; the pull needed 4 attempts — Odds API flakiness
+this morning):
 
-- NFL: Oct 18 slate TODAY (HOU@JAX London 6:30am PT kicked this
-  morning; CHI@ATL, BAL@CLE, CAR@PHI, TEN@IND, NYJ@NE, NO@NYG,
-  PIT@TB 10am PT; ARI@LAR 1:05pm PT; BUF@LV, LAC@KC 1:25pm PT;
-  SNF DAL@GB 5:20pm PT); MNF Oct 19 WAS@SF 5:15pm PT; Week 7 TNF
-  Oct 22 NE@CHI; Oct 25 slate.
-  Divisionals: NYJ@NE, TEN@IND, LAC@KC, ARI@LAR, BAL@CLE (Oct 18 —
-  H-006 anchor; interim gap +0.41c mean, below the ≥+2c bar;
-  CORRECTION: NE@CHI is NOT divisional); HOU@JAX (London, kicked
-  6:30am PT today) + NYG@WAS (Oct 11) have no tracker rows.
-- ATP Shanghai Masters: singles final TODAY Sun Oct 18 — H-001 volume
-  (today's snapshot +16 legs, 15 snapshots total; underdog mids still
-  ~1.1c BELOW consensus, opposite of the hypothesis; <2h bucket
-  still empty)
-- WTA Wuhan Open: semifinals today Oct 17 — Ostapenko vs Kartal,
-  Chwalinska vs Swiatek; final ~Oct 19 — H-001 volume
-- WTA Ningbo Open: R1 starts Oct 19 (12 matches in today's Odds API
-  /events pull) — H-001 volume continues after Shanghai/Wuhan
-- MLB postseason (verified 2026-10-18 via press): ALCS TIED 2-2 — Rays
-  won Game 4 7-3 last night (Aranda 3 hits, Caminero go-ahead double,
-  Diaz 2-run 9th). Game 5 TODAY 5pm ET (Rasmussen vs Messick; both
-  at CLE); G6 Mon Oct 19 / G7* Tue Oct 20 at TB. Brewers swept the
-  Dodgers Oct 15 — first pennant since 1982 (idle 8 days by Game 1).
-  World Series Game 1 Fri Oct 23 (Brewers host; best record 103-59),
-  Game 7 Sat Oct 31 if needed — H-014 anchor (no new eliminations;
-  0/31 stale-bid leg-days; TB 22/22, CLE 13/13 repriced on Game 4),
-  H-015 anchor (no AL clinch; MIL day-3 decay read due Oct 19),
-  H-016 anchor (Σ = 99.5c Oct 18), H-019 anchor (ALCS Game 5 Kalshi
-  event UNLISTED at 8:48am PT — morning read pending, flagged for
-  the 2h watch), H-024 anchor (WS Game 1 rest-vs-rust on MIL),
-  H-026 anchor (RSENATESEATS-27 tail panel; day-0 baseline today)
-- NBA 2026-27 opening night: Tue Oct 20 tripleheader — Celtics @
-  Pistons 3pm ET, 76ers @ Knicks 7pm ET, Thunder @ Spurs 9:30pm ET
-  (NBC/Peacock) — H-017 anchor (day-4 Σ = 97.5c Oct 18), H-025 anchor
-  (new: Kalshi-vs-PMUS cross-venue premium; collection starts Oct 20;
-  S-010 gateway integration blocked by gateway flakiness today,
-  retrying)
+- NFL (15 upcoming in the pull): MNF TONIGHT Oct 19 WAS@SF 5:15pm PT
+  (non-divisional); TNF Oct 22 NE@CHI 5:15pm PT (NOT divisional —
+  AFC East vs NFC North); Oct 25 slate: PIT@NO 9:30am PT, SF@ATL,
+  CIN@BAL, TB@CAR, CLE@TEN, NYG@HOU, IND@MIN 10am PT, MIA@NYJ
+  1:05pm PT, DEN@ARI, GB@DET, LAR@LV 1:25pm PT; MNF Oct 26 KC@SEA
+  5:20pm PT; Oct 27 DAL@PHI 5:15pm PT. Divisionals in window:
+  CIN@BAL, TB@CAR, GB@DET, MIA@NYJ (Oct 25 — H-006 anchor; interim
+  gap +0.03c mean, far below the ≥+2c bar; div sample 14/15).
+  CORRECTION applied today: CLE@TEN and NYG@HOU are NOT divisional
+  (cross-division) — removed from the divisional set.
+- ATP Shanghai Masters: DONE — Davidovich Fokina d. Jodar 1-6, 7-6(5),
+  6-4 in the Oct 18 final (first Masters 1000 title). H-001's Shanghai
+  volume ends here.
+- WTA Wuhan Open: DONE — Chwalinska d. Kartal 2-6, 6-4, 6-2 in the
+  Oct 18 final (first WTA title). H-001's Wuhan volume ends here.
+- WTA Ningbo Open: R1 starts Oct 20 (10 matches in today's Odds API
+  /events pull: Wang/Bejlek, Parks/Bejlek, Shnaider/Putintseva,
+  Kalinina/Paolini, Kudermetova/Bucsa, Bencic/Ostapenko,
+  Snigur/Kawa, Alexandrova/Guo, Sasnovich/Fernandez,
+  Swiatek/Bouzkova) — H-001 volume continues (Swiatek's Wuhan SF
+  thigh injury puts her participation in doubt — watch withdrawals).
+- MLB postseason (verified 2026-10-19 via press): ALCS — Rays lead
+  Guardians 3-2 (Game 5: TB 3-1 Oct 18, Rasmussen 7 IP 1 ER, Messick
+  chased after 2 IP). Game 6 TONIGHT 8pm ET at TB (Tropicana Field);
+  G7* Tue Oct 20 if needed. A TB win tonight clinches the pennant.
+  Brewers await (swept LAD Oct 15, idle 8 days by Game 1). World
+  Series Game 1 Fri Oct 23 (Brewers host; best record 103-59),
+  Game 7 Sat Oct 31 if needed — H-014 anchor (0/36 stale-bid
+  leg-days; TB 31/32, CLE 6/7, MIL 63/63), H-015 anchor (MIL day-3
+  decay read MISSED today — quota 0; AL-clinch day-1 read fires
+  tomorrow IF TB clinches tonight), H-016 anchor (Σ = 101.5c Oct 19),
+  H-019 anchor (Game 6 event KXMLBGAME-26OCT192008CLETB now listed;
+  pre-game dev read needs the S-012 paid pull — quota-blocked,
+  flagged for the 2h watch), H-024 anchor (WS Game 1 rest-vs-rust).
+- NBA 2026-27 opening night: TOMORROW Tue Oct 20 tripleheader —
+  Celtics @ Pistons 3pm ET, 76ers @ Knicks 7pm ET, Thunder @ Spurs
+  9:30pm ET (NBC/Peacock) — H-017 anchor (day-5 Σ = 100.0c Oct 19),
+  H-025 anchor (Kalshi-vs-PMUS cross-venue premium; collection
+  starts Oct 20; S-010 gateway integration still the blocker).
 
 ## Econ / Fed (curated, verified 2026-10-18)
 
@@ -54,12 +58,12 @@ Run `../.venv/bin/python catalysts.py` for the full list. Headliners
   verdicts Oct 14 (all REJECTED).
 - Oct 27–28: FOMC meeting, decision Oct 28 2pm ET + press conference
   (KXFEDDECISION-26OCT legs: H26/H25/H0/C25/C26, verified 2026-10-07;
-  FedWatch via S-003). Fed blackout DAY 2 (Oct 17–27 — VERIFIED
-  2026-10-15, S-011 results/fomc_calendar.json). Blackout day-2 read:
-  H25 12/13, H0 86/87 (spreads still 1.0c — H-018); FedWatch Oct-28
+  FedWatch via S-003). Fed blackout DAY 3 (Oct 17–27 — VERIFIED
+  2026-10-15, S-011 results/fomc_calendar.json). Blackout day-3 read:
+  H25 13/14, H0 85/86 (spreads still 1.0c — H-018); FedWatch Oct-28
   hike prob 15.5% (trade_date Oct 16 settle, no weekend settle),
-  Kalshi H25 mid 12.5c → dev −3.0c vs the Oct 17 baseline −2.0c
-  (H-020 day-1, in the predicted direction). Funds rate 3.75–4.00%
+  Kalshi H25 mid 13.5c → dev −2.0c vs the Oct 17 baseline −2.0c
+  (H-020 day-2, flat; day-1 was −3.0c). Funds rate 3.75–4.00%
   since Sep 16, 2026 (Chair: Kevin Warsh).
 - Nov 18: FOMC minutes for the Oct 27–28 meeting (Fed calendar
   trackers; H-009 revival window)
@@ -68,13 +72,14 @@ Run `../.venv/bin/python catalysts.py` for the full list. Headliners
 
 ## Politics (curated)
 
-- Nov 3: US midterm elections (Senate/House control; T-001/T-002 anchor;
-  H-026 anchor — Senate tail-lottery panel starts Oct 19)
+- Nov 3: US midterm elections, 15 days out (Senate/House control;
+  T-001/T-002 anchor; H-026 anchor — Senate tail-lottery panel day-1
+  today: B45 premium −5.02c, A57 +0.08c — against the lottery story)
 
 ## Awards / film (curated, verified 2026-10-18)
 
-- CLOSED TODAY Oct 18: 70th BFI London Film Festival — H-003 (b)
-  festival-close read FIRED today (STALLED flag cleared): 12/14
+- CLOSED Oct 18: 70th BFI London Film Festival — H-003 (b)
+  festival-close read fired Oct 18 (STALLED flag cleared): 12/14
   mapped gala legs UNCHANGED (no YES bid, 1c ask wall intact);
   Artificial the only mover (gained a 1c YES bid); Debut faded
   slightly. The (a)→(b) buzz read is essentially flat — against
