@@ -101,6 +101,10 @@ def main():
                              "oddsFormat": "american"},
                      timeout=30)
     print("Odds API quota remaining:", r.headers.get("x-requests-remaining"))
+    if r.status_code == 401:
+        # Quota exhausted (or key invalid) — degrade gracefully, no alert.
+        print("Odds API 401 (quota exhausted or key invalid), skipping odds compare")
+        return
     r.raise_for_status()
     odds_games = r.json()
 
