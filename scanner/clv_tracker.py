@@ -216,6 +216,10 @@ def cmd_snapshot():
         f"{ODDS}/sports/americanfootball_nfl/odds"
         f"?apiKey={key}&regions=us&markets=h2h&oddsFormat=american"
     )
+    if isinstance(odds, dict):
+        # Error dict (e.g. quota exhausted) instead of event list.
+        print(f"odds API error, skipping snapshot: {str(odds)[:120]}")
+        return
     upcoming = [
         e for e in odds
         if (datetime.fromisoformat(e["commence_time"].replace("Z", "+00:00")) - now)
