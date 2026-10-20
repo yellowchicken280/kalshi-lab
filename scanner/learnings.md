@@ -82,6 +82,15 @@ lesson, and what it constrains going forward.*
   Climate Report station, and thin books get error rows, not
   renormalized means (completeness gate: ≥4 truly-two-sided legs).
 
+- **Ningbo venue kill (2026-10-20):** a home-nation-bias candidate was
+  killed on "Kalshi US-only" demographics. Vinny's correction: US-only
+  describes Kalshi's ACCOUNT base, not which events are listed — Ningbo
+  matches trade on Kalshi AND Polymarket, and the demographic mechanism
+  belongs on Polymarket's global user base anyway. Constrains: a
+  venue-demographic objection retargets a hypothesis to the venue where
+  the mechanism can operate; it kills the idea only if NO venue fits.
+  Check sibling venues before signing a demographic kill. (Revived as
+  H-031, cross-venue design.)
 - **H-028 probe miss (2026-10-19):** declared "no Kalshi House market"
   after probing HOUSESEATS/KXHOUSESEATS/HOUSECONTROL/HOUSE — the market
   exists under CONTROLH (the CONTROLS-family pattern). Constrains: probe

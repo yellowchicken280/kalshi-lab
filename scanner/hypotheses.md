@@ -1819,3 +1819,16 @@ Any market counts — sports, awards, weather, Fed, crypto, anything Kalshi list
 - **Test:** anchor the Oct 28 2pm ET decision. Daily ~9am PT Oct 20–28 via scanner/h30_fed_xvenue.py (Kalshi H0 mid via order book + PMUS no-change BBO mid; stub/wide books rejected, zero-bid legs voided). Metric: mean |dev| over ~9 days, dev = Kalshi H0 mid − PMUS no-change mid. Predicts ≥ 1.5c. REJECT if ≤ 0.5c. Free (Kalshi + PMUS keyless gateway /bbo). Day-1 today.
 - **Result:** day-1 (2026-10-20, via the new h30_fed_xvenue.py, this cron; argon-reviewed): Kalshi H0 mid 87.5c (87/88) vs PMUS no-change 86.5c → dev +1.0c — between the 0.5c reject bar and the 1.5c predict bar, neutral on day 1. Row in results/h30_fed_xvenue.jsonl. Daily reads through Oct 28. Stays TESTING.
 - **Verdict:** —
+
+---
+
+### H-031 — Ningbo Open home-nation premium: Polymarket vs Kalshi (retargeted revival)
+- **Proposed:** 2026-10-20 (revival of today's triaged-out Candidate C, retargeted on Vinny's objection)
+- **Status:** TESTING (tournament live Oct 20–25; collection spec below for the daily run)
+- **Market(s):** Polymarket (international) Ningbo Open match markets vs Kalshi KXWTAMATCH, same matches
+- **Correction record:** Candidate C was drafted venue-locked to Kalshi and Flash killed it 1/5 on demographics ("Kalshi US-only, no Chinese retail flow"). Vinny's objection 2026-10-20: the event is bettable on BOTH venues (verified live: 30 open Kalshi KXWTAMATCH Ningbo markets; Polymarket Gamma lists "Ningbo Open" match events incl. Guo Hanyu). The demographic point is valid for Kalshi's account base but argues for RETARGETING, not killing: Polymarket international's user base is global, so the home-nation mechanism is coherent there. The Odds-API-quota falsifiability objection also dissolves: the cross-venue read is free.
+- **Hypothesis:** during the Ningbo Open (Oct 20–25), Polymarket prices on Chinese-player legs sit systematically rich vs Kalshi's prices on the same legs, while non-Chinese legs show no such premium.
+- **Mechanism:** home-nation retail bias concentrated on the global venue; Kalshi's US account base doesn't share it, so the bias shows up as a nationality-split cross-venue gap rather than a level premium on either venue alone.
+- **Test:** daily Oct 20–25. Per match: dev = PM price − Kalshi mid for the same player leg; split legs by player nationality (Chinese vs not). Metric: mean dev on Chinese legs vs non-Chinese legs. Predicts Chinese mean dev ≥ +2c AND non-Chinese within ±1c. REJECT if Chinese mean dev ≤ +0.5c. INCONCLUSIVE if fewer than 4 Chinese-player legs are observable (sample risk is real: Guo Hanyu may be the only Chinese singles player, and early rounds are already played). Free (Kalshi + Polymarket Gamma public API).
+- **Result:** —
+- **Verdict:** —
