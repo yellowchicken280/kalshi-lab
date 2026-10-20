@@ -15,6 +15,12 @@ before drafting new candidates — it is the "don't repeat this" list.
   at 1.0c into the print, no tightening). "More eyeballs → tighter prices"
   has a 0-2 record. New attention hypotheses need a sharper mechanism than
   "people are watching."
+- **Check venue demographics before drafting behavioral mechanisms
+  (2026-10-20).** Kalshi is a US-persons-only CFTC venue — there is no
+  Chinese retail to exhibit "home-nation bias" toward Chinese tennis
+  players (killed Candidate C at triage, 1/5 plausibility). Any mechanism
+  that leans on WHO is on the other side of the trade must name a
+  population that can actually open a Kalshi account.
 - **Thin books are the perennial caveat.** H-005's fits were noisy on
   4–6/14 two-sided legs. If the book is thin, say so in the verdict and
   discount accordingly — but a clean directional miss still kills.
@@ -58,6 +64,23 @@ before drafting new candidates — it is the "don't repeat this" list.
 
 *Entries below are newest-first. Each: hypothesis, verdict date, one-line
 lesson, and what it constrains going forward.*
+
+- **Flash triage 2026-10-20 (B 20/20, E 18/20 win):** (a) venue
+  demographics gate behavioral mechanisms — Kalshi is US-only, so no
+  "home-nation bias" for non-US athletes (Candidate C, 1/5); (b) a
+  quota-blocked test on a fixed calendar date is dead on arrival, not
+  "timing-risky" (Candidates C/D — the Ningbo and NBA-opening-night
+  designs both needed paid pulls with 0 quota remaining); (c) N=1
+  single-shot tests can't distinguish execution latency from signal
+  (Candidate A, WS pitcher-announcement lag). Constrains: draft only
+  what today's quota and calendar can actually collect; name the
+  tradeable population in the mechanism.
+- **H-004 day-1 (2026-10-20):** the NWS grid box must match the
+  settlement station — downtown-Chicago coords printed +3.68°F but the
+  Midway-station correction nearly halved it to +2.18°F (lake-breeze
+  artifact). Constrains: every weather read must use the NWS Daily
+  Climate Report station, and thin books get error rows, not
+  renormalized means (completeness gate: ≥4 truly-two-sided legs).
 
 - **H-028 probe miss (2026-10-19):** declared "no Kalshi House market"
   after probing HOUSESEATS/KXHOUSESEATS/HOUSECONTROL/HOUSE — the market

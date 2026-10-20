@@ -252,7 +252,7 @@ proposal is "same API, different endpoint," it's lazy — skip it.
 
 ### S-007 — The Odds API outrights/futures (WS winner consensus)
 - **Proposed:** 2026-10-11
-- **Status:** TRIAL (entered 2026-10-14 — integration working, first dataset live; window to Oct 21)
+- **Status:** ACTIVE (promoted 2026-10-20 — trial bar met Oct 14: first Kalshi-vs-books WS comparison dataset + consumed by H-016/H-015)
 - **Integration:** SELF — same key file as the /events pulls; sport key
   `baseball_mlb_world_series_winner` on the v4 /odds endpoint
   (verified working 2026-10-14; `americanfootball_nfl_super_bowl_winner`
@@ -290,6 +290,10 @@ proposal is "same API, different endpoint," it's lazy — skip it.
   H-019's ALCS Game 6 pre-game read both missed today for this
   reason; they fire on the first day quota returns. Trial window to
   Oct 21 stands.
+  2026-10-20 — promoted ACTIVE (trial bar was met Oct 14). The quota
+  block persists (still 0 remaining) — H-015's AL day-1 read (TB
+  clinched last night) and the MIL day-3 decay read both wait on the
+  reset.
 
 ---
 
@@ -405,6 +409,12 @@ proposal is "same API, different endpoint," it's lazy — skip it.
   fresh gateway query. Two attempts hit the bursty Cloudflare
   IncompleteRead flakiness (S-009's known issue); retrying later
   today. H-017's Oct 20 opening-night window is the forcing function.
+  2026-10-20 — STILL BLOCKED: the gateway's large-response endpoints
+  (search, volume-sorted pages) flaked 100% across 20+ attempts
+  today (IncompleteRead/RemoteDisconnected); only the tiny /bbo
+  endpoint works and it needs the slug. The 2026-27 NBA champion
+  slug remains unresolvable. H-025 stays PROPOSED. Trial window to
+  Oct 25; retry daily.
 
 
 ### S-011 — Official FOMC calendar feed (meetings, decisions, minutes, blackouts)
@@ -512,21 +522,24 @@ proposal is "same API, different endpoint," it's lazy — skip it.
 - **Feeds:** T-008 (the CLV measurement rig settles games for hypothetical P&L — needs an authoritative final-score feed); H-019 (WS/ALCS game outcomes for the championship-premium sample); H-002's captured games (settlement context for the in-play divergence reads).
 - **Trial bar:** within 7 days, build results/mlb_final_scores.jsonl with final scores for the Oct 18–24 postseason games and show it consumed by ≥1 hypothesis or thesis evaluation (T-008 settlement or H-019).
 - **Result / Verdict:** —
+  2026-10-20 — integration progressing: appended the two verified
+  ALCS finals (Oct 18: TB 3-1; Oct 19: TB 7-3, pennant clinch) to
+  results/mlb_final_scores.jsonl (3 rows now, incl. the Oct 18 seed).
+  WS games Oct 23+ land as played. Consumed by H-014's elimination
+  tracking (CLE eliminated 2026-10-19). Trial window to Oct 25.
 
 ---
 
 ### S-017 — PMUS midterm control markets (public gateway, keyless)
 - **Proposed:** 2026-10-19
-- **Status:** PROPOSED
+- **Status:** ACTIVE (promoted 2026-10-20 — trial bar met on entry: slugs resolved, first comparison dataset live, consumed by H-028 + T-001)
 - **Integration:** SELF — PMUS public gateway REST, same enumeration +
   BBO pattern as S-009/S-010 (scanner/pmus_markets.py with the
-  exponential-backoff retry fix); resolve the House-control and
-  Senate-control market slugs at integration (verify both exist —
-  the Kalshi House leg is currently UNLISTED (H-028's blocker), so
-  this source's House value is gated on Kalshi listing one; the
-  Senate leg is immediately usable as a T-001 cross-check via
-  executable BBOs rather than the Gamma search API). No signup, no
-  key.
+  exponential-backoff retry fix). BLOCKER CLEARED 2026-10-19: the
+  Kalshi House leg IS listed (CONTROLH-2026-D/R, per Vinny) and the
+  PMUS slugs resolved from the cached Oct 13 gateway enumeration:
+  paccc-usho-midterms-2026-11-03-dem/rep (House),
+  paccc-usse-midterms-2026-11-03-rep/dem (Senate). No signup, no key.
 - **Cost:** free, no API credits (unlike the paid Odds API /odds path).
 - **Feeds:** H-028 (Kalshi-vs-PMUS House-control lag — blocked until
   Kalshi lists the market); T-001 (Senate control cross-venue check
@@ -534,11 +547,22 @@ proposal is "same API, different endpoint," it's lazy — skip it.
 - **Trial bar:** within 7 days, resolve the control-market slugs, pull
   BBOs, and build the first Kalshi-vs-PMUS control comparison dataset
   into results/, consumed by ≥1 hypothesis or thesis evaluation.
-- **Result / Verdict:** —
+- **Result / Verdict:** 2026-10-20 — TRIAL BAR MET ON ENTRY: built
+  scanner/s17_control_compare.py (argon-reviewed over 5 rounds;
+  per-leg timestamps, stub/wide-book rejection, structured bid/ask,
+  interleaved sampling, fail-loud) and wrote the first comparison
+  dataset to results/s17_control_compare.jsonl — Kalshi vs PMUS mids:
+  House D 90.35 vs 90.0 (+0.35c), House R 9.65 vs 10.5 (−0.85c),
+  Senate R 36.5 vs 37.5 (−1.0c), Senate D 63.5 vs 63.0 (+0.5c).
+  Consumed by H-028's day-1 baseline; the Senate side also feeds
+  T-001's cross-venue check with executable quotes. Promote to
+  ACTIVE on the next clean run.
 
 ---
 
 ### S-018 — ESPN public NFL scoreboard (final scores, keyless)
+- **Proposed:** 2026-10-19
+- **Status:** TRIAL (entered 2026-10-20 — integration started; window to Oct 27)
 - **Proposed:** 2026-10-19
 - **Status:** PROPOSED
 - **Integration:** SELF — keyless REST
@@ -554,4 +578,30 @@ proposal is "same API, different endpoint," it's lazy — skip it.
 - **Trial bar:** within 7 days, build results/nfl_final_scores.jsonl
   with final scores for Weeks 6–8 and show it consumed by ≥1
   hypothesis or thesis evaluation (T-008 settlement or H-006).
-- **Result / Verdict:** —
+- **Result / Verdict:** 2026-10-20 — integration started: built
+  results/nfl_final_scores.jsonl with COMPLETE Weeks 6–7 (28 rows
+  via the ESPN scoreboard `?seasontype=2&week=N` param — note the
+  `?dates=YYYYMMDD` form returns partial slates; the week param is
+  the reliable one). Week 8 (Oct 22–26) lands as played, inside the
+  window. Consumption: flagged for the 2h thesis watch (T-008 NFL
+  settlement) + H-006's settlement context. Trial window to Oct 27.
+
+---
+
+### S-019 — Google Trends (retail attention proxy, keyless)
+- **Proposed:** 2026-10-20
+- **Status:** PROPOSED
+- **Integration:** SELF — pytrends (unofficial Google Trends API, keyless; ~1 request/day per entity batch). No signup, no key.
+- **Cost:** free; unofficial API, rate-limit gently.
+- **Feeds:** H-025 / H-015 / H-019 (the narrative-money mechanisms all assume attention concentrates on featured teams — Trends lets us test whether it actually does, instead of assuming it); any future attention-mechanism hypothesis. Directly addresses the ledger's 0-2 attention record (H-007/H-008): measure the attention, don't posit it.
+- **Trial bar:** within 7 days, pull Trends interest for the 6 NBA opening-night featured teams + WS teams (MIL/TB), build results/s19_trends_first.json, and show ≥1 hypothesis can consume it (e.g. H-025: correlate featured-leg dev with search interest).
+
+---
+
+### S-020 — FEC campaign finance API (Senate/House fundraising fundamentals)
+- **Proposed:** 2026-10-20
+- **Status:** PROPOSED
+- **Integration:** SELF — FEC API v1 with the public demo key (no signup); VINNY optional: free personal API key (~2 min at fec.gov) for higher rate limits. Bulk endpoints or the /schedules/ + /candidate/ routes.
+- **Cost:** free.
+- **Feeds:** T-001 / T-002 / H-026 / H-027 / H-028 — the entire Senate/House control cluster gets an independent fundamental: candidate fundraising differentials as a win-probability input alongside the copula model and PMUS cross-checks. Genuinely novel provider (nobody in the lab taps campaign finance).
+- **Trial bar:** within 7 days, pull Q3 fundraising totals for the 14 competitive Senate races, build results/s20_fec_first.json, and show it consumed by ≥1 thesis evaluation (T-002 model input or T-001 cross-check).

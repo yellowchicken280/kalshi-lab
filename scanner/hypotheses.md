@@ -186,6 +186,14 @@ Any market counts — sports, awards, weather, Fed, crypto, anything Kalshi list
   Volume continues via WTA Ningbo R1 (starts Oct 20, 10 matches in
   today's /events pull) + ATP Almaty once quota returns. Last new
   data Oct 18 (day 1) — not STALLED. Stays TESTING.
+  2026-10-20: NO NEW SNAPSHOT — tennis_clv.py still quota-blocked
+  (the /odds call returns a quota-error string; the script dies with
+  TypeError on string-indices, same as Oct 19 — it does not fail
+  loud). Standing data: 205 rows / 15 snapshots, 67 underdog legs,
+  mean dev_c +1.12c, 63/67 positive — still opposite of the
+  hypothesis direction; the <2h bucket remains empty (needs the
+  evening-PT read the watch owner was flagged about 9 times).
+  Last new data Oct 18 (day 2) — not STALLED. Stays TESTING.
 - **Verdict:** pending.
 
 ### H-002 — Books and Kalshi diverge more in-play than pre-game
@@ -348,6 +356,12 @@ Any market counts — sports, awards, weather, Fed, crypto, anything Kalshi list
   Next reads: (c) wide release dates, (d) +14d — the give-back phase
   is now moot for 13/14 legs (nothing to give back), but the design
   holds: any post-release drift gets recorded. Stays TESTING.
+  2026-10-20: no change — next reads (c) wide release, (d) +14d. Last
+  data Oct 18 (day 2); not STALLED. NOTE: three of the 14 mapped films
+  (Behemoth, Fjord, Wild Horse Nine) are ALSO in the 39th Tokyo
+  festival's gala (Oct 26–Nov 4, verified today) — a natural phase-1b
+  follow-up, but phase 1 printed flat at LFF so it stays a note, not a
+  new hypothesis (learnings constraint). Stays TESTING.
 ### H-006 — Divisional underdog premium on Kalshi NFL moneylines
 - **Proposed:** 2026-10-03
 - **Status:** TESTING
@@ -504,11 +518,27 @@ Any market counts — sports, awards, weather, Fed, crypto, anything Kalshi list
   Note: interim uses latest pre-kickoff reads; the final verdict
   uses ~24h-out reads per the Test after the window closes Oct 26.
   Stays TESTING.
+  2026-10-19: no interim recompute (quota-blocked day for paid pulls,
+  but H-006 is free — oversight, recompute resumes Oct 20).
+  2026-10-20 (interim, latest pre-kickoff read per leg from
+  clv_snapshots.jsonl): 11 divisional underdog legs — mean dev
+  +0.45c, median +0.70c; 40 non-divisional underdog legs — mean
+  +0.07c, median +0.23c. Gap (div − nondiv) = +0.38c mean /
+  +0.47c median — direction matches the predicted divisional
+  premium but remains far below the predicted ≥+2c, and still
+  below the ≥15 div / ≥30 nondiv bar (div sample slipped 14→11 as
+  Oct 25 legs repriced out of the underdog set). Divisional legs:
+  TEN +0.98c, MIA +0.91c, LV +0.77c, ARI +0.77c, TEN +0.74c,
+  ATL +0.70c, NYJ +0.49c, LAC +0.46c, CLE +0.45c, GB −0.49c,
+  CIN −0.81c. Oct 25 divisionals (CIN@BAL, TB@CAR, GB@DET,
+  MIA@NYJ) + MNF Oct 26 KC@SEA close the window Oct 26; verdict
+  after. Note: interim uses latest pre-kickoff reads; the final
+  verdict uses ~24h-out reads per the Test. Stays TESTING.
 - **Verdict:** —
 
 ### H-004 — Daily weather ladders overprice warmth
 - **Proposed:** 2026-10-01
-- **Status:** PROPOSED
+- **Status:** TESTING (collection active since 2026-10-20 via new scanner/h4_weather_read.py — this cron)
 - **Market(s):** KXHIGHNY (and other KXHIGH* city dailies)
 - **Hypothesis:** the full ladder of 1-day high-temp buckets prices ~2°F warmer
   than the NWS forecast implies.
@@ -518,7 +548,21 @@ Any market counts — sports, awards, weather, Fed, crypto, anything Kalshi list
 - **Test:** each morning, record NWS forecast high vs the probability-weighted
   mean of the Kalshi ladder; track the bias across ~14 days x several cities.
   Free (Kalshi + NWS).
-- **Result:** —
+- **Result:** 2026-10-20 (day-1, via the new h4_weather_read.py, this cron;
+  argon-reviewed over 5 rounds — fixed worst-bid-style indexing traps:
+  NWS coords now the SETTLEMENT stations (Central Park/Midway/LAX, not
+  city centers), tail centers from leg titles, a completeness gate (>= 4
+  truly-two-sided legs, <= 1 empty leg, 0.85 <= total_prob <= 1.35), wing
+  zero-bid tails priced at 0 mass, interior holes abort the city):
+  CHI bias +2.18°F (NWS Midway 67°F vs Kalshi mean 69.18°F; 4 two-sided,
+  2 wing zero-bids, total 0.98) — in the predicted warm direction.
+  NYC and LAX failed the completeness gate (3 and 2 truly-two-sided
+  legs — thin morning books; honest error rows, no fabricated means).
+  REVIEW LESSON: the first run used downtown-Chicago coords and printed
+  +3.68°F — the Midway correction cut it nearly in half (lake-breeze
+  artifact); the NWS grid box must match the settlement station.
+  S-002 now consumed by this hypothesis (21-day clock reset ~Nov 10).
+  Stays TESTING.
 - **Verdict:** —
 
 ### H-005 — September CPI ladder overprices the high tail
@@ -848,6 +892,11 @@ Any market counts — sports, awards, weather, Fed, crypto, anything Kalshi list
   (+2.18c, +10.64c) are the first in the predicted direction but the
   panel mean stays negative. Operational note stands (flagged since
   10-10). Stays TESTING.
+  2026-10-20 (day 13, via hypothesis_reads.py --h10): KXBTCD-26OCT2012
+  thin again near $82k — kink_fit_c not computable (needs ≥4
+  two-sided), seventh thin day out of thirteen. Still 4 fit reads,
+  mean −0.23c — against the predicted ≥+0.75c and far too thin for a
+  verdict. Operational note stands. Stays TESTING.
 - **Verdict:** —
 
 ### H-011 — Daily BTC ladder overprices at-the-money volatility
@@ -906,6 +955,12 @@ Any market counts — sports, awards, weather, Fed, crypto, anything Kalshi list
   vol pts — against the predicted ≥+0.3 premium (n=5). Pace is ~5
   rows in 6 days with self-skips; ~15 by Oct 23 is unlikely at this
   cadence. This cron does not own collection. Stays TESTING.
+  2026-10-20: still 5 rows (Oct 12, 13, 14, 16, 17) — the watch's
+  14:12 PT runs Oct 18–19 wrote nothing new (self-skips on unlisted
+  ladders, normal per design). Diffs −0.103 / −0.193 / +0.306 /
+  −0.634 / −0.497, mean ≈ −0.22 vol pts — against the predicted
+  ≥+0.3 premium (n=5). This cron does not own collection. Stays
+  TESTING.
 - **Verdict:** —
 
 ---
@@ -1116,6 +1171,18 @@ Any market counts — sports, awards, weather, Fed, crypto, anything Kalshi list
   TONIGHT 8pm ET at TB — a Rays win clinches the pennant and
   eliminates CLE, giving the second post-clinch dead-leg read
   tomorrow. Stays TESTING.
+  2026-10-20 (day 9, via hypothesis_reads.py --h14, this cron):
+  RAYS CLINCHED THE AL PENNANT LAST NIGHT — TB d. CLE 7-3 in ALCS
+  Game 6 Oct 19 (series 4-2; Freddy Peralta ALCS MVP; verified via
+  press). CLE eliminated 2026-10-19 (WS26_ELIM map updated). The
+  second post-clinch dead-leg read CONFIRMS the delisting pattern:
+  CLE's leg shows an EMPTY order book this morning (no bid, no ask),
+  same as LAD after the NLCS sweep. Live legs repriced on the
+  clinch: TB 31/32 → 36/37, MIL 63/63 → 62/63. Eliminated legs
+  SD/NYY/ATL (Oct 7) + CWS (Oct 10) + LAD (Oct 15) + CLE (Oct 19)
+  all EMPTY. 0/42 eliminated-leg-days with bid ≥2c — still against
+  the hypothesis (REJECT bar ≤20%; predicts ≥50% stale). World
+  Series: MIL vs TB, Game 1 Fri Oct 23 at MIL. Stays TESTING.
 - **Verdict:** —
 
 ### H-015 — Pennant-winner momentum: Kalshi WS legs trade rich vs book outrights after the LCS clinch
@@ -1178,6 +1245,15 @@ Any market counts — sports, awards, weather, Fed, crypto, anything Kalshi list
   after the 3-1 Game 5 win (Rasmussen 7 IP 1 ER); Game 6 TONIGHT 8pm
   ET at TB — a Rays clinch fires the second day-1 read tomorrow
   morning (also quota-blocked until the reset). Stays TESTING.
+  2026-10-20: RAYS CLINCHED LAST NIGHT (TB 7-3 in ALCS Game 6 Oct 19,
+  verified via press) — the AL day-1 momentum read FIRES TODAY but is
+  QUOTA-BLOCKED (Odds API 0 remaining; the S-007 paid WS-outrights
+  pull can't run). Kalshi side this morning: TB YES 36/37 (mid
+  36.5c). The day-1 dev read fires on the first day quota returns —
+  the day-1 timing is blown (clinch was last night) but the level
+  still informs the momentum-decay question. MIL day-3 decay read
+  still pending quota as well. World Series: MIL vs TB, Game 1 Fri
+  Oct 23 at MIL. Stays TESTING.
 - **Verdict:** —
 
 ---
@@ -1238,6 +1314,14 @@ Any market counts — sports, awards, weather, Fed, crypto, anything Kalshi list
   night's TB 3-1 Game 5 win) — still inside the 98–102c reject band,
   near the top edge. ALCS Game 6 tonight 8pm ET at TB; WS Game 1 Fri
   Oct 23.
+  day-7 (2026-10-20, via the --h14 reads, this cron): Σ = 99.0c on
+  the 2 quotable live legs (MIL 62/63 → 62.5, TB 36/37 → 36.5 —
+  repriced on last night's TB 7-3 ALCS Game 6 clinch); CLE's leg
+  (eliminated last night) already cleared to an EMPTY book, so it
+  contributes 0 — the delisting pattern holds for the second
+  post-clinch elimination. Σ still inside the 98–102c reject band.
+  World Series: MIL vs TB, Game 1 Fri Oct 23 at MIL (best record
+  103-59 hosts). Stays TESTING.
 - **Verdict:** —
 
 ---
@@ -1296,6 +1380,14 @@ Any market counts — sports, awards, weather, Fed, crypto, anything Kalshi list
   PHI@NYK 7pm ET, OKC@SAS 9:30pm ET). H-025's cross-venue read
   starts tomorrow too — S-010's PMUS NBA slug still needs resolving
   (gateway flakiness blocked it Oct 18; retry today). Stays TESTING.
+  day-6 (2026-10-20, via hypothesis_reads.py --h17, this cron):
+  17/30 legs two-sided (13 not two-sided, excluded), Σ = 101.0c on
+  two-sided-leg mids — still inside the 98–102c reject band.
+  OPENING NIGHT TONIGHT (tripleheader: BOS@DET 3pm ET, PHI@NYK 7pm
+  ET ring night, OKC@SAS 9:30pm ET). H-025's cross-venue read still
+  blocked — S-010's PMUS NBA-champion slug unresolvable today (the
+  gateway's large-response endpoints flaked 100% across 20+
+  attempts; only /bbo works and it needs the slug). Stays TESTING.
 - **Verdict:** —
 
 ---
@@ -1351,6 +1443,15 @@ Any market counts — sports, awards, weather, Fed, crypto, anything Kalshi list
   baseline. No blackout widening on day 3. Blackout window runs
   Oct 17–27; decision Oct 28 2pm ET. Row in
   results/h18_fed_spreads.jsonl. Stays TESTING.
+  day-5 (2026-10-20, BLACKOUT DAY 4, via hypothesis_reads.py --h18,
+  this cron): H25 bid 12 ask 13 (1.0c), H0 bid 87 ask 88 (1.0c) —
+  spreads still 1.0c on both two-sided legs, matching the full
+  baseline. No blackout widening on day 4. NEW: the --h18 read now
+  also records top-of-book YES-bid SIZE (book_depth, this cron;
+  argon-reviewed): H25 2,702 contracts, H0 167,674 contracts —
+  day-1 of the H-029 size-withdrawal baseline (Oct 20–22 vs
+  Oct 26–27). Blackout window runs Oct 17–27; decision Oct 28
+  2pm ET. Row in results/h18_fed_spreads.jsonl. Stays TESTING.
 - **Verdict:** —
 
 ---
@@ -1415,6 +1516,14 @@ Any market counts — sports, awards, weather, Fed, crypto, anything Kalshi list
   pre-game dev read (and any G7*) on the first day quota returns.
   ALCS control sample stands at 1 read (Game 4: dev +1.58c on TB).
   WS Game 1 Fri Oct 23. Stays TESTING.
+  2026-10-20: ALCS IS OVER — TB clinched 4-2 last night (7-3 in Game
+  6 Oct 19, verified via press). The ALCS control sample CLOSES at
+  1 read (Game 4: TB dev +1.58c); the Game 5 pre-game read never
+  fired (event unlisted that morning) and the Game 6 pre-game read
+  never fired (quota-blocked). The WS-game sample — the actual
+  hypothesis — starts with WS Game 1 Fri Oct 23 (MIL hosts TB);
+  the S-012 paid pull rides the quota reset. H-024's Game 1
+  rest-vs-rust read fires the same morning. Stays TESTING.
 - **Verdict:** —
 
 ---
@@ -1461,6 +1570,15 @@ Any market counts — sports, awards, weather, Fed, crypto, anything Kalshi list
   Metric: dev_Oct27 − dev_Oct17 ≤ −3c; REJECT if the dev is flat or
   rises into the decision. Blackout window runs Oct 17–27; decision
   Oct 28 2pm ET. Stays TESTING.
+  day-3 (2026-10-20, blackout day 4, via the --h18 read +
+  fedwatch_pull.py, this cron): Kalshi H25 mid 12.5c (12/13);
+  FedWatch Oct-28 hike prob 15.5% (trade_date Oct 16 settle — still
+  no weekend settle) → dev = −3.0c vs the Oct 17 baseline dev of
+  −2.0c. Cumulative move −1.0c — in the predicted direction
+  (drifts down) but far from the ≤−3c bar with 7 days left.
+  Metric: dev_Oct27 − dev_Oct17 ≤ −3c; REJECT if the dev is flat or
+  rises into the decision. Blackout window runs Oct 17–27; decision
+  Oct 28 2pm ET. Stays TESTING.
 - **Verdict:** —
 
 ---
@@ -1471,6 +1589,13 @@ Any market counts — sports, awards, weather, Fed, crypto, anything Kalshi list
   relative-value rather than re-treading MLB/Fed themes, clean 3-day
   kill condition; red-team notes a possible 1–1.5c structural
   Kalshi-vs-PMUS fee/settlement baseline gap to control for)
+- **Collection blocker 2026-10-20:** S-010's PMUS NBA-champion slug is
+  still unresolvable — the gateway's large-response endpoints (search,
+  volume-sorted pages) flaked 100% across 20+ attempts today; only the
+  tiny /bbo endpoint works and it needs the slug. Last season's
+  tec-nba-champ-2026-07-01-* slugs are in the Oct 13 cached
+  enumeration but the 2026-27 season slug is unknown. Trial window to
+  Oct 25; retry daily.
 - **Market(s):** KXNBA-27 (Kalshi) vs PMUS NBA champion futures
 - **Hypothesis:** Kalshi KXNBA-27 featured-team legs trade ≥2c rich vs
   Polymarket US NBA champion mids on Oct 20–22, while non-featured
@@ -1497,11 +1622,7 @@ Any market counts — sports, awards, weather, Fed, crypto, anything Kalshi list
 
 ### H-026 — Senate tail-lottery premium vs the copula model
 - **Proposed:** 2026-10-18
-- **Status:** PROPOSED (Flash-triage winner #2, 2026-10-18: classic
-  longshot behavioral bias over a 14-day multi-leg panel, zero ledger
-  overlap; red-team notes the joint test caveat — a "premium" could be
-  a Gaussian-copula tail misspecification rather than retail
-  mispricing — and wide half-spreads on deep OTM legs)
+- **Status:** TESTING (collection active since 2026-10-19 via scanner/h26_tail_read.py — this cron)
 - **Market(s):** RSENATESEATS-27 (tail legs B45 = R≤44 seats,
   A57 = R≥58 seats)
 - **Hypothesis:** Kalshi's extreme-tail legs trade ≥3c rich vs the
@@ -1542,6 +1663,16 @@ Any market counts — sports, awards, weather, Fed, crypto, anything Kalshi list
   overfatness (Gaussian copula) as much as market cheapness — the
   panel tests the persistence of the gap, not just its sign. Row in
   results/h26_tail_reads.jsonl. Panel runs daily through Nov 2.
+  day-2 (2026-10-20, via scanner/h26_tail_read.py, this cron):
+  B45 model 12.23c, Kalshi 9/10 mid 9.5c → premium −2.73c; A57 model
+  2.50c, Kalshi 2/3 mid 2.5c → premium +0.00c. Panel means (n=3):
+  B45 −3.42c, A57 +0.07c — B45 trades FURTHER below the model while
+  A57 sits dead on it; still against the predicted ≥+3c premium on
+  both tails. Caveat stands (Flash red-team): a negative "premium"
+  could be model tail overfatness (Gaussian copula) as much as market
+  cheapness — the panel tests the persistence of the gap, not just
+  its sign. Row in results/h26_tail_reads.jsonl. Panel runs daily
+  through Nov 2. Stays TESTING.
 - **Verdict:** —
 
 ---
@@ -1578,10 +1709,7 @@ Any market counts — sports, awards, weather, Fed, crypto, anything Kalshi list
 
 ### H-027 — Senate control market vs the seat ladder's implied P(R≥50)
 - **Proposed:** 2026-10-19
-- **Status:** PROPOSED (Flash-triage winner #1, 2026-10-19: 18/20 —
-  pristine internal-arbitrage test, zero external dependencies;
-  Flash praised the mechanical CDF arithmetic and the retail-vs-
-  market-maker segmentation story)
+- **Status:** TESTING (collection active since 2026-10-19 via new scanner/h27_control_read.py — this cron)
 - **Market(s):** CONTROLS-2026-R vs RSENATESEATS-27 (legs E50–E57 + A57)
 - **Hypothesis:** Kalshi's Senate-control (R) price sits persistently
   ≥2c outside the control-probability interval implied by the
@@ -1621,17 +1749,20 @@ Any market counts — sports, awards, weather, Fed, crypto, anything Kalshi list
   interval, not a point (E50's 11.5c would have swamped the 2c bar);
   the script now enforces the interval + fail-loud leg rules, and the
   superseded point-parity baseline row was removed from the file.
+  day-1 (2026-10-20, via h27_control_read.py, this cron): ladder
+  interval [28.0c, 40.5c] (E51 8.5 + E52 7.5 + E53 4.5 + E54 2.5 +
+  E55 1.5 + E56 0.5 + E57 0.5 + A57 2.5 = 28.0; E50 12.5 → hi 40.5);
+  CONTROLS-2026-R mid 36.5c (bid 0.36 / no-bid 0.63) → violation
+  0.0c, inside the band, neutral on day 1 (day-0 was also 0.0c).
+  Row in results/h27_control_reads.jsonl. Panel runs daily through
+  Nov 2. Stays TESTING.
 - **Verdict:** —
 
 ---
 
 ### H-028 — House control: Kalshi lags PMUS daily moves
 - **Proposed:** 2026-10-19
-- **Status:** PROPOSED (Flash-triage winner #2, 2026-10-19: 13/20 —
-  genuine cross-venue microstructure thesis on free gateways; Flash
-  flagged the daily-change regression as underpowered and suggested
-  intraday sampling — the test below uses a sign-concordance design
-  executable at daily cadence instead)
+- **Status:** TESTING (collection active since 2026-10-20 via new scanner/s17_control_compare.py — this cron)
 - **Market(s):** Kalshi House control vs PMUS House control
 - **Hypothesis:** Kalshi's House-control mid lags PMUS's — on days
   PMUS moves ≥2c, Kalshi moves the same direction the next day
@@ -1645,12 +1776,46 @@ Any market counts — sports, awards, weather, Fed, crypto, anything Kalshi list
   House control, lead-lag timing, not level.)
 - **Test:** anchor Nov 3 midterms. BLOCKER CLEARED 2026-10-19: Vinny
   pointed out the market exists under series CONTROLH (not the four
-  probed variants) — CONTROLH-2026-D/R live and quotable. Lesson:
-  probe the CONTROLS-family naming pattern before declaring absence.
-  Collection can start. Daily ~9am PT both venues' House-control mids (Kalshi
-  order book + PMUS gateway BBO); metric = sign concordance of
-  Kalshi's day-t+1 change with PMUS's day-t change on ≥2c PMUS-move
-  days; predicts ≥70%; REJECT if ≤50%. Free (Kalshi + PMUS gateway).
-  Would consume S-017 (helps its trial bar).
-- **Result:** —
+  probed variants) — CONTROLH-2026-D/R live and quotable. Daily ~9am
+  PT both venues' House-control mids via scanner/s17_control_compare.py
+  (Kalshi order book + PMUS gateway BBO; per-leg timestamps for the
+  lag analysis); metric = sign concordance of Kalshi's day-t+1 change
+  with PMUS's day-t change on ≥2c PMUS-move days; predicts ≥70%;
+  REJECT if ≤50%. Free (Kalshi + PMUS gateway). Consumes S-017.
+- **Result:** day-1 BASELINE (2026-10-20, via the new
+  s17_control_compare.py, this cron; argon-reviewed over 5 rounds —
+  per-leg timestamps, stub/wide-book rejection, structured bid/ask,
+  interleaved sampling): Kalshi vs PMUS mids — House D 90.35 vs
+  90.0 (dev +0.35c), House R 9.65 vs 10.5 (−0.85c); Senate R 36.5
+  vs 37.5 (−1.0c), Senate D 63.5 vs 63.0 (+0.5c). Both venues agree
+  within ~1c on day 1 — the lag test starts from a tight baseline,
+  and the Senate side gives T-001 an executable cross-check
+  (S-017's trial bar: slugs resolved + first dataset + consumed —
+  S-017 → TRIAL, window to Oct 27). Row in
+  results/s17_control_compare.jsonl. Daily reads through Nov 2.
+  Stays TESTING.
+- **Verdict:** —
+
+---
+
+### H-029 — FOMC decision legs: market-maker size withdrawal into the decision
+- **Proposed:** 2026-10-20
+- **Status:** TESTING (collection active since 2026-10-20 — this cron, via the extended --h18 read)
+- **Market(s):** KXFEDDECISION-26OCT (H25/H0 — the only two-sided legs)
+- **Hypothesis:** top-of-book YES-bid SIZE on H0/H25 contracts ≥40% from the Oct 20–22 baseline by Oct 26–27, while spreads stay glued ≤1.5c — makers pull size ahead of the binary jump rather than widening.
+- **Mechanism:** H-018's spreads have sat at 1.0c through 5 blackout days (Oct 17–20) — if makers managed jump risk via spreads, they'd have widened by now; with spreads pinned at the 1c minimum increment, the remaining margin is depth. Flash triage 20/20: "flawless microstructural grounding." If size is flat into the decision, the withdrawal story dies — that flat result falsifies it. (Different cut from H-018's SPREADS and H-020's LEVEL drift: this is DEPTH.)
+- **Test:** anchor the Oct 27–28 FOMC meeting (decision Oct 28 2pm ET; blackout Oct 17–27 per S-011). Daily ~9am PT Oct 20–27 via the extended hypothesis_reads.py --h18 (book_depth records top-of-book YES-bid size; a complete YES-bid withdrawal records size 0, not missing — that IS the signal). Baseline window Oct 20–22 vs decision-week Oct 26–27. Metric: median top-of-book YES-bid size per window on H25/H0. Predicts ≥40% contraction. REJECT if contraction ≤10%. Free (Kalshi only).
+- **Result:** day-1 baseline (2026-10-20, via the extended --h18, this cron): H25 YES-bid size 2,702 contracts (bid 12/ask 13), H0 167,674 contracts (bid 87/ask 88). Baseline window Oct 20–22; decision-week Oct 26–27. Row in results/h18_fed_spreads.jsonl (bid_size field). Stays TESTING.
+- **Verdict:** —
+
+---
+
+### H-030 — Fed hold leg: Kalshi vs PMUS cross-venue gap into the decision
+- **Proposed:** 2026-10-20
+- **Status:** TESTING (collection active since 2026-10-20 via new scanner/h30_fed_xvenue.py — this cron)
+- **Market(s):** Kalshi KXFEDDECISION-26OCT-H0 vs PMUS rdc-usfed-fomc-2026-10-28-nochng
+- **Hypothesis:** Kalshi's H0 (hold) YES mid sits persistently ≥1.5c away from PMUS's no-change mid (same direction) over Oct 20–28 — the two venues' Fed books are quoted by different maker sets and nobody enforces the parity.
+- **Mechanism:** Kalshi's Fed book is retail-heavy (H-020's dovish-drift test); PMUS's rdc macro book draws a different crowd; the contracts aren't fungible so the gap persists unarbitraged. Flash triage 18/20: "completely unblocked, high-falsifiability cross-venue basis test." If |dev| ≤ 0.5c throughout, the segmentation story dies — that tight read falsifies it. (Different cut from H-018/H-020's Kalshi-INTERNAL reads and T-010's Kalshi-vs-professional-FedWatch: this is retail-venue parity.)
+- **Test:** anchor the Oct 28 2pm ET decision. Daily ~9am PT Oct 20–28 via scanner/h30_fed_xvenue.py (Kalshi H0 mid via order book + PMUS no-change BBO mid; stub/wide books rejected, zero-bid legs voided). Metric: mean |dev| over ~9 days, dev = Kalshi H0 mid − PMUS no-change mid. Predicts ≥ 1.5c. REJECT if ≤ 0.5c. Free (Kalshi + PMUS keyless gateway /bbo). Day-1 today.
+- **Result:** day-1 (2026-10-20, via the new h30_fed_xvenue.py, this cron; argon-reviewed): Kalshi H0 mid 87.5c (87/88) vs PMUS no-change 86.5c → dev +1.0c — between the 0.5c reject bar and the 1.5c predict bar, neutral on day 1. Row in results/h30_fed_xvenue.jsonl. Daily reads through Oct 28. Stays TESTING.
 - **Verdict:** —

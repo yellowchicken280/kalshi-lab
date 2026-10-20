@@ -33,10 +33,10 @@ YOY26 = [f"KXCPIYOY-26SEP-T{t/10:.1f}" for t in range(30, 51)]  # 3.0..5.0
 WS26 = [f"KXMLB-26-{t}" for t in ["TB", "SD", "NYY", "MIL", "LAD", "CWS", "CLE", "ATL"]]
 # Elimination dates verified 2026-10-12 (ESPN/NBC bracket): Rays swept NYY
 # Oct 7; Dodgers took ATL Oct 7; Brewers took SD Oct 7; Guardians took CWS
-# in ALDS Game 5 Oct 10; Brewers swept Dodgers in NLCS Game 4 Oct 15.
-# Update when the ALCS clinches.
+# in ALDS Game 5 Oct 10; Brewers swept Dodgers in NLCS Game 4 Oct 15;
+# Rays clinched the AL pennant over Cleveland in ALCS Game 6 Oct 19 (7-3).
 WS26_ELIM = {"NYY": "2026-10-07", "ATL": "2026-10-07", "SD": "2026-10-07",
-             "CWS": "2026-10-10", "LAD": "2026-10-15"}
+             "CWS": "2026-10-10", "LAD": "2026-10-15", "CLE": "2026-10-19"}
 
 
 def h17_nba(c):
@@ -107,6 +107,41 @@ def book(c, ticker):
     nb = best("no_dollars")
     ya = 100 - nb if nb is not None else None
     return yb, ya
+
+
+def book_depth(c, ticker):
+    """(best YES bid cents|None, contracts at best YES bid, best YES ask
+    cents|None, fetched_ok).
+
+    Used by H-029 (FOMC size-withdrawal): top-of-book YES-bid size is the
+    depth metric. A COMPLETE withdrawal of YES bids (fetch succeeded, YES
+    side empty) records size 0 — that is the signal, not missing data —
+    while a failed fetch records (None, None, None, False). Qty is summed
+    across levels at the best price (defensive; books rarely stack the
+    same price twice).
+    """
+    try:
+        ob = (c.get_orderbook(ticker, depth=10).get("orderbook_fp") or {})
+    except Exception:
+        return None, None, None, False
+
+    def best_bid(side):
+        lvls = [(float(p), float(q)) for p, q in (ob.get(side) or [])
+                if p is not None and float(q or 0) > 0]
+        if not lvls:
+            return None, None
+        bp = max(p for p, _ in lvls)
+        q = sum(q for p, q in lvls if p == bp)
+        return round(bp * 100), int(round(q))
+
+    yb, ybq = best_bid("yes_dollars")
+    nb, _ = best_bid("no_dollars")
+    ya = 100 - nb if nb is not None else None
+    if yb is None and ybq is None:
+        # Fetch succeeded but the YES-bid side is empty: complete
+        # withdrawal — size 0 is the H-029 signal, not missing data.
+        ybq = 0
+    return yb, ybq, ya, True
 
 
 def append(path, rows):
@@ -485,17 +520,28 @@ def main():
         # Records bid/ask/spread on all 5 legs (H26/C25/C26 tails are
         # ask-only 1c walls -> spread_c None); the metric uses only the
         # two-sided legs (H25, H0).
-        rows = read_event(c, list(FED26.values()))
+        # H-029 (added 2026-10-20): also records top-of-book YES-bid size
+        # (bid_size contracts) on every leg — the size-withdrawal metric.
+        # Single orderbook fetch per leg via book_depth (price + size from
+        # the same snapshot).
         inv = {v: k for k, v in FED26.items()}
-        out = [{"ts": ts, "leg": inv[t], "ticker": t,
-                "bid": (b / 100 if b is not None else None),
-                "ask": (a / 100 if a is not None else None),
-                "mid": ((a + b) / 200 if (a is not None and b is not None) else None),
-                "spread_c": (round((a - b), 2) if (a is not None and b is not None) else None)}
-               for ts, t, b, a in rows]
+        out = []
+        for t in FED26.values():
+            ts = datetime.now(timezone.utc).isoformat()
+            b, q, a, ok = book_depth(c, t)
+            if not ok:
+                print(f"  !! {t}: orderbook fetch failed", file=sys.stderr)
+                # Complete YES-bid withdrawal (fetch ok, YES side empty):
+                # q is already 0 from book_depth — the H-029 signal.
+            out.append({"ts": ts, "leg": inv[t], "ticker": t,
+                        "bid": (b / 100 if b is not None else None),
+                        "ask": (a / 100 if a is not None else None),
+                        "mid": ((a + b) / 200 if (a is not None and b is not None) else None),
+                        "spread_c": (round((a - b), 2) if (a is not None and b is not None) else None),
+                        "bid_size": (q if ok else None)})
         append("results/h18_fed_spreads.jsonl", out)
         for r in out:
-            print(f"H-018 {r['leg']}: bid={r['bid']} ask={r['ask']} spread={r['spread_c']}c")
+            print(f"H-018 {r['leg']}: bid={r['bid']} ask={r['ask']} spread={r['spread_c']}c size={r['bid_size']}")
 
 
 if __name__ == "__main__":
