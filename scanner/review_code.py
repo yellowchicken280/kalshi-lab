@@ -33,6 +33,21 @@ For the diff below, report:
    (key handling, injection), or anything that would silently produce wrong
    numbers in a trading context. Quote the offending lines.
 2. MINORs: edge cases worth handling, misleading comments/naming, dead code.
+2b. PONYTAIL pass (simplicity audit — Vinny 2026-10-21: the laziest
+   solution that works wins; less code is the feature):
+   - Does every added function, class, parameter, or abstraction earn its
+     existence? Flag speculative generality: options/config/wrappers built
+     for a single use site, or for a future that has not arrived.
+   - Is anything re-implemented that this codebase or the Python stdlib
+     already provides? Name the existing helper to call instead.
+   - Dead code, unused imports/params, unreachable branches, debug
+     leftovers: flag for deletion, not improvement.
+   - Could the same behavior be a smaller diff? Say how, concretely
+     (which lines collapse into what).
+   Report these as PONYTAIL items, each with the simpler alternative.
+   They count as MINOR-class unless the excess complexity sits on the
+   money path (order placement, sizing, P&L, kill switch) or hides a
+   correctness risk — then say so explicitly and treat as a BLOCKER.
 3. Anything you cannot judge from the diff alone (say what context is missing).
 
 Be concrete and terse. Do not praise. If the diff is clean, say CLEAN and
