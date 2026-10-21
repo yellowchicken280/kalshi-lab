@@ -11,12 +11,19 @@ Key material (NEVER in the repo, NEVER in chat logs beyond intake):
   ~/.kalshi/prod-key.json  ({"key_id": "<Kalshi API key id>"}, chmod 600)
 Revoke/rotate from Kalshi Settings -> API Keys at any time.
 
-Limits (hard-coded, change only with Vinny's explicit approval):
-  MAX_CONTRACTS_PER_ORDER = 10
-  MAX_NOTIONAL_PER_ORDER_CENTS = 500   ($5 max loss per order, risk-based:
-                                   premium on buys, 100-premium on sells)
-  MAX_POSITION_PER_TICKER = 15 contracts
-  MAX_DAY_REALIZED_LOSS_CENTS = 1000   ($10 of the $100 bankroll)
+Limits (change only with Vinny's explicit approval):
+  Sizing rule (methodology.md §6, reset by Vinny 2026-10-21): a
+  position's max loss <= max(5% of Kalshi portfolio value, 500c),
+  marked at order time (probationary theses: max(2.5%, 250c) via
+  "cap_pct" in factors.json). Positions sharing a factor (factors.json:
+  settlement driver + direction) aggregate into ONE bucket capped at
+  max(5%, 500c), rho=1 within the factor. These replaced the founding
+  static caps ($5/order, 10 contracts/order, 15/ticker).
+  Daily realized-loss kill (journal-based, position-based; threshold
+  reset by Vinny 2026-10-21): trips at max($10, 10% of Kalshi
+  portfolio value), evaluated at order time — one full-size (5%)
+  position resolving against us must not trip it; the kill stops a
+  bleeding day, not a single loss.
   Kill switch: if ~/.kalshi/kill_switch exists, no orders are placed.
 
 Fees: Kalshi taker fee = ceil_cents(0.07 * C * P * (1-P)) per order
@@ -56,10 +63,10 @@ from kalshi_client import KalshiClient
 
 # ---------------- hard limits ----------------
 ENV = "prod"  # NEVER change to demo in this harness
-MAX_CONTRACTS_PER_ORDER = 10
-MAX_NOTIONAL_PER_ORDER_CENTS = 500
-MAX_POSITION_PER_TICKER = 15
 MAX_DAY_REALIZED_LOSS_CENTS = 1000
+DEFAULT_CAP_PCT = 5.0  # §6 sizing: per-position + per-factor cap, % of
+                       # Kalshi portfolio value (probationary: 2.5 via
+                       # factors.json "cap_pct")
 KILL_SWITCH = Path.home() / ".kalshi" / "kill_switch"
 KEY_PEM = Path.home() / ".kalshi" / "prod-key.pem"
 KEY_JSON = Path.home() / ".kalshi" / "prod-key.json"
@@ -75,6 +82,7 @@ def taker_fee_cents(count, price_c):
 BASE = Path(__file__).resolve().parent
 JOURNAL = BASE / "results" / "live_trades.jsonl"
 THESES = BASE / "theses.md"
+FACTORS = BASE / "factors.json"
 THESIS_RE = re.compile(r"^T-\d{3}$")
 
 
@@ -301,6 +309,176 @@ def balance_cents(c):
     return int(round(float(b.get("balance_dollars", 0)) * 100))
 
 
+# ---------------- sizing rule (methodology §6, reset 2026-10-21) -------
+# Per-venue by design: this harness enforces caps from ITS OWN journal
+# lots, denominated on the KALSHI portfolio value. PMUS exposure is
+# capped by pmus_trade.py against the PMUS book the same way; there is
+# no cross-venue position sync. Max loss is computed from average-cost
+# journal lots — the same book view as the $10/day realized-loss kill.
+# The harness caps its own exposure only: Vinny's personal trades on
+# the account are not in the journal and never counted.
+
+def _factors_table():
+    try:
+        return json.loads(FACTORS.read_text())
+    except Exception as e:
+        die(f"cannot read {FACTORS}: {e}")
+
+
+def thesis_factor(thesis):
+    """(factor, cap_pct) for a thesis from factors.json. FAILS CLOSED:
+    an order whose thesis has no declared factor is refused — declare
+    the factor when the thesis is written, before its first order."""
+    entry = _factors_table().get(thesis)
+    if not isinstance(entry, dict) or not entry.get("factor"):
+        die(f"{thesis} has no factor in factors.json — declare one "
+            f"before trading it (methodology §6 sizing rule)")
+    return entry["factor"], float(entry.get("cap_pct", DEFAULT_CAP_PCT))
+
+
+def _cap_cents(portfolio_c, pct):
+    """max(pct% of portfolio, pct*100 cents): the flat floor is 500c at
+    the standard 5% and 250c at the probationary 2.5% (Vinny 2026-10-21:
+    the floor keeps small books tradeable, uniformly across venues)."""
+    return max(pct / 100.0 * portfolio_c, pct * 100.0)
+
+
+def day_loss_kill_cents(portfolio_c):
+    """Daily realized-loss kill threshold in cents (Vinny 2026-10-21):
+    max($10, 10% of the venue portfolio value). One full-size (5%)
+    position resolving against us must not trip the kill; the kill
+    stops a bleeding day."""
+    return max(MAX_DAY_REALIZED_LOSS_CENTS, 0.10 * portfolio_c)
+
+
+def portfolio_cents(c):
+    """Kalshi portfolio value in cents: cash balance + position value,
+    as reported by the balance endpoint (both fields are cents)."""
+    b = c.get_balance()
+    pv = b.get("portfolio_value")
+    return balance_cents(c) + (int(pv) if pv is not None else 0)
+
+
+def _lot_max_loss_c(lot):
+    """Worst-case loss of a journal lot, in cents. Net YES qty q at
+    average YES entry p: q>0 loses q*p if YES settles 0; q<0 loses
+    |q|*(100-p) if YES settles 100."""
+    q, p = lot["qty"], lot["avg_yes_c"]
+    if q > 0:
+        return q * p
+    if q < 0:
+        return -q * (100.0 - p)
+    return 0.0
+
+
+def _lot_after(lot, dq, yes_px):
+    """The lot after applying signed YES-exposure delta dq at YES price
+    yes_px. Mirrors the average-cost rules in
+    _compute_journal_pnl_events: partial closes keep the lot average; a
+    flip opens the remainder at the trade price."""
+    q = lot["qty"]
+    if q == 0.0 or dq == 0 or (q > 0) == (dq > 0):
+        nq = q + dq
+        if nq == 0:
+            return {"qty": 0.0, "avg_yes_c": 0.0, "fee_per_c": 0.0}
+        avg = (abs(q) * lot["avg_yes_c"] + abs(dq) * yes_px) / abs(nq)
+        return {"qty": nq, "avg_yes_c": avg,
+                "fee_per_c": lot.get("fee_per_c", 0.0)}
+    closed = min(abs(q), abs(dq))
+    if abs(q) - closed > 0:
+        return {"qty": q - math.copysign(closed, q),
+                "avg_yes_c": lot["avg_yes_c"],
+                "fee_per_c": lot.get("fee_per_c", 0.0)}
+    if abs(dq) - closed > 0:
+        return {"qty": dq - math.copysign(closed, dq),
+                "avg_yes_c": yes_px, "fee_per_c": 0.0}
+    return {"qty": 0.0, "avg_yes_c": 0.0, "fee_per_c": 0.0}
+
+
+def _ticker_thesis(rows):
+    """ticker -> thesis that opened it, from journal order rows (last
+    writer wins; in practice one thesis trades a ticker at a time)."""
+    m = {}
+    for e in rows:
+        if e.get("kind") == "order" and e.get("ticker") and e.get("thesis"):
+            m[e["ticker"]] = e["thesis"]
+    return m
+
+
+def factor_buckets(rows=None, lots=None):
+    """factor -> current max-loss usage (cents), from journal lots.
+    Lots whose thesis is missing from factors.json cannot be attributed
+    and are skipped (impossible going forward: the order gate refuses
+    undeclared theses)."""
+    if rows is None:
+        rows = journal_read()
+    if lots is None:
+        _, lots = _compute_journal_pnl_events(rows)
+    table = _factors_table()
+    t2t = _ticker_thesis(rows)
+    out = {}
+    for t, lot in lots.items():
+        ml = _lot_max_loss_c(lot)
+        if ml <= 0:
+            continue
+        entry = table.get(t2t.get(t) or "")
+        if not isinstance(entry, dict) or not entry.get("factor"):
+            continue
+        f = entry["factor"]
+        out[f] = out.get(f, 0.0) + ml
+    return out
+
+
+def check_sizing(c, ticker, side, action, count, price_c, thesis):
+    """Enforce the §6 sizing rule for one order; returns the numbers
+    (order description + journal). Refuses via die() with the arithmetic
+    shown. An order that does not increase the ticker's max loss (a
+    close / de-risking) is never refused by sizing — exits must always
+    be possible."""
+    factor, cap_pct = thesis_factor(thesis)
+    portfolio_c = portfolio_cents(c)
+    pos_cap = _cap_cents(portfolio_c, cap_pct)
+    bucket_cap = _cap_cents(portfolio_c, DEFAULT_CAP_PCT)
+    rows = journal_read()
+    _, lots = _compute_journal_pnl_events(rows)
+    lot = lots.get(ticker) or {"qty": 0.0, "avg_yes_c": 0.0,
+                               "fee_per_c": 0.0}
+    before_ml = _lot_max_loss_c(lot)
+    is_yes = (side == "yes")
+    dq = count if ((action == "buy") == is_yes) else -count
+    yes_px = price_c if is_yes else 100.0 - price_c
+    after_ml = _lot_max_loss_c(_lot_after(lot, dq, yes_px))
+    info = {"factor": factor, "cap_pct": cap_pct,
+            "portfolio_cents": portfolio_c,
+            "position_cap_cents": round(pos_cap, 1),
+            "bucket_cap_cents": round(bucket_cap, 1),
+            "ticker_maxloss_before_c": round(before_ml, 1),
+            "ticker_maxloss_after_c": round(after_ml, 1),
+            "bucket_after_cents": None}
+    if after_ml <= before_ml:
+        return info  # de-risking: no cap test, exits always possible
+    bucket_before = factor_buckets(rows, lots).get(factor, 0.0)
+    # The traded ticker counts toward this factor after the trade. If
+    # its existing lot was opened under a different factor it was not in
+    # bucket_before, so it must not be subtracted from it.
+    prev = _factors_table().get(_ticker_thesis(rows).get(ticker) or "")
+    prev_factor = prev.get("factor") if isinstance(prev, dict) else None
+    in_bucket = before_ml if prev_factor == factor else 0.0
+    bucket_after = bucket_before - in_bucket + after_ml
+    info["bucket_before_cents"] = round(bucket_before, 1)
+    info["bucket_after_cents"] = round(bucket_after, 1)
+    if after_ml > pos_cap:
+        die(f"sizing: {ticker} max loss after this order would be "
+            f"{after_ml:.0f}c, over the {cap_pct:g}% position cap "
+            f"{pos_cap:.0f}c (portfolio ${portfolio_c / 100:.2f})")
+    if bucket_after > bucket_cap:
+        die(f"sizing: factor '{factor}' bucket after this order would "
+            f"be {bucket_after:.0f}c (was {bucket_before:.0f}c), over "
+            f"the 5% bucket cap {bucket_cap:.0f}c "
+            f"(portfolio ${portfolio_c / 100:.2f})")
+    return info
+
+
 def _pos_size(p):
     for k in ("position_fp", "position"):
         v = p.get(k)
@@ -406,34 +584,24 @@ def place(c, ticker, side, action, count, price_c, thesis, live, marketable):
     check_thesis(thesis)
     if KILL_SWITCH.exists():
         die(f"kill switch engaged ({KILL_SWITCH} exists) — no orders")
-    if count < 1 or count > MAX_CONTRACTS_PER_ORDER:
-        die(f"count {count} outside 1..{MAX_CONTRACTS_PER_ORDER}")
+    if count < 1:
+        die(f"count {count} < 1")
     if not (1 <= price_c <= 99):
         die(f"price {price_c}c outside 1..99")
-    pos = position_for(c, ticker)
-    cur_pos = _pos_size(pos) if pos else 0.0
-    is_yes = (side == "yes")
-    # Signed exposure delta: buy YES / sell NO add YES exposure; the
-    # reverse reduces it. Projected exposure (not cur+count) is what the
-    # limit applies to, so closes and de-risking are never blocked.
-    delta = count if (action == "buy") == is_yes else -count
-    projected = cur_pos + delta
-    if abs(projected) > MAX_POSITION_PER_TICKER:
-        die(f"projected {projected:+g} contracts on {ticker} exceeds "
-            f"{MAX_POSITION_PER_TICKER} (have {cur_pos:+g})")
-    # Risk-based notional: the $5/order limit caps max loss, not premium
-    # flow. Buy: max loss is the premium paid (price_c). Sell: max loss
-    # is (100 - price_c) — e.g. selling 10 YES @ 90c moves $9.00 premium
-    # but risks only $1.00.
+    # §6 sizing rule (2026-10-21): per-position max-loss cap + factor
+    # bucket cap, both %-of-portfolio with a flat floor. Replaces the
+    # founding $5/order + 10/order + 15/ticker static caps.
+    sizing = check_sizing(c, ticker, side, action, count, price_c, thesis)
+    # Risk-based notional (premium at risk on THIS order), kept as a
+    # journal field for continuity; the caps above are the gate now.
     risk_c = price_c if action == "buy" else (100 - price_c)
     notional = count * risk_c
-    if abs(projected) > abs(cur_pos) and notional > MAX_NOTIONAL_PER_ORDER_CENTS:
-        die(f"notional ${notional/100:.2f} exceeds "
-            f"${MAX_NOTIONAL_PER_ORDER_CENTS/100:.0f}/order")
     day_pnl = day_realized_pnl_cents(c)
-    if day_pnl < -MAX_DAY_REALIZED_LOSS_CENTS:
-        die(f"daily realized loss limit hit "
-            f"({day_pnl:.0f}c < -{MAX_DAY_REALIZED_LOSS_CENTS}c)")
+    kill_c = day_loss_kill_cents(sizing["portfolio_cents"])
+    if day_pnl < -kill_c:
+        die(f"daily realized loss kill hit ({day_pnl:.0f}c < "
+            f"-{kill_c:.0f}c = max($10, 10% of portfolio "
+            f"${sizing['portfolio_cents'] / 100:.2f}))")
     m = c.get_market(ticker)["market"]
     if m.get("status") != "active":
         die(f"market {ticker} status={m.get('status')}")
@@ -443,7 +611,10 @@ def place(c, ticker, side, action, count, price_c, thesis, live, marketable):
     kw = {"yes_price": price_c} if side == "yes" else {"no_price": price_c}
     fee = taker_fee_cents(count, price_c)
     desc = (f"{action} {count}x {ticker} {side.upper()} @ {price_c}c "
-            f"[thesis {thesis}] notional ${notional/100:.2f} est fee {fee}c"
+            f"[thesis {thesis}] max-loss after "
+            f"${sizing['ticker_maxloss_after_c'] / 100:.2f} "
+            f"(cap ${sizing['position_cap_cents'] / 100:.2f}, factor "
+            f"{sizing['factor']}) est fee {fee}c"
             + (f" vs contra {contra}c" if contra is not None else ""))
     if not live:
         print(f"DRY RUN (PROD): {desc}")
@@ -457,6 +628,7 @@ def place(c, ticker, side, action, count, price_c, thesis, live, marketable):
                     "thesis": thesis, "order_id": oid,
                     "status": oo.get("status"),
                     "notional_cents": notional, "est_fee_cents": fee,
+                    "sizing": sizing,
                     "marketable": marketable,
                     "pre_trade_contra_cents": contra})
     if marketable:
@@ -495,7 +667,7 @@ def cmd_close(c, ticker, thesis, live):
         if ya is None:
             die(f"no YES ask on {ticker} — cannot exit cleanly")
         action, px = "buy", int(ya)
-    place(c, ticker, "yes", action, min(int(abs(n)), MAX_CONTRACTS_PER_ORDER),
+    place(c, ticker, "yes", action, int(abs(n)),
           px, thesis, live, marketable=True)
 
 
