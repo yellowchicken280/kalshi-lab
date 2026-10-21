@@ -15,9 +15,12 @@ Arming and disarming is autonomous per methodology §2/§2b/§3 — new
 theses arm when the graduation bars clear mechanically (or the
 probationary path clears), theses demote to WATCH on the viability
 dials; every change gets a digest line with the evidence.
-Guardrails (in code, per venue): $5 max notional/order, 10 contracts/order,
-15 contracts/ticker-or-slug, $10/day realized-loss kill, kill switch,
---marketable (never rest blind on a thin book in auto mode).
+Guardrails (in code, per venue; sizing reset 2026-10-21, methodology §6):
+position max loss ≤ max(5% of venue portfolio value, $5); factor buckets
+(same settlement driver + direction, scanner/factors.json) capped at the
+same max(5%, $5); probationary max(2.5%, $2.50); daily realized-loss kill
+at max($10, 10% of venue portfolio); kill switch; --marketable (never
+rest blind on a thin book in auto mode).
 PMUS live orders additionally require the key-rotation interlock
 (~/.polymarket_us/key_rotated) — no live PMUS trading until the
 exposed Oct-2026 key is rotated.
@@ -1221,6 +1224,48 @@ exposed Oct-2026 key is rotated.
   anchor caveat stands: the ladder tracked ~2°F warmer than NWS, so the win
   came from the mispriced 5/6¢ tail quote, not from NWS being the right
   anchor. Re-arm only with a TWC-anchored edge source.
+
+## T-012 — E48 cross-venue level fade (Kalshi vs Polymarket global)
+- **Status:** ARMING (2026-10-21, Vinny directed) — Argon red-team and the
+  harness sizing update land before the LIVE-ARMED listing + execution,
+  both today. SPR-002 candidate D. Factor: midterm-2026-poll-error.
+- **Hypothesis:** Kalshi's RSENATESEATS-27-E48 leg is priced above the
+  global reference book. The exactly-48 bump is real on both venues (48
+  is the modal seat count), but Kalshi amplifies it: overround-normalized
+  E48 share 20.9% on Kalshi vs 17.5% mid on Polymarket international's
+  exact-seat-count market (event 106193, ~$3.2M volume, ~$195k on this
+  leg). Fair for THIS thesis is the Polymarket mid — explicitly NOT our
+  copula (its 11.2% was the outlier that killed the T-002 route;
+  scanner/sprints/e48-tiebreaker-2026-10-21.md). T-012 is a distinct
+  thesis from T-002: different fair source, different evidence; it does
+  not revive T-002's trigger or its dead candidate.
+- **Counterparty / why it survives:** Kalshi-side flow anchored on the
+  "52-48" point estimates that saturated coverage Oct 19-20 (RCP and
+  median forecasts) pushed the modal leg up on a US retail book; the two
+  venues are segmented (different user bases, no shared market maker
+  quotes both seat ladders tick-by-tick), so a 3-4c level gap on an
+  exotic leg can persist.
+- **Reads at writing (2026-10-21 16:07 PT):** Kalshi YES 21/22 (bid size
+  2,013), NO ask 79c. PM exactly-48: 17.0/18.0, mid 17.5%. Fair NO =
+  82.5c; post-fee edge at 79c ≈ +2.3c/contract (fee ~1.2c), positive
+  across PM's own spread (+1.8c at its ask, +2.8c at its bid).
+  Clears the +EV-after-fees bar (methodology §2c, 2026-10-21).
+- **Trade:** buy NO on RSENATESEATS-27-E48, marketable, one-shot entry,
+  no adds.
+- **Entry trigger (ALL at execution):** (1) PM exactly-48 mid fresh
+  (<1h) within [16%, 19%]; (2) Kalshi NO ask ≤ 80c, YES-bid contra size
+  ≥ 2x order size; (3) post-fee edge vs PM mid ≥ +1.5c; (4) Kalshi
+  spread ≤ 5c.
+- **Size:** 6 contracts (max loss $4.74 at 79c; EV ≈ +14c). Fits the
+  probationary cap max(2.5%, $2.50) under the 2026-10-21 sizing rule.
+  Deliberately not full size: the edge is thin and the fair rests on
+  one reference venue.
+- **Exit / invalidation:** hold to settlement (Nov 2026 midterms).
+  Early exit (buy YES to close) if (a) Kalshi NO bid ≥ PM-implied fair
+  NO − 1c on two consecutive watch runs (gap closed), or (b) PM
+  exactly-48 mid rises to ≥ 20% (reference venue repricing against us;
+  our fair was wrong, admit it and exit), or (c) any resolution-rule
+  ambiguity emerges between the two markets.
 
 ## SPR-001 — FOMC minutes repricing sprint (measure-only)
 - **Status:** armed (measure-only; places NO orders on any book)
