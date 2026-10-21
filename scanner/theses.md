@@ -149,6 +149,18 @@ exposed Oct-2026 key is rotated.
   (convergence — the dislocation paid out), or (b) model fair ≥ 16c on 3
   consecutive runs with fresh inputs (model-error admission — our fair was
   wrong, leave at market).
+- **SPR-002 EXECUTION HOLD (2026-10-21, Muse):** do NOT execute T-002
+  entries until this note is removed. Two Argon red-team passes returned
+  EXIT (see sprints/e48-redteam-resolution-2026-10-21.md for the
+  point-by-point verification: two arguments misread the thesis rules,
+  the copula argument never engaged the rho sweep). Rather than override
+  a second EXIT on judgment alone, a decisive tiebreaker runs first with
+  a pre-registered kill rule: (i) modal-mass bound — the market's own
+  ladder implies sd ≈2.8 seats, bounding a smooth unimodal mode at
+  ≈14-15%, vs the 22% E48 print; (ii) external distributions (Polymarket
+  seat market, public forecaster sims) — if independent distributions
+  put P(R=48) ≥ 17%, candidate A is DEAD; if ≤14% and the bound holds,
+  the red-team's core claim is resolved on evidence and the hold lifts.
 - **Viability (2026-10-21 screen):** Counterparty — narrative flow trading
   salient point estimates (52–48 medians everywhere) as exact-outcome
   probabilities on the modal leg. Why it survives — exploiting it requires
