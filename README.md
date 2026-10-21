@@ -26,9 +26,11 @@ repo, chat, memory, or logs.
 ## Layout
 
 - `kalshi_client.py` — minimal signed REST client (demo + prod envs, RSA-PSS auth)
-- `scanner/live_trade.py` — PROD-only harness (refuses demo). Coded guardrails:
-  $5 max notional/order, 10 contracts/order, 15 contracts/ticker, $10/day
-  realized-loss kill, kill switch at `~/.kalshi/kill_switch`, dry-run default,
+- `scanner/live_trade.py` — PROD-only harness (refuses demo). Coded guardrails
+  (2026-10-21 sizing reset, methodology §6): position/factor max loss
+  ≤ max(5% of venue portfolio, $5) via shared `scanner/sizing.py` +
+  `scanner/factors.json`; daily realized-loss kill at max($10, 10% of
+  portfolio); kill switch at `~/.kalshi/kill_switch`, dry-run default,
   `--marketable` (real book must show contra-side size at-or-better, no blind
   resting orders). Journal: `scanner/results/live_trades.jsonl`
 - `scanner/paper_trade.py` — DEMO-only harness (hard-refuses prod). The lab

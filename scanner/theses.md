@@ -26,6 +26,9 @@ PMUS live orders additionally require the key-rotation interlock
 exposed Oct-2026 key is rotated.
 
 - T-001, T-002, T-005, T-007, T-008, T-009
+- T-012 (added 2026-10-21): one-shot cross-venue level fade, E48 only,
+  6ct max, no adds — see the T-012 entry for trigger/exit. Factor
+  midterm-2026-poll-error.
 - T-007, T-009: NO NEW ENTRIES per the 2026-10-12 EXIT standing decision —
   positions held and exited per invalidation rules only. They stay listed here
   because check_thesis() in live_trade.py gates ALL live orders including
@@ -1226,9 +1229,18 @@ exposed Oct-2026 key is rotated.
   anchor. Re-arm only with a TWC-anchored edge source.
 
 ## T-012 — E48 cross-venue level fade (Kalshi vs Polymarket global)
-- **Status:** ARMING (2026-10-21, Vinny directed) — Argon red-team and the
-  harness sizing update land before the LIVE-ARMED listing + execution,
-  both today. SPR-002 candidate D. Factor: midterm-2026-poll-error.
+- **Status:** BLOCKED AT VENUE (2026-10-21 16:47 PT) — thesis, trigger,
+  red-team resolution and sizing all cleared; execution attempted and
+  Kalshi REJECTED the order 403: "Trading is not currently allowed in
+  Washington on markets in Sports, Elections, Politics, Culture, Tech
+  and Science, and Mentions." The account's jurisdiction blocks the
+  Elections category outright — no fill, no position. This also means
+  T-001/T-002/T-005/T-008 can never execute on Kalshi for this account;
+  only non-listed categories (Economics: CPI/Fed — all our fills to
+  date) trade. PMUS executed a politics trade fine (2026-10-18 smoke
+  test), so PMUS is the politics venue. Unblocks only if Vinny's Kalshi
+  KYC jurisdiction changes (his action, via Kalshi support) — no
+  routing around a geo-restriction. SPR-002 candidate D.
 - **Hypothesis:** Kalshi's RSENATESEATS-27-E48 leg is priced above the
   global reference book. The exactly-48 bump is real on both venues (48
   is the modal seat count), but Kalshi amplifies it: overround-normalized
