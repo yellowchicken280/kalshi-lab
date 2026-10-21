@@ -149,18 +149,24 @@ exposed Oct-2026 key is rotated.
   (convergence — the dislocation paid out), or (b) model fair ≥ 16c on 3
   consecutive runs with fresh inputs (model-error admission — our fair was
   wrong, leave at market).
-- **SPR-002 EXECUTION HOLD (2026-10-21, Muse):** do NOT execute T-002
-  entries until this note is removed. Two Argon red-team passes returned
-  EXIT (see sprints/e48-redteam-resolution-2026-10-21.md for the
-  point-by-point verification: two arguments misread the thesis rules,
-  the copula argument never engaged the rho sweep). Rather than override
-  a second EXIT on judgment alone, a decisive tiebreaker runs first with
-  a pre-registered kill rule: (i) modal-mass bound — the market's own
-  ladder implies sd ≈2.8 seats, bounding a smooth unimodal mode at
-  ≈14-15%, vs the 22% E48 print; (ii) external distributions (Polymarket
-  seat market, public forecaster sims) — if independent distributions
-  put P(R=48) ≥ 17%, candidate A is DEAD; if ≤14% and the bound holds,
-  the red-team's core claim is resolved on evidence and the hold lifts.
+- **SPR-002 E48 CANDIDATE CLOSED — DEAD (2026-10-21):** tiebreaker
+  (sprints/e48-tiebreaker-2026-10-21.md) applied the pre-registered kill
+  rule mechanically: Polymarket (international) exact seat-count market
+  quotes exactly-48 at 17.5% (bid 17/ask 18, $196.6k leg liquidity) —
+  above the 17% kill line. Our copula's 11.2% is the outlier; the modal
+  bump is real (Polymarket also peaks at 48), Kalshi over-amplifies it
+  (22c). At fair ≈17% the NO @ 79c carries only ~+2.3c post-fee, below
+  gate 3 — dead on the economics under either reading (normalized 16.7%
+  also fails). Check 1 stands as a finding: Kalshi's ladder IS internally
+  inconsistent (E48 share 20.9% vs 14.25% smooth-mode bound from its own
+  sd 2.78, +6.6pts) — a real mispricing shape, just not one with enough
+  edge left after the true level is priced in. The entry trigger above
+  REMAINS in force for future legs/dates. MODEL LESSON: rho=0.65 imported
+  from polling-error research overstates correlation for market-priced
+  marginals; market-implied rho ≈0.15-0.25. Recalibration is queued for
+  the November calibration review — note it also explains most of
+  T-001's apparent control gap (model 65.2% at rho=0.15 vs 62.3% at 0.65,
+  market 65.5%).
 - **Viability (2026-10-21 screen):** Counterparty — narrative flow trading
   salient point estimates (52–48 medians everywhere) as exact-outcome
   probabilities on the modal leg. Why it survives — exploiting it requires
