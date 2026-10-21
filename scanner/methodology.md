@@ -103,12 +103,13 @@ invalidation rule doesn't paper trade. (This is already our practice.)
 4. Mechanism intact: the "why" hasn't been explained away.
 5. Gemini red-team finds no fatal flaw (independent validator; verify
    its claims against code/data before acting).
-6. Average edge ≥2x round-trip fee drag per trade (not a fee-margin
-   artifact).
+6. Average edge positive after round-trip fees — the +EV bar
+   (2026-10-21, see §2c: required return is plus-EV after fees, not a
+   multiple of fee drag).
 
-**ARMED:** live trading inside the hard guardrails ($5/order, 10/order,
-15/ticker, $10/day loss kill, kill switch). Every order
-needs the thesis id; the thesis must be listed LIVE-ARMED.
+**ARMED:** live trading inside the hard guardrails (§6: 5%-of-portfolio
+position cap with factor buckets, $10/day loss kill, kill switch).
+Every order needs the thesis id; the thesis must be listed LIVE-ARMED.
 
 **ARMED → SCALED:** not before calibration scores land (~November).
 Sizing ramps on calibration evidence only (Brier/log-loss vs market,
@@ -120,9 +121,9 @@ execution, not a hard ban on resting orders. A thesis may quote (resting
 orders) IFF it carries a written quoting plan: the fair-value source,
 spread policy, per-side inventory cap, and stale-quote cancel conditions.
 The plan clears the normal arming gates like any other strategy change —
-no separate permission needed. The hard risk guardrails ($5/order,
-10/order, 15/ticker, $10/day loss kill, kill switch) apply to quoting
-too. Template: `scanner/quoting.md` — copy it per thesis, fill in every
+no separate permission needed. The hard risk guardrails (§6:
+5%-of-portfolio cap with factor buckets, $10/day loss kill, kill
+switch) apply to quoting too. Template: `scanner/quoting.md` — copy it per thesis, fill in every
 section, get it reviewed before the first resting order.
 Rationale: "marketable-only" was a capability gap (no quoting engine,
 no real-time fair-value feed, no inventory controls), not a principle.
@@ -160,23 +161,25 @@ is infeasible before it. (If 10 paper trades fit, use the full path.)
   point. You cannot manufacture confidence; you can only fail to
   earn it, cheaply.
 - Arm requires ALL of:
-  1. posterior mean ≥ 2.0¢ (same economic bar as full arming),
+  1. posterior mean > 0¢ net of fees (the +EV bar, 2026-10-21 — see §2c),
   2. P(θ > 0) ≥ 0.70,
   3. Monte Carlo over the planned book (20k paths; each path draws θ
      from the posterior, converts to a true win probability, then
      draws the binary outcome — outcome variance, the dominant risk,
-     is honestly represented): P(total probationary loss > $10) ≤ 5%,
+     is honestly represented): P(total probationary loss > 5% of
+     portfolio value) ≤ 5%,
   4. Correlation control (below).
 
 **Correlation control — the implosion guard.** The danger isn't one
-unproven $2.50 trade losing; it's five unproven trades sharing one
+unproven small trade losing; it's five unproven trades sharing one
 hidden factor losing together. Every probationary position is tagged
 with risk factors (e.g. `midterm-2026-poll-error`, `fomc-2026-10`,
 `t003-pairs`). Within a factor we assume ρ = 1 — no diversification
-credit without data. Caps: ≤$10 probationary max-loss per factor,
-≤$25 probationary max-loss for the whole book. Probationary orders are
-half-size ($2.50 notional, 5 contracts), inside the standard
-guardrails; the $10/day loss kill still applies.
+credit without data. Caps (2026-10-21, unified with §6): a probationary
+position's max loss ≤ 2.5% of portfolio value (half the standard 5%
+cap), and it draws from the SAME 5% factor bucket as any armed
+position in that factor — probationary and armed exposure to one
+factor never stack past 5% combined. The $10/day loss kill applies.
 
 **Expiry and learning.** Probationary status dies at the catalyst —
 no extensions, no "one more week." The realized edge is scored into
@@ -188,9 +191,9 @@ prior.
 
 **Authority.** Activated by Vinny 2026-10-12; widened 2026-10-16:
 a probationary thesis arms WITHOUT Vinny's tap iff (a) every numeric
-gate in `bayes_arm.py` passes mechanically (posterior mean >=2c,
-P(theta>0) >=70%, Monte Carlo P(loss>$10) <=5%, factor/book/half-size
-gates), AND (b) a fresh Gemini red-team pass on the thesis finds no
+gate in `bayes_arm.py` passes mechanically (posterior mean >0c net of
+fees, P(theta>0) >=70%, Monte Carlo P(loss>5% of portfolio) <=5%,
+factor-bucket/half-size gates), AND (b) a fresh Gemini red-team pass on the thesis finds no
 fatal flaw (via `second_opinion.py`, full transcript in `gemini_logs/`,
 verdict journaled). Borderline gates don't block and don't queue —
 they downshift: a narrowly-missed numeric gate keeps the thesis in
@@ -201,60 +204,42 @@ the daily digest with the brief attached. The scoring machinery
 resolves ambiguity, conservatively, in the open — nothing waits on
 Vinny. Expiry and post-mortem rules unchanged.
 
-## 2c. Timeframe-adjusted thresholds (hurdle rate)
+## 2c. Required return: +EV after fees (hurdle retired as a gate,
+## 2026-10-21 — Vinny)
 
-A fixed cent trigger (e.g. 8c) ignores the time value of locked
-capital: a 5c edge held three weeks beats an 8c edge held a year on
-annualized expected return, and we are trying to maximize compounded
-return on deployed capital, not cents per trade. New theses set their
-trigger from a hurdle rate instead (`scanner/hurdle.py`):
+**Current rule.** The required return for a live entry is simply:
+expected edge positive after realistic fees (+EV bar). No cent floor,
+no annualized hurdle gate. Executable trades have been so scarce that
+a higher bar was rationing learning, not risk; the controls that carry
+the safety load are the ones Vinny kept: mechanism + viability screen
+up front, red-team, evidence gates for arming, factor-bucket sizing
+(§6), and the $10/day kill.
+
+**ARR is an outcome, not a gate.** 25% annualized is the portfolio
+goal, deliberately NOT a per-trade requirement today. The mechanism
+that gets us there is selection pressure later: while edges are
+scarce we take every honest +EV trade; when candidate trades compete
+for the same factor bucket or the same attention, we take the higher
+expected-return ones first, and the portfolio's realized ARR rises
+toward (and past) 25% on its own. `scanner/hurdle.py` survives as a
+*measurement and ranking* tool — it computes the annualized figure
+used for that ranking — but its output no longer vetoes a trade.
+
+**History (kept for the record).** From 2026-10-12 to 2026-10-21 new
+theses set triggers from a hurdle rate:
 
   required_edge = max(noise_floor, (price + fee) x hurdle x T / 365)
 
-- hurdle: annualized expected-return hurdle, default 25% starting
-  out. Deliberately lenient: at our scale the 2c floor already does
-  most of the work for short-dated trades (it binds for anything under
-  ~58 days at 50c), and we are in the learning phase — more scored
-  trades feed the calibration ledger faster. The other guardrails
-  (half-size, factor caps, skeptical prior, red-team) carry the safety
-  load. Pre-registered escalation: 25% holds through the November
-  calibration review or the first 20 scored probationary trades,
-  whichever comes first; then the hurdle is set from realized data
-  (raise toward 50% if realized edges validate, hold if they don't).
-  Writing the escalation down now is what keeps it a plan instead of
-  a slippery slope.
-- noise_floor: 2.0c. Below this it's model noise no matter how fast
-  the turnaround — without the floor the formula would bless 0.5c
-  edges on 2-day holds, which is not a trade.
-- T: calendar days from entry to resolution/catalyst.
+with hurdle 25% and a 2.0c noise floor. The reasoning (fixed cent
+triggers ignore lockup time) remains true as far as it goes; Vinny's
+2026-10-21 judgment is that at our scale the binding constraints are
+edge scarcity, model risk, and correlation — not capital rationing —
+so the hurdle retires to a ranking device.
 
-Worked example (CA gov, 2026-10-12): model fair 98.8%, 1c fee, 22 days
-out. At a 95c ask the edge is 2.8c vs the 2c floor — clears the hurdle
-(the floor binds; 48% annualized). At a 93c ask the edge is 4.8c,
-clearing at 85% annualized. For contrast, the old reference trade (8c
-edge, 50c, held a year) is 16% annualized and doesn't clear its own
-12.75c bar. Note the hurdle clearing is necessary, not sufficient:
-model noise (fair spans 95.5-99.8% across sigma assumptions) and §2b's
-gates still have to pass.
-
-Honest caveat: annualizing assumes redeployment at the same rate all
-year, which never happens — opportunities are lumpy. The hurdle is a
-ranking and discipline device ("is this edge worth the lockup?"), not
-a compounding forecast.
-
-Scale note (2026-10-12): at our bankroll scale, capital is not the
-binding constraint — we can take every genuine edge we find, so there
-is no portfolio-rationing problem. What binds is model risk (is the
-edge real?) and attention (every open position needs monitoring and a
-post-mortem). The hurdle's job here is narrow: filter noise via the
-floor, and veto long-dated lockups for pennies. The 2c floor and §2b's
-gates do the real filtering; the 25% rate is a backstop, not the
-primary filter.
-
-Existing LIVE theses keep their current triggers until their monthly
-viability review. No mid-position goalpost moves: T-007/T-009's
-triggers were set under the old convention and stay until review,
-where the hurdle gets applied deliberately.
+Existing LIVE thesis triggers written under the hurdle convention are
+re-based to the +EV bar at their next monthly viability review; open
+positions are never re-judged mid-hold (no mid-position goalpost
+moves: T-007/T-009's exit rules stay exactly as written).
 
 ## 3. Viability monitoring (does the edge still exist?)
 
@@ -312,13 +297,13 @@ trades, parameter tweaks inside guardrails, new data reads. One line in
 the daily digest.
 
 **T2 — Autonomous within bounds.** Real money inside the pre-approved
-hard guardrails ($5/order, 10/order, 15/ticker, $10/day loss kill,
+hard guardrails (sizing rule below, $10/day loss kill,
 kill switch armed; marketable-only by default per the quoting rule). This is the tier that lets the lab
 run while Vinny's out:
 - Live trades on already-armed theses: autonomous, as today.
 - Arming a NEW thesis (paper -> live): autonomous IFF all six §2
   graduation bars clear mechanically (10+ paper trades, fee-adjusted
-  profit, concentration <40%, edge ≥2x fees, Gemini red-team clean) AND
+  profit, concentration <40%, edge +EV after fees, Gemini red-team clean) AND
   the "mechanism intact" call is unambiguous AND it's on an approved
   venue inside that venue's guardrails. The §2b probationary path is
   likewise autonomous IFF all its numeric gates pass mechanically AND
@@ -334,10 +319,35 @@ run while Vinny's out:
   invalidation rules mechanically. Invalidation tripped -> exit per the
   written rule. Not tripped -> hold. No improvisation.
 
+**Sizing rule (2026-10-21 — Vinny, replacing the founding static
+caps).** Position size is a percentage of the portfolio, not a
+contract count or a fixed dollar amount:
+- **Per-position cap:** a position's max loss ≤ 5% of total portfolio
+  value (Kalshi cash + position value, plus PMUS balance, marked at
+  order time). Cheap contracts therefore mean more contracts; the cap
+  scales as the portfolio grows or shrinks.
+- **Factor buckets:** positions that share a settlement driver AND
+  direction (e.g. four positions that all pay on higher-than-expected
+  CPI) aggregate into ONE 5% bucket — within a factor, ρ=1, no
+  diversification credit. Uncorrelated positions (different drivers)
+  each get their own bucket. Every thesis declares its factor in
+  `scanner/factors.json`; the harnesses enforce per-position and
+  per-factor caps from the journals.
+- **5% is a ceiling, not a target.** Actual size scales with relative
+  attractiveness (edge per unit risk, evidence quality) and total
+  factor exposure; the thesis entry states its intended size and why.
+  Most positions should be well under the cap.
+- Probationary positions (§2b) cap at half: 2.5%, inside the same
+  factor bucket.
+- UNCHANGED: the $10/day realized-loss kill per venue journal and the
+  kill switch. (Vinny's 2026-10-21 change addressed position limits
+  and required return only.)
+
 **Venues (treated at the same level).** Kalshi and Polymarket US
 operate at the same level: same tiers, same graduation bars, same
-thesis gate. Per-venue guardrails mirror each other: $5/order,
-10/order, 15/ticker-or-slug, $10/day realized-loss kill per venue
+thesis gate. Per-venue guardrails mirror each other: the sizing rule
+above (portfolio value is combined across venues), $10/day
+realized-loss kill per venue
 journal, marketable-only by default per the quoting rule (resting
 orders allowed under a written quoting plan). One kill switch
 (~/.kalshi/kill_switch) halts every venue. Each venue has its own
@@ -353,8 +363,9 @@ trading until the exposed Oct-2026 key is rotated.
 
 **T3 — Vinny only.** Three things, and only these: anything sent,
 filed, or posted under his name; widening the hard risk limits beyond
-the founding envelope ($5/order, 10/order, 15/ticker, $10/day loss
-kill) — tightening them is autonomous any time; removing or weakening
+the current envelope (5%-of-portfolio position cap with factor
+buckets, $10/day loss kill — the envelope as reset by Vinny on
+2026-10-21) — tightening them is autonomous any time; removing or weakening
 the kill switch. Everything else — ambiguous arming calls, new venues,
 quoting plans, thesis graduation, pair execution — resolves through
 the scoring machinery above, conservatively and in the open. While
