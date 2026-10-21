@@ -415,6 +415,14 @@ proposal is "same API, different endpoint," it's lazy — skip it.
   endpoint works and it needs the slug. The 2026-27 NBA champion
   slug remains unresolvable. H-025 stays PROPOSED. Trial window to
   Oct 25; retry daily.
+  2026-10-21 — STILL BLOCKED: volume pages flake deterministically
+  (IncompleteRead ~260KB even at limit=100); /bbo probes on guessed
+  slugs (tec-nba-champ-2026-10-20-{ny,okc},
+  tec-nba-champ-2027-06-01-ny, last season's -2026-07-01-ny) all
+  miss. NOTE: the INTERNATIONAL gamma-api.polymarket.com search
+  works fine and resolves `nba-2027-champion` (36 open markets) —
+  wrong venue for H-025 (PMUS-specific); retargeting would be a new
+  design. Trial window to Oct 25; retry daily.
 
 
 ### S-011 — Official FOMC calendar feed (meetings, decisions, minutes, blackouts)
@@ -475,6 +483,10 @@ proposal is "same API, different endpoint," it's lazy — skip it.
   (500/500 used, 0 remaining) — the Game 5 pre-game read never fired
   and the Game 6 read (tonight 8pm ET) can't fire today. Both ride
   the first day quota returns. Trial window to Oct 24 stands.
+  2026-10-21 — STILL QUOTA-BLOCKED (0 remaining): the WS-game sample
+  (the actual H-019 hypothesis) starts with Game 1 Fri Oct 23; the
+  S-012 paid pull fires on the first day quota returns. Trial
+  window to Oct 24 stands.
 
 ---
 
@@ -605,3 +617,23 @@ proposal is "same API, different endpoint," it's lazy — skip it.
 - **Cost:** free.
 - **Feeds:** T-001 / T-002 / H-026 / H-027 / H-028 — the entire Senate/House control cluster gets an independent fundamental: candidate fundraising differentials as a win-probability input alongside the copula model and PMUS cross-checks. Genuinely novel provider (nobody in the lab taps campaign finance).
 - **Trial bar:** within 7 days, pull Q3 fundraising totals for the 14 competitive Senate races, build results/s20_fec_first.json, and show it consumed by ≥1 thesis evaluation (T-002 model input or T-001 cross-check).
+
+---
+
+### S-021 — Polymarket international Gamma API (global-venue cross-venue book)
+- **Proposed:** 2026-10-21
+- **Status:** PROPOSED
+- **Integration:** SELF — keyless REST (gamma-api.polymarket.com/public-search + /events?slug=; verified working 2026-10-21: Ningbo search returns 25 events, outcomePrices sometimes arrive as repr-strings needing ast.literal_eval, paginated shape is {'events': [...]}, filter to startTime > now + main match-winner market (question == title) to avoid resolved/duplicate events). No signup, no key.
+- **Cost:** free, no API credits.
+- **Feeds:** H-031 (the Ningbo home-nation test is DEFINED on this venue — its global user base is where the home-nation mechanism can operate; day-1 read live in results/h31_ningbo.jsonl); any future Kalshi-vs-international cross-venue test. Genuinely novel provider: the lab's cross-venue work has been PMUS-US only; this is the international exchange with a different (global) account base — directly addresses the 2026-10-20 venue-demographics learning.
+- **Trial bar:** within 7 days, build the first Kalshi-vs-Gamma comparison dataset into results/ (H-031's day-1: 8 paired legs, mean dev 0.00c — already exists) and show it consumed by ≥1 hypothesis evaluation (H-031's daily reads).
+
+---
+
+### S-022 — Philly Fed Survey of Professional Forecasters (professional CPI consensus)
+- **Proposed:** 2026-10-21
+- **Status:** PROPOSED
+- **Integration:** SELF — keyless download (philadelphiafed.org SPF data files, CSV/Excel; no signup, no key). Quarterly release; Q4 2026 survey is out.
+- **Cost:** free; ~1 request/quarter.
+- **Feeds:** T-009 (the nowcast-error thesis's fair-value stool is nowcast + BLS + model — the SPF adds the professional-forecaster consensus leg, the benchmark Flash's 2026-10-21 triage said retail isn't wrong to track); any future CPI hypothesis. Genuinely novel provider (nobody in the lab taps forecaster surveys).
+- **Trial bar:** within 7 days, pull the Q4 SPF CPI median forecasts (headline + core, current-quarter and year-ahead) into results/s22_spf_first.json and show it consumed by ≥1 thesis or hypothesis evaluation (T-009 input or a CPI-cluster comparison).

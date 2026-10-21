@@ -48,6 +48,14 @@ before drafting new candidates — it is the "don't repeat this" list.
 
 ## Method
 
+- **Gamma duplicate-event trap (2026-10-21).** Polymarket's international
+  search returns resolved/duplicate events alongside live ones — pairing
+  their stale 0/100 outcome prices against Kalshi mids faked devs up to
+  +89.5c on H-031's first run. Filter to upcoming matches only
+  (event startTime > now) AND the main match-winner market (market
+  question == event title); outcomePrices sometimes arrive as
+  repr-strings needing ast.literal_eval. The contaminated 50 rows were
+  wiped before the clean read.
 - **Worst-bid indexing bug (2026-10-18).** A new close-read script indexed
   worst bids wrong and faked a uniform +9c repricing across 14 legs.
   Caught by Argon before commit. Lesson: any "everything moved together"
