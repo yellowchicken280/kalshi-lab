@@ -322,10 +322,16 @@ run while Vinny's out:
 **Sizing rule (2026-10-21 — Vinny, replacing the founding static
 caps).** Position size is a percentage of the portfolio, not a
 contract count or a fixed dollar amount:
-- **Per-position cap:** a position's max loss ≤ 5% of total portfolio
-  value (Kalshi cash + position value, plus PMUS balance, marked at
-  order time). Cheap contracts therefore mean more contracts; the cap
-  scales as the portfolio grows or shrinks.
+- **Per-position cap:** a position's max loss ≤ 5% of the venue's
+  portfolio value (Kalshi cash + position value on Kalshi; PMUS balance
+  + position value on PMUS), marked at order time. Cheap contracts
+  therefore mean more contracts; the cap scales as the portfolio grows
+  or shrinks.
+- **PMUS floor (2026-10-21):** the PMUS book is small nominally, so its
+  cap is max(5% of PMUS portfolio value, $5) — the floor keeps the
+  venue tradeable while it is small, and the 5% takes over as it grows.
+  This is a sizing accommodation only: PMUS is an equal venue (same
+  tiers, graduation bars, thesis gate, red-team standard).
 - **Factor buckets:** positions that share a settlement driver AND
   direction (e.g. four positions that all pay on higher-than-expected
   CPI) aggregate into ONE 5% bucket — within a factor, ρ=1, no
@@ -346,7 +352,8 @@ contract count or a fixed dollar amount:
 **Venues (treated at the same level).** Kalshi and Polymarket US
 operate at the same level: same tiers, same graduation bars, same
 thesis gate. Per-venue guardrails mirror each other: the sizing rule
-above (portfolio value is combined across venues), $10/day
+above (per-venue portfolio denominators; PMUS gets the $5 floor),
+$10/day
 realized-loss kill per venue
 journal, marketable-only by default per the quoting rule (resting
 orders allowed under a written quoting plan). One kill switch
