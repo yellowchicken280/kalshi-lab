@@ -56,7 +56,8 @@ import json
 import math
 import random
 import sys
-from pathlib import Path
+
+import sizing as sz
 
 PHI = lambda z: 0.5 * (1.0 + math.erf(z / math.sqrt(2.0)))
 
@@ -142,9 +143,8 @@ def simulate_book(positions, loss_limit_dollars, n_paths=MC_PATHS, seed=7):
 
 
 def _cap_dollars(portfolio_cents, pct):
-    """The §6 cap shape in dollars: max(pct% of portfolio, pct*100
-    cents) — $5 floor at 5%, $2.50 at 2.5%."""
-    return max(pct / 100.0 * portfolio_cents, pct * 100.0) / 100.0
+    """The §6 cap shape in dollars (shared math: sizing.cap_cents)."""
+    return sz.cap_cents(portfolio_cents, pct) / 100.0
 
 
 def factor_exposure(positions, portfolio_cents):
@@ -172,21 +172,18 @@ def size_gate(positions, portfolio_cents):
 
 
 def _kalshi_portfolio_cents():
-    """Best-effort live Kalshi portfolio value (cash + position value,
-    cents) via the prod client; None when keys/client are unavailable."""
+    """Best-effort live Kalshi portfolio value (cents) via the live
+    harness's own client + balance read; None when unavailable. The
+    fallback is announced on stderr — for a non-Kalshi plan, pass
+    --portfolio-cents instead of silently gating on Kalshi equity."""
     try:
-        sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-        from kalshi_client import KalshiClient
-        key_id = json.loads(
-            (Path.home() / ".kalshi" / "prod-key.json").read_text())["key_id"]
-        c = KalshiClient(env="prod", key_id=key_id,
-                         key_path=str(Path.home() / ".kalshi" / "prod-key.pem"))
-        b = c.get_balance()
-        bal = b.get("balance")
-        if bal is None:
-            bal = int(round(float(b.get("balance_dollars", 0)) * 100))
-        return int(bal) + int(b.get("portfolio_value") or 0)
-    except Exception:
+        import live_trade
+        v = live_trade.portfolio_cents(live_trade.client())
+        print(f"note: portfolio value read from the Kalshi book "
+              f"(${v / 100:.2f}); pass --portfolio-cents for other "
+              f"venues", file=sys.stderr)
+        return v
+    except (Exception, SystemExit):
         return None
 
 

@@ -61,12 +61,11 @@ from zoneinfo import ZoneInfo
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from kalshi_client import KalshiClient
 
+import sizing as sz
+
 # ---------------- hard limits ----------------
 ENV = "prod"  # NEVER change to demo in this harness
 MAX_DAY_REALIZED_LOSS_CENTS = 1000
-DEFAULT_CAP_PCT = 5.0  # §6 sizing: per-position + per-factor cap, % of
-                       # Kalshi portfolio value (probationary: 2.5 via
-                       # factors.json "cap_pct")
 KILL_SWITCH = Path.home() / ".kalshi" / "kill_switch"
 KEY_PEM = Path.home() / ".kalshi" / "prod-key.pem"
 KEY_JSON = Path.home() / ".kalshi" / "prod-key.json"
@@ -195,7 +194,9 @@ def _compute_journal_pnl_events(rows=None):
       fill prints >2c better than the pre-trade contra top).
     - Settlements/expirations have no closing order row: the operator must
       journal an explicit close_pnl row when a position settles, or the
-      realized P&L is never recorded.
+      realized P&L is never recorded. An UNLINKED close_pnl row (no
+      order_id) also closes the journal lot for its ticker — settlements
+      and manual full closes only; partial closes go through order rows.
     """
     if rows is None:
         rows = journal_read()
@@ -223,6 +224,15 @@ def _compute_journal_pnl_events(rows=None):
                 float(e.get("pnl_cents", 0.0)),
                 e.get("note", ""),
             ))
+            if not e.get("order_id"):
+                # Unlinked close_pnl rows are settlements / manual
+                # full closes: they close the journal lot, so settled
+                # exposure stops occupying factor buckets. (Linked rows
+                # ride on their closing order row, which moves the lot.)
+                t = e.get("ticker", "")
+                if t in lots:
+                    lots[t] = {"qty": 0.0, "avg_yes_c": 0.0,
+                               "fee_per_c": 0.0}
             continue
         if kind != "order":
             continue
@@ -302,181 +312,129 @@ def trading_today():
     return datetime.now(NY).date().isoformat()
 
 
-def balance_cents(c):
-    b = c.get_balance()
-    if b.get("balance") is not None:
-        return int(b["balance"])
-    return int(round(float(b.get("balance_dollars", 0)) * 100))
-
-
 # ---------------- sizing rule (methodology §6, reset 2026-10-21) -------
 # Per-venue by design: this harness enforces caps from ITS OWN journal
 # lots, denominated on the KALSHI portfolio value. PMUS exposure is
 # capped by pmus_trade.py against the PMUS book the same way; there is
-# no cross-venue position sync. Max loss is computed from average-cost
-# journal lots — the same book view as the $10/day realized-loss kill.
+# no cross-venue position sync. The arithmetic lives in sizing.py
+# (shared by both harnesses and bayes_arm.py); this section is the
+# Kalshi adapter: journal/venue reads + fail-closed refusals.
 # The harness caps its own exposure only: Vinny's personal trades on
-# the account are not in the journal and never counted.
+# the account are not in the journal and never counted in buckets.
+# (The traded ticker's cap test also reads the venue position — see
+# check_sizing — so an unfilled resting order journaled as a lot
+# cannot make a fresh venue-opening order look like a close.)
 
 def _factors_table():
     try:
-        return json.loads(FACTORS.read_text())
+        return sz.load_factors(FACTORS)
     except Exception as e:
         die(f"cannot read {FACTORS}: {e}")
 
 
-def thesis_factor(thesis):
-    """(factor, cap_pct) for a thesis from factors.json. FAILS CLOSED:
-    an order whose thesis has no declared factor is refused — declare
-    the factor when the thesis is written, before its first order."""
-    entry = _factors_table().get(thesis)
-    if not isinstance(entry, dict) or not entry.get("factor"):
-        die(f"{thesis} has no factor in factors.json — declare one "
-            f"before trading it (methodology §6 sizing rule)")
-    return entry["factor"], float(entry.get("cap_pct", DEFAULT_CAP_PCT))
-
-
-def _cap_cents(portfolio_c, pct):
-    """max(pct% of portfolio, pct*100 cents): the flat floor is 500c at
-    the standard 5% and 250c at the probationary 2.5% (Vinny 2026-10-21:
-    the floor keeps small books tradeable, uniformly across venues)."""
-    return max(pct / 100.0 * portfolio_c, pct * 100.0)
-
-
 def day_loss_kill_cents(portfolio_c):
-    """Daily realized-loss kill threshold in cents (Vinny 2026-10-21):
-    max($10, 10% of the venue portfolio value). One full-size (5%)
-    position resolving against us must not trip the kill; the kill
-    stops a bleeding day."""
-    return max(MAX_DAY_REALIZED_LOSS_CENTS, 0.10 * portfolio_c)
+    """Daily realized-loss kill threshold in cents: max($10, 10% of
+    the Kalshi portfolio value) (Vinny 2026-10-21)."""
+    return sz.day_loss_kill_cents(portfolio_c, MAX_DAY_REALIZED_LOSS_CENTS)
 
 
 def portfolio_cents(c):
-    """Kalshi portfolio value in cents: cash balance + position value,
-    as reported by the balance endpoint (both fields are cents)."""
+    """Kalshi portfolio value in cents: cash balance + position value
+    from ONE balance read (integer-cents fields, with the *_dollars
+    fields as fallback for either)."""
     b = c.get_balance()
+    bal = b.get("balance")
+    if bal is None:
+        if b.get("balance_dollars") is None:
+            raise RuntimeError("balance response has neither 'balance' "
+                               "nor 'balance_dollars'")
+        bal = int(round(float(b["balance_dollars"]) * 100))
     pv = b.get("portfolio_value")
-    return balance_cents(c) + (int(pv) if pv is not None else 0)
-
-
-def _lot_max_loss_c(lot):
-    """Worst-case loss of a journal lot, in cents. Net YES qty q at
-    average YES entry p: q>0 loses q*p if YES settles 0; q<0 loses
-    |q|*(100-p) if YES settles 100."""
-    q, p = lot["qty"], lot["avg_yes_c"]
-    if q > 0:
-        return q * p
-    if q < 0:
-        return -q * (100.0 - p)
-    return 0.0
-
-
-def _lot_after(lot, dq, yes_px):
-    """The lot after applying signed YES-exposure delta dq at YES price
-    yes_px. Mirrors the average-cost rules in
-    _compute_journal_pnl_events: partial closes keep the lot average; a
-    flip opens the remainder at the trade price."""
-    q = lot["qty"]
-    if q == 0.0 or dq == 0 or (q > 0) == (dq > 0):
-        nq = q + dq
-        if nq == 0:
-            return {"qty": 0.0, "avg_yes_c": 0.0, "fee_per_c": 0.0}
-        avg = (abs(q) * lot["avg_yes_c"] + abs(dq) * yes_px) / abs(nq)
-        return {"qty": nq, "avg_yes_c": avg,
-                "fee_per_c": lot.get("fee_per_c", 0.0)}
-    closed = min(abs(q), abs(dq))
-    if abs(q) - closed > 0:
-        return {"qty": q - math.copysign(closed, q),
-                "avg_yes_c": lot["avg_yes_c"],
-                "fee_per_c": lot.get("fee_per_c", 0.0)}
-    if abs(dq) - closed > 0:
-        return {"qty": dq - math.copysign(closed, dq),
-                "avg_yes_c": yes_px, "fee_per_c": 0.0}
-    return {"qty": 0.0, "avg_yes_c": 0.0, "fee_per_c": 0.0}
-
-
-def _ticker_thesis(rows):
-    """ticker -> thesis that opened it, from journal order rows (last
-    writer wins; in practice one thesis trades a ticker at a time)."""
-    m = {}
-    for e in rows:
-        if e.get("kind") == "order" and e.get("ticker") and e.get("thesis"):
-            m[e["ticker"]] = e["thesis"]
-    return m
+    if pv is None:
+        # Missing position value understates the book and tightens
+        # every cap (conservative); a missing CASH balance is fatal
+        # (above) because the caps would be unverifiable.
+        pv = int(round(float(b.get("portfolio_value_dollars") or 0) * 100))
+    return int(bal) + int(pv)
 
 
 def factor_buckets(rows=None, lots=None):
-    """factor -> current max-loss usage (cents), from journal lots.
-    Lots whose thesis is missing from factors.json cannot be attributed
-    and are skipped (impossible going forward: the order gate refuses
-    undeclared theses)."""
+    """factor -> current max-loss usage (cents), from journal lots."""
     if rows is None:
         rows = journal_read()
     if lots is None:
         _, lots = _compute_journal_pnl_events(rows)
-    table = _factors_table()
-    t2t = _ticker_thesis(rows)
-    out = {}
-    for t, lot in lots.items():
-        ml = _lot_max_loss_c(lot)
-        if ml <= 0:
-            continue
-        entry = table.get(t2t.get(t) or "")
-        if not isinstance(entry, dict) or not entry.get("factor"):
-            continue
-        f = entry["factor"]
-        out[f] = out.get(f, 0.0) + ml
-    return out
+    ml_by_key = {t: sz.lot_max_loss_c(lot["qty"], lot["avg_yes_c"])
+                 for t, lot in lots.items()}
+    return sz.factor_buckets(_factors_table(),
+                             sz.key_thesis(rows, "ticker"), ml_by_key)
 
 
 def check_sizing(c, ticker, side, action, count, price_c, thesis):
     """Enforce the §6 sizing rule for one order; returns the numbers
     (order description + journal). Refuses via die() with the arithmetic
-    shown. An order that does not increase the ticker's max loss (a
-    close / de-risking) is never refused by sizing — exits must always
-    be possible."""
-    factor, cap_pct = thesis_factor(thesis)
-    portfolio_c = portfolio_cents(c)
-    pos_cap = _cap_cents(portfolio_c, cap_pct)
-    bucket_cap = _cap_cents(portfolio_c, DEFAULT_CAP_PCT)
+    shown.
+
+    A pure close — reduces the journal lot toward zero without flipping
+    it, and does not grow the venue position — is EXEMPT and never
+    refused: exits must always be possible, even if factors.json lacks
+    the thesis or the balance read is down (factor/caps are then
+    recorded best-effort). Everything else (opens, adds, flips) runs
+    the full gates, fail closed. The position-cap test uses the larger
+    of the journal-lot max loss after and the venue-position max loss
+    after, so exposure the journal cannot see (a resting order
+    journaled as a lot over a flat venue position, a stale lot over a
+    settled one) cannot slip an opening order past the cap."""
     rows = journal_read()
-    _, lots = _compute_journal_pnl_events(rows)
-    lot = lots.get(ticker) or {"qty": 0.0, "avg_yes_c": 0.0,
-                               "fee_per_c": 0.0}
-    before_ml = _lot_max_loss_c(lot)
+    _, lots_d = _compute_journal_pnl_events(rows)
+    lots = {t: (l["qty"], l["avg_yes_c"]) for t, l in lots_d.items()}
+    q, avg = lots.get(ticker, (0.0, 0.0))
     is_yes = (side == "yes")
     dq = count if ((action == "buy") == is_yes) else -count
     yes_px = price_c if is_yes else 100.0 - price_c
-    after_ml = _lot_max_loss_c(_lot_after(lot, dq, yes_px))
-    info = {"factor": factor, "cap_pct": cap_pct,
-            "portfolio_cents": portfolio_c,
-            "position_cap_cents": round(pos_cap, 1),
-            "bucket_cap_cents": round(bucket_cap, 1),
-            "ticker_maxloss_before_c": round(before_ml, 1),
+    pos = position_for(c, ticker)
+    venue_qty = _pos_size(pos) if pos else 0.0
+    after_ml, venue_after_ml = sz.order_max_losses(q, avg, dq, yes_px,
+                                                   venue_qty)
+    info = {"factor": None, "cap_pct": None, "portfolio_cents": None,
+            "position_cap_cents": None, "bucket_cap_cents": None,
+            "ticker_maxloss_before_c": round(sz.lot_max_loss_c(q, avg), 1),
             "ticker_maxloss_after_c": round(after_ml, 1),
-            "bucket_after_cents": None}
-    if after_ml <= before_ml:
-        return info  # de-risking: no cap test, exits always possible
-    bucket_before = factor_buckets(rows, lots).get(factor, 0.0)
-    # The traded ticker counts toward this factor after the trade. If
-    # its existing lot was opened under a different factor it was not in
-    # bucket_before, so it must not be subtracted from it.
-    prev = _factors_table().get(_ticker_thesis(rows).get(ticker) or "")
-    prev_factor = prev.get("factor") if isinstance(prev, dict) else None
-    in_bucket = before_ml if prev_factor == factor else 0.0
-    bucket_after = bucket_before - in_bucket + after_ml
-    info["bucket_before_cents"] = round(bucket_before, 1)
-    info["bucket_after_cents"] = round(bucket_after, 1)
-    if after_ml > pos_cap:
-        die(f"sizing: {ticker} max loss after this order would be "
-            f"{after_ml:.0f}c, over the {cap_pct:g}% position cap "
-            f"{pos_cap:.0f}c (portfolio ${portfolio_c / 100:.2f})")
-    if bucket_after > bucket_cap:
-        die(f"sizing: factor '{factor}' bucket after this order would "
-            f"be {bucket_after:.0f}c (was {bucket_before:.0f}c), over "
-            f"the 5% bucket cap {bucket_cap:.0f}c "
-            f"(portfolio ${portfolio_c / 100:.2f})")
-    return info
+            "venue_maxloss_after_c": round(venue_after_ml, 1),
+            "bucket_after_cents": None, "exempt": False}
+    if sz.is_exempt_close(q, dq, venue_qty):
+        info["exempt"] = True
+        # Best-effort fills, each independent: the portfolio value
+        # feeds the daily-loss kill threshold in place(), so it must
+        # be read even when factors.json is unavailable (and vice
+        # versa). The exit itself never depends on either.
+        try:
+            p_c = portfolio_cents(c)
+            info["portfolio_cents"] = p_c
+            info["bucket_cap_cents"] = round(
+                sz.cap_cents(p_c, sz.DEFAULT_CAP_PCT), 1)
+        except Exception:
+            pass
+        try:
+            f = sz.factor_for(sz.load_factors(FACTORS), thesis)
+            if f is not None:
+                info["factor"], info["cap_pct"] = f
+                if info["portfolio_cents"] is not None:
+                    info["position_cap_cents"] = round(
+                        sz.cap_cents(info["portfolio_cents"], f[1]), 1)
+        except Exception:
+            pass
+        return info
+    try:
+        portfolio_c = portfolio_cents(c)
+    except Exception as e:
+        die(f"cannot read Kalshi balance for sizing: {e}")
+    try:
+        return sz.evaluate(_factors_table(), thesis, portfolio_c, lots,
+                           sz.key_thesis(rows, "ticker"), ticker, dq,
+                           yes_px, venue_qty)
+    except sz.Refusal as r:
+        die(str(r))
 
 
 def _pos_size(p):
@@ -597,11 +555,18 @@ def place(c, ticker, side, action, count, price_c, thesis, live, marketable):
     risk_c = price_c if action == "buy" else (100 - price_c)
     notional = count * risk_c
     day_pnl = day_realized_pnl_cents(c)
-    kill_c = day_loss_kill_cents(sizing["portfolio_cents"])
+    if sizing["portfolio_cents"] is not None:
+        kill_c = day_loss_kill_cents(sizing["portfolio_cents"])
+        kill_txt = (f"max($10, 10% of portfolio "
+                    f"${sizing['portfolio_cents'] / 100:.2f})")
+    else:
+        # Exempt exit with the balance unreadable: the $10 floor is
+        # the most conservative threshold; the kill still applies.
+        kill_c = MAX_DAY_REALIZED_LOSS_CENTS
+        kill_txt = "$10 floor (portfolio unreadable on exit path)"
     if day_pnl < -kill_c:
         die(f"daily realized loss kill hit ({day_pnl:.0f}c < "
-            f"-{kill_c:.0f}c = max($10, 10% of portfolio "
-            f"${sizing['portfolio_cents'] / 100:.2f}))")
+            f"-{kill_c:.0f}c = {kill_txt})")
     m = c.get_market(ticker)["market"]
     if m.get("status") != "active":
         die(f"market {ticker} status={m.get('status')}")
@@ -610,11 +575,16 @@ def place(c, ticker, side, action, count, price_c, thesis, live, marketable):
         contra = check_marketable(c, ticker, side, action, count, price_c)
     kw = {"yes_price": price_c} if side == "yes" else {"no_price": price_c}
     fee = taker_fee_cents(count, price_c)
+    if sizing["position_cap_cents"] is not None:
+        eff_ml = max(sizing['ticker_maxloss_after_c'],
+                     sizing['venue_maxloss_after_c'])
+        sz_txt = (f"max-loss after ${eff_ml / 100:.2f} "
+                  f"(cap ${sizing['position_cap_cents'] / 100:.2f}, "
+                  f"factor {sizing['factor']})")
+    else:
+        sz_txt = "exit/de-risk (sizing exempt)"
     desc = (f"{action} {count}x {ticker} {side.upper()} @ {price_c}c "
-            f"[thesis {thesis}] max-loss after "
-            f"${sizing['ticker_maxloss_after_c'] / 100:.2f} "
-            f"(cap ${sizing['position_cap_cents'] / 100:.2f}, factor "
-            f"{sizing['factor']}) est fee {fee}c"
+            f"[thesis {thesis}] {sz_txt} est fee {fee}c"
             + (f" vs contra {contra}c" if contra is not None else ""))
     if not live:
         print(f"DRY RUN (PROD): {desc}")
