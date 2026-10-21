@@ -108,7 +108,7 @@ invalidation rule doesn't paper trade. (This is already our practice.)
    multiple of fee drag).
 
 **ARMED:** live trading inside the hard guardrails (§6: 5%-of-portfolio
-position cap with factor buckets, $10/day loss kill, kill switch).
+position cap with factor buckets, daily loss kill (max($10, 10% of portfolio)), kill switch).
 Every order needs the thesis id; the thesis must be listed LIVE-ARMED.
 
 **ARMED → SCALED:** not before calibration scores land (~November).
@@ -122,7 +122,7 @@ orders) IFF it carries a written quoting plan: the fair-value source,
 spread policy, per-side inventory cap, and stale-quote cancel conditions.
 The plan clears the normal arming gates like any other strategy change —
 no separate permission needed. The hard risk guardrails (§6:
-5%-of-portfolio cap with factor buckets, $10/day loss kill, kill
+5%-of-portfolio cap with factor buckets, daily loss kill, kill
 switch) apply to quoting too. Template: `scanner/quoting.md` — copy it per thesis, fill in every
 section, get it reviewed before the first resting order.
 Rationale: "marketable-only" was a capability gap (no quoting engine,
@@ -179,7 +179,8 @@ credit without data. Caps (2026-10-21, unified with §6): a probationary
 position's max loss ≤ max(2.5% of the venue's portfolio value, $2.50)
 (half the standard cap, same floor shape), and it draws from the SAME 5% factor bucket as any armed
 position in that factor — probationary and armed exposure to one
-factor never stack past 5% combined. The $10/day loss kill applies.
+factor never stack past 5% combined. The daily loss kill (max($10,
+10% of portfolio)) applies.
 
 **Expiry and learning.** Probationary status dies at the catalyst —
 no extensions, no "one more week." The realized edge is scored into
@@ -297,7 +298,8 @@ trades, parameter tweaks inside guardrails, new data reads. One line in
 the daily digest.
 
 **T2 — Autonomous within bounds.** Real money inside the pre-approved
-hard guardrails (sizing rule below, $10/day loss kill,
+hard guardrails (sizing rule below, daily loss kill at max($10, 10%
+of portfolio),
 kill switch armed; marketable-only by default per the quoting rule). This is the tier that lets the lab
 run while Vinny's out:
 - Live trades on already-armed theses: autonomous, as today.
@@ -349,9 +351,13 @@ contract count or a fixed dollar amount:
   Most positions should be well under the cap.
 - Probationary positions (§2b) cap at half: 2.5%, inside the same
   factor bucket.
-- UNCHANGED: the $10/day realized-loss kill per venue journal and the
-  kill switch. (Vinny's 2026-10-21 change addressed position limits
-  and required return only.)
+- **Daily loss kill (revised 2026-10-21):** max($10, 10% of the
+  venue's portfolio value) of realized losses per venue journal per
+  day trips the kill. Rationale (Vinny): with a max position of ~$13,
+  one full-size position resolving against us must not trip the kill —
+  the kill exists to stop a bleeding day, not a single loss. On Kalshi
+  today the threshold is ~$26; on PMUS the $10 floor binds. The kill
+  switch itself is UNCHANGED.
 
 **Venues (treated at the same level).** Kalshi and Polymarket US
 operate at the same level: same tiers, same graduation bars, same
@@ -376,7 +382,7 @@ trading until the exposed Oct-2026 key is rotated.
 **T3 — Vinny only.** Three things, and only these: anything sent,
 filed, or posted under his name; widening the hard risk limits beyond
 the current envelope (5%-of-portfolio position cap with factor
-buckets, $10/day loss kill — the envelope as reset by Vinny on
+buckets, daily loss kill at max($10, 10% of portfolio) — the envelope as reset by Vinny on
 2026-10-21) — tightening them is autonomous any time; removing or weakening
 the kill switch. Everything else — ambiguous arming calls, new venues,
 quoting plans, thesis graduation, pair execution — resolves through
@@ -390,7 +396,7 @@ whatever), set `~/workspace/user/absence.json` to `{"away": true,
 - No per-event chat reports at all. The 2h watch still runs every cycle;
   non-urgent output goes to a daily digest file instead of chat.
 - Urgent (always reported, even in absence mode): kill-switch trip,
-  $10/day loss kill hit, watch script failure, credential/security issue.
+  daily loss kill hit, watch script failure, credential/security issue.
 - T2 decisions made while he's away are logged with their evidence and
   flagged in the digest; nothing T2 is hidden.
 - T3 items queue in the digest under "needs you."
