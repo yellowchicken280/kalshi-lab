@@ -131,9 +131,33 @@ exposed Oct-2026 key is rotated.
   because nobody simulates them.
 - **Edge source:** same copula model; compare model P(R seats = k) vs each
   leg's mid. Flag legs where |model − market| ≥ 10¢ with spread ≤ 8¢.
-- **Entry trigger:** TBD after first quotable read of the ladder.
+- **Entry trigger (written 2026-10-21, SPR-002 — replaces the TBD):** for
+  any RSENATESEATS-27 leg, ALL of the following:
+  1. Fresh model: `senate_model --dist`, rho=0.65, ≥10/14 competitive races
+     on live market quotes, tail legs from raw sims (not the truncated dist).
+  2. Persistence: leg mid − model fair ≥ 10c on ≥5 consecutive watch runs
+     (rich leg → buy NO; symmetric: fair − mid ≥ 10c → buy YES, same gates).
+  3. Rho robustness: fair ≤ 14c at every rho in [0.40, 0.80], AND post-fee
+     executable edge ≥ 4c/contract at the contra ask under a stressed
+     rho=0.25 recalibration (the market-implied correlation haircut).
+  4. Book: spread ≤ 5c, contra-side size ≥ 2× order size at the ask.
+  5. Action: marketable order via live_trade.py --thesis T-002, ≤5
+     contracts per leg, inside the global guardrails.
 - **Size:** ≤5 contracts per leg, ≤3 legs per thesis.
 - **Invalidation:** leg quotes converge to model; race inputs go stale.
+- **Exit:** hold to settlement. Early exit if (a) mid − fair ≤ 3c
+  (convergence — the dislocation paid out), or (b) model fair ≥ 16c on 3
+  consecutive runs with fresh inputs (model-error admission — our fair was
+  wrong, leave at market).
+- **Viability (2026-10-21 screen):** Counterparty — narrative flow trading
+  salient point estimates (52–48 medians everywhere) as exact-outcome
+  probabilities on the modal leg. Why it survives — exploiting it requires
+  a full simulated seat distribution cross-checked against race-level
+  markets; the venue's own prices are internally inconsistent across rho
+  (E48 implies rho≈0, CONTROLS implies rho≈0.15), and nobody is paid to
+  arb a 15-leg ladder leg-by-leg. Economics — E48 post-fee edge +9.6c/ct
+  at rho=0.65, +4.3–6.3c/ct under the rho haircut; capacity small (thesis
+  size 5/leg) and that is fine. Audit: sprints/e48-audit-2026-10-21.md.
 - **Next step:** `--dist` output added (a61e7be); waiting on first quotable
   ladder read.
 - 2026-10-02 14:12 PT re-read (all 15 legs two-sided again, 1–2¢ spreads —
