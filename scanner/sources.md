@@ -13,6 +13,13 @@ daily slots are for creative, non-obvious supplies: new providers, scraped
 datasets, alternative data, feeds nobody else in the lab is using. If the
 proposal is "same API, different endpoint," it's lazy — skip it.
 
+**Viability bar (2026-10-21):** a source proposal must also name the
+profitable edge it feeds — which hypothesis or thesis spends this data
+to make money, and why that edge plausibly survives fees in an efficient
+market. "Data we don't have yet" is not a reason. If the fed edge is
+speculative, the source waits until the edge clears the viability
+screen in methodology §1.
+
 ## Lifecycle
 
 - PROPOSED → TRIAL → ACTIVE → DEPRECATED

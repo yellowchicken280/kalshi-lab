@@ -1,8 +1,10 @@
 # Hypotheses ledger
 
 Up to two new hypotheses every day (Flash-triage winners), tested on a
-rolling window, scored honestly. Breadth is deliberate: range widely,
-let the verdict bar do the killing.
+rolling window, scored honestly. Breadth is deliberate, but every
+candidate clears the viability screen (methodology §1) before triage:
+range widely among ideas that could plausibly be profitable, and let
+the screen plus the verdict bar do the killing.
 Any market counts — sports, awards, weather, Fed, crypto, anything Kalshi lists.
 
 ## Rules
@@ -25,6 +27,14 @@ Any market counts — sports, awards, weather, Fed, crypto, anything Kalshi list
    flagged STALLED; at 21 days (or a passed test window) with no verdict it
    moves to STALE — kept in the ledger, no longer evaluated daily, revivable
    any time.
+8. **Viable or dead at drafting (2026-10-21).** Every candidate carries
+   Counterparty (who pays us and why they persist), Why-it-survives (our
+   structural angle vs an efficient market), and Economics (expected edge
+   vs fees + spread, capacity). The market is efficient until proven
+   otherwise: an apparent dislocation is presumed to be our model error
+   until the design can separate the two. Candidates that can't fill in
+   all three lines die at drafting — noted in the daily report, never
+   triaged, never recycled. See methodology §1.
 
 ## Format
 

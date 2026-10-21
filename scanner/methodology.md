@@ -17,6 +17,15 @@ with dollars at risk. Adopted 2026-10-12.
    the journals. If it isn't written down, it didn't happen.
 6. **Vinny can override any gate.** He's the PM. The methodology advises;
    it doesn't veto him. Overrides get a note and still get scored.
+7. **The market is efficient until proven otherwise (2026-10-21).** The
+   default explanation for an apparent dislocation is that our model is
+   wrong or the price is fair — not that free money is sitting there.
+   Ideas are screened for *viable, profit-plausible* edges at proposal
+   time, not collected on speculation and sorted out later. Firm evidence
+   still gates every real-money trade; the viability screen gates what
+   earns the evidence-gathering effort. Deadlines and iteration over
+   churn: work ships against dated deliverables (sprints), not open-ended
+   accumulation.
 
 ## 1. Hypothesis lifecycle (research — no money)
 
@@ -28,14 +37,38 @@ if any. Plus two new lines:
 - *Pre-registered decision rule:* "CONFIRMED if ___, REJECTED if ___."
 - *Base rate:* one sentence on how often this kind of edge is real.
 
+**Viability screen (2026-10-21 — Vinny: "is this likely to be a real
+viable edge that we can profit from," asked at proposal time, not after
+a week of collection).** Every drafted candidate must carry three extra
+lines before it may enter triage:
+- *Counterparty:* who is on the other side paying us, and why do they
+  persistently accept the losing side (flow, hedging, attention,
+  constraints) rather than correcting the price?
+- *Why it survives:* why hasn't this been arbed away — name our
+  structural angle (data nobody cross-checks, venue pair nobody wires
+  together, model-vs-ladder consistency, speed, patience/capital
+  lockup others won't bear). "Nobody noticed" is not an answer on a
+  listed, liquid market.
+- *Economics:* expected edge vs round-trip fees + spread, in cents, and
+  the rough capacity. If the honest expected edge is inside the fee
+  floor, the candidate dies at drafting.
+A candidate that cannot fill in all three dies at drafting and is noted
+in one line in the daily report (dead, not recycled). The same bar
+applies to source proposals: a source must name the profitable edge it
+feeds, not just data we lack.
+
 **Brainstorm triage (2026-10-16):** before anything is PROPOSED, draft
 five candidates and run them past gemini-3.8-flash in one red-team pass
 (mechanism plausibility, falsifiability, novelty vs the ledger, edge per
-unit of collection effort). The top TWO are PROPOSED; the rest are logged
+unit of collection effort, viability under the efficiency prior — Flash
+is instructed to argue the market is right and the dislocation is our
+error). The top TWO are PROPOSED; the rest are logged
 in one line each so they aren't recycled. Transcript saved to
 gemini_logs/YYYY-MM-DD_brainstorm-triage.md. Cheap skepticism up front
-beats a week of collection on a weak idea. Breadth is a feature: the
-lab should range widely and let the verdict bar do the killing.
+beats a week of collection on a weak idea. Breadth still matters, but
+it is breadth across *viable* candidates: range widely among ideas that
+clear the viability screen, and let the verdict bar do the rest of the
+killing.
 
 **TESTING:** collect data per the registered plan. Progress notes only —
 no verdict-shopping, no moving the goalposts mid-stream.

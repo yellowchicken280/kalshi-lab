@@ -24,6 +24,14 @@ before drafting new candidates — it is the "don't repeat this" list.
 - **Thin books are the perennial caveat.** H-005's fits were noisy on
   4–6/14 two-sided legs. If the book is thin, say so in the verdict and
   discount accordingly — but a clean directional miss still kills.
+- **Viability before collection (Vinny, 2026-10-21).** The lab drifted
+  toward proposing anything with a plausible dislocation story and letting
+  a week of collection sort it out — churn, not iteration. The market is
+  efficient until proven otherwise; an apparent gap is presumed our model
+  error. Candidates now carry Counterparty / Why-it-survives / Economics
+  lines at drafting and die there if they can't (methodology §1). Pace
+  comes from dated sprints with deliverables (SPR-002), not from lowering
+  the evidence bar for real money.
 
 ## Pricing
 
