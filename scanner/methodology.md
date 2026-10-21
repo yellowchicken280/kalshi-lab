@@ -176,8 +176,8 @@ hidden factor losing together. Every probationary position is tagged
 with risk factors (e.g. `midterm-2026-poll-error`, `fomc-2026-10`,
 `t003-pairs`). Within a factor we assume ρ = 1 — no diversification
 credit without data. Caps (2026-10-21, unified with §6): a probationary
-position's max loss ≤ 2.5% of portfolio value (half the standard 5%
-cap), and it draws from the SAME 5% factor bucket as any armed
+position's max loss ≤ max(2.5% of the venue's portfolio value, $2.50)
+(half the standard cap, same floor shape), and it draws from the SAME 5% factor bucket as any armed
 position in that factor — probationary and armed exposure to one
 factor never stack past 5% combined. The $10/day loss kill applies.
 
@@ -327,11 +327,15 @@ contract count or a fixed dollar amount:
   + position value on PMUS), marked at order time. Cheap contracts
   therefore mean more contracts; the cap scales as the portfolio grows
   or shrinks.
-- **PMUS floor (2026-10-21):** the PMUS book is small nominally, so its
-  cap is max(5% of PMUS portfolio value, $5) — the floor keeps the
-  venue tradeable while it is small, and the 5% takes over as it grows.
-  This is a sizing accommodation only: PMUS is an equal venue (same
-  tiers, graduation bars, thesis gate, red-team standard).
+- **$5 floor, both venues (2026-10-21):** the cap is max(5% of the
+  venue's portfolio value, $5) on Kalshi AND PMUS alike — one rule,
+  consistent. The floor exists because the PMUS book is small
+  nominally (~$41, so 5% alone would be ~$2); on Kalshi the 5% already
+  exceeds $5, so the floor changes nothing there today. It keeps a
+  small book tradeable, and the 5% takes over as a book grows. This is
+  a sizing accommodation only: PMUS is an equal venue (same tiers,
+  graduation bars, thesis gate, red-team standard). Probationary caps
+  inherit the same shape: max(2.5%, $2.50).
 - **Factor buckets:** positions that share a settlement driver AND
   direction (e.g. four positions that all pay on higher-than-expected
   CPI) aggregate into ONE 5% bucket — within a factor, ρ=1, no
@@ -352,7 +356,8 @@ contract count or a fixed dollar amount:
 **Venues (treated at the same level).** Kalshi and Polymarket US
 operate at the same level: same tiers, same graduation bars, same
 thesis gate. Per-venue guardrails mirror each other: the sizing rule
-above (per-venue portfolio denominators; PMUS gets the $5 floor),
+above (per-venue portfolio denominators; both venues use
+max(5%, $5)),
 $10/day
 realized-loss kill per venue
 journal, marketable-only by default per the quoting rule (resting
