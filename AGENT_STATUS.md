@@ -11,3 +11,5 @@ Any agent working in this repo: read this before starting, append on
 every state change. Summaries must match the actual diff.
 
 - 2026-10-21 00:46 PT | Muse | NOTE | Created this log. Status-reporting rule added to vault/agent-config (claude-code.md, antigravity.md): agents report STARTED / BLOCKED / FINISHED here and in chat, never sit on a blocker silently. (Vinny's call, from a tweet tip about Claude Code coordinators.)
+- 2026-10-21 02:12 PT | Muse | STARTED | 02:12 PT thesis-watch: quotes, triggers, positions, calibration/Kelly rows.
+- 2026-10-21 03:05 PT | Muse | FINISHED | 02:12 PT thesis-watch: no trades (T-009 3 mechanical fires blocked by EXIT standing; T-002 E48 3rd 10c screen, HOLD trigger-TBD); 23 calib + 23 Kelly rows; PMUS 13/13 ok; CLV skipped (Odds quota); argon MINOR. Commit below.
