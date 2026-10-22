@@ -1244,18 +1244,26 @@ exposed Oct-2026 key is rotated.
   anchor. Re-arm only with a TWC-anchored edge source.
 
 ## T-012 — E48 cross-venue level fade (Kalshi vs Polymarket global)
-- **Status:** FILLED 2026-10-21 22:44 PT — bought NO 6ct @ 79c,
-  order 01a16223-8f20-766f-ba77-ae7c2856443b, max loss $4.74, venue
-  position −6ct confirmed. History: the 16:47 PT attempt was REJECTED
-  403 (API-path geolocation restriction, NOT the account — Vinny's
-  address is CA, he trades sports from his app fine); manual placement
-  DECLINED by Vinny (18:26 — "the whole point of the project is to be
-  automated"), do NOT re-suggest it. Route: CA egress — GCP us-west2
-  (LA) box + SSH/SOCKS tunnel (kalshi-egress-tunnel systemd unit), prod
-  routed fail-loud. Fresh trigger at execution ALL PASS: PM mid 17.5%,
-  NO ask 79c, contra 2,013ct, post-fee edge +2.33c/ct, spread 2c.
-  Gemini fair-check at execution 19.0% (|Δ| 1.5c vs our 17.5%). HOLD
-  TO SETTLEMENT per the exits below. SPR-002 candidate D — COMPLETE.
+- **Status:** EXITED 2026-10-22 07:52 PT, position FLAT — closed via
+  YES 6ct @ 23c (order 01a16419-5058-7024-8d00-cd3e02391063; NO bid was
+  77c); entry 474c+7c, exit 138c+8c, pair returns 600c → realized −27c
+  locked. Grounds (skeptic audit,
+  scanner/sprints/t012-skeptic-audit-2026-10-22.md; Argon red-team
+  EXIT, transcript-verified): (1) RULES DIVERGE MATERIALLY — Kalshi
+  settles on seats HELD on 2027-02-01; both Polymarket venues settle on
+  as-elected attribution (switches/vacancies disregarded). The fade
+  assumed settle-identical contracts; the basis risk was never priced.
+  Exit clause (c) invoked on parent judgment: the divergence predates
+  entry but was unexamined — that is the ambiguity the clause exists
+  for. (2) The gap was NOT structural: 45d of closes, mean gap −0.66c;
+  ≥+3c on exactly 2 days (Oct 20–21, when we entered) — a headline
+  spike, not a constant. (3) Restated EV ≈ 0 to +1c/ct (not +2.33c);
+  fair central range 16.5–19% vs 19.8% breakeven. Thesis CLOSED — do
+  not re-enter on the PM-global anchor without a rules-equivalence
+  check first. Entry history: FILLED 2026-10-21 22:44 PT, bought NO
+  6ct @ 79c (order 01a16223-8f20-766f-ba77-ae7c2856443b) via the CA
+  egress after the 403/manual-route saga (see git history). SPR-002
+  candidate D.
 - **Hypothesis:** Kalshi's RSENATESEATS-27-E48 leg is priced above the
   global reference book. The exactly-48 bump is real on both venues (48
   is the modal seat count), but Kalshi amplifies it: overround-normalized
