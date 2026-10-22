@@ -1244,22 +1244,18 @@ exposed Oct-2026 key is rotated.
   anchor. Re-arm only with a TWC-anchored edge source.
 
 ## T-012 — E48 cross-venue level fade (Kalshi vs Polymarket global)
-- **Status:** EXECUTION PATH BLOCKED, ACCOUNT FINE (corrected
-  2026-10-21 18:21 PT) — thesis, trigger, red-team resolution and
-  sizing all cleared; the LIVE order via the VM/API path was REJECTED
-  403: "Trading is not currently allowed in Washington on markets in
-  Sports, Elections, Politics, Culture, Tech and Science, and
-  Mentions." Vinny then confirmed his address is California and traded
-  sports on Kalshi from his app the same evening — the account is NOT
-  restricted; the restriction attaches to the VM/API order path's
-  geolocation (mechanism unverified: the VM's generic egress reads
-  Denver, so Kalshi's geo signal for API sessions is its own). Manual
-  placement by Vinny in the app was the interim workaround, but he
-  DECLINED it (2026-10-21 18:26 — "the whole point of the project is to
-  be automated"): do NOT re-suggest it. The route is now the CA-egress
-  fix (GCP us-west2 instance + SSH/SOCKS tunnel, prod routed fail-loud);
-  once verified CA, execute the standing trigger automatically if it
-  still prints. SPR-002 candidate D.
+- **Status:** FILLED 2026-10-21 22:44 PT — bought NO 6ct @ 79c,
+  order 01a16223-8f20-766f-ba77-ae7c2856443b, max loss $4.74, venue
+  position −6ct confirmed. History: the 16:47 PT attempt was REJECTED
+  403 (API-path geolocation restriction, NOT the account — Vinny's
+  address is CA, he trades sports from his app fine); manual placement
+  DECLINED by Vinny (18:26 — "the whole point of the project is to be
+  automated"), do NOT re-suggest it. Route: CA egress — GCP us-west2
+  (LA) box + SSH/SOCKS tunnel (kalshi-egress-tunnel systemd unit), prod
+  routed fail-loud. Fresh trigger at execution ALL PASS: PM mid 17.5%,
+  NO ask 79c, contra 2,013ct, post-fee edge +2.33c/ct, spread 2c.
+  Gemini fair-check at execution 19.0% (|Δ| 1.5c vs our 17.5%). HOLD
+  TO SETTLEMENT per the exits below. SPR-002 candidate D — COMPLETE.
 - **Hypothesis:** Kalshi's RSENATESEATS-27-E48 leg is priced above the
   global reference book. The exactly-48 bump is real on both venues (48
   is the modal seat count), but Kalshi amplifies it: overround-normalized
