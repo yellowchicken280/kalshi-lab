@@ -644,3 +644,25 @@ screen in methodology §1.
 - **Cost:** free; ~1 request/quarter.
 - **Feeds:** T-009 (the nowcast-error thesis's fair-value stool is nowcast + BLS + model — the SPF adds the professional-forecaster consensus leg, the benchmark Flash's 2026-10-21 triage said retail isn't wrong to track); any future CPI hypothesis. Genuinely novel provider (nobody in the lab taps forecaster surveys).
 - **Trial bar:** within 7 days, pull the Q4 SPF CPI median forecasts (headline + core, current-quarter and year-ahead) into results/s22_spf_first.json and show it consumed by ≥1 thesis or hypothesis evaluation (T-009 input or a CPI-cluster comparison).
+
+---
+
+### S-023 — Betfair Exchange sportsbook API (sharp-book reference)
+- **Proposed:** 2026-10-22
+- **Status:** PROPOSED
+- **Integration:** VINNY — free Betfair account + API key (~10 min signup at betfair.com; delayed data tier is free). I wire the client against his key; he owns the account.
+- **Cost:** free (delayed data); ~1 request/day.
+- **Feeds:** T-008 (the CLV measurement rig's book-consensus leg gets a second sharp reference — Betfair exchange prices are the professional benchmark; reduces single-source reliance on the Odds API quota); H-006/H-019 (dev reads against a sharp book when the Odds API is blocked). Genuinely novel provider: the lab's book-consensus work is Odds-API-only; this is a new venue's data (exchange, not sportsbook).
+- **Trial bar:** within 7 days of key receipt, pull Week 8+ NFL moneylines via the API, build results/s23_betfair_first.json, and show ≥1 hypothesis or thesis evaluation consuming it.
+- **Result / Verdict:** —
+
+---
+
+### S-024 — Fed communications feed (scheduled speeches + text)
+- **Proposed:** 2026-10-22
+- **Status:** TRIAL (SELF — entering trial on proposal; window to Oct 29)
+- **Integration:** SELF — scrape federalreserve.gov/newsevents/speeches.htm + the FOMC calendar for a machine-readable speaker calendar; pull speech/presser text. No signup, no key.
+- **Cost:** free; ~1 request/day.
+- **Feeds:** T-010 (attribute Kalshi H25/H0 moves to specific Fed communications — the S-008-style news attribution for rates; the Oct 28 presser + post-decision speeches are the first test); H-020/H-033 (the dovish-drift and overreaction mechanisms assume news flow; this measures it instead of assuming it). Genuinely novel supply: nobody in the lab taps Fed communications programmatically.
+- **Trial bar:** within 7 days, build results/s24_fed_speakers.json (Oct–Nov speaker calendar) + pull text of ≥2 speeches/pressers, and show ≥1 thesis or hypothesis evaluation consuming it (e.g., attributing the Oct 28–29 Kalshi Dec-leg moves to Powell's presser text).
+- **Result / Verdict:** 2026-10-22 — integration live on day 1: built results/s24_fed_speakers.json (73 speeches in 2026 from federalreserve.gov/newsevents/2026-speeches.htm; most recent Bowman 2026-10-14 "Supervisory Modernization After Silicon Valley Bank", Waller 2026-10-08 "The Signaling Value of the Summary of Economic Projections") + pulled full text of both into results/s24_fed_speech_texts.json (~21–23k chars each). Blackout (Oct 17–27) means no new speeches until after the Oct 28 decision; first consumption queued for the Oct 28 presser + post-decision speeches (H-033/T-010). Trial window to Oct 29.

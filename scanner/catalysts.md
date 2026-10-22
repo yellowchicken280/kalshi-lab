@@ -7,7 +7,7 @@ via web search. Hypotheses in hypotheses.md must name a catalyst from here
 
 ## Sports (auto)
 
-`catalysts.py` ran fine today (2026-10-21) — the /events endpoint is free,
+`catalysts.py` ran fine today (2026-10-22) — the /events endpoint is free,
 only /odds is quota-blocked (500/500 used, 0 remaining).
 
 - NFL: TNF Oct 22 NE@CHI 5:15pm PT (NOT divisional — AFC East vs NFC North);
@@ -21,11 +21,11 @@ only /odds is quota-blocked (500/500 used, 0 remaining).
   MNF reads only land if quota resets before Oct 24–25; otherwise the
   verdict uses the frozen Oct 18 panel. Window closes Oct 26; verdict
   after.
-- WTA Ningbo Open: through Oct 25. 6 upcoming matches in today's /events
-  pull (Oct 22–23): Paolini–Jovic, Bencic–Kawa, Shnaider–Eala,
-  Kudermetova–Rybakina, Alexandrova–Fernandez, Bouzkova–Bejlek.
-  H-031 anchor (day-1: 8 paired non-Chinese legs, mean dev 0.00c —
-  venues agree to the cent; Chinese legs n=0, INCONCLUSIVE trajectory).
+- WTA Ningbo Open: through Oct 25. 4 upcoming matches in today's /events
+  pull (all Oct 23): Bouzkova @ Bejlek 05:00Z, Alexandrova @ Fernandez
+  06:30Z, Shnaider @ Jovic 08:00Z, Kawa @ Rybakina 11:00Z.
+  H-031 anchor (day-2: Chinese-player matches n=0, INCONCLUSIVE
+  trajectory; control mean |dev| 0.88c — venues agree).
   H-001 volume continues via Ningbo once quota returns. ATP Almaty
   also in the window.
 - MLB postseason (verified 2026-10-20 via press): WORLD SERIES: MIL vs
@@ -54,12 +54,15 @@ only /odds is quota-blocked (500/500 used, 0 remaining).
   2:30pm ET (CONFIRMED today via web search; no SEP/dot plot at this
   meeting). Funds rate 3.75–4.00% since Sep 16, 2026. Fed blackout
   DAY 5 (Oct 17–27 — VERIFIED 2026-10-15, S-011
-  results/fomc_calendar.json). Blackout day-5 read: H25 12/13, H0
-  87/88 (spreads still 1.0c — H-018); H-029 size baseline day-2:
-  H25 42,000 / H0 134,542 contracts top-of-book YES-bid. FedWatch
-  Oct-28 hike prob 15.5% (trade_date Oct 16 settle — no new settle
-  Oct 21, FRED down for maintenance); Kalshi H25 mid 12.5c → dev
-  −3.0c vs the Oct 17 baseline −2.0c (H-020 day-4, cumulative −1.0c).
+  results/fomc_calendar.json). Blackout day-6 read: H25 7/8 (mid 7.5c),
+  H0 92/93 (spreads still 1.0c — H-018); H-029 size baseline day-3:
+  H25 31,624 / H0 84,257 contracts top-of-book YES-bid. NOTE 2026-10-22:
+  H25 collapsed 12.5c → 7.5c overnight (H0 87.5 → 92.5) — a ~5c
+  repricing of October hike odds; FedWatch side stale (trade_date Oct 16
+  settle; fedwatch_pull.py hit CME HTTP/2 flakiness today, FRED was down
+  Oct 21). H-020 day-5 dev ≈ −8.0c vs the Oct 17 baseline −2.0c
+  (provisional on the stale FedWatch). Flagged for the thesis-watch
+  owner (T-010 territory).
   H-030 day-2: Kalshi H0 87.5c vs PMUS no-change 88.5c → −1.0c.
   H-033 anchor: December-leg overreaction test, baseline Oct 27.
 - Nov 18: FOMC minutes for the Oct 27–28 meeting (Fed calendar
