@@ -3,9 +3,21 @@
 Auth: Kalshi requires every request to be signed. Message = timestamp_ms + METHOD + path,
 signed with RSA-PSS (SHA256, MGF1-SHA256, max salt) and base64-encoded into headers.
 Docs: https://docs.kalshi.com
+
+Egress (prod only): this VM's direct traffic exits via a proxy pool that
+geolocates to NY / Washington DC, and Kalshi 403s whole market categories
+(Sports, Elections, Politics, ...) for "Washington" sessions. Prod
+sessions therefore MUST route through the California egress tunnel
+(SSH SOCKS5 via the kalshi-egress-1 VM in GCP us-west2 / Los Angeles,
+systemd unit kalshi-egress-tunnel): if 127.0.0.1:11080 is not accepting
+connections at construction time, prod construction FAILS LOUDLY rather
+than silently falling back to the DC path. Set KALSHI_EGRESS_OFF=1 to
+deliberately use the direct path anyway. Demo sessions never use it.
 """
 import base64
 import json
+import os
+import socket
 import time
 from pathlib import Path
 
@@ -20,6 +32,17 @@ HOSTS = {
 
 KEY_DIR = Path.home() / ".kalshi"
 
+EGRESS_HOST, EGRESS_PORT = "127.0.0.1", 11080
+EGRESS_SOCKS = f"socks5h://{EGRESS_HOST}:{EGRESS_PORT}"
+
+
+def _egress_port_open():
+    try:
+        with socket.create_connection((EGRESS_HOST, EGRESS_PORT), timeout=2):
+            return True
+    except OSError:
+        return False
+
 
 class KalshiClient:
     def __init__(self, env="demo", key_id=None, key_path=None):
@@ -33,6 +56,20 @@ class KalshiClient:
             self.private_key = serialization.load_pem_private_key(f.read(), password=None)
         self.session = requests.Session()
         self.session.headers.update({"Content-Type": "application/json"})
+        if env == "prod" and os.environ.get("KALSHI_EGRESS_OFF") != "1":
+            if _egress_port_open():
+                # trust_env=False is load-bearing: with it True, requests
+                # lets the HTTPS_PROXY env var override session.proxies
+                # and prod traffic silently exits via the DC proxy pool.
+                self.session.trust_env = False
+                self.session.proxies = {"http": EGRESS_SOCKS,
+                                        "https": EGRESS_SOCKS}
+            else:
+                raise RuntimeError(
+                    "prod requires the CA egress tunnel (127.0.0.1:11080 "
+                    "not accepting connections); refusing the direct/DC "
+                    "path. Start kalshi-egress-tunnel or set "
+                    "KALSHI_EGRESS_OFF=1 to override deliberately.")
 
     @staticmethod
     def _load_key_id(env):
@@ -74,7 +111,8 @@ class KalshiClient:
 
     # ---- public (no auth needed, but harmless to sign) ----
     def exchange_status(self):
-        r = requests.get(self.base + "/trade-api/v2/exchange/status", timeout=20)
+        r = self.session.get(self.base + "/trade-api/v2/exchange/status",
+                             timeout=20)
         r.raise_for_status()
         return r.json()
 
