@@ -1302,6 +1302,76 @@ exposed Oct-2026 key is rotated.
   our fair was wrong, admit it and exit), or (c) any resolution-rule
   ambiguity emerges between the two markets.
 
+## T-013 — December FOMC legs: post-decision overreaction fade (SPR-003)
+- **Status:** DRAFT (2026-10-22; NOT in LIVE-ARMED — do not trade.
+  Graduation requires ALL of: Oct 27 baseline captured, trigger
+  parameters X_DEV/Y_HRS finalized from that baseline, §2b
+  probationary gates pass, fresh Argon red-team clean, digest line.
+  Tracking hypothesis: H-033. Prep memo:
+  scanner/sprints/spr003-fomc-prep-2026-10-22.md.)
+- **Hypothesis:** Kalshi's December-meeting legs (KXFEDDECISION-26DEC)
+  overreact to the October 28 FOMC decision: in the first hours after
+  the statement, the Dec-hike probability implied by the executable
+  Kalshi book moves materially MORE than the CME FedWatch December
+  probability moves, as retail extrapolates the realized October
+  outcome; the excess reverts within ~1-2 days. We fade the excess
+  only, never the decision itself.
+- **Mechanism / evidence:** recency extrapolation in Kalshi's
+  retail-heavy Fed book vs the professional futures market. In-repo
+  support: on 2026-10-14 the Dec H25 scan mid jumped +4.5c in a day
+  (74.0 → 78.5) while the October H25 dev vs FedWatch spiked to
+  +8.4c, then Dec H25 reverted −7c over 4 days (78.5 → 71.5 by
+  Oct 18) with no December-specific news. Counter-evidence on file:
+  the Oct 21→22 5c overnight repricing was confirmed by PMUS in
+  lockstep (information, not overshoot) — the futures benchmark is
+  the discriminator, so the trigger is defined on the dev, not the
+  raw move. The Sep-16 decision itself could NOT be reconstructed
+  (no repo data before Sep 30; Kalshi candlesticks return 404 via
+  the API) — this thesis stands on the Oct-14 episode plus H-033's
+  prospective 3-read test, not on a claimed September precedent.
+- **Markets:** KXFEDDECISION-26DEC-H25 (primary) and -H0 (mirror —
+  trade ONE leg only; H0/H25 are near-perfect negatives, both is the
+  same position twice). Baseline 2026-10-22 14:55 PT: H25 71/72
+  (mid 71.5; thin top, 10ct ask / 13.6ct bid; depth at 73 ×4,343),
+  H0 25/26 (mid 25.5; bid 25 ×1,937). Snapshot:
+  results/spr003_fomc_baseline_2026-10-22.json (rerun
+  spr003_fomc_snapshot.py for the Oct 27/28/29 reads).
+- **Settlement / rules equivalence:** SINGLE-VENUE trade (Kalshi
+  only) — the SPR-003 rules-equivalence check is trivially
+  satisfied: there is no second venue whose settlement terms could
+  diverge. The contract settles on the December FOMC decision
+  (Dec 9, 2026, 14:00 ET per results/fomc_calendar.json), ~6 weeks
+  after every planned exit.
+- **Entry trigger (parameters to finalize from the Oct 27 baseline;
+  pre-registered placeholders from the Oct-14 episode):** at a read
+  within Y_HRS = 6h after the Oct 28 14:00 ET statement,
+  dev = Kalshi Dec-H25 executable mid − FedWatch Dec hike prob has
+  moved |Δdev| ≥ X_DEV = 3.0c against the Oct 27 baseline dev, AND
+  post-fee edge at the executable fade-side price ≥ +1.5c/ct, AND
+  Dec-H25 spread ≤ 3c with contra size ≥ 2× order size. Direction:
+  fade the dev move. NO FedWatch read on Oct 28 = NO TRADE (the
+  benchmark is the thesis); fall back to a futures-implied Dec prob
+  computed from CME settlements only if it is built and reviewed
+  before Oct 28.
+- **Size:** probationary (§2b/§6): max loss ≤ max(2.5% of Kalshi
+  portfolio value, $2.50) — expect ~3-5 contracts at Dec prices.
+  Factor bucket: the Fed-decision factor in scanner/factors.json
+  (verify at arming; aggregates with any other open Fed position).
+- **Exits:** (1) reversion target — close when dev returns to within
+  1c of the Oct 27 baseline dev (or half the excess has reverted,
+  whichever comes first); (2) HARD TIME STOP — flat by Oct 30
+  09:00 PT regardless, ahead of the November payrolls/CPI prints
+  (this is a days-scale reversion, never a hold into data);
+  (3) stop — close if dev moves a further 2c AGAINST the position
+  after entry (the move was information, not overshoot).
+- **Invalidation:** FedWatch December probabilities move WITH Kalshi
+  (futures confirm the repricing → no overshoot exists to fade); a
+  Fed communication Oct 28-29 reprices December on substance
+  (S-024 presser/speech attribution is the check); Dec book too
+  thin to exit at ≤3c spread.
+- **Expected resolution:** trade window Oct 28-30, 2026; contract
+  settles Dec 9, 2026 — never held that long by design.
+
 ## SPR-001 — FOMC minutes repricing sprint (measure-only)
 - **Status:** armed (measure-only; places NO orders on any book)
 - **Hypothesis (H-009):** Kalshi's October FOMC legs lag CME FedWatch after the FOMC minutes release (Sept 15-16 meeting), and the lag is measurable at 60s polling.

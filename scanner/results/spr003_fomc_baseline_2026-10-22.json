@@ -1,0 +1,475 @@
+{
+ "ts_utc": "2026-10-22T21:55:41.439190+00:00",
+ "legs": {
+  "KXFEDDECISION-26DEC-C25": {
+   "event": "KXFEDDECISION-26DEC",
+   "status": "active",
+   "result": "",
+   "yes_bid_c": 1.0,
+   "yes_bid_sz": 12000.17,
+   "yes_ask_c": 2.0,
+   "yes_ask_sz": 24770.31,
+   "mid_c": 1.5,
+   "spread_c": 1.0,
+   "yes_bids_top5": [
+    [
+     1.0,
+     12000.17
+    ]
+   ],
+   "yes_asks_top5": [
+    [
+     2.0,
+     24770.31
+    ],
+    [
+     3.0,
+     2107.18
+    ],
+    [
+     4.0,
+     62.0
+    ],
+    [
+     5.0,
+     1788.0
+    ],
+    [
+     6.0,
+     32.0
+    ]
+   ]
+  },
+  "KXFEDDECISION-26DEC-C26": {
+   "event": "KXFEDDECISION-26DEC",
+   "status": "active",
+   "result": "",
+   "yes_bid_c": null,
+   "yes_bid_sz": null,
+   "yes_ask_c": 1.0,
+   "yes_ask_sz": 38973.65,
+   "mid_c": null,
+   "spread_c": null,
+   "yes_bids_top5": [],
+   "yes_asks_top5": [
+    [
+     1.0,
+     38973.65
+    ],
+    [
+     2.0,
+     170.14
+    ],
+    [
+     3.0,
+     37.05
+    ],
+    [
+     4.0,
+     375.0
+    ],
+    [
+     5.0,
+     131.0
+    ]
+   ]
+  },
+  "KXFEDDECISION-26DEC-H0": {
+   "event": "KXFEDDECISION-26DEC",
+   "status": "active",
+   "result": "",
+   "yes_bid_c": 25.0,
+   "yes_bid_sz": 1936.82,
+   "yes_ask_c": 26.0,
+   "yes_ask_sz": 28.0,
+   "mid_c": 25.5,
+   "spread_c": 1.0,
+   "yes_bids_top5": [
+    [
+     25.0,
+     1936.82
+    ],
+    [
+     24.0,
+     552.76
+    ],
+    [
+     23.0,
+     642.0
+    ],
+    [
+     22.0,
+     5451.69
+    ],
+    [
+     21.0,
+     100.0
+    ]
+   ],
+   "yes_asks_top5": [
+    [
+     26.0,
+     28.0
+    ],
+    [
+     27.0,
+     248.73
+    ],
+    [
+     28.0,
+     6308.42
+    ],
+    [
+     29.0,
+     6355.82
+    ],
+    [
+     31.0,
+     100.0
+    ]
+   ]
+  },
+  "KXFEDDECISION-26DEC-H25": {
+   "event": "KXFEDDECISION-26DEC",
+   "status": "active",
+   "result": "",
+   "yes_bid_c": 71.0,
+   "yes_bid_sz": 13.64,
+   "yes_ask_c": 72.0,
+   "yes_ask_sz": 10.0,
+   "mid_c": 71.5,
+   "spread_c": 1.0,
+   "yes_bids_top5": [
+    [
+     71.0,
+     13.64
+    ],
+    [
+     70.0,
+     11.43
+    ],
+    [
+     69.0,
+     18.43
+    ],
+    [
+     68.0,
+     308.3
+    ],
+    [
+     67.0,
+     783.26
+    ]
+   ],
+   "yes_asks_top5": [
+    [
+     72.0,
+     10.0
+    ],
+    [
+     73.0,
+     4343.31
+    ],
+    [
+     74.0,
+     778.13
+    ],
+    [
+     75.0,
+     293.85
+    ],
+    [
+     76.0,
+     4177.12
+    ]
+   ]
+  },
+  "KXFEDDECISION-26DEC-H26": {
+   "event": "KXFEDDECISION-26DEC",
+   "status": "active",
+   "result": "",
+   "yes_bid_c": 4.0,
+   "yes_bid_sz": 81.35,
+   "yes_ask_c": 5.0,
+   "yes_ask_sz": 2204.44,
+   "mid_c": 4.5,
+   "spread_c": 1.0,
+   "yes_bids_top5": [
+    [
+     4.0,
+     81.35
+    ],
+    [
+     3.0,
+     12648.22
+    ],
+    [
+     2.0,
+     101927.48
+    ],
+    [
+     1.0,
+     113993.48
+    ]
+   ],
+   "yes_asks_top5": [
+    [
+     5.0,
+     2204.44
+    ],
+    [
+     6.0,
+     8095.59
+    ],
+    [
+     7.0,
+     898.0
+    ],
+    [
+     10.0,
+     1000.0
+    ],
+    [
+     19.0,
+     29.0
+    ]
+   ]
+  },
+  "KXFEDDECISION-26OCT-C25": {
+   "event": "KXFEDDECISION-26OCT",
+   "status": "active",
+   "result": "",
+   "yes_bid_c": null,
+   "yes_bid_sz": null,
+   "yes_ask_c": 1.0,
+   "yes_ask_sz": 2359242.33,
+   "mid_c": null,
+   "spread_c": null,
+   "yes_bids_top5": [],
+   "yes_asks_top5": [
+    [
+     1.0,
+     2359242.33
+    ],
+    [
+     2.0,
+     805381.07
+    ],
+    [
+     3.0,
+     3569.37
+    ],
+    [
+     4.0,
+     4930.03
+    ],
+    [
+     5.0,
+     5300.01
+    ]
+   ]
+  },
+  "KXFEDDECISION-26OCT-C26": {
+   "event": "KXFEDDECISION-26OCT",
+   "status": "active",
+   "result": "",
+   "yes_bid_c": null,
+   "yes_bid_sz": null,
+   "yes_ask_c": 1.0,
+   "yes_ask_sz": 3261085.64,
+   "mid_c": null,
+   "spread_c": null,
+   "yes_bids_top5": [],
+   "yes_asks_top5": [
+    [
+     1.0,
+     3261085.64
+    ],
+    [
+     2.0,
+     756453.86
+    ],
+    [
+     3.0,
+     2030.0
+    ],
+    [
+     4.0,
+     3259.8
+    ],
+    [
+     5.0,
+     628.0
+    ]
+   ]
+  },
+  "KXFEDDECISION-26OCT-H0": {
+   "event": "KXFEDDECISION-26OCT",
+   "status": "active",
+   "result": "",
+   "yes_bid_c": 93.0,
+   "yes_bid_sz": 179024.01,
+   "yes_ask_c": 94.0,
+   "yes_ask_sz": 516832.28,
+   "mid_c": 93.5,
+   "spread_c": 1.0,
+   "yes_bids_top5": [
+    [
+     93.0,
+     179024.01
+    ],
+    [
+     92.0,
+     79283.67
+    ],
+    [
+     91.0,
+     54725.67
+    ],
+    [
+     90.0,
+     2074.29
+    ],
+    [
+     89.0,
+     11.0
+    ]
+   ],
+   "yes_asks_top5": [
+    [
+     94.0,
+     516832.28
+    ],
+    [
+     95.0,
+     699597.86
+    ],
+    [
+     96.0,
+     352109.81
+    ],
+    [
+     97.0,
+     503319.63
+    ],
+    [
+     98.0,
+     1002778.45
+    ]
+   ]
+  },
+  "KXFEDDECISION-26OCT-H25": {
+   "event": "KXFEDDECISION-26OCT",
+   "status": "active",
+   "result": "",
+   "yes_bid_c": 5.0,
+   "yes_bid_sz": 272913.56,
+   "yes_ask_c": 6.0,
+   "yes_ask_sz": 114355.81,
+   "mid_c": 5.5,
+   "spread_c": 1.0,
+   "yes_bids_top5": [
+    [
+     5.0,
+     272913.56
+    ],
+    [
+     4.0,
+     58576.73
+    ],
+    [
+     3.0,
+     52681.97
+    ],
+    [
+     2.0,
+     25973.0
+    ],
+    [
+     1.0,
+     58258.09
+    ]
+   ],
+   "yes_asks_top5": [
+    [
+     6.0,
+     114355.81
+    ],
+    [
+     7.0,
+     81552.81
+    ],
+    [
+     8.0,
+     55470.84
+    ],
+    [
+     9.0,
+     23231.05
+    ],
+    [
+     10.0,
+     1005.0
+    ]
+   ]
+  },
+  "KXFEDDECISION-26OCT-H26": {
+   "event": "KXFEDDECISION-26OCT",
+   "status": "active",
+   "result": "",
+   "yes_bid_c": null,
+   "yes_bid_sz": null,
+   "yes_ask_c": 1.0,
+   "yes_ask_sz": 2272694.85,
+   "mid_c": null,
+   "spread_c": null,
+   "yes_bids_top5": [],
+   "yes_asks_top5": [
+    [
+     1.0,
+     2272694.85
+    ],
+    [
+     2.0,
+     1134321.37
+    ],
+    [
+     3.0,
+     3530.0
+    ],
+    [
+     4.0,
+     2924.51
+    ],
+    [
+     5.0,
+     4375.95
+    ]
+   ]
+  }
+ },
+ "leg_sums_c": {
+  "KXFEDDECISION-26DEC": {
+   "mid_sum_c": 103.0,
+   "n_mid": 4,
+   "n_total": 5,
+   "bid_sum_c": 101.0,
+   "ask_sum_c": 106.0
+  },
+  "KXFEDDECISION-26OCT": {
+   "mid_sum_c": 99.0,
+   "n_mid": 2,
+   "n_total": 5,
+   "bid_sum_c": 98.0,
+   "ask_sum_c": 103.0
+  }
+ },
+ "fedwatch": {
+  "trade_date": null,
+  "meetings": {},
+  "errors": {
+   "2026-10-28": "HTTPError: Failed to perform, curl: (92) HTTP/2 stream 1 reset by server (error 0x8 CANCEL). See https://curl.se/libcurl/c/libcurl-errors.html first for more details.",
+   "2026-12-09": "HTTPError: Failed to perform, curl: (92) HTTP/2 stream 1 reset by server (error 0x8 CANCEL). See https://curl.se/libcurl/c/libcurl-errors.html first for more details."
+  }
+ }
+}
