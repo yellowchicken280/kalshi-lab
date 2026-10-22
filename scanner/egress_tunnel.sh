@@ -10,4 +10,5 @@ exec /usr/bin/ssh -N -D 127.0.0.1:11080 -p 443 \
   -o ExitOnForwardFailure=yes \
   -o ServerAliveInterval=30 -o ServerAliveCountMax=3 \
   -o StrictHostKeyChecking=yes -o BatchMode=yes \
+  -o UserKnownHostsFile="$HATCH_HOME/workspace/kalshi/scanner/egress_known_hosts" \
   hatch@34.102.110.135
