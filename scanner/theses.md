@@ -29,6 +29,13 @@ exposed Oct-2026 key is rotated.
 - T-012 (added 2026-10-21): one-shot cross-venue level fade, E48 only,
   6ct max, no adds — see the T-012 entry for trigger/exit. Factor
   midterm-2026-poll-error.
+- VENUE BLOCK (2026-10-21, operational): this Kalshi account 403s Sports,
+  Elections, Politics, Culture, Tech and Science, and Mentions markets
+  ("trading is not currently allowed in Washington"). T-001 / T-002 / T-005 /
+  T-008 / T-012 cannot execute live on Kalshi — venue-blocked, never
+  re-attempt a Kalshi order on these; only Economics (T-007, T-009) trades
+  live on Kalshi. PMUS is the politics venue. Unblock = Vinny's Kalshi KYC
+  jurisdiction (his action via Kalshi support). See the T-012 entry.
 - T-007, T-009: NO NEW ENTRIES per the 2026-10-12 EXIT standing decision —
   positions held and exited per invalidation rules only. They stay listed here
   because check_thesis() in live_trade.py gates ALL live orders including
