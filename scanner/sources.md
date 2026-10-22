@@ -649,12 +649,12 @@ screen in methodology §1.
 
 ### S-023 — Betfair Exchange sportsbook API (sharp-book reference)
 - **Proposed:** 2026-10-22
-- **Status:** PROPOSED
+- **Status:** REJECTED (2026-10-22)
 - **Integration:** VINNY — free Betfair account + API key (~10 min signup at betfair.com; delayed data tier is free). I wire the client against his key; he owns the account.
 - **Cost:** free (delayed data); ~1 request/day.
 - **Feeds:** T-008 (the CLV measurement rig's book-consensus leg gets a second sharp reference — Betfair exchange prices are the professional benchmark; reduces single-source reliance on the Odds API quota); H-006/H-019 (dev reads against a sharp book when the Odds API is blocked). Genuinely novel provider: the lab's book-consensus work is Odds-API-only; this is a new venue's data (exchange, not sportsbook).
 - **Trial bar:** within 7 days of key receipt, pull Week 8+ NFL moneylines via the API, build results/s23_betfair_first.json, and show ≥1 hypothesis or thesis evaluation consuming it.
-- **Result / Verdict:** —
+- **Result / Verdict:** REJECTED 2026-10-22 — Betfair Exchange does not accept US residents. Vinny's own signup attempt from California hit Betfair's geo-block ("accessing the Betfair website from a country that Betfair does not accept bets from"). The "free account ~10 min" premise was wrong for a US-based holder; there is no legal access path, and circumventing geo-blocks is not an option. Lesson: US-availability check BEFORE proposing any venue that needs the user to open an account.
 
 ---
 
