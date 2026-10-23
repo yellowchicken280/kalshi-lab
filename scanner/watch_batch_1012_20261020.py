@@ -7,7 +7,7 @@ T-001: model P(Dem control, rho=0.65)=0.609 vs CONTROLS-2026-D 64/65
 (sp1, mid 0.645; gap 3.6c < 8c); Polymarket 64.5 (0c vs Kalshi mid < 5c,
 no cross-check note); 14/14 competitive races on market quotes
 (missing_competitive=[]) - no fire.
-T-002: 14/15 two-sided (E56/E57 ask-only excluded; spreads 1c, all <=8c).
+T-002: 13/15 two-sided (E56/E57 ask-only excluded; spreads 1c, all <=8c).
 Exact-leg fairs from this run's senate_model.py --dist (rho=0.65); tails
 B45/A57 from TRUE sim totals (n=40000, seed 7, assemble_probs live probs;
 B45=0.1265, A57=0.0253 per AGENTS.md). Max |model-mid| = 7.76c (E48:
