@@ -430,6 +430,16 @@ screen in methodology §1.
   works fine and resolves `nba-2027-champion` (36 open markets) —
   wrong venue for H-025 (PMUS-specific); retargeting would be a new
   design. Trial window to Oct 25; retry daily.
+  2026-10-22 — STILL BLOCKED (day 4): six /bbo slug variants probed
+  (tec-nba-champ-2026-10-21-{ny,okc}, 2026-10-20-ny, 2027-06-01-ny,
+  nba-champ-2026-27-ny, last season's 2026-07-01-ny) — all miss or
+  error; the /v1/search endpoint flakes (IncompleteRead). Trial
+  window to Oct 25 (3 days left); retry daily.
+  2026-10-23 — STILL BLOCKED (day 5): same six variants re-probed,
+  all miss; /v1/search still flakes. The Oct 20–22 H-025 window is
+  blown; trial window to Oct 25 (2 days left). If the slug doesn't
+  resolve by Oct 25, the trial REJECTs on unresolvable integration
+  (not on a data verdict).
 
 
 ### S-011 — Official FOMC calendar feed (meetings, decisions, minutes, blackouts)
@@ -494,6 +504,13 @@ screen in methodology §1.
   (the actual H-019 hypothesis) starts with Game 1 Fri Oct 23; the
   S-012 paid pull fires on the first day quota returns. Trial
   window to Oct 24 stands.
+  2026-10-23 — STILL QUOTA-BLOCKED (0 remaining, day 5): the WS Game 1
+  pre-game read (tonight 8pm ET) can't fire — H-019's WS-game sample
+  and H-024's single-shot read both miss today. Trial bar (ALCS Game 5
+  + WS Game 1 reads) is now UNMEETABLE unless the quota resets by
+  Oct 24; at that point the trial REJECTs on the blocked bar (the
+  source works — the ALCS Game 4 pull succeeded — but the 7-day
+  window can't accommodate a month-bound quota).
 
 ---
 
@@ -508,6 +525,7 @@ screen in methodology §1.
 - **Cost:** free; ~1 request/game-day.
 - **Feeds:** H-019 (attribute game-level |dev| prints to pitching matchups — the WS-premium story needs the probable-pitcher control; e.g. today's ALCS Game 5 read needs the Rasmussen-vs-Messick check), H-024 (Game 1 rest/rust read needs the pitching context to isolate the narrative).
 - **Trial bar:** within 7 days, match probable-pitcher announcements to WS Games 1–3 devs in results/h19_mlb_games.jsonl and show the feed explains ≥1 |dev| ≥2c print; consumed by ≥1 hypothesis evaluation (H-019 or H-024).
+- **Result / Verdict:** 2026-10-23 — AT RISK (day 5 of 7): no integration progress since the Oct 18 endpoint validation; the WS Game 1 read it was meant to contextualize is quota-blocked today. Window to Oct 25.
 
 ---
 
@@ -535,7 +553,7 @@ screen in methodology §1.
 
 ### S-016 — ESPN public MLB scoreboard (final scores, keyless)
 - **Proposed:** 2026-10-18
-- **Status:** TRIAL (entered 2026-10-18 — endpoint validated today alongside S-013; window to Oct 25; keyless-SELF, no cap slot)
+- **Status:** ACTIVE (promoted 2026-10-23 — trial bar met: settlement feed live, consumed by H-014)
 - **Integration:** SELF — keyless REST (site.api.espn.com/apis/site/v2/sports/baseball/mlb/scoreboard?dates=YYYYMMDD; validated 2026-10-18 returning today's ALCS Game 5 event). Parse final scores + status for settlement. No signup, no key.
 - **Cost:** free; ~1 request/day.
 - **Feeds:** T-008 (the CLV measurement rig settles games for hypothetical P&L — needs an authoritative final-score feed); H-019 (WS/ALCS game outcomes for the championship-premium sample); H-002's captured games (settlement context for the in-play divergence reads).
@@ -546,6 +564,7 @@ screen in methodology §1.
   results/mlb_final_scores.jsonl (3 rows now, incl. the Oct 18 seed).
   WS games Oct 23+ land as played. Consumed by H-014's elimination
   tracking (CLE eliminated 2026-10-19). Trial window to Oct 25.
+  2026-10-23 — TRIAL BAR MET, PROMOTED ACTIVE: results/mlb_final_scores.jsonl holds the verified ALCS finals (Oct 18–19) and is consumed by H-014's elimination tracking (CLE eliminated 2026-10-19); WS Game 1+ finals land as played through the series. The feed is the lab's authoritative MLB settlement source.
 
 ---
 
@@ -666,3 +685,25 @@ screen in methodology §1.
 - **Feeds:** T-010 (attribute Kalshi H25/H0 moves to specific Fed communications — the S-008-style news attribution for rates; the Oct 28 presser + post-decision speeches are the first test); H-020/H-033 (the dovish-drift and overreaction mechanisms assume news flow; this measures it instead of assuming it). Genuinely novel supply: nobody in the lab taps Fed communications programmatically.
 - **Trial bar:** within 7 days, build results/s24_fed_speakers.json (Oct–Nov speaker calendar) + pull text of ≥2 speeches/pressers, and show ≥1 thesis or hypothesis evaluation consuming it (e.g., attributing the Oct 28–29 Kalshi Dec-leg moves to Powell's presser text).
 - **Result / Verdict:** 2026-10-22 — integration live on day 1: built results/s24_fed_speakers.json (73 speeches in 2026 from federalreserve.gov/newsevents/2026-speeches.htm; most recent Bowman 2026-10-14 "Supervisory Modernization After Silicon Valley Bank", Waller 2026-10-08 "The Signaling Value of the Summary of Economic Projections") + pulled full text of both into results/s24_fed_speech_texts.json (~21–23k chars each). Blackout (Oct 17–27) means no new speeches until after the Oct 28 decision; first consumption queued for the Oct 28 presser + post-decision speeches (H-033/T-010). Trial window to Oct 29.
+
+---
+
+### S-025 — GDELT 2.1 API (global news volume + tone, keyless)
+- **Proposed:** 2026-10-23
+- **Status:** PROPOSED
+- **Integration:** SELF — keyless REST (api.gdeltproject.org/api/v2/doc/doc; no signup, no key). Query news volume + average tone for Senate-race entities (candidate names, "Senate midterms") by day.
+- **Cost:** free; ~1 request/day per entity batch.
+- **Feeds:** T-001 / T-002 / H-026 / H-027 / H-028 — the entire Senate/House control cluster trades on news-driven repricing, but the lab has no news-volume feed for politics (S-008 covers NFL news only). GDELT gives the S-008-style attribution for the Senate book: which Kalshi ladder moves had news drivers and which didn't.
+- **Trial bar:** within 7 days, build a daily news-volume + tone series for the competitive Senate races into results/s25_gdelt_first.json and show it attributes ≥1 Kalshi ladder move (e.g., the Oct 21 H-027 +2.0c violation or an H-026 tail move) — consumed by ≥1 thesis or hypothesis evaluation.
+- **Viability:** the profitable edge is news-attribution for the Senate theses — separating news-driven moves (don't fade) from noise moves (fade) in the control/ladder books. GDELT is a genuinely novel provider (nobody in the lab taps global news data); the edge survives because retail overreacts to headlines while the news-volume baseline is public but unmonitored.
+
+---
+
+### S-026 — RCP polling averages (Senate/House, scraped)
+- **Proposed:** 2026-10-23
+- **Status:** PROPOSED
+- **Integration:** SELF — scrape RealClearPolitics polling averages (Senate generic ballot + key-race averages; no signup, no key). Fragile HTML — validate selectors at integration, fail cleanly if the layout changed.
+- **Cost:** free; ~1 request/day.
+- **Feeds:** T-001 / T-002 / H-027 / H-028 — the Senate/House control cluster has the copula model + PMUS cross-checks but no polling-based fair value. RCP averages are the professional consensus input; comparing Kalshi's control/ladder prices against the polling-implied probability is a fundamentals-vs-market test the lab doesn't run today.
+- **Trial bar:** within 7 days, pull the Senate polling averages (generic ballot + competitive races) into results/s26_rcp_first.json and show it consumed by ≥1 thesis evaluation (T-001 cross-check or T-002 model input).
+- **Viability:** the profitable edge is a polling-vs-market dislocation in the final 10 days — if Kalshi's control price deviates from the polling-implied probability beyond model uncertainty, that's a trade signal for T-001/T-002. Polling aggregators are a genuinely novel supply (the lab's Senate work is model + cross-venue only); the edge survives because polling aggregation is slow and retail doesn't cross-check it.
