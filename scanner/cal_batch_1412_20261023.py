@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Calibration + paper-Kelly batch for the 2026-10-23 14:12 PT watch run.
-Records fresh model fairs vs executable market quotes. No trades this run."""
+Records fresh model fairs vs market mid-quotes (per task step 9: calibration
+scores model fair vs leg/control mid; Kelly log is a paper flat-vs-Kelly
+comparison dataset, measurement only, never sizes orders). No trades this run."""
 import subprocess, sys
 from pathlib import Path
 
