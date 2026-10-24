@@ -81,6 +81,7 @@ before drafting new candidates — it is the "don't repeat this" list.
 *Entries below are newest-first. Each: hypothesis, verdict date, one-line
 lesson, and what it constrains going forward.*
 
+- **S-012 REJECTED (2026-10-24):** the Odds API MLB game-moneylines trial died on the same quota-calendar trap as H-024 — a 7-day trial bar (ALCS Game 5 + WS Game 1 reads) cannot survive a month-bound quota that is already at 0. The source worked (ALCS Game 4 pull succeeded Oct 17); the window didn't. Constrains: trial bars on paid pulls need a quota reserve stated at proposal time, or a free fallback designed in (Gamma, which is free, is today's answer for the WS-game question).
 - **H-024 STALE (2026-10-23):** a single-shot test anchored to a fixed calendar date (WS Game 1 pre-game read) died when the paid-pull quota was exhausted — the second live instance of the 2026-10-20 Flash lesson ("a quota-blocked test on a fixed calendar date is dead on arrival"). Constrains: single-shot designs must either be free-to-collect or carry a quota reserve; otherwise they're calendar lottery tickets, not tests.
 - **Flash triage 2026-10-20 (B 20/20, E 18/20 win):** (a) venue
   demographics gate behavioral mechanisms — Kalshi is US-only, so no

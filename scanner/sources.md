@@ -440,6 +440,11 @@ screen in methodology §1.
   blown; trial window to Oct 25 (2 days left). If the slug doesn't
   resolve by Oct 25, the trial REJECTs on unresolvable integration
   (not on a data verdict).
+  2026-10-24 — STILL BLOCKED (day 6): the /v1/events enumeration path
+  (the Oct 22 lesson's working enumeration) also flakes today —
+  IncompleteRead at limit=5 across 4 retries. No new slug candidates
+  with grounding were probed (repeating the same six variants adds
+  nothing). Trial window to Oct 25 (LAST DAY tomorrow).
 
 
 ### S-011 — Official FOMC calendar feed (meetings, decisions, minutes, blackouts)
@@ -477,7 +482,7 @@ screen in methodology §1.
 
 ### S-012 — Odds API MLB game moneylines (baseball_mlb)
 - **Proposed:** 2026-10-16
-- **Status:** TRIAL (entered 2026-10-17 — integration working, first dataset live; window to Oct 24)
+- **Status:** REJECTED (2026-10-24 — trial bar unmeetable; see Verdict)
 - **Integration:** SELF — same key file as the /events and outrights pulls; sport key `baseball_mlb` on the v4 /odds endpoint (`?regions=us&markets=h2h`), devigged the same way clv_tracker handles NFL moneylines. CAUTION (lesson 2026-10-16): /odds returns DECIMAL odds by default — convert with 1/price, not the American formula (an American devig on decimal WS outrights printed a nonsense MIL 34.11c before correction).
 - **Cost:** ~1 Odds API credit per game-day pull (~10 through the World Series).
 - **Feeds:** H-019 (Kalshi KXMLBGAME favorite-leg mids vs devigged book consensus — WS games Oct 23–31 plus the ALCS Games 5–7 control); any future MLB game-level hypothesis.
@@ -511,6 +516,17 @@ screen in methodology §1.
   Oct 24; at that point the trial REJECTs on the blocked bar (the
   source works — the ALCS Game 4 pull succeeded — but the 7-day
   window can't accommodate a month-bound quota).
+  2026-10-24 — REJECTED: the trial bar (ALCS Game 5 + WS Game 1 reads
+  by Oct 24) was not met — the quota is still 0 remaining, so the WS
+  Game 1 pre-game read missed (played last night, MIL 3-2) and the
+  Game 5 read never fired either. The source itself works (the ALCS
+  Game 4 pull succeeded Oct 17: TB dev +1.58c, 9 books) — the 7-day
+  window cannot accommodate a month-bound quota. Same lesson as
+  H-024's STALE: trial bars on paid pulls need a quota reserve or a
+  free fallback (today's H-038/H-039-adjacent answer is Gamma, which
+  is free). Revivable if the quota resets and a new game sample
+  exists (WS G2–G7 run Oct 24–31 — but the trial window is closed,
+  so a revival needs a fresh bar).
 
 ---
 
@@ -526,6 +542,7 @@ screen in methodology §1.
 - **Feeds:** H-019 (attribute game-level |dev| prints to pitching matchups — the WS-premium story needs the probable-pitcher control; e.g. today's ALCS Game 5 read needs the Rasmussen-vs-Messick check), H-024 (Game 1 rest/rust read needs the pitching context to isolate the narrative).
 - **Trial bar:** within 7 days, match probable-pitcher announcements to WS Games 1–3 devs in results/h19_mlb_games.jsonl and show the feed explains ≥1 |dev| ≥2c print; consumed by ≥1 hypothesis evaluation (H-019 or H-024).
 - **Result / Verdict:** 2026-10-23 — AT RISK (day 5 of 7): no integration progress since the Oct 18 endpoint validation; the WS Game 1 read it was meant to contextualize is quota-blocked today. Window to Oct 25.
+  2026-10-24 — AT RISK (day 6 of 7): still no integration progress since the Oct 18 validation; WS Game 1 (MIL 3-2) is now played and its dev read missed on quota, so the trial's first contextualization target is gone. Window to Oct 25 (LAST DAY tomorrow) — the trial needs a matched probable-pitcher read against a WS G2–G7 dev, but the dev side is quota-blocked too; a free Gamma-based dev (cf. today's Candidate A, triaged out) would be the fallback if the trial is to survive.
 
 ---
 
@@ -623,6 +640,10 @@ screen in methodology §1.
   the reliable one). Week 8 (Oct 22–26) lands as played, inside the
   window. Consumption: flagged for the 2h thesis watch (T-008 NFL
   settlement) + H-006's settlement context. Trial window to Oct 27.
+  2026-10-24 — Week 8 slate kicks tomorrow (Oct 25, 13 games) + MNF
+  Oct 26, inside the window; no new rows yet (no Week 8 game played).
+  Trial window to Oct 27 — the Week 8 finals + a consumption note
+  (T-008 settlement or H-006 context) are due by then.
 
 ---
 
@@ -648,8 +669,9 @@ screen in methodology §1.
 
 ### S-021 — Polymarket international Gamma API (global-venue cross-venue book)
 - **Proposed:** 2026-10-21
-- **Status:** PROPOSED
+- **Status:** ACTIVE (promoted 2026-10-24 — trial bar met: H-031's day-1..3 comparison datasets built and consumed, plus today's Gamma slug verifications for WS/NBA)
 - **Integration:** SELF — keyless REST (gamma-api.polymarket.com/public-search + /events?slug=; verified working 2026-10-21: Ningbo search returns 25 events, outcomePrices sometimes arrive as repr-strings needing ast.literal_eval, paginated shape is {'events': [...]}, filter to startTime > now + main match-winner market (question == title) to avoid resolved/duplicate events). No signup, no key.
+- **Result / Verdict:** 2026-10-24 — promoted ACTIVE: the trial bar (first Kalshi-vs-Gamma comparison dataset consumed by ≥1 hypothesis evaluation) was met on entry and exceeded — H-031's day-1 (Oct 21: 4 paired matches, control mean |dev| 0.69c), day-2 (2 matches, 0.88c), day-3 (1 match, 1.25c) datasets are all consumed evaluations, and today's slug probes verified Gamma's per-game pattern for MLB (mlb-tb-mil-2026-10-24 resolves) and the NBA champion event (nba-2027-champion, 36 markets). Gamma is now the lab's international cross-venue reference for any future Kalshi-vs-Gamma design — with the standing caveat that it is a fair-value reference, not an executable pair for US persons.
 - **Cost:** free, no API credits.
 - **Feeds:** H-031 (the Ningbo home-nation test is DEFINED on this venue — its global user base is where the home-nation mechanism can operate; day-1 read live in results/h31_ningbo.jsonl); any future Kalshi-vs-international cross-venue test. Genuinely novel provider: the lab's cross-venue work has been PMUS-US only; this is the international exchange with a different (global) account base — directly addresses the 2026-10-20 venue-demographics learning.
 - **Trial bar:** within 7 days, build the first Kalshi-vs-Gamma comparison dataset into results/ (H-031's day-1: 8 paired legs, mean dev 0.00c — already exists) and show it consumed by ≥1 hypothesis evaluation (H-031's daily reads).
@@ -707,3 +729,25 @@ screen in methodology §1.
 - **Feeds:** T-001 / T-002 / H-027 / H-028 — the Senate/House control cluster has the copula model + PMUS cross-checks but no polling-based fair value. RCP averages are the professional consensus input; comparing Kalshi's control/ladder prices against the polling-implied probability is a fundamentals-vs-market test the lab doesn't run today.
 - **Trial bar:** within 7 days, pull the Senate polling averages (generic ballot + competitive races) into results/s26_rcp_first.json and show it consumed by ≥1 thesis evaluation (T-001 cross-check or T-002 model input).
 - **Viability:** the profitable edge is a polling-vs-market dislocation in the final 10 days — if Kalshi's control price deviates from the polling-implied probability beyond model uncertainty, that's a trade signal for T-001/T-002. Polling aggregators are a genuinely novel supply (the lab's Senate work is model + cross-venue only); the edge survives because polling aggregation is slow and retail doesn't cross-check it.
+
+---
+
+### S-027 — PredictIt public market data (third US retail venue for politics)
+- **Proposed:** 2026-10-24
+- **Status:** PROPOSED
+- **Integration:** SELF — PredictIt public API (no key for market data; validate the market-list endpoint at integration — PredictIt is a US CFTC-adjacent retail venue with $850 position caps and no market-maker rebate structure). No signup, no key for reads.
+- **Cost:** free; ~1 request/day.
+- **Feeds:** T-001 / T-002 / H-026 / H-027 / H-028 / H-035 / H-039 — the entire Senate/House cluster is currently two-venue (Kalshi + PMUS). A third venue's prices let the lab separate venue-specific flow from genuine mispricing: if Kalshi deviates from BOTH PMUS and PredictIt, the fade is cleaner than a two-venue gap that could be either side's artifact.
+- **Trial bar:** within 7 days, pull PredictIt's Senate control + House/Senate seats markets, build results/s27_predictit_first.json (first 3-venue comparison dataset), and show it consumed by ≥1 thesis or hypothesis evaluation (T-001 cross-check or H-027/H-035 context).
+- **Viability:** the profitable edge is a third-venue dislocation filter for the control/seats cluster — executable on Kalshi/PMUS via the paired harness when the two-venue gap is confirmed by the third venue. PredictIt is a genuinely novel provider (nobody in the lab taps it); its capped, retail-only book is a different population from both Kalshi's and PMUS's, so its prices carry independent information. US-availability note (S-023 lesson): PredictIt accepts US traders — verify at integration, do not assume.
+
+---
+
+### S-028 — Open-Meteo ensemble forecast API (probabilistic weather distributions, keyless)
+- **Proposed:** 2026-10-24
+- **Status:** PROPOSED
+- **Integration:** SELF — keyless REST (api.open-meteo.com ensemble endpoint; no signup, no key). Pull the ensemble high-temperature distribution for the ladder cities (NYC/CHI/LAX settlement stations) alongside the NWS point forecast.
+- **Cost:** free; ~1 request/day per city.
+- **Feeds:** H-004 — the warmth-bias test compares the Kalshi ladder's probability-weighted MEAN against the NWS point forecast, but it cannot see the ladder's WIDTH: whether Kalshi over- or under-prices forecast uncertainty. An ensemble distribution gives the second moment the test lacks. Also feeds any future weather-ladder hypothesis (spread/width tests).
+- **Trial bar:** within 7 days, pull ensemble high distributions for NYC/CHI/LAX, build results/s28_ensemble_first.json (first Kalshi-ladder-vs-ensemble width comparison: ladder-implied sigma vs ensemble sigma), and show it consumed by ≥1 hypothesis evaluation (H-004 width note).
+- **Viability:** the profitable edge is a weather-ladder volatility mispricing: if Kalshi's ladder is systematically too narrow or too wide vs the ensemble, the ATM-adjacent legs are mispriced in a tradeable direction (the same vol logic as H-011's BTC test, on a market whose settlement is a verifiable NWS reading). Open-Meteo is a genuinely novel provider (not NWS — S-002 is the NWS point forecast; this is an independent ensemble model), and the edge survives because retail weather money bets on point outcomes ("will it hit 70?"), not on distribution width.
