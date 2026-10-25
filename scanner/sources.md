@@ -395,7 +395,7 @@ screen in methodology §1.
 
 ### S-010 — Polymarket US NBA champion futures book (public gateway, keyless)
 - **Proposed:** 2026-10-14
-- **Status:** TRIAL (entered 2026-10-18 — H-025 drafted its collection; window to Oct 25)
+- **Status:** ACTIVE (promoted 2026-10-25 — trial bar met on the last day of the window; see Result)
 - **Integration:** SELF — PMUS public gateway REST, same enumeration +
   BBO pattern as S-009 (scanner/pmus_markets.py with the
   exponential-backoff retry fix); resolve the NBA champion market slug
@@ -445,6 +445,22 @@ screen in methodology §1.
   IncompleteRead at limit=5 across 4 retries. No new slug candidates
   with grounding were probed (repeating the same six variants adds
   nothing). Trial window to Oct 25 (LAST DAY tomorrow).
+  2026-10-25 — TRIAL BAR MET, PROMOTED ACTIVE: the slug RESOLVED today
+  via the curl-based enumeration (urllib truncates the ~14.7MB page at
+  ~9–12MB; curl fetches it whole): the 2026-27 NBA champion event is
+  `nba-champ-2027-06-18-w` ("2027 NBA Champion", 30 markets, active),
+  with per-team market slugs `tec-nba-champ-2027-06-18-w-{team}` — the
+  earlier guesses failed on the missing `-w` suffix and the 2027-06-18
+  date, not on PMUS lacking the market. First comparison dataset in
+  results/s10_nba_compare.jsonl (16 paired legs incl. all 6
+  opening-night featured teams): featured mean dev +0.17c,
+  non-featured +0.10c, mean |dev| 0.38c — the venues agree on NBA
+  champion legs. Consumed by H-017's day-11 evaluation (cross-venue
+  context for the adding-up read) and H-025's resolution note. NOTE:
+  H-025's Oct 20–22 window stays blown — resolving the slug does not
+  retroactively create those reads; a redesigned NBA cross-venue
+  window must be drafted as a new hypothesis. Standing method lesson:
+  curl, not urllib, for large PMUS gateway responses.
 
 
 ### S-011 — Official FOMC calendar feed (meetings, decisions, minutes, blackouts)
@@ -532,7 +548,7 @@ screen in methodology §1.
 
 ### S-013 — ESPN public MLB API (probable pitchers + lineups, keyless)
 - **Proposed:** 2026-10-17
-- **Status:** TRIAL (entered 2026-10-18 — endpoint validated today; window to Oct 25)
+- **Status:** REJECTED (2026-10-25 — trial bar unmet at the window; see Verdict)
 - **Integration:** SELF — keyless REST (site.api.espn.com; validated
   2026-10-18: the /scoreboard endpoint returns "probables" with
   probableStartingPitcher + athlete fullName — today's ALCS Game 5
@@ -543,6 +559,7 @@ screen in methodology §1.
 - **Trial bar:** within 7 days, match probable-pitcher announcements to WS Games 1–3 devs in results/h19_mlb_games.jsonl and show the feed explains ≥1 |dev| ≥2c print; consumed by ≥1 hypothesis evaluation (H-019 or H-024).
 - **Result / Verdict:** 2026-10-23 — AT RISK (day 5 of 7): no integration progress since the Oct 18 endpoint validation; the WS Game 1 read it was meant to contextualize is quota-blocked today. Window to Oct 25.
   2026-10-24 — AT RISK (day 6 of 7): still no integration progress since the Oct 18 validation; WS Game 1 (MIL 3-2) is now played and its dev read missed on quota, so the trial's first contextualization target is gone. Window to Oct 25 (LAST DAY tomorrow) — the trial needs a matched probable-pitcher read against a WS G2–G7 dev, but the dev side is quota-blocked too; a free Gamma-based dev (cf. today's Candidate A, triaged out) would be the fallback if the trial is to survive.
+  2026-10-25 — REJECTED: the trial bar (match probable-pitcher announcements to WS Games 1–3 devs in results/h19_mlb_games.jsonl, explaining ≥1 |dev| ≥2c print) was not met — the h19 file holds only the ALCS Game 4 control read (TB +1.58c, Oct 17); every WS-game dev read missed on the exhausted Odds API quota, so there was never a WS dev to contextualize. The source itself works (endpoint validated Oct 18: scoreboard "probables" return probableStartingPitcher + fullName, matching press) — the trial died on the dev side's quota-calendar trap, same lesson as S-012/H-024. Revivable with a Gamma-based dev (free) for WS G3–G7 or a fresh bar once the quota resets.
 
 ---
 
@@ -644,6 +661,12 @@ screen in methodology §1.
   Oct 26, inside the window; no new rows yet (no Week 8 game played).
   Trial window to Oct 27 — the Week 8 finals + a consumption note
   (T-008 settlement or H-006 context) are due by then.
+  2026-10-25 — Week 8 slate kicks TODAY (13 games) + MNF Oct 26; no
+  finals yet (no Week 8 game has finished — the file's latest rows are
+  scheduled, not final, games). Trial window to Oct 27 — the Week 8
+  finals (Sun slate lands overnight, MNF lands Oct 27) + a consumption
+  note are due by then; if the watch doesn't write finals by Oct 27,
+  the trial fails on collection, not on the source.
 
 ---
 
@@ -751,3 +774,25 @@ screen in methodology §1.
 - **Feeds:** H-004 — the warmth-bias test compares the Kalshi ladder's probability-weighted MEAN against the NWS point forecast, but it cannot see the ladder's WIDTH: whether Kalshi over- or under-prices forecast uncertainty. An ensemble distribution gives the second moment the test lacks. Also feeds any future weather-ladder hypothesis (spread/width tests).
 - **Trial bar:** within 7 days, pull ensemble high distributions for NYC/CHI/LAX, build results/s28_ensemble_first.json (first Kalshi-ladder-vs-ensemble width comparison: ladder-implied sigma vs ensemble sigma), and show it consumed by ≥1 hypothesis evaluation (H-004 width note).
 - **Viability:** the profitable edge is a weather-ladder volatility mispricing: if Kalshi's ladder is systematically too narrow or too wide vs the ensemble, the ATM-adjacent legs are mispriced in a tradeable direction (the same vol logic as H-011's BTC test, on a market whose settlement is a verifiable NWS reading). Open-Meteo is a genuinely novel provider (not NWS — S-002 is the NWS point forecast; this is an independent ensemble model), and the edge survives because retail weather money bets on point outcomes ("will it hit 70?"), not on distribution width.
+
+---
+
+### S-029 — Polymarket international CLOB order books (executable depth, not last-trade)
+- **Proposed:** 2026-10-25
+- **Status:** PROPOSED
+- **Integration:** SELF — keyless REST (Polymarket CLOB API, clob.polymarket.com; public /book endpoints, no signup, no key). Validate the book endpoint + token-ID mapping at integration (Gamma's event/market IDs map to CLOB token IDs via the Gamma market's clobTokenIds field).
+- **Cost:** free, no API credits.
+- **Feeds:** H-034 (today's day-1 read carries a Gamma caveat: outcomePrices are last-trade prices, and 14/20 legs printed exactly 0.0c dev — the CLOB book gives real spreads, so the next Gamma read can distinguish genuine agreement from stale-price mirroring); H-031's venue-agreement datum (same caveat); any future Kalshi-vs-Gamma design.
+- **Trial bar:** within 7 days, pull CLOB books for WS Game 3 (Oct 26) + MNF KC@SEA (Oct 26), build results/s29_clob_first.json (first depth-aware Kalshi-vs-Gamma comparison: BBO mids + spreads on both venues), and show it consumed by ≥1 hypothesis evaluation (H-034 day-2 or a WS-game read).
+- **Viability:** the profitable edge is better-measured cross-venue gaps: every Gamma-based dev read today rests on last-trade prices, which can fake agreement (stale prints) or fake gaps (single prints). Executable depth turns a noisy signal into a tradeable one — if the CLOB book shows a real 1.5c+ gap with depth, the paired fade is executable; if it shows the gap was a last-trade artifact, the lab stops chasing phantoms. CLOB is a genuinely novel supply (the lab's Gamma work is public-search only; this is the exchange's live order book), and the edge survives because nobody in the lab prices Gamma depth today.
+
+---
+
+### S-030 — Iowa Environmental Mesonet ASOS observations (settlement-station actuals)
+- **Proposed:** 2026-10-25
+- **Status:** PROPOSED
+- **Integration:** SELF — keyless REST (mesonet.agron.iastate.edu API; no signup, no key). Pull daily maximum temperatures for the H-004 settlement stations (Central Park, Chicago Midway, LAX) alongside the NWS forecast and the Kalshi ladder reads.
+- **Cost:** free; ~1 request/day per station.
+- **Feeds:** H-004 — the warmth-bias test compares the Kalshi ladder's probability-weighted mean against the NWS point forecast, but it never closes the settlement loop: what did the station actually record? ASOS actuals give the third leg (forecast vs ladder vs actual), so the lab can separate "the ladder misprices the forecast" from "the forecast itself was wrong."
+- **Trial bar:** within 7 days, pull ASOS daily max temps for the three H-004 stations across the existing panel days, build results/s30_asos_first.json (first forecast-vs-ladder-vs-actual dataset: NWS forecast, Kalshi mean, ASOS actual per city-day), and show it consumed by ≥1 hypothesis evaluation (H-004's settlement note).
+- **Viability:** the profitable edge is settlement-verified weather-ladder pricing: if the ladder systematically misprices relative to the actual distribution (not just the forecast), the ATM-adjacent legs are tradeable in a direction the forecast-only test can't see — and if the ladder tracks actuals while the forecast errs, the apparent "bias" is a forecast error, not an edge, and the lab stops trading it. IEM ASOS is a genuinely novel provider (observations, not forecasts — S-002 is the NWS forecast, S-028 the Open-Meteo ensemble; this is the ground-truth leg), and the edge survives because retail weather money bets on point outcomes against the forecast, not against the station record.
