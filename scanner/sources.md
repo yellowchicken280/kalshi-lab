@@ -667,6 +667,7 @@ screen in methodology §1.
   finals (Sun slate lands overnight, MNF lands Oct 27) + a consumption
   note are due by then; if the watch doesn't write finals by Oct 27,
   the trial fails on collection, not on the source.
+  2026-10-26 — Week 7 slate played yesterday (Oct 25: SEA beat KC 20-3 in the Sunday-night game; DAL@PHI is tonight's MNF) but the file STILL holds only the Oct 20 scheduled rows (final: False) — no Week 7 finals written yet. Trial window to Oct 27 (LAST DAY tomorrow): the Week 7 finals + a consumption note (T-008 settlement or H-006 context) are due by then; if the watch doesn't write finals by Oct 27, the trial fails on collection, not on the source.
 
 ---
 
@@ -785,6 +786,7 @@ screen in methodology §1.
 - **Feeds:** H-034 (today's day-1 read carries a Gamma caveat: outcomePrices are last-trade prices, and 14/20 legs printed exactly 0.0c dev — the CLOB book gives real spreads, so the next Gamma read can distinguish genuine agreement from stale-price mirroring); H-031's venue-agreement datum (same caveat); any future Kalshi-vs-Gamma design.
 - **Trial bar:** within 7 days, pull CLOB books for WS Game 3 (Oct 26) + MNF KC@SEA (Oct 26), build results/s29_clob_first.json (first depth-aware Kalshi-vs-Gamma comparison: BBO mids + spreads on both venues), and show it consumed by ≥1 hypothesis evaluation (H-034 day-2 or a WS-game read).
 - **Viability:** the profitable edge is better-measured cross-venue gaps: every Gamma-based dev read today rests on last-trade prices, which can fake agreement (stale prints) or fake gaps (single prints). Executable depth turns a noisy signal into a tradeable one — if the CLOB book shows a real 1.5c+ gap with depth, the paired fade is executable; if it shows the gap was a last-trade artifact, the lab stops chasing phantoms. CLOB is a genuinely novel supply (the lab's Gamma work is public-search only; this is the exchange's live order book), and the edge survives because nobody in the lab prices Gamma depth today.
+  2026-10-26 — INTEGRATION BLOCKED: the CLOB /book endpoint rejects Gamma's clobTokenIds as "Invalid token id" (tried tokenID + tokenId params and the /price endpoint — all rejected; the /book/{id} path 404s). The token-ID mapping from Gamma market to CLOB book is unresolved — possibly the NFL markets' tokens aren't CLOB-tradeable in this form, or the endpoint needs a different identifier. Trial bar anchors also need correction: the bar's "MNF KC@SEA (Oct 26)" game was actually the Sunday-night game Oct 25 (SEA won 20-3); tonight's MNF is DAL@PHI (Gamma slug nfl-dal-phi-2026-10-27, main market Cowboys 0.665 / Eagles 0.335 — verified today). Stays PROPOSED; the next integration attempt must resolve the token-ID mapping before any book pull is claimed.
 
 ---
 
@@ -796,3 +798,25 @@ screen in methodology §1.
 - **Feeds:** H-004 — the warmth-bias test compares the Kalshi ladder's probability-weighted mean against the NWS point forecast, but it never closes the settlement loop: what did the station actually record? ASOS actuals give the third leg (forecast vs ladder vs actual), so the lab can separate "the ladder misprices the forecast" from "the forecast itself was wrong."
 - **Trial bar:** within 7 days, pull ASOS daily max temps for the three H-004 stations across the existing panel days, build results/s30_asos_first.json (first forecast-vs-ladder-vs-actual dataset: NWS forecast, Kalshi mean, ASOS actual per city-day), and show it consumed by ≥1 hypothesis evaluation (H-004's settlement note).
 - **Viability:** the profitable edge is settlement-verified weather-ladder pricing: if the ladder systematically misprices relative to the actual distribution (not just the forecast), the ATM-adjacent legs are tradeable in a direction the forecast-only test can't see — and if the ladder tracks actuals while the forecast errs, the apparent "bias" is a forecast error, not an edge, and the lab stops trading it. IEM ASOS is a genuinely novel provider (observations, not forecasts — S-002 is the NWS forecast, S-028 the Open-Meteo ensemble; this is the ground-truth leg), and the edge survives because retail weather money bets on point outcomes against the forecast, not against the station record.
+
+---
+
+### S-031 — GoldDerby awards consensus (expert + user odds for Best Picture)
+- **Proposed:** 2026-10-26
+- **Status:** PROPOSED
+- **Integration:** SELF — GoldDerby publishes expert predictions, editors' picks, and user odds for the Oscars (goldderby.com; validate the predictions page / data endpoint at integration — scrape the public predictions table, fail cleanly if the layout changed). No signup, no key.
+- **Cost:** free; ~1 request/day.
+- **Feeds:** H-003 (the festival-drift test has no independent awards consensus — GoldDerby's expert odds are the outside anchor for whether Kalshi's Best Picture legs track the awards-commentariat consensus or drift from it); the new Oscars cross-venue candidate (Kalshi vs Gamma Best Picture legs — GoldDerby breaks the tie when the two venues disagree, identifying which side is off-consensus); any future awards hypothesis.
+- **Trial bar:** within 7 days, pull GoldDerby's Best Picture predictions (expert consensus + user odds), build results/s31_goldderby_first.json (first Kalshi-vs-GoldDerby comparison dataset: top-10 films), and show it consumed by ≥1 hypothesis evaluation (H-003 context or the Oscars candidate's baseline).
+- **Viability:** the profitable edge is a consensus-vs-market gap on awards legs: Kalshi's awards books are thin and retail-driven (H-003's LFF read: 12/14 gala legs unquoted at 1c ask walls), while GoldDerby aggregates professional awards watchers who price on precursor signals the retail book ignores. A systematic Kalshi-vs-consensus gap on favorite legs (15–30c, 1–2c spreads) is executable at 5% sizing; the edge survives because awards markets are too small for professional market makers to arbitrage against an aggregator nobody wires into a trading screen.
+
+---
+
+### S-032 — ATP/WTA official entry lists + rankings (tournament draws, keyless)
+- **Proposed:** 2026-10-26
+- **Status:** PROPOSED
+- **Integration:** SELF — ATP/WTA publish tournament entry lists and weekly rankings (atptour.com / wtatennis.com; validate the draw/entry-list pages at integration — scrape the public entry lists, fail cleanly if the layout changed). No signup, no key.
+- **Cost:** free; ~1 request/week per tournament.
+- **Feeds:** H-001 (the underdog-timing test's volume depends on which tournaments have Kalshi-listed matches — entry lists tell us before the window opens whether the draw contains the players Kalshi lists); H-031's standing lesson (cross-venue nationality tests must pre-verify the treatment exists in the draw — this source IS that check, formalized); any future tennis hypothesis (seeding-implied win probabilities as a fair-value input alongside book consensus).
+- **Trial bar:** within 7 days, pull the Vienna + Tokyo entry lists and current ATP/WTA rankings, build results/s32_entry_lists_first.json (first draw-vs-Kalshi coverage dataset: which listed players Kalshi prices), and show it consumed by ≥1 hypothesis evaluation (H-001 volume note or a tennis candidate's treatment check).
+- **Viability:** the profitable edge is test-selection, not a direct trade: dead tests (H-031's n=0 treatment, H-001's empty <2h bucket) cost the lab weeks of collection on untestable designs. Entry lists kill those before the window opens and, secondarily, seeding gives a model-free win-probability prior for tennis legs that neither venue's book supplies. The edge survives because nobody in the lab checks draws before drafting tennis tests — the H-031 lesson, turned into a feed.
