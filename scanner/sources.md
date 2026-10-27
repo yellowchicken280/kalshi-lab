@@ -634,9 +634,7 @@ screen in methodology §1.
 
 ### S-018 — ESPN public NFL scoreboard (final scores, keyless)
 - **Proposed:** 2026-10-19
-- **Status:** TRIAL (entered 2026-10-20 — integration started; window to Oct 27)
-- **Proposed:** 2026-10-19
-- **Status:** PROPOSED
+- **Status:** ACTIVE (promoted 2026-10-27 — trial bar met in substance; see Result)
 - **Integration:** SELF — keyless REST
   (site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=YYYYMMDD;
   validated 2026-10-19 returning 12 Week-6 events with status, scores,
@@ -668,6 +666,7 @@ screen in methodology §1.
   note are due by then; if the watch doesn't write finals by Oct 27,
   the trial fails on collection, not on the source.
   2026-10-26 — Week 7 slate played yesterday (Oct 25: SEA beat KC 20-3 in the Sunday-night game; DAL@PHI is tonight's MNF) but the file STILL holds only the Oct 20 scheduled rows (final: False) — no Week 7 finals written yet. Trial window to Oct 27 (LAST DAY tomorrow): the Week 7 finals + a consumption note (T-008 settlement or H-006 context) are due by then; if the watch doesn't write finals by Oct 27, the trial fails on collection, not on the source.
+  2026-10-27 — TRIAL BAR MET IN SUBSTANCE, PROMOTED ACTIVE: this cron backfilled the finals itself (the watch never did) — results/nfl_final_scores.jsonl now holds 42 distinct final games (ESPN weeks 6–7 via the week param, all completed through Oct 26, no duplicates) + the scheduled Week 8 slate (Oct 30–Nov 3, finals land when played). Consumed by H-006's verdict today as settlement context for its final panel (the Oct 25 divisional games in the panel — CIN@BAL, TB@CAR, GB@DET, MIA@NYJ — are now final in the file). Caveat recorded honestly: the bar's literal "Weeks 6–8 finals" cannot be fully met today because Week 8 games have not been played yet (they kick Oct 30); the feed is proven working and consumed, so the trial passes on substance with Week 8 finals pending, not on a calendar technicality. The week-number note stands (ESPN week param is the reliable form; the file's week labels match ESPN's numbering).
 
 ---
 
@@ -769,12 +768,13 @@ screen in methodology §1.
 
 ### S-028 — Open-Meteo ensemble forecast API (probabilistic weather distributions, keyless)
 - **Proposed:** 2026-10-24
-- **Status:** PROPOSED
+- **Status:** TRIAL (entered 2026-10-27 — integration validated; window to Nov 3)
 - **Integration:** SELF — keyless REST (api.open-meteo.com ensemble endpoint; no signup, no key). Pull the ensemble high-temperature distribution for the ladder cities (NYC/CHI/LAX settlement stations) alongside the NWS point forecast.
 - **Cost:** free; ~1 request/day per city.
 - **Feeds:** H-004 — the warmth-bias test compares the Kalshi ladder's probability-weighted MEAN against the NWS point forecast, but it cannot see the ladder's WIDTH: whether Kalshi over- or under-prices forecast uncertainty. An ensemble distribution gives the second moment the test lacks. Also feeds any future weather-ladder hypothesis (spread/width tests).
 - **Trial bar:** within 7 days, pull ensemble high distributions for NYC/CHI/LAX, build results/s28_ensemble_first.json (first Kalshi-ladder-vs-ensemble width comparison: ladder-implied sigma vs ensemble sigma), and show it consumed by ≥1 hypothesis evaluation (H-004 width note).
 - **Viability:** the profitable edge is a weather-ladder volatility mispricing: if Kalshi's ladder is systematically too narrow or too wide vs the ensemble, the ATM-adjacent legs are mispriced in a tradeable direction (the same vol logic as H-011's BTC test, on a market whose settlement is a verifiable NWS reading). Open-Meteo is a genuinely novel provider (not NWS — S-002 is the NWS point forecast; this is an independent ensemble model), and the edge survives because retail weather money bets on point outcomes ("will it hit 70?"), not on distribution width.
+- **Result / Verdict:** 2026-10-27 — INTEGRATION VALIDATED, ENTERED TRIAL: the ensemble endpoint works but needs `models=icon_seamless` (the default `best_match` model is rejected by the Ensemble API with "Model 'best_match' is not supported" — the S-028 proposal did not specify a model, so this is the integration fix, recorded here). First pull saved to results/s28_ensemble_first.json: 39 members per station, ensemble sigmas for Oct 27–29 — NYC 0.90/0.96/1.23°F, CHI 0.89/0.88/1.43°F, LAX 0.76/0.94/1.20°F (settlement stations: Central Park, Midway, LAX). Trial window to Nov 3: the first ladder-vs-ensemble width comparison (ladder-implied sigma from the h4 read's two-sided legs vs ensemble sigma) lands with the next H-004 evaluation; the weather-width candidate drafted today consumes it.
 
 ---
 
@@ -820,3 +820,25 @@ screen in methodology §1.
 - **Feeds:** H-001 (the underdog-timing test's volume depends on which tournaments have Kalshi-listed matches — entry lists tell us before the window opens whether the draw contains the players Kalshi lists); H-031's standing lesson (cross-venue nationality tests must pre-verify the treatment exists in the draw — this source IS that check, formalized); any future tennis hypothesis (seeding-implied win probabilities as a fair-value input alongside book consensus).
 - **Trial bar:** within 7 days, pull the Vienna + Tokyo entry lists and current ATP/WTA rankings, build results/s32_entry_lists_first.json (first draw-vs-Kalshi coverage dataset: which listed players Kalshi prices), and show it consumed by ≥1 hypothesis evaluation (H-001 volume note or a tennis candidate's treatment check).
 - **Viability:** the profitable edge is test-selection, not a direct trade: dead tests (H-031's n=0 treatment, H-001's empty <2h bucket) cost the lab weeks of collection on untestable designs. Entry lists kill those before the window opens and, secondarily, seeding gives a model-free win-probability prior for tennis legs that neither venue's book supplies. The edge survives because nobody in the lab checks draws before drafting tennis tests — the H-031 lesson, turned into a feed.
+
+---
+
+### S-033 — Sabato's Crystal Ball race ratings (expert Senate/House consensus)
+- **Proposed:** 2026-10-27
+- **Status:** PROPOSED
+- **Integration:** SELF — scrape the Crystal Ball's free Senate/House ratings pages (centerforpolitics.org; validate selectors at integration — ratings are published as Toss-up / Leans / Likely / Safe tables, fail cleanly if the layout changed). No signup, no key.
+- **Cost:** free; ~1 request/day.
+- **Feeds:** T-001 / T-002 / H-026 / H-027 / H-028 / H-035 / H-039 / H-042 — the entire Senate/House control cluster has the copula model + PMUS cross-checks but no expert-judgment consensus input. Ratings are a third leg (distinct from RCP polling averages in S-026 and FEC fundraising in S-020): professional race-by-race judgment updated through election day.
+- **Trial bar:** within 7 days, pull current Senate + House ratings, build results/s33_crystal_ball_first.json (ratings-implied P(R Senate control) and P(D House control) from the rating distribution), and show it consumed by ≥1 thesis or hypothesis evaluation (T-001 cross-check or H-027/H-042 context).
+- **Viability:** the profitable edge is a ratings-vs-market dislocation in the final 7 days: if Kalshi's control price deviates from the ratings-implied probability beyond rating-uncertainty, that's a trade signal for T-001/T-002 — and ratings move slower than markets, so a market that overshoots a rating change (or ignores one) is fadeable. The Crystal Ball is a genuinely novel provider (nobody in the lab taps expert race ratings); the edge survives because ratings are judgment, not a tradeable price — retail doesn't cross-check a ratings table against a control market.
+
+---
+
+### S-034 — Kalshi public trade tape (executed trades, not quotes)
+- **Proposed:** 2026-10-27
+- **Status:** PROPOSED
+- **Integration:** SELF — Kalshi public trades endpoint (api.elections.kalshi.com/trade-api/v2/markets/{ticker}/trades; keyless, paginated; validate the response shape at integration). No signup, no key.
+- **Cost:** free; ~1 request/day per market batch.
+- **Feeds:** T-005 (broken-quote fade — was a flagged fill real executable flow or a stub print? the tape answers it); H-029's post-mortem (was the decision-week size blowout real flow or quote churn? trades vs quotes separate the two); H-018/H-020 (did the blackout actually suppress flow, or just quotes?); any future maker-toxicity thesis.
+- **Trial bar:** within 7 days, pull executed trades for the October FOMC decision legs (H25/H0) across the decision week, build results/s34_trades_first.json (trade counts, sizes, taker-side flow vs the quoted depth series), and show it consumed by ≥1 thesis or hypothesis evaluation (H-029 post-mortem or T-005 context).
+- **Viability:** the profitable edge is flow measurement the quote-only lab cannot see: a market whose quotes look healthy but whose tape shows no real flow is a stub book (fade the quote); a market whose tape shows one-sided taker flow ahead of a print is toxic (don't fade). This is novel supply, not an endpoint slice: the lab has only ever read QUOTES (order books); executed transactions are a different data type — who actually traded, at what size, on which side. The edge survives because nobody in the lab prices flow today, and the tape is public but unwired into any screen.
