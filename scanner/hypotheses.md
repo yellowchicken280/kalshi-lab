@@ -57,7 +57,7 @@ Any market counts — sports, awards, weather, Fed, crypto, anything Kalshi list
 ### H-NNN — title
 - **Proposed:** YYYY-MM-DD
 - **Status:** TESTING / QUEUED / BLOCKED / CONFIRMED / REJECTED / INCONCLUSIVE / STALE
-  (PROPOSED retired 2026-10-28: see rule 9 — a triage winner enters
+  (PROPOSED retired 2026-10-28: see rule 8 — a triage winner enters
   TESTING the same run, it does not wait a day to graduate into it.)
 - **Market(s):** series tickers
 - **Hypothesis:** one sharp sentence.
