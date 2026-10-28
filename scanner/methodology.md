@@ -29,7 +29,20 @@ with dollars at risk. Adopted 2026-10-12.
 
 ## 1. Hypothesis lifecycle (research — no money)
 
-PROPOSED → TESTING → CONFIRMED / REJECTED / INCONCLUSIVE
+Triage winner → TESTING (same run) → CONFIRMED / REJECTED / INCONCLUSIVE
+
+**No waiting room (2026-10-28, Vinny).** The old PROPOSED stage is
+retired. A triage winner enters TESTING in the same run that triages
+it, and the first read is attempted in that same run. If the first
+read cannot be collected, the entry records the failure and stays
+TESTING with a blocker flag. The only honest pre-verdict states
+besides TESTING are QUEUED (test window opens on a named future
+date, with a named read owner and a confirmation deadline) and
+BLOCKED (a needed data source is unavailable, with a kill date
+after which it goes STALE). PROPOSED was a stage with no gate
+behind it: it cost every winner a day, and it parked blocked and
+blown-window items (H-025 sat PROPOSED for 10 days after its
+window blew) where nobody had to kill them.
 
 **PROPOSED requires:** mechanism (who misprices and why), falsifiable
 metric + window + sample size, catalyst anchor 1–4 weeks out, credit cost

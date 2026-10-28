@@ -27,7 +27,23 @@ Any market counts — sports, awards, weather, Fed, crypto, anything Kalshi list
    flagged STALLED; at 21 days (or a passed test window) with no verdict it
    moves to STALE — kept in the ledger, no longer evaluated daily, revivable
    any time.
-8. **Viable or dead at drafting (2026-10-21).** Every candidate carries
+8. **No waiting room (2026-10-28, Vinny).** There is no "graduate into
+   TESTING" step. A Flash-triage winner enters TESTING in the same run
+   that triages it, and the first read is attempted in that same run.
+   If the first read cannot be collected, the entry records the failure
+   and the reason and stays TESTING with a blocker flag — it does not
+   sit in a staging status. The only honest non-TESTING states before
+   a verdict are QUEUED (test window opens on a named future date,
+   with a named read owner and a confirmation deadline — H-041, Nov 18
+   minutes, owner 2h watch, confirm by Nov 17) and BLOCKED (a data
+   source the test needs is unavailable, with a kill date after which
+   it goes STALE). PROPOSED hid both cases plus a third: zombies whose
+   window had already blown (H-025, window Oct 20-22, still PROPOSED
+   on Oct 28 "pending redesign" — moved to STALE in this edit).
+   A one-day promotion lag on a 1-7 day test window is not
+   bookkeeping, it is a lost observation, and on decision-day or
+   game-day windows it can be the whole test.
+9. **Viable or dead at drafting (2026-10-21).** Every candidate carries
    Counterparty (who pays us and why they persist), Why-it-survives (our
    structural angle vs an efficient market), and Economics (expected edge
    vs fees + spread, capacity). The market is efficient until proven
@@ -40,7 +56,9 @@ Any market counts — sports, awards, weather, Fed, crypto, anything Kalshi list
 
 ### H-NNN — title
 - **Proposed:** YYYY-MM-DD
-- **Status:** PROPOSED / TESTING / CONFIRMED / REJECTED / INCONCLUSIVE
+- **Status:** TESTING / QUEUED / BLOCKED / CONFIRMED / REJECTED / INCONCLUSIVE / STALE
+  (PROPOSED retired 2026-10-28: see rule 9 — a triage winner enters
+  TESTING the same run, it does not wait a day to graduate into it.)
 - **Market(s):** series tickers
 - **Hypothesis:** one sharp sentence.
 - **Mechanism:** why this pattern would exist.
@@ -1772,10 +1790,11 @@ Any market counts — sports, awards, weather, Fed, crypto, anything Kalshi list
 
 ### H-025 — NBA champion cross-venue opening-night premium
 - **Proposed:** 2026-10-18
-- **Status:** PROPOSED (Flash-triage winner #1, 2026-10-18: cross-venue
-  relative-value rather than re-treading MLB/Fed themes, clean 3-day
-  kill condition; red-team notes a possible 1–1.5c structural
-  Kalshi-vs-PMUS fee/settlement baseline gap to control for)
+- **Status:** STALE (2026-10-28, per the no-waiting-room rule: test
+  window Oct 20-22 blew while the slug was unresolvable, and the
+  Oct 25 slug resolution does not retroactively create reads.
+  A redesign must be drafted as a new candidate, not a revival.
+  Was PROPOSED, Flash-triage winner #1, 2026-10-18.)
 - **Collection blocker 2026-10-20:** S-010's PMUS NBA-champion slug is
   still unresolvable — the gateway's large-response endpoints (search,
   volume-sorted pages) flaked 100% across 20+ attempts today; only the
@@ -1816,8 +1835,9 @@ Any market counts — sports, awards, weather, Fed, crypto, anything Kalshi list
   2026-10-22 retry: STILL BLOCKED. PMUS gateway (gateway.polymarket.us) volume pages flake deterministically; /bbo probes on guessed slugs all miss. The Oct 20–22 window is now blown; trial window to Oct 25.
   2026-10-23 retry: STILL BLOCKED. Six more /bbo slug variants probed (tec-nba-champ-2026-10-21-{ny,okc}, 2026-10-20-ny, 2027-06-01-ny, nba-champ-2026-27-ny, last season's 2026-07-01-ny) — all miss or error; the /v1/search endpoint flakes (IncompleteRead). The Oct 20–22 window is blown; trial window to Oct 25 (2 days left).
   2026-10-24 retry: STILL BLOCKED. The /v1/events enumeration path (the Oct 22 lesson's working enumeration) also flakes today — IncompleteRead at limit=5 across 4 retries. No new slug candidates with grounding were probed (repeating the same six variants adds nothing). The Oct 20–22 window is blown; trial window to Oct 25 (LAST DAY tomorrow) — if the slug doesn't resolve by Oct 25, S-010 REJECTs and this hypothesis needs a redesign (Gamma champion book, cf. today's triaged-out Candidate B, is the obvious retarget — but that candidate was killed on capital-lockup grounds, so the retarget needs its own viability case).
-  2026-10-25 RESOLUTION: S-010 RESOLVED TODAY — the /v1/events enumeration works via curl (urllib truncates at ~9–12MB; curl fetches the full 14.7MB page): the 2026-27 NBA champion event is nba-champ-2027-06-18-w ("2027 NBA Champion", 30 markets, active; market slugs tec-nba-champ-2027-06-18-w-{team}). First comparison dataset in results/s10_nba_compare.jsonl (16 paired legs incl. all 6 featured teams): featured mean dev +0.17c, non-featured +0.10c, mean |dev| 0.38c — the venues agree on NBA champion legs. S-010 promoted ACTIVE (trial bar met on the last day). BUT the H-025 test window (Oct 20–22) is blown and stays blown: resolving the slug does not retroactively create Oct 20–22 reads. This hypothesis needs a redesign (a new post-opening-night cross-venue window, drafted as a new candidate), not a revival. Stays PROPOSED pending that redesign.
-- **Verdict:** —
+  2026-10-25 RESOLUTION: S-010 RESOLVED TODAY — the /v1/events enumeration works via curl (urllib truncates at ~9–12MB; curl fetches the full 14.7MB page): the 2026-27 NBA champion event is nba-champ-2027-06-18-w ("2027 NBA Champion", 30 markets, active; market slugs tec-nba-champ-2027-06-18-w-{team}). First comparison dataset in results/s10_nba_compare.jsonl (16 paired legs incl. all 6 featured teams): featured mean dev +0.17c, non-featured +0.10c, mean |dev| 0.38c — the venues agree on NBA champion legs. S-010 promoted ACTIVE (trial bar met on the last day). BUT the H-025 test window (Oct 20–22) is blown and stays blown: resolving the slug does not retroactively create Oct 20–22 reads. This hypothesis needs a redesign (a new post-opening-night cross-venue window, drafted as a new candidate), not a revival.
+  2026-10-28: moved to STALE per the no-waiting-room rule — a blown-window hypothesis does not sit in a staging status "pending redesign."
+- **Verdict:** STALE 2026-10-28 — test window passed with no reads; redesign must be a new candidate.
 
 ---
 
@@ -2314,7 +2334,13 @@ Any market counts — sports, awards, weather, Fed, crypto, anything Kalshi list
 
 ### H-041 — FOMC minutes repricing lag, revival with a named read owner
 - **Proposed:** 2026-10-25
-- **Status:** PROPOSED (Flash-triage winner #2, 2026-10-25: ranked 2nd — highly falsifiable, repeatable macro event, low collection cost; red-team flags the FedWatch-translation confound (futures-implied vs contract terms) and the implausibility of a +2h lag — carried as the falsification pressure, not a kill)
+- **Status:** QUEUED (window Nov 18, owner 2h watch, confirmation due
+  Nov 17 — if the watch owner does not confirm the Nov 18 reads by
+  Nov 17, this does not advance; Flash-triage winner #2, 2026-10-25:
+  ranked 2nd — highly falsifiable, repeatable macro event, low
+  collection cost; red-team flags the FedWatch-translation confound
+  (futures-implied vs contract terms) and the implausibility of a
+  +2h lag — carried as the falsification pressure, not a kill)
 - **Market(s):** KXFEDDECISION-26DEC (December meeting legs) vs CME FedWatch December probabilities (S-003)
 - **Hypothesis:** Kalshi's December decision legs take hours to fully reprice the Oct 27–28 meeting's minutes (released Nov 18 2pm ET), while CME FedWatch moves within the day — leaving a measurable Kalshi-vs-FedWatch gap in the first hours after release.
 - **Mechanism:** Kalshi's retail-heavy book digests minutes text slowly and overweights hawkish/dovish soundbites; the professional rates market reprices on the full text immediately. (H-009 went STALE on exactly this design for the October minutes because no intraday read owner materialized; this revival names the owner upfront: the 2h thesis-watch cron's Nov 18 cycles — NOT this daily cron.)
@@ -2387,7 +2413,10 @@ Any market counts — sports, awards, weather, Fed, crypto, anything Kalshi list
 
 ### H-046 — Weather ladder as forecaster: ladder mean vs NWS point forecast, scored against ASOS actuals
 - **Proposed:** 2026-10-28
-- **Status:** PROPOSED (Flash-triage winner #1, 2026-10-28 — decisive epistemic gate that closes the settlement loop on H-004 using zero-cost public feeds; ranked 1st, 22/30)
+- **Status:** TESTING (entered 2026-10-28, same run as triage, per
+  the no-waiting-room rule; backfill prior recorded Oct 28, first
+  forward skill points land Oct 29 when Oct 28 actuals finalize;
+  Flash-triage winner #1, 2026-10-28, ranked 1st, 22/30)
 - **Market(s):** KXHIGHNY / KXHIGHCHI / KXHIGHLAX (daily high-temperature ladders); NWS point forecast (S-002); IEM ASOS actuals (S-030, TRIAL from today)
 - **Hypothesis:** over Oct 28–Nov 10, the Kalshi ladder's probability-weighted mean is a WORSE predictor of the ASOS station actual high than the NWS point forecast (higher MAE by ≥0.5°F on the panel).
 - **Mechanism:** retail point-betting distorts the ladder's mean (H-004's warmth bias, panel mean +1.55°F through Oct 28) while the NWS forecast is a professional model; if the ladder's mean beats the forecast, the "retail distorts weather prices" story inverts — that result falsifies the bias-as-edge reading of H-004. (Different cut from H-004's bias-vs-forecast and H-044's width-vs-ensemble: this is forecast SKILL against actuals.)
@@ -2403,7 +2432,9 @@ Any market counts — sports, awards, weather, Fed, crypto, anything Kalshi list
 
 ### H-047 — Decision-day December-leg cross-venue speed gap (Kalshi Dec-H0 vs PMUS Dec no-change)
 - **Proposed:** 2026-10-28
-- **Status:** PROPOSED (Flash-triage winner #2, 2026-10-28 — the only trade-ready candidate with an immediate catalyst, clear timing gates, and measurable cross-venue dislocation potential; ranked 2nd, 21/30)
+- **Status:** TESTING (entered 2026-10-28, same run as triage, per
+  the no-waiting-room rule; baseline already recorded Oct 28;
+  Flash-triage winner #2, 2026-10-28, ranked 2nd, 21/30)
 - **Market(s):** Kalshi KXFEDDECISION-26DEC-H0 vs PMUS rdc-usfed-fomc-2026-12-09-nochng
 - **Hypothesis:** in the hours after the Oct 28 2pm ET FOMC decision, PMUS's December no-change leg reprices first and Kalshi's Dec-H0 leg lags, widening |dev| to ≥3.5c at the +4h read before converging by next morning.
 - **Mechanism:** PMUS's macro book is rebate-backed and deeper; Kalshi's December back-month book has fewer makers quoting it, so retail flow moves it with a lag. (Different cut from H-037's December LEVEL gap on daily mornings and H-033's Kalshi-Dec-vs-FedWatch overreaction: this is intraday SPEED, cross-venue.)
