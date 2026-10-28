@@ -107,6 +107,36 @@ novelty and falsifiability stay, but they no longer outrank a
 candidate that cannot be traded. A winner that is not trade-shaped
 is reported as a validation winner, not a trade candidate.
 
+**Quick wins, implemented 2026-10-28 (Vinny approved).**
+- Shared snapshot: scanner/shared_snapshot.py fetches the Senate
+  seats ladder, House seats buckets, Senate/House control, World
+  Series legs, and Fed decision legs ONCE per cycle into
+  results/snapshot_latest.json; every panel derives from it
+  instead of re-fetching. Argon-reviewed (v1 BLOCKERs fixed, v2
+  MINOR with no BLOCKERs, MINOR fixes applied) and test-run
+  2026-10-28 (70 books, 0 errors).
+- No per-run scripts: watch runs must not create
+  scanner/watch_batch_*.py files, commit per-run scripts, or
+  Argon-review them. Reusable scripts only, reviewed before commit.
+- Logs out of definition files: theses.md holds definitions,
+  verdicts, and arming decisions only; hypotheses.md holds current
+  state, latest numbers, panel summaries, and verdicts only.
+  Run details live in results/*.jsonl and the memory one-liner.
+- FedWatch failure cache: results/fedwatch_status.json, owned by
+  the shared snapshot's one FedWatch attempt per morning cycle.
+  At 3+ consecutive failures under 24h old, panels skip the pull
+  and use last_good_* fields labeled stale, instead of retrying.
+- Two-stage drafting: five one-paragraph pitches to Flash first,
+  full ledger entries only for the top two, entered as TESTING
+  the same run.
+- Staggered mornings: daily scan moved to about 08:00 PT, before
+  the 08:46 hypothesis job, so the hypothesis job reads the
+  scan's snapshot instead of racing it.
+Deferred from this round (not implemented here): calibration /
+Kelly / CLV cadence reduction, source PROPOSED cap, and weekly
+red-team scope reduction — those change cron schedules and review
+scope and get their own approval round.
+
 **Brainstorm triage (2026-10-16):** before anything is PROPOSED, draft
 five candidates and run them past gemini-3.8-flash in one red-team pass
 (mechanism plausibility, falsifiability, novelty vs the ledger, edge per
