@@ -57,6 +57,43 @@ in one line in the daily report (dead, not recycled). The same bar
 applies to source proposals: a source must name the profitable edge it
 feeds, not just data we lack.
 
+**Trade-shaped drafting (2026-10-28).** A trade-track candidate must
+also name, at drafting, the exact leg(s) and side it would trade, the
+current spread, the taker fee at that price, the size at the
+probationary cap, and the execution route (marketable, or a quoting
+plan if the edge is maker-only). A candidate that cannot fill that in
+dies at the viability screen. Epistemic / validation candidates are
+welcome on a separate validation track, but they do not count toward
+sprint trade slots and do not delay a trade-track graduation.
+
+**Graduation ownership (2026-10-28).** A passing panel with no thesis
+draft is a process defect, not a quiet ledger note. Any TESTING
+hypothesis with >=2 observations above its bar and a catalyst within
+14 days gets, that same day, a thesis draft + bayes_arm plan + Argon
+red-team queued, checked by the hypothesis cron. The Oct 28 miss is
+the standing example: H-042 passed the probationary numeric gates on
+2 observations and no draft, plan, or red-team was ever run.
+
+**Benchmark fallback trigger (2026-10-28).** Any benchmark source
+failing 3 consecutive days automatically becomes a fallback-build
+task due within 48 hours, owned by the hypothesis cron,
+Argon-reviewed before commit. A note in a memo is not a fallback plan.
+
+**Quota guard (2026-10-28).** No quota-dependent candidate enters
+triage while the paid quota is under 20% or at 0; free sources fill
+the gap until a reset is verified live, not assumed.
+
+**WIP discipline (2026-10-28).** No new PROPOSED trade candidate is
+added while more than 10 trade-track hypotheses sit in TESTING
+without a verdict or a thesis draft. Validation-track items do not
+count toward that cap.
+
+**Triage reweight (2026-10-28).** Flash scoring puts executability,
+catalyst proximity, and dollars at the probationary cap first;
+novelty and falsifiability stay, but they no longer outrank a
+candidate that cannot be traded. A winner that is not trade-shaped
+is reported as a validation winner, not a trade candidate.
+
 **Brainstorm triage (2026-10-16):** before anything is PROPOSED, draft
 five candidates and run them past gemini-3.8-flash in one red-team pass
 (mechanism plausibility, falsifiability, novelty vs the ledger, edge per

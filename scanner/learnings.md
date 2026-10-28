@@ -24,6 +24,24 @@ before drafting new candidates — it is the "don't repeat this" list.
 - **Thin books are the perennial caveat.** H-005's fits were noisy on
   4–6/14 two-sided legs. If the book is thin, say so in the verdict and
   discount accordingly — but a clean directional miss still kills.
+- **Graduation orphan (2026-10-28, SPR-003 post-mortem).** The Oct 28
+  deadline missed with zero new theses armed, not because no candidate
+  passed, but because no job owned graduation: the hypothesis cron
+  only updates the ledger and drafts new candidates, and the 2h watch
+  only trades theses already LIVE-ARMED. H-042 passed the probationary
+  numeric gates on 2 observations (posterior mean 3.21c gross, 2.39c
+  net of a ~1c fee, P(theta>0) 0.99 / 0.97) and no thesis draft, plan,
+  or red-team was ever run. Constrains: a passing panel now triggers
+  a same-day thesis draft + bayes_arm plan + Argon red-team, and a
+  passing panel with no draft is reported as a process defect.
+  Companion lessons from the same miss: a benchmark broken for 9 days
+  (FedWatch, Oct 19-28) with a fallback that was only a memo note is
+  a process failure, not bad luck — fallback builds are now
+  triggered at 3 consecutive failures and due within 48 hours; and
+  triage winners that are not trade-shaped (H-046 validation gate,
+  H-047 fee-marginal speed test) cannot become trades no matter how
+  well they confirm, so trade-shaped drafting and triage reweighting
+  are now in methodology §1.
 - **Viability before collection (Vinny, 2026-10-21).** The lab drifted
   toward proposing anything with a plausible dislocation story and letting
   a week of collection sort it out — churn, not iteration. The market is
