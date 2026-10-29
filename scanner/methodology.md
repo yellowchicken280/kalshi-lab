@@ -132,10 +132,48 @@ is reported as a validation winner, not a trade candidate.
 - Staggered mornings: daily scan moved to about 08:00 PT, before
   the 08:46 hypothesis job, so the hypothesis job reads the
   scan's snapshot instead of racing it.
-Deferred from this round (not implemented here): calibration /
-Kelly / CLV cadence reduction, source PROPOSED cap, and weekly
-red-team scope reduction — those change cron schedules and review
-scope and get their own approval round.
+Deferred items, addressed 2026-10-28 (Vinny: "lets address what
+changes u deferred and whats the blocker on each").
+- Calibration / Kelly / CLV cadence. Blocker was not a tool limit,
+  it was an unspecified sampling resolution: the designs never
+  said what resolution the November comparison or the CLV
+  measurement actually needs. Resolution, now in the watch body:
+  calibration upserts and Kelly rows only on the 14:12 PT run
+  daily, on any run where an order was actually placed, and on
+  any run where a thesis is within 24h of settlement (so the
+  pre-settlement row is captured). Calibration upserts overwrite
+  each other, so 11 of 12 daily upserts were never scored; Kelly
+  rows at 2h are autocorrelated, daily plus trade-day rows are
+  the honest November sample. CLV snapshots only on the 14:12
+  PT run daily plus the watch run immediately before a listed
+  game's kickoff on game days; that keeps the kickoff-proximate
+  snapshots CLV actually needs and cuts the quota burn from up
+  to 12 credits/day to roughly 46/month.
+- Source PROPOSED cap. Blocker was not the cap number, it was
+  disposition plus ownership: a cap alone would freeze proposals
+  and leave the 14-source backlog untouched, the same waiting-room
+  disease. Resolution, now in the hypothesis job body: cap is 5,
+  zero new proposals while at or over cap, trial-first order
+  S-034, S-020, S-036, S-022, S-029, the rest kept PROPOSED with
+  a named consumer, S-019 and S-014 flagged no-consumer and
+  quota-blocked respectively, every PROPOSED entry carries a
+  Nov 4 disposition deadline, and past deadline with no trial
+  started it goes to DEPRECATED, not left PROPOSED.
+- Weekly red-team scope. Blocker was the script, not the job
+  body: second_opinion.py weekly hard-codes a full pass over
+  every LIVE-ARMED thesis plus a high-thinking fair call on every
+  unsettled absolute row, so a body instruction to "scope it"
+  would have been ignored. Resolution, now in the weekly job
+  body: do not run the weekly command; run per-thesis redteam
+  and per-row fair calls only for theses and rows that changed
+  since the last pass (open live position, newly armed, gate
+  change, trigger fired, or row settled). Other live-armed
+  theses get a one-line skipped_weekly note in the run log and
+  stay tracked by the 2h watch. Correction: the old pass did
+  NOT include T-012; its waste was 6 live-armed redteams plus
+  fair calls on every unsettled absolute row, most for theses
+  with no open position.
+No gate, cap, or kill switch was changed in any of these three.
 
 **Brainstorm triage (2026-10-16):** before anything is PROPOSED, draft
 five candidates and run them past gemini-3.8-flash in one red-team pass
