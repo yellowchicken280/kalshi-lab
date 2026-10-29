@@ -53,6 +53,8 @@ before drafting new candidates — it is the "don't repeat this" list.
 
 ## Pricing
 
+- **Cross-venue agreement is the default on liquid books (H-030/H-032, 2026-10-29).** Kalshi and PMUS hold legs (mean |dev| 0.44c, n=9) and WS series legs (0.25c, n=4) track to the cent on post-game/decision mornings. A cross-venue gap claim needs an illiquidity, timing, or settlement reason — "different venues" alone predicts agreement, not a gap.
+
 - **No lottery premium on CPI tails (H-005, REJECTED 2026-10-14).** Both
   tails traded *below* the interior-implied normal CDF (−0.40c high,
   −1.21c low). Retail does not overpay inflation lottery tickets, at
@@ -65,6 +67,8 @@ before drafting new candidates — it is the "don't repeat this" list.
 
 ## Structure
 
+- **Dead legs are delisted, not left stale (H-014, 2026-10-29).** Kalshi clears eliminated futures legs to empty books (no bid, no ask, not even a 1c wall) — the venue's cleanup behavior, verified across 97 eliminated-leg-days and 3 post-clinch eliminations. A stale-quote candidate on this venue must first produce a surviving quote.
+
 - **In-play sports arb is saturated (H-002, INCONCLUSIVE → faded).**
   Vinny's read 2026-10-08: effort belongs elsewhere. Do not revive
   in-play divergence hypotheses without new evidence the regime changed.
@@ -73,6 +77,8 @@ before drafting new candidates — it is the "don't repeat this" list.
   (after Oct 27–28 meeting) — but only with a named read owner upfront.
 
 ## Method
+
+- **A test whose benchmark or read owner fails is INCONCLUSIVE, and the failure mode must be named (H-020/H-047, 2026-10-29).** H-020's benchmark (FedWatch) died for 10 days; H-047's read owner (the 2h watch) never wrote the +4h row. Neither failure is market evidence. Future designs must confirm the benchmark and the read owner BEFORE the event window (H-041's Nov 17 gate is the template).
 
 - **Gamma duplicate-event trap (2026-10-21).** Polymarket's international
   search returns resolved/duplicate events alongside live ones — pairing
@@ -98,6 +104,26 @@ before drafting new candidates — it is the "don't repeat this" list.
 
 *Entries below are newest-first. Each: hypothesis, verdict date, one-line
 lesson, and what it constrains going forward.*
+
+- **H-047 INCONCLUSIVE (2026-10-29):** the decision-day December-leg speed test required BOTH a +4h and a next-morning read within 1c of baseline, and the +4h read never landed (the 2h watch wrote no Oct 28 afternoon row) — the next-morning read alone (dev −1.0c vs −2.0c baseline, within 1c) is consistent with fast convergence but cannot confirm it. Constrains: a test with a named read owner still fails if the owner never confirms the read — H-041's Nov 17 confirmation gate exists for exactly this reason, and any future intraday design must get the owner's confirmation BEFORE the event, not after.
+
+- **H-043 INCONCLUSIVE (2026-10-29):** zero panel points across Oct 27–29 because Kalshi lists WS game events later in the day than the 8:46am PT read — the series ended (MIL 4-1) before a single game-implied comparison could be computed. Constrains: morning-read designs on same-day-listed markets need a listing-time check at proposal (when does the venue actually list the event?) or an evening read owner; a design that cannot fire its first read in its window is a scheduling error, not a market finding.
+
+- **H-038 REJECTED (2026-10-29, thin-sample caveat):** panel n=2 computable games, mean excess −0.5c (G2 0.0c, G4 −1.0c; G3 partial, G5 void) — meets the pre-registered ≤0 bar, but G4 showed PMUS moving MORE than Kalshi on the TB leg, against the predicted direction. Constrains: a bar-meeting rejection on n=2 is weak evidence about move-size asymmetry — cite it as "rejected on a minimal sample," never as strong evidence, and do not build on its sign.
+
+- **H-037 INCONCLUSIVE (2026-10-29):** panel n=7, mean |dev| 0.93c — between the ≤0.5c reject bar and the ≥1.5c predict bar at window close (October books settled). Constrains: a wobbling ±1–2c gap that never settles is neither segmentation nor agreement — when a panel lands between bars, the honest verdict is INCONCLUSIVE with the panel printed, not a forced lean; and the December HIKE leg (unmeasured by H-037) is where the presser news actually landed, so the hold-leg window closing does not close the December cross-venue question.
+
+- **H-032 REJECTED (2026-10-29):** panel n=4 post-game mornings (G1–G4), mean |dev| 0.25c, inside the ≤0.5c reject bar; the series ended before any gap appeared (largest single morning gap 0.75c on TB after G4). Constrains: with H-030, the cross-venue agreement family now covers hold legs AND series legs — Kalshi and PMUS track each other to the cent on liquid, two-sided books; future cross-venue candidates need an illiquidity or timing reason, not just "different venues."
+
+- **H-030 REJECTED (2026-10-29):** panel n=9 quotable mornings, mean |dev| 0.44c, below the ≤0.5c reject bar; five of the last six reads were exactly 0.0c, and both October books settled before any post-decision quote existed. Constrains: the hold-leg cross-venue gap does not exist into the decision — the two venues' hold books are the same price to the cent, so any December-leg gap (H-037's successor question) must be measured on the hike leg, where the books actually moved.
+
+- **H-020 INCONCLUSIVE (2026-10-29):** no fresh FedWatch settle arrived in 10 days (last trade_date Oct 23) and the Kalshi October book settled, so the blackout-drift dev is permanently uncomputable for this window. Constrains: a test whose benchmark dies mid-window is INCONCLUSIVE, not REJECTED — the market never got to answer; and a benchmark that has failed 10 straight days (CME HTTP/2 scrape breakage) needs a fallback source built BEFORE the next window, not a third week of failed pulls.
+
+- **H-019 INCONCLUSIVE (2026-10-29):** zero WS-game reads across G1–G5 (all quota-blocked) and the series is over; the single ALCS control read (Game 4, TB dev +1.58c) cannot carry a verdict. Constrains: a design that depends on a quota-capped feed with no free fallback is untestable inside a short window — the quota must be verified live at proposal, and a paid-pull design without a quota reserve or free fallback dies at drafting (see the Oct 29 viability-screen rule).
+
+- **H-015 INCONCLUSIVE (2026-10-29):** series concluded Oct 28 with only one panel point (MIL day-1, +3.65c, in the predicted direction); the TB day-1 and MIL day-3 reads never fired (quota-blocked, timings blown). Constrains: a momentum test with a 1–3 day fuse cannot survive a quota outage — the same quota lesson as H-019, on a different test; and a single in-direction read is not a confirm, it is an anecdote.
+
+- **H-014 REJECTED (2026-10-29):** 0/97 eliminated-leg-days with bid ≥2c (≤20% reject bar met), including all three post-clinch eliminations (LAD, CLE, TB) — dead legs are delisted/cleared outright (empty books, not even a 1c wall). Constrains: Kalshi cleans up dead futures legs; there is no stale-bid premium to harvest on this venue, and any future "lingering leg" candidate must first show a leg that actually survives elimination with a quote — the empty-book result is the venue's cleanup behavior, not a data gap.
 
 - **H-016 REJECTED (2026-10-28):** the KXMLB-26 live-leg Σ stayed within 98–102c on all 15 daily reads (Oct 13–28; range 98.0–101.5c, max deviation 2.0c) vs the predicted persistent ≥3c deviation — the World Series futures book adds up. Constrains: paired with H-017's NBA opening-week Σ deviation (a shared book-structure artifact, not executable), the sums family now holds one CONFIRM-with-caveat and one clean REJECT, and neither produced a tradeable edge — the direction is closed (Vinny 2026-10-25) and H-040 runs as the last cheap control. Future adding-up tests need the executability clause (all legs quotable + cross-venue disagreement) before a Σ deviation counts as an edge.
 

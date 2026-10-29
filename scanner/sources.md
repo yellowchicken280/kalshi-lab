@@ -565,7 +565,7 @@ screen in methodology §1.
 
 ### S-014 — Odds API NBA game moneylines (basketball_nba)
 - **Proposed:** 2026-10-17
-- **Status:** PROPOSED (paid source — counts against the TRIAL cap; enters TRIAL when the next NBA game-level hypothesis drafts its collection)
+- **Status:** PROPOSED (paid source — counts against the TRIAL cap; enters TRIAL when the next NBA game-level hypothesis drafts its collection); disposition deadline Nov 4
 - **Integration:** SELF — same key file as the /events and MLB pulls; sport key `basketball_nba` on the v4 /odds endpoint (`?regions=us&markets=h2h&oddsFormat=american`), devigged the same way mlb_game_pull.py handles MLB (including the decimal-odds guard and market-level freshness filter). CAUTION: /odds returns DECIMAL by default — always request oddsFormat=american.
 - **Cost:** ~1 Odds API credit per game-day pull.
 - **Feeds:** the next NBA game-level hypothesis (H-023's ring-night read was triaged out 2026-10-17 on a flawed premise — Boston, not NYK, raises the banner; a corrected opening-week narrative hypothesis would consume this); any future KXNBAGAME-vs-books screen.
@@ -672,7 +672,7 @@ screen in methodology §1.
 
 ### S-019 — Google Trends (retail attention proxy, keyless)
 - **Proposed:** 2026-10-20
-- **Status:** PROPOSED
+- **Status:** PROPOSED; disposition deadline Nov 4
 - **Integration:** SELF — pytrends (unofficial Google Trends API, keyless; ~1 request/day per entity batch). No signup, no key.
 - **Cost:** free; unofficial API, rate-limit gently.
 - **Feeds:** H-025 / H-015 / H-019 (the narrative-money mechanisms all assume attention concentrates on featured teams — Trends lets us test whether it actually does, instead of assuming it); any future attention-mechanism hypothesis. Directly addresses the ledger's 0-2 attention record (H-007/H-008): measure the attention, don't posit it.
@@ -682,7 +682,7 @@ screen in methodology §1.
 
 ### S-020 — FEC campaign finance API (Senate/House fundraising fundamentals)
 - **Proposed:** 2026-10-20
-- **Status:** PROPOSED
+- **Status:** PROPOSED; disposition deadline Nov 4
 - **Integration:** SELF — FEC API v1 with the public demo key (no signup); VINNY optional: free personal API key (~2 min at fec.gov) for higher rate limits. Bulk endpoints or the /schedules/ + /candidate/ routes.
 - **Cost:** free.
 - **Feeds:** T-001 / T-002 / H-026 / H-027 / H-028 — the entire Senate/House control cluster gets an independent fundamental: candidate fundraising differentials as a win-probability input alongside the copula model and PMUS cross-checks. Genuinely novel provider (nobody in the lab taps campaign finance).
@@ -703,7 +703,7 @@ screen in methodology §1.
 
 ### S-022 — Philly Fed Survey of Professional Forecasters (professional CPI consensus)
 - **Proposed:** 2026-10-21
-- **Status:** PROPOSED
+- **Status:** PROPOSED; disposition deadline Nov 4
 - **Integration:** SELF — keyless download (philadelphiafed.org SPF data files, CSV/Excel; no signup, no key). Quarterly release; Q4 2026 survey is out.
 - **Cost:** free; ~1 request/quarter.
 - **Feeds:** T-009 (the nowcast-error thesis's fair-value stool is nowcast + BLS + model — the SPF adds the professional-forecaster consensus leg, the benchmark Flash's 2026-10-21 triage said retail isn't wrong to track); any future CPI hypothesis. Genuinely novel provider (nobody in the lab taps forecaster surveys).
@@ -724,7 +724,7 @@ screen in methodology §1.
 
 ### S-024 — Fed communications feed (scheduled speeches + text)
 - **Proposed:** 2026-10-22
-- **Status:** TRIAL (SELF — entering trial on proposal; window to Oct 29)
+- **Status:** ACTIVE (promoted 2026-10-29 — trial bar met on all three legs)
 - **Integration:** SELF — scrape federalreserve.gov/newsevents/speeches.htm + the FOMC calendar for a machine-readable speaker calendar; pull speech/presser text. No signup, no key.
 - **Cost:** free; ~1 request/day.
 - **Feeds:** T-010 (attribute Kalshi H25/H0 moves to specific Fed communications — the S-008-style news attribution for rates; the Oct 28 presser + post-decision speeches are the first test); H-020/H-033 (the dovish-drift and overreaction mechanisms assume news flow; this measures it instead of assuming it). Genuinely novel supply: nobody in the lab taps Fed communications programmatically.
@@ -733,10 +733,10 @@ screen in methodology §1.
   2026-10-28 — TRIAL DECISION DUE TOMORROW: the first consumption opportunity is TODAY's decision + 2:30pm ET presser (Powell) — the trial bar (speaker calendar + ≥2 speech texts + ≥1 thesis/hypothesis evaluation consuming it) is met on the calendar/texts side; the consumption leg (attributing Oct 28–29 Kalshi Dec-leg moves to presser text, for H-033/T-010/H-047) lands in the watch's afternoon cycle / tomorrow's run. If no evaluation consumes it by Oct 29, the trial REJECTs on the consumption leg, not the feed.
 
 ---
-
+  2026-10-29 — PROMOTED ACTIVE: the Warsh Oct 28 presser text (Chairman Warsh, 2:30pm ET; hold at 3.75–4.00% + December-hike lean in Q&A) was pulled from federalreserve.gov and appended to results/s24_fed_speech_texts.json (34,494 chars; file now holds Bowman + Waller + Warsh presser). CONSUMPTION LEG MET: the H-033 Oct 29 note attributes the Kalshi Dec-H25 +3c move (73.5c Oct 27 → 76.5c Oct 29) to the presser text. Trial bar (calendar + ≥2 speech texts + ≥1 evaluation consuming it) fully met. Note the standing correction: the Oct 28 presser chair is Warsh, not Powell — earlier trial notes saying Powell are superseded.
 ### S-025 — GDELT 2.1 API (global news volume + tone, keyless)
 - **Proposed:** 2026-10-23
-- **Status:** PROPOSED
+- **Status:** PROPOSED; disposition deadline Nov 4
 - **Integration:** SELF — keyless REST (api.gdeltproject.org/api/v2/doc/doc; no signup, no key). Query news volume + average tone for Senate-race entities (candidate names, "Senate midterms") by day.
 - **Cost:** free; ~1 request/day per entity batch.
 - **Feeds:** T-001 / T-002 / H-026 / H-027 / H-028 — the entire Senate/House control cluster trades on news-driven repricing, but the lab has no news-volume feed for politics (S-008 covers NFL news only). GDELT gives the S-008-style attribution for the Senate book: which Kalshi ladder moves had news drivers and which didn't.
@@ -747,7 +747,7 @@ screen in methodology §1.
 
 ### S-026 — RCP polling averages (Senate/House, scraped)
 - **Proposed:** 2026-10-23
-- **Status:** PROPOSED
+- **Status:** PROPOSED; disposition deadline Nov 4
 - **Integration:** SELF — scrape RealClearPolitics polling averages (Senate generic ballot + key-race averages; no signup, no key). Fragile HTML — validate selectors at integration, fail cleanly if the layout changed.
 - **Cost:** free; ~1 request/day.
 - **Feeds:** T-001 / T-002 / H-027 / H-028 — the Senate/House control cluster has the copula model + PMUS cross-checks but no polling-based fair value. RCP averages are the professional consensus input; comparing Kalshi's control/ladder prices against the polling-implied probability is a fundamentals-vs-market test the lab doesn't run today.
@@ -758,7 +758,7 @@ screen in methodology §1.
 
 ### S-027 — PredictIt public market data (third US retail venue for politics)
 - **Proposed:** 2026-10-24
-- **Status:** PROPOSED
+- **Status:** PROPOSED; disposition deadline Nov 4
 - **Integration:** SELF — PredictIt public API (no key for market data; validate the market-list endpoint at integration — PredictIt is a US CFTC-adjacent retail venue with $850 position caps and no market-maker rebate structure). No signup, no key for reads.
 - **Cost:** free; ~1 request/day.
 - **Feeds:** T-001 / T-002 / H-026 / H-027 / H-028 / H-035 / H-039 — the entire Senate/House cluster is currently two-venue (Kalshi + PMUS). A third venue's prices let the lab separate venue-specific flow from genuine mispricing: if Kalshi deviates from BOTH PMUS and PredictIt, the fade is cleaner than a two-venue gap that could be either side's artifact.
@@ -769,7 +769,7 @@ screen in methodology §1.
 
 ### S-028 — Open-Meteo ensemble forecast API (probabilistic weather distributions, keyless)
 - **Proposed:** 2026-10-24
-- **Status:** TRIAL (entered 2026-10-27 — integration validated; window to Nov 3)
+- **Status:** ACTIVE (promoted 2026-10-29 — trial bar met in substance)
 - **Integration:** SELF — keyless REST (api.open-meteo.com ensemble endpoint; no signup, no key). Pull the ensemble high-temperature distribution for the ladder cities (NYC/CHI/LAX settlement stations) alongside the NWS point forecast.
 - **Cost:** free; ~1 request/day per city.
 - **Feeds:** H-004 — the warmth-bias test compares the Kalshi ladder's probability-weighted MEAN against the NWS point forecast, but it cannot see the ladder's WIDTH: whether Kalshi over- or under-prices forecast uncertainty. An ensemble distribution gives the second moment the test lacks. Also feeds any future weather-ladder hypothesis (spread/width tests).
@@ -779,10 +779,10 @@ screen in methodology §1.
   2026-10-28 — TRIAL CONSUMED (H-044 day-1): CHI ladder-implied sigma 0.75°F vs ensemble sigma 0.88°F (Oct 27 forecast vintage for Oct 28) → diff −0.13°F; NYC/LAX no sigma (completeness gate). VALIDATION GAP: today's direct same-day ensemble fetch returned ensemble MEANS, not members (endpoint shape differs from the Oct 27 pull) — the day-1 read reuses the Oct 27 forecast vintage, stated upfront; a same-day member pull must be validated before it replaces the forecast vintage. Trial window to Nov 3.
 
 ---
-
+  2026-10-29 — PROMOTED ACTIVE: trial bar met in substance — ensemble pulls validated (39 members/station, Oct 27–29 sigmas in results/s28_ensemble_first.json) AND two H-044 evaluations consumed them (day-1 CHI −0.13°F, day-2 LAX +0.05°F vs the Oct 27 forecast vintage). The same-day member-pull validation gap (Oct 28 direct fetch returned means, not members) remains open but does not block ACTIVE: the forecast-vintage consumption path works and is stated upfront in every H-044 read. Window would have run to Nov 3; promoted early on consumed evaluations, like S-015/S-017/S-030.
 ### S-029 — Polymarket international CLOB order books (executable depth, not last-trade)
 - **Proposed:** 2026-10-25
-- **Status:** PROPOSED
+- **Status:** PROPOSED; disposition deadline Nov 4
 - **Integration:** SELF — keyless REST (Polymarket CLOB API, clob.polymarket.com; public /book endpoints, no signup, no key). Validate the book endpoint + token-ID mapping at integration (Gamma's event/market IDs map to CLOB token IDs via the Gamma market's clobTokenIds field).
 - **Cost:** free, no API credits.
 - **Feeds:** H-034 (today's day-1 read carries a Gamma caveat: outcomePrices are last-trade prices, and 14/20 legs printed exactly 0.0c dev — the CLOB book gives real spreads, so the next Gamma read can distinguish genuine agreement from stale-price mirroring); H-031's venue-agreement datum (same caveat); any future Kalshi-vs-Gamma design.
@@ -806,7 +806,7 @@ screen in methodology §1.
 
 ### S-031 — GoldDerby awards consensus (expert + user odds for Best Picture)
 - **Proposed:** 2026-10-26
-- **Status:** PROPOSED
+- **Status:** PROPOSED; disposition deadline Nov 4
 - **Integration:** SELF — GoldDerby publishes expert predictions, editors' picks, and user odds for the Oscars (goldderby.com; validate the predictions page / data endpoint at integration — scrape the public predictions table, fail cleanly if the layout changed). No signup, no key.
 - **Cost:** free; ~1 request/day.
 - **Feeds:** H-003 (the festival-drift test has no independent awards consensus — GoldDerby's expert odds are the outside anchor for whether Kalshi's Best Picture legs track the awards-commentariat consensus or drift from it); the new Oscars cross-venue candidate (Kalshi vs Gamma Best Picture legs — GoldDerby breaks the tie when the two venues disagree, identifying which side is off-consensus); any future awards hypothesis.
@@ -817,7 +817,7 @@ screen in methodology §1.
 
 ### S-032 — ATP/WTA official entry lists + rankings (tournament draws, keyless)
 - **Proposed:** 2026-10-26
-- **Status:** PROPOSED
+- **Status:** PROPOSED; disposition deadline Nov 4
 - **Integration:** SELF — ATP/WTA publish tournament entry lists and weekly rankings (atptour.com / wtatennis.com; validate the draw/entry-list pages at integration — scrape the public entry lists, fail cleanly if the layout changed). No signup, no key.
 - **Cost:** free; ~1 request/week per tournament.
 - **Feeds:** H-001 (the underdog-timing test's volume depends on which tournaments have Kalshi-listed matches — entry lists tell us before the window opens whether the draw contains the players Kalshi lists); H-031's standing lesson (cross-venue nationality tests must pre-verify the treatment exists in the draw — this source IS that check, formalized); any future tennis hypothesis (seeding-implied win probabilities as a fair-value input alongside book consensus).
@@ -828,7 +828,7 @@ screen in methodology §1.
 
 ### S-033 — Sabato's Crystal Ball race ratings (expert Senate/House consensus)
 - **Proposed:** 2026-10-27
-- **Status:** PROPOSED
+- **Status:** PROPOSED; disposition deadline Nov 4
 - **Integration:** SELF — scrape the Crystal Ball's free Senate/House ratings pages (centerforpolitics.org; validate selectors at integration — ratings are published as Toss-up / Leans / Likely / Safe tables, fail cleanly if the layout changed). No signup, no key.
 - **Cost:** free; ~1 request/day.
 - **Feeds:** T-001 / T-002 / H-026 / H-027 / H-028 / H-035 / H-039 / H-042 — the entire Senate/House control cluster has the copula model + PMUS cross-checks but no expert-judgment consensus input. Ratings are a third leg (distinct from RCP polling averages in S-026 and FEC fundraising in S-020): professional race-by-race judgment updated through election day.
@@ -839,7 +839,7 @@ screen in methodology §1.
 
 ### S-034 — Kalshi public trade tape (executed trades, not quotes)
 - **Proposed:** 2026-10-27
-- **Status:** PROPOSED
+- **Status:** TRIAL (entered 2026-10-29 — first dataset built; window to Nov 5)
 - **Integration:** SELF — Kalshi public trades endpoint (api.elections.kalshi.com/trade-api/v2/markets/{ticker}/trades; keyless, paginated; validate the response shape at integration). No signup, no key.
 - **Cost:** free; ~1 request/day per market batch.
 - **Feeds:** T-005 (broken-quote fade — was a flagged fill real executable flow or a stub print? the tape answers it); H-029's post-mortem (was the decision-week size blowout real flow or quote churn? trades vs quotes separate the two); H-018/H-020 (did the blackout actually suppress flow, or just quotes?); any future maker-toxicity thesis.
@@ -847,10 +847,10 @@ screen in methodology §1.
 - **Viability:** the profitable edge is flow measurement the quote-only lab cannot see: a market whose quotes look healthy but whose tape shows no real flow is a stub book (fade the quote); a market whose tape shows one-sided taker flow ahead of a print is toxic (don't fade). This is novel supply, not an endpoint slice: the lab has only ever read QUOTES (order books); executed transactions are a different data type — who actually traded, at what size, on which side. The edge survives because nobody in the lab prices flow today, and the tape is public but unwired into any screen.
 
 ---
-
+  2026-10-29 — ENTERED TRIAL, first dataset built: results/s34_trades_first.json (H0 decision-week trades only — per-day trades/contracts/taker sides Oct 20–28; Oct 28: 1,451 trades / 2,122,888 contracts; Oct 26: 1,972 / 1,238,631). ENDPOINT CORRECTION (recorded, not silently fixed): the proposal's `/markets/{ticker}/trades` path 404s; the working path is `GET /trade-api/v2/markets/trades?ticker=...`. RATE-LIMIT STOP: the H25 pull hit HTTP 429 after the H0 pull (20 rapid 1000-row pages) — treated as a hard stop on bulk trades pulls for this run; H25 retry belongs to a later run within the trial window. CONSUMPTION (partial): the H-029 post-mortem note — executed volume exploded into decision week (Oct 26: 1.24M, Oct 28: 2.12M vs Oct 20–25 range 0.14–0.54M), so the depth blowout coincided with real flow, not a withdrawal; Oct 27 taker flow leaned YES (873 yes vs 233 no). Trial bar (H25+H0 across decision week) NOT yet fully met — TRIAL, not ACTIVE, until the H25 pull lands.
 ### S-035 — Metaculus community forecasts (real-time forecaster consensus API)
 - **Proposed:** 2026-10-28
-- **Status:** PROPOSED
+- **Status:** PROPOSED; disposition deadline Nov 4
 - **Integration:** SELF — Metaculus public API (api.metaculus.com; validate the questions endpoint + auth requirements at integration — community forecasts are public, API access may need a free account; if it needs a key, that becomes a VINNY 2-min signup, stated here so the proposal doesn't smuggle it). No key assumed for reads until validated.
 - **Cost:** free; ~1 request/day per question batch.
 - **Feeds:** T-010 (FedWatch is futures-implied; Metaculus adds a forecaster-consensus leg for the December meeting that updates daily, unlike the quarterly SPF in S-022); H-033 (Kalshi Dec vs FedWatch overreaction — a third leg separates "Kalshi overreacted" from "FedWatch lagged"); T-001/T-002 (Metaculus runs midterm questions — a community-forecast input alongside the copula model and PMUS cross-checks).
@@ -861,7 +861,7 @@ screen in methodology §1.
 
 ### S-036 — OpenSecrets independent-expenditure bulk data (super PAC / outside spending)
 - **Proposed:** 2026-10-28
-- **Status:** PROPOSED
+- **Status:** PROPOSED; disposition deadline Nov 4
 - **Integration:** SELF — OpenSecrets bulk downloads (opensecrets.org bulk data, independent expenditures; validate the file format at integration — no signup, no key for bulk files; if bulk lags, the fallback is a VINNY free API key, ~2 min signup, stated here not smuggled). No key assumed until validated.
 - **Cost:** free; ~1 download/day in the final week.
 - **Feeds:** T-001 / T-002 / H-027 / H-028 / H-035 / H-039 / H-042 — the entire Senate/House control cluster has polling (S-026, proposed), fundraising (S-020, proposed), and expert ratings (S-033, proposed) but no outside-spending input. Independent expenditures are the campaign-intensity signal that moves late: a super PAC surge in a race is money voting before polls move.

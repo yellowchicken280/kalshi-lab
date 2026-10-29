@@ -35,8 +35,10 @@ WS26 = [f"KXMLB-26-{t}" for t in ["TB", "SD", "NYY", "MIL", "LAD", "CWS", "CLE",
 # Oct 7; Dodgers took ATL Oct 7; Brewers took SD Oct 7; Guardians took CWS
 # in ALDS Game 5 Oct 10; Brewers swept Dodgers in NLCS Game 4 Oct 15;
 # Rays clinched the AL pennant over Cleveland in ALCS Game 6 Oct 19 (7-3).
+# Brewers beat Rays 4-1 in WS Game 5 Oct 28, winning the World Series 4-1.
 WS26_ELIM = {"NYY": "2026-10-07", "ATL": "2026-10-07", "SD": "2026-10-07",
-             "CWS": "2026-10-10", "LAD": "2026-10-15", "CLE": "2026-10-19"}
+             "CWS": "2026-10-10", "LAD": "2026-10-15", "CLE": "2026-10-19",
+             "TB": "2026-10-28"}
 
 
 def h17_nba(c):

@@ -1374,6 +1374,131 @@ exposed Oct-2026 key is rotated.
 - **Expected resolution:** trade window Oct 28-30, 2026; contract
   settles Dec 9, 2026 — never held that long by design.
 
+## T-014 — House control vs House seats implied majority (Kalshi-internal)
+- **Status:** DRAFT (2026-10-29; NOT in LIVE-ARMED — do not trade.
+  Graduation requires ALL of: §2b probationary gates pass (mechanical
+  run 2026-10-29: PASS, see bayes plan below), fresh Argon red-team
+  clean, a factors.json entry for T-014 (the live harnesses FAIL
+  CLOSED without one), and a digest line. Final arming is a separate
+  decision. Tracking hypothesis: H-042. Graduation package built
+  2026-10-29 to repair the Oct 28 graduation orphan: H-042 passed
+  its bar on 2 observations Oct 28 with no draft, plan, or red-team.)
+- **Red-team (2026-10-29, Argon, transcript gemini_logs/
+  2026-10-29_160355_redteam-T-014.md): VERDICT: EXIT — not clean,
+  so this draft is NOT armed and must not trade. Two transcript
+  caveats: (a) second_opinion.py feeds Argon only the first lines
+  of each thesis bullet (thesis_text truncation), so Argon reviewed
+  the numbers via the context block, not the full draft text;
+  (b) Argon's lead vig argument has a sign error — normalizing
+  89.1/1.0185 = 87.48c WIDENS the dev to ~3.77c, it does not explain
+  it away — but its remaining points (0.9c executable net edge,
+  shrinking trend, unhedged single leg, settlement divergence)
+  still stand, and an EXIT verdict is not a clean red-team under
+  any reading. A full-text re-run is a parent decision, not an
+  arming step.
+- **Hypothesis:** Kalshi's House control market (CONTROLH-2026-D) is
+  priced RICH relative to the majority implied by its own House seats
+  distribution (KXRHOUSESEATS-27 buckets): |dev| ≥ 2c persistently,
+  where dev = CONTROLH-2026-D mid − sum of bucket mids entirely ≤217
+  (Below 193, 193-197, 198-202, 203-207, 208-212, 213-217). P(D
+  majority) is exactly P(R ≤217) under the majority mapping, so a
+  persistent dev is a same-venue consistency break, not a view.
+- **Mechanism / evidence:** the control book and the seats buckets are
+  quoted by different maker sets on the same venue; nobody enforces
+  the distribution→binary consistency, and retail control flow moves
+  the binary while bucket makers quote the distribution. Panel
+  (daily ~9am PT reads, H-042): day-1 Oct 27: implied 86.6c, control
+  D 90.75c → dev +4.15c; day-2 Oct 28: implied 87.35c, control D
+  91.05c → dev +3.70c; day-3 Oct 29: implied 89.1c (buckets 39.5 /
+  15.5 / 15.5 / 8.85 / 6.4 / 3.35), control D 91.25c → dev +2.15c.
+  Panel mean dev 3.33c; all three days above the ≥2c bar, but the
+  trend is SHRINKING (4.15 → 3.70 → 2.15) — convergence, not a stable
+  gap, and the trade may stop firing before Nov 3.
+- **Counterparty:** the control book's retail flow / bucket makers.
+  **Why-it-survives:** same-venue cross-book consistency is
+  unmeasured; the two books have different maker sets and no
+  arbitrage link forces convergence except by trading both sides —
+  and the both-sides package is fee-negative (see Trade shape), so
+  the gap persists precisely because the clean arb does not pay.
+- **Settlement / rules divergence — STANDING CAVEAT, NOT BURIED:**
+  CONTROLH-2026-D resolves on the election outcome ("Democratic
+  Party has won control of the House in 2026"); the seats buckets
+  resolve on seats held Feb 1, 2027. The majority mapping (R≤217 ⟺
+  D control) holds absent post-election seat changes (vacancy,
+  resignation, party switch between the election and Feb 1). The
+  observed gap (2-4c) is far larger than any vacancy-timing bias
+  term, so the divergence is carried as a caveat, not a kill — but a
+  post-election seat-change event that breaks the mapping before
+  settlement INVALIDATES the thesis outright, and the single-leg
+  trade below is directional exposure to that mapping, not a locked
+  arbitrage.
+- **Trade shape — READ THIS BEFORE THE TRIGGER:** the full 7-leg
+  basket (buy NO on control + buy YES on all six ≤217 buckets) is
+  FEE-NEGATIVE and is NOT traded: taker fees sum to ~8c per package
+  unit (control NO leg 1c + buckets 2/1/1/1/1/1c at Oct 29 mids) vs a
+  2.15c gross edge, before bucket spreads (0.4–1.5c each). The
+  actually-traded position is the CONCENTRATED single leg: BUY YES
+  on CONTROLH-2026-R — the economic NO on D control — at the ask.
+  Snapshot Oct 29 08:12 PT (results/snapshot_latest.json):
+  CONTROLH-2026-R YES bid 8.9 / ask 9.0 (spread 0.1c, ask depth
+  135,121); CONTROLH-2026-D YES bid 91.1 / ask 91.2 (the NO-D
+  equivalent ask is 8.9c). Taker fee at 9c: ceil(0.07×1×0.09×0.91) =
+  1c/contract. Executable edge at the Oct 29 snapshot is THIN:
+  bucket-implied fair for R = 100 − 89.1 = 10.9c vs the 9.0c ask =
+  1.9c gross, 0.9c net of the 1c fee — the mid-based 2.15c dev
+  overstates what can actually be captured. Execution route:
+  MARKETABLE ONLY via the CA-egress-routed prod client
+  (live_trade.py); the Elections category 403s on the direct VM/API
+  path, and manual in-app placement is permanently off the table per
+  Vinny's standing refusal. No quoting plan: this edge is not
+  maker-only, and resting on a 9c leg is not attempted.
+- **Entry trigger (all must hold, at any watch read Oct 29–Nov 2):**
+  (a) mid dev ≥ 2.0c recomputed from that read's books; (b)
+  executable net edge = (100 − bucket-implied) − CONTROLH-2026-R
+  ask − 1c fee > 0c; (c) CONTROLH-2026-R spread ≤ 1c and ask depth ≥
+  2× order size; (d) no other open midterm-2026-poll-error position
+  (factor-bucket check); (e) CA-egress route verified up. Direction:
+  fade rich control D by buying YES-R only. One entry only, no adds.
+- **Size:** probationary (§2b/§6): max loss ≤ max(2.5% of Kalshi
+  portfolio value, $2.50). At the live balance Oct 29 ($260.01):
+  cap $6.50 → up to 65 contracts × (9.0c entry + 1.0c fee) = $6.50
+  max loss. Recompute from the live balance at arming; the ledger's
+  older $13.29 cap figure assumed a ~$531 portfolio and is stale.
+  Factor bucket: midterm-2026-poll-error (aggregates with T-001 /
+  T-002 / T-012; T-012 is closed, T-001/T-002 hold no positions —
+  verify at arming). Factor cap (5%) at $260.01: $13.00.
+- **Economics:** at the bayes posterior mean net edge (2.03c,
+  §2b plan results/h42_bayes_plan.json) the 65-contract position
+  expects ~$1.32; at the latest-day net dev (1.15c) it expects
+  ~$0.75. Max loss $6.50; max win 65 × 90c = $58.50. Plainly small
+  dollars at the current $260 portfolio — the probationary cap, not
+  the idea, binds. This is a structural-gap trade that scales with
+  portfolio, not a meaty dollar trade today.
+- **Exits:** (1) reversion — close at market when mid dev ≤ 1c (the
+  H-042 REJECT bar); (2) sign flip — close if mid dev < −1c (the
+  model, not the market, was wrong); (3) settlement — the position
+  may hold to Nov 3 settlement, which IS the realization (if D wins
+  control the position loses the full $6.50; the median outcome is
+  a total loss — bayes MC p50 −$6.50 — with a positive mean from
+  the ~12% win tail). Probationary status dies at the catalyst
+  regardless; daily realized-loss kill applies.
+- **Invalidation:** mid dev ≤ 1c at two consecutive daily reads
+  (H-042 REJECT bar); a post-election seat-change event breaking the
+  R≤217 ⟺ D-control mapping; either book unquotable at ≤1c spread;
+  CA-egress route down (no fallback to the direct VM path, no
+  manual placement).
+- **Bayes plan (mechanical, 2026-10-29):** results/
+  h42_bayes_plan.json — skeptical prior N(0,3c); observations net of
+  the 1c fee at sigma 2.0c: [3.15, 2.70, 1.15]; portfolio $260.01
+  (live read). Posterior mean 2.03c net (> 0 ✓), P(θ>0) = 0.97
+  (≥ 0.70 ✓), MC P(loss > $13.00) = 0.0 (≤ 5% ✓; trivially, since
+  max loss $6.50 < the $13.00 limit), factor $6.50 ≤ $13.00 ✓,
+  half-size $6.50 ≤ $6.50 ✓ → PROBATIONARY_ARM = true (mechanical
+  gates only; arming still needs a clean red-team + factors.json
+  entry + digest line + a separate arming decision).
+- **Expected resolution:** catalyst Nov 3, 2026 (midterms, 5 days
+  out); position, if entered, settles Nov 3.
+
 ## SPR-001 — FOMC minutes repricing sprint (measure-only)
 - **Status:** armed (measure-only; places NO orders on any book)
 - **Hypothesis (H-009):** Kalshi's October FOMC legs lag CME FedWatch after the FOMC minutes release (Sept 15-16 meeting), and the lag is measurable at 60s polling.
