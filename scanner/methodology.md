@@ -175,6 +175,20 @@ changes u deferred and whats the blocker on each").
   with no open position.
 No gate, cap, or kill switch was changed in any of these three.
 
+**Hard windows (2026-10-29, Vinny).** Every TESTING hypothesis now
+carries a hard window end date in its ledger Status line. At window
+close, the next hypothesis run must give a verdict or move it to
+STALE, with a learnings entry — no silent extensions, no
+continuations without a named new end date. A future proposal
+without a hard window end date, a verdict bar, and a sample size
+does not enter TESTING. QUEUED and BLOCKED entries carry
+confirmation and kill dates under the same enforcement. This
+closed H-010 (INCONCLUSIVE, thin kink), H-011 (REJECTED, no vol
+premium), and H-033 (INCONCLUSIVE, benchmark dead), and bounded
+the remaining open-ended entries: H-001 to Nov 8, H-003 to Nov 4
+(schedule wide-release reads or STALE), H-004 to Nov 3 collection
+with a Nov 4 verdict, and the Senate/House cluster to Nov 2.
+
 **Brainstorm triage (2026-10-16):** before anything is PROPOSED, draft
 five candidates and run them past gemini-3.8-flash in one red-team pass
 (mechanism plausibility, falsifiability, novelty vs the ledger, edge per

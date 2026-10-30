@@ -42,6 +42,22 @@ before drafting new candidates — it is the "don't repeat this" list.
   H-047 fee-marginal speed test) cannot become trades no matter how
   well they confirm, so trade-shaped drafting and triage reweighting
   are now in methodology §1.
+- **Hard windows (2026-10-29, Vinny).** Every TESTING entry now carries
+  a hard window end date in its Status line, and at window close the
+  next run must give a verdict or move it to STALE, with a learnings
+  entry — no silent extensions. Cleanup that forced this: H-010
+  (INCONCLUSIVE, thin-book kink unworkable: 4 fit reads, mean
+  -0.23c, kink not computable on 16 of 22 days), H-011 (REJECTED by
+  its own bar: 14 rows, mean vol diff -0.003 pts vs predicted
+  >= +0.3, no BTC vol premium), H-033 (INCONCLUSIVE, benchmark
+  dead: FedWatch December leg never arrived, overreaction metric
+  uncomputable). Constrains: a future proposal without a hard
+  window end date, a verdict bar, and a sample size does not enter
+  TESTING; it stays a pitch, not a test. Remaining TESTING
+  windows as of Oct 29: Nov 2 cluster (Senate/House), Nov 3
+  (H-044), Nov 4 verdicts (H-003 schedule-or-STALE, H-004),
+  Nov 8 (H-001 verdict-or-STALE), Nov 9 (H-045), Nov 10-11
+  (H-046).
 - **Viability before collection (Vinny, 2026-10-21).** The lab drifted
   toward proposing anything with a plausible dislocation story and letting
   a week of collection sort it out — churn, not iteration. The market is

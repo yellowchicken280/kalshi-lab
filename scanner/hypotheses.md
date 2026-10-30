@@ -52,6 +52,20 @@ Any market counts — sports, awards, weather, Fed, crypto, anything Kalshi list
    all three lines die at drafting — noted in the daily report, never
    triaged, never recycled. See methodology §1.
 
+
+10. **Hard windows (2026-10-29, Vinny).** Every TESTING entry carries a
+    hard window end date in its Status line, plus a verdict bar and a
+    sample size in its Test. At window close, the next run MUST give a
+    verdict (CONFIRMED / REJECTED / INCONCLUSIVE) or move the entry to
+    STALE, with a learnings.md entry — no exceptions, no silent
+    extensions. A new window needs a named new end date, not a
+    continuation. A future proposal without a hard window end date,
+    a verdict bar, and a sample size does not enter TESTING; it stays
+    a pitch, not a test. QUEUED and BLOCKED entries already carry
+    confirmation and kill dates under rule 8, enforced the same way:
+    past the date, they move to STALE or get a verdict, they do not
+    linger.
+
 ## Format
 
 ### H-NNN — title
@@ -70,7 +84,7 @@ Any market counts — sports, awards, weather, Fed, crypto, anything Kalshi list
 
 ### H-001 — Tennis underdogs shorten into match time
 - **Proposed:** 2026-10-01
-- **Status:** TESTING
+- **Status:** TESTING (hard window: verdict or STALE by Nov 8, 2026 — 21 days after Oct 18 last data; if quota resumes Nov 1 and the <2h bucket is still empty after 7 days, INCONCLUSIVE)
 - **Market(s):** KXATPMATCH, KXWTAMATCH
 - **Hypothesis:** Kalshi tour-level underdogs systematically shorten (their YES
   price rises) in the final 2 hours before a match relative to book consensus.
@@ -320,7 +334,7 @@ Any market counts — sports, awards, weather, Fed, crypto, anything Kalshi list
 
 ### H-003 — Festival-to-release drift in awards markets
 - **Proposed:** 2026-10-01 (Vinny's example)
-- **Status:** TESTING
+- **Status:** TESTING (hard window: (c)/(d) wide-release dates scheduled by Nov 4, 2026, or STALE Nov 4)
 - **Market(s):** Kalshi Best Picture winner, series **KXOSCARPIC**
   (event KXOSCARPIC-27 = 99th Oscars; 41 open legs as of 2026-10-01.
   Pattern: KXOSCAR+PIC/ACTO/ANIMATED/... found via kalshi.com market page.)
@@ -615,7 +629,7 @@ Any market counts — sports, awards, weather, Fed, crypto, anything Kalshi list
 
 ### H-004 — Daily weather ladders overprice warmth
 - **Proposed:** 2026-10-01
-- **Status:** TESTING (collection active since 2026-10-20 via new scanner/h4_weather_read.py — this cron)
+- **Status:** TESTING (hard window: collection to Nov 3, 2026, verdict by Nov 4, 2026)
 - **Market(s):** KXHIGHNY (and other KXHIGH* city dailies)
 - **Hypothesis:** the full ladder of 1-day high-temp buckets prices ~2°F warmer
   than the NWS forecast implies.
@@ -887,7 +901,7 @@ Any market counts — sports, awards, weather, Fed, crypto, anything Kalshi list
 
 ### H-010 — Round-thousand kink in daily BTC ladders
 - **Proposed:** 2026-10-07
-- **Status:** TESTING (collection active since 2026-10-08)
+- **Status:** INCONCLUSIVE (2026-10-29 — window closed, thin sample)
 - **Market(s):** KXBTCD (daily; e.g. KXBTCD-26OCT0712 "Bitcoin price on Oct 7,
   2026?", 50 threshold legs $100 apart, closes 12pm ET; verified 2026-10-07
   via the Kalshi API)
@@ -1002,11 +1016,12 @@ Any market counts — sports, awards, weather, Fed, crypto, anything Kalshi list
   2026-10-27 (day 20, via hypothesis_reads.py --h10): KXBTCD-26OCT2712 thin again near $80k — kink_fit_c not computable, fourteenth thin day out of twenty. Still 4 fit reads, mean −0.23c — against the predicted ≥+0.75c and far too thin for a verdict. Operational note stands (flagged since 10-10). Stays TESTING.
   2026-10-28 (day 21, via hypothesis_reads.py --h10): KXBTCD-26OCT2812 thin again near $80k — kink_fit_c not computable, fifteenth thin day out of twenty-one. Still 4 fit reads, mean −0.23c — against the predicted ≥+0.75c and far too thin for a verdict. Operational note stands (flagged since 10-10). Stays TESTING.
   2026-10-29 (day-22, via hypothesis_reads.py --h10): KXBTCD-26OCT2912 thin again near $82,000 — kink_fit_c not computable, sixteenth thin day out of twenty-two. Still 4 fit reads, mean −0.23c — against the predicted ≥+0.75c. Stays TESTING.
-- **Verdict:** —
+2026-10-29 (cleanup, hard-window enforcement): window Oct 8-23 closed, extended to Oct 29, still only 4 fit reads (mean kink -0.23c) against a ~12-read bar, with kink not computable on 16 of 22 days (ladder too thin near spot). The test as operationalized is unworkable on this book; this is not a clean REJECT, because the sample bar was never met and the measurement itself failed on most days.
+- **Verdict:** INCONCLUSIVE 2026-10-29 — thin-book kink test unworkable: 4 fit reads, mean -0.23c, 16/22 thin days, window closed. Do not recycle as a kink test without a two-sided-depth gate. Lesson in learnings.md.
 
 ### H-011 — Daily BTC ladder overprices at-the-money volatility
 - **Proposed:** 2026-10-08
-- **Status:** TESTING (collection active since 2026-10-12)
+- **Status:** REJECTED (2026-10-29 — window closed, bar met: mean <= 0)
 - **Market(s):** KXBTCD (daily; closes 1pm/5pm ET — corrected 2026-10-12, was listed as 12pm)
 - **Hypothesis:** the implied daily volatility extracted from the
   at-the-money region of Kalshi's daily BTC ladder systematically exceeds
@@ -1078,7 +1093,8 @@ Any market counts — sports, awards, weather, Fed, crypto, anything Kalshi list
   2026-10-27 (from results/h11_btc_vol.jsonl): the watch's Oct 26 14:12 PT run wrote a row (KXBTCD-26OCT2717, implied 1.512 vs realized 1.554, diff −0.042). Panel now 13 rows, mean ≈ −0.01 vol pts — against the predicted ≥+0.3 premium (n=13). The ~15-row target by Oct 23 is missed; collection continues via the watch. This cron does not own collection. Stays TESTING.
   2026-10-28 (from results/h11_btc_vol.jsonl): no new row yet — today's 14:12 PT watch run hasn't happened; the file's last row is still the Oct 26 run (KXBTCD-26OCT2717, diff −0.042). Panel still 13 rows, mean ≈ −0.01 vol pts — against the predicted ≥+0.3 premium (n=13). The ~15-row target by Oct 23 is missed; collection continues via the watch. This cron does not own collection. Stays TESTING.
   2026-10-29 (from results/h11_btc_vol.jsonl): the watch's Oct 28 21:15Z run wrote a row (KXBTCD-26OCT2917, implied 1.485 vs realized 1.395, diff +0.09). Panel now 14 rows, mean ≈ −0.003 vol pts — against the predicted ≥+0.3. Stays TESTING (watch owns collection).
-- **Verdict:** —
+2026-10-29 (cleanup, hard-window enforcement): window Oct 9-23 closed, panel 14 rows (target ~15, missed by 1), mean implied-realized -0.003 vol pts against predicted >= +0.3. By the entry's own bar (mean <= 0 -> REJECT), the vol premium is absent; closing as REJECTED, not extended for one more row, because the mean is essentially zero and the premium gap is 0.3 pts, not a near miss.
+- **Verdict:** REJECTED 2026-10-29 — no BTC vol premium: 14 rows, mean -0.003 vol pts vs predicted >= +0.3, window closed Oct 23. Lesson in learnings.md.
 
 ---
 
@@ -1852,7 +1868,7 @@ Any market counts — sports, awards, weather, Fed, crypto, anything Kalshi list
 
 ### H-026 — Senate tail-lottery premium vs the copula model
 - **Proposed:** 2026-10-18
-- **Status:** TESTING (collection active since 2026-10-19 via scanner/h26_tail_read.py — this cron)
+- **Status:** TESTING (hard window: collection to Nov 2, 2026)
 - **Market(s):** RSENATESEATS-27 (tail legs B45 = R≤44 seats,
   A57 = R≥58 seats)
 - **Hypothesis:** Kalshi's extreme-tail legs trade ≥3c rich vs the
@@ -1956,7 +1972,7 @@ Any market counts — sports, awards, weather, Fed, crypto, anything Kalshi list
 
 ### H-027 — Senate control market vs the seat ladder's implied P(R≥50)
 - **Proposed:** 2026-10-19
-- **Status:** TESTING (collection active since 2026-10-19 via new scanner/h27_control_read.py — this cron)
+- **Status:** TESTING (hard window: collection to Nov 2, 2026)
 - **Market(s):** CONTROLS-2026-R vs RSENATESEATS-27 (legs E50–E57 + A57)
 - **Hypothesis:** Kalshi's Senate-control (R) price sits persistently
   ≥2c outside the control-probability interval implied by the
@@ -2026,7 +2042,7 @@ Any market counts — sports, awards, weather, Fed, crypto, anything Kalshi list
 
 ### H-028 — House control: Kalshi lags PMUS daily moves
 - **Proposed:** 2026-10-19
-- **Status:** TESTING (collection active since 2026-10-20 via new scanner/s17_control_compare.py — this cron)
+- **Status:** TESTING (hard window: collection to Nov 2, 2026)
 - **Market(s):** Kalshi House control vs PMUS House control
 - **Hypothesis:** Kalshi's House-control mid lags PMUS's — on days
   PMUS moves ≥2c, Kalshi moves the same direction the next day
@@ -2195,7 +2211,7 @@ Any market counts — sports, awards, weather, Fed, crypto, anything Kalshi list
 
 ### H-033 — December FOMC legs: overreaction to the October decision
 - **Proposed:** 2026-10-21
-- **Status:** TESTING (promoted 2026-10-27 — collection active; Flash-triage winner #2, 2026-10-21: 15/20 —
+- **Status:** INCONCLUSIVE (2026-10-29 — window closed, benchmark dead)
   clean 3-read macro test of retail event extrapolation vs the
   professional rates market)
 - **Market(s):** KXFEDDECISION-26DEC (December meeting) vs CME
@@ -2224,7 +2240,8 @@ Any market counts — sports, awards, weather, Fed, crypto, anything Kalshi list
 - **Result:** 2026-10-27 (day-0 baseline, this cron): December event verified listed (KXFEDDECISION-26DEC; legs H26/H25/H0/C25/C26). Kalshi Dec-H25 YES mid 73.5c (bid 73 / no-bid 26 → ask 74, 1c spread — tight quote). FedWatch December hike probability PENDING — fedwatch_pull.py pulls only the October meeting and today's CME fetch failed twice (HTTP/2 stream resets); the December leg of the baseline lands on the first successful CME pull (the cme-fedwatch package pulls all meetings, so the December prob comes from the same package with a different meeting date). Baseline is partial until the FedWatch side lands; the Oct 28 post-decision and Oct 29 reads complete the 3-read design. Stays TESTING.Baseline is partial until the FedWatch side lands; the Oct 28 post-decision and Oct 29 reads complete the 3-read design. Stays TESTING.
   2026-10-28 (decision-day morning note, this cron): the Oct 28 3pm PT post-decision read is owned by the 2h thesis-watch afternoon cycle (flagged handoff — this cron runs pre-decision at 8:46am PT and cannot take it); the Oct 29 9am PT read lands in tomorrow's run. FedWatch December leg still pending on the CME fetch (failed again today on HTTP/2 resets); the Oct 27 Kalshi Dec-H25 baseline (73.5c) stands. Decision TODAY 2pm ET + presser 2:30pm ET. Stays TESTING.
   2026-10-29 (partial, this cron): Kalshi Dec-H25 mid 76.5c (bid 76 / no-bid 23 → ask 77), up from the Oct 27 baseline 73.5c (+3c across the decision). FedWatch December leg STILL pending (fedwatch_pull.py failed again Oct 29 on CME HTTP/2 resets) — the baseline dev remains uncomputable. Attribution (S-024 consumption): the Warsh Oct 28 presser (hold + December-hike lean in Q&A) drove the Dec-hike leg's +3c move. Stays TESTING; the overreaction metric needs the FedWatch side.
-- **Verdict:** —
+2026-10-29 (cleanup, hard-window enforcement): window Oct 27-29 closed. Kalshi Dec-H25 moved 73.5c to 76.5c (+3c across the decision, Warsh presser attribution via S-024), but the FedWatch December leg never arrived (CME HTTP/2 failures through Oct 29), so the overreaction metric |dev_Oct29 - dev_Oct27| is uncomputable. Same pattern as H-018/H-030: benchmark dead -> INCONCLUSIVE, not extended.
+- **Verdict:** INCONCLUSIVE 2026-10-29 — benchmark dead: FedWatch December leg never arrived, overreaction metric uncomputable, window closed. Kalshi leg moved +3c, attribution via S-024 stands, but the test cannot be scored. Lesson in learnings.md.
 
 
 ---
@@ -2248,7 +2265,7 @@ Any market counts — sports, awards, weather, Fed, crypto, anything Kalshi list
 
 ### H-035 — Senate seats ladder: Kalshi vs PMUS matched exact-seat legs
 - **Proposed:** 2026-10-22
-- **Status:** TESTING (promoted 2026-10-23 — collection active via new scanner/h35_seats_xvenue.py — this cron; argon-reviewed, MINOR verdict, no BLOCKERs)
+- **Status:** TESTING (hard window: collection to Nov 2, 2026)
 - **Market(s):** Kalshi RSENATESEATS-27 (E46–E52) vs PMUS scc-senate-gop-2026-11-03-{46…52} (event 59842)
 - **Hypothesis:** matched exact-seat legs show mean |Kalshi mid − PMUS mid| ≥2c, daily Oct 23–Nov 2.
 - **Mechanism:** venue segmentation on thin ladders; different maker sets; the seats ladder is NOT in T-003's pair registry (verified today — grep for 59842/scc-senate-gop/RSENATESEATS in results/pmus_pairs.jsonl returns 0), so this cross-venue leg is unmeasured. If |dev| ≤1c, the segmentation story dies — that tight read falsifies it. (Different cut from H-026's Kalshi-vs-model tails and H-027's Kalshi-internal control-vs-ladder: this is cross-venue leg-level.)
@@ -2267,7 +2284,7 @@ Any market counts — sports, awards, weather, Fed, crypto, anything Kalshi list
 
 ### H-036 — Kalshi Senate seats ladder internal sum-to-100
 - **Proposed:** 2026-10-23
-- **Status:** TESTING (promoted 2026-10-24 — collection active; Flash-triage winner #1, 2026-10-23: ranked 1st)
+- **Status:** TESTING (hard window: collection to Nov 2, 2026)
 - **Market(s):** RSENATESEATS-27 (B45 + E45–E57 + A57 — 15 legs partitioning the seat count, verified 2026-10-23 via the Kalshi API)
 - **Hypothesis:** Σ(leg YES mids) deviates ≥3c from 100c persistently, daily Oct 23–Nov 2.
 - **Mechanism:** 15 legs quoted leg-by-leg to harvest retail flow; nobody enforces the cross-leg Σ=100 constraint; the full package needs 15 taker fills. If Σ stays 98–102c, the adding-up holds — that contained read falsifies it. (Different cut from H-027's control-vs-ladder interval, H-026's tails-vs-model, and H-035's cross-venue leg-level: this is the ladder's INTERNAL sum.)
@@ -2322,7 +2339,7 @@ Any market counts — sports, awards, weather, Fed, crypto, anything Kalshi list
 
 ### H-039 — House seats: Kalshi buckets vs PMUS thresholds
 - **Proposed:** 2026-10-24
-- **Status:** TESTING (promoted 2026-10-25 — day-1 read landed above the predict bar: mean |dev| 2.23c)
+- **Status:** TESTING (hard window: collection to Nov 2, 2026)
 - **Market(s):** Kalshi KXRHOUSESEATS-27 (R-seat buckets) vs PMUS scc-hrep-rep-2026-11-03-gte* (event 59841)
 - **Hypothesis:** Kalshi bucket-implied P(R seats ≥ X) deviates ≥ 2c (mean) from PMUS gte-X mids daily Oct 25–Nov 2.
 - **Mechanism:** venue segmentation on the House seats ladder, unmeasured (the T-003 pair registry has no House seats pair; H-035 covers Senate seats only). Kalshi lists R-seat buckets (Below 193, 193-197, 198-202, 203-207, 208-212, 213-217, 218-222, 223-227, ... — verified Oct 24 via market_find on the fresh index); PMUS lists thresholds (gte180/185/190/195/200/205/210/215/220, event 59841) — the bucket/threshold format mismatch deters anyone from wiring the comparison. If |dev| ≤ 1c, the segmentation story dies — that tight read falsifies it. (Different cut from H-035's Senate exact-seat legs and H-028's House CONTROL lag: this is House SEATS levels, bucket-vs-threshold.)
@@ -2339,7 +2356,7 @@ Any market counts — sports, awards, weather, Fed, crypto, anything Kalshi list
 
 ### H-040 — Senate ladder sum-to-100, cross-venue: Kalshi Σ vs PMUS Σ
 - **Proposed:** 2026-10-25
-- **Status:** TESTING (promoted 2026-10-26 — collection active; Flash-triage winner #1, 2026-10-25; Vinny 2026-10-25: runs as a cheap control only, no new sum candidates after it)
+- **Status:** TESTING (hard window: collection to Nov 2, 2026)
 - **Market(s):** Kalshi RSENATESEATS-27 (15 legs) vs PMUS senate-gop-2026-11-03 (13 legs: lte45, 46–56, gte57 — verified 2026-10-25 via the gateway slug endpoint)
 - **Hypothesis:** |Σ(Kalshi 15 leg YES mids) − Σ(PMUS 13 leg BBO mids)| ≥ 2c persistently, daily Oct 26–Nov 2.
 - **Mechanism:** the two venues' ladder books are quoted by different maker sets and nobody enforces cross-venue adding-up; the partitions are mappable (Kalshi B45→PMUS lte45, E46–E56→PMUS 46–56, E57+A57→PMUS gte57), so the Σ comparison is apples-to-apples despite different leg counts. If |Σ_K − Σ_P| ≤ 1c, the segmentation story dies — that tight read falsifies it. (Different cut from H-036's Kalshi-INTERNAL Σ, H-035's leg-level devs, and H-027's control-vs-ladder interval: this is Σ-vs-Σ, the venue-level adding-up gap.)
@@ -2374,7 +2391,7 @@ Any market counts — sports, awards, weather, Fed, crypto, anything Kalshi list
 
 ### H-042 — House control vs House seats implied majority (Kalshi-internal)
 - **Proposed:** 2026-10-26
-- **Status:** TESTING (promoted 2026-10-27 — collection active; Flash-triage winner #1, 2026-10-26: ranked 1st in both triage runs — high catalyst proximity (Nov 3), direct internal structural check; red-team flags settlement-definition divergence and mid-aggregation artifacts — carried as day-1 checks, resolved below)
+- **Status:** TESTING (hard window: collection to Nov 2, 2026)
 - **Market(s):** Kalshi CONTROLH-2026-D vs KXRHOUSESEATS-27 buckets
 - **Hypothesis:** |P_D(control) − P(R seats ≤217 from buckets)| ≥ 2c persistently, daily Oct 27–Nov 2.
 - **Mechanism:** the control market and the seats buckets are quoted by different maker sets on the same venue; nobody enforces the distribution→binary consistency (P(D majority) is exactly P(R≤217)); retail control flow moves the binary while bucket makers quote the distribution.
@@ -2404,7 +2421,7 @@ Any market counts — sports, awards, weather, Fed, crypto, anything Kalshi list
 
 ### H-044 — Weather ladder width vs Open-Meteo ensemble sigma (volatility, not level)
 - **Proposed:** 2026-10-27
-- **Status:** TESTING (promoted 2026-10-28 — collection active; Flash-triage winner #1, 2026-10-27)
+- **Status:** TESTING (hard window: collection to Nov 3, 2026)
 - **Market(s):** KXHIGHNY / KXHIGHCHI / KXHIGHLAX (daily high-temperature ladders); Open-Meteo ensemble API (icon_seamless, S-028 TRIAL)
 - **Hypothesis:** the Kalshi ladder's implied distribution width systematically differs from the Open-Meteo ensemble forecast width by ≥1.0°F (mean, consistent sign).
 - **Mechanism:** retail weather money bets on point outcomes ("will it hit 70?"), not on distribution width — the same vol logic as H-011's BTC ATM-vol test, on a market whose settlement is a verifiable NWS station reading. Ladder makers quote leg-by-leg for point flow and never price the width; the ensemble (39 members) gives an independent width the lab can measure daily.
@@ -2421,7 +2438,7 @@ Any market counts — sports, awards, weather, Fed, crypto, anything Kalshi list
 
 ### H-045 — October CPI ladder implied mu vs Cleveland Fed nowcast (relational model)
 - **Proposed:** 2026-10-27
-- **Status:** TESTING (promoted 2026-10-28 — collection active; Flash-triage winner #2, 2026-10-27)
+- **Status:** TESTING (hard window: collection to Nov 9, 2026)
 - **Market(s):** KXCPI-26OCT (October CPI monthly ladder); Cleveland Fed nowcast (keyless nowcast_month.json, S-015 ACTIVE)
 - **Hypothesis:** the October ladder's fitted implied mu persistently deviates from the Cleveland Fed October nowcast m/m into the Nov 10 print.
 - **Mechanism:** the monthly ladder is a thin book (4–6 of 14 legs two-sided on past reads) priced off retail flow, while the nowcast is a mechanical model (core = trailing average, headline driven by gasoline). Nobody wires the nowcast into a daily ladder fair value, so a stale ladder can sit away from the nowcast for days.
@@ -2438,7 +2455,7 @@ Any market counts — sports, awards, weather, Fed, crypto, anything Kalshi list
 
 ### H-046 — Weather ladder as forecaster: ladder mean vs NWS point forecast, scored against ASOS actuals
 - **Proposed:** 2026-10-28
-- **Status:** TESTING (entered 2026-10-28, same run as triage, per
+- **Status:** TESTING (hard window: collection to Nov 10, 2026, verdict by Nov 11, 2026 after final actuals)
   the no-waiting-room rule; backfill prior recorded Oct 28, first
   forward skill points land Oct 29 when Oct 28 actuals finalize;
   Flash-triage winner #1, 2026-10-28, ranked 1st, 22/30)
@@ -2475,7 +2492,7 @@ Any market counts — sports, awards, weather, Fed, crypto, anything Kalshi list
 
 ### H-048 — Senate tail legs vs ladder-implied correlation (Kalshi-internal)
 - **Proposed:** 2026-10-29
-- **Status:** TESTING (entered 2026-10-29, same run as triage, per the no-waiting-room rule; Flash-triage winner #1 trade-track, 2026-10-29: actionable within-venue math trade, live tight book, Nov 3 catalyst; red-team flags tail longshot-bias/inventory premium as the alternative explanation — carried as the falsification pressure, not a kill)
+- **Status:** TESTING (hard window: collection to Nov 2, 2026)
 - **Market(s):** Kalshi RSENATESEATS-27 (15 legs)
 - **Hypothesis:** the tail legs (B45 = R≤44, A57 = R≥58) are mispriced relative to the correlation the ladder's own interior legs imply — i.e., fitting rho to the interior legs (E46–E54) predicts tail masses that differ from the traded tail mids by ≥2c.
 - **Mechanism:** interior legs are quoted by ladder makers tracking the ladder's own shape; tail legs are thin and retail-driven, priced off stale polling-error correlation (the lab's imported rho=0.65 vs the market-implied ~0.15–0.25 from the T-002 recalibration lesson). If the tails are priced off a different (fatter) rho than the interior, the ladder is internally inconsistent — a within-venue consistency gap, not a model-vs-market gap. If the interior-fitted rho predicts the tails within 1c, the ladder is consistent and the story dies.
@@ -2487,7 +2504,7 @@ Any market counts — sports, awards, weather, Fed, crypto, anything Kalshi list
 
 ### H-049 — H-039 X=215 robustness: non-uniform split sensitivity (validation-track)
 - **Proposed:** 2026-10-29
-- **Status:** TESTING (entered 2026-10-29, same run as triage, per the no-waiting-room rule; Flash-triage winner #1 overall, 2026-10-29: essential validation work — audits whether an apparent 3c dislocation is a manufactured artifact before capital is burned on Nov 3; validation-track, tracked separately from sprint trade slots)
+- **Status:** TESTING (hard window: collection to Nov 2, 2026)
 - **Market(s):** Kalshi KXRHOUSESEATS-27 buckets vs PMUS scc-hrep-rep-2026-11-03-gte215 (feeds off H-039's reads; no new collection)
 - **Hypothesis:** H-039's X=215 dev (Kalshi-implied P(R≥215) above PMUS gte215, 5-day uniform-split mean +3.05c) is a uniform-split artifact — it collapses below 1c under plausible non-uniform within-bucket shapes.
 - **Mechanism:** the 213-217 bucket's mass need not be uniform; the straddle assumption (0.6 × bucket mid) manufactures the gap if the true mass skews low (toward 213). If the dev survives all plausible splits, H-039's X=215 leg stands; if it collapses under the low-split bound, the leg is a mapping artifact, not an edge. (Different cut from H-039's cross-venue test: this is the mapping's internal validity.)

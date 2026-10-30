@@ -1305,10 +1305,8 @@ exposed Oct-2026 key is rotated.
   ambiguity emerges between the two markets.
 
 ## T-013 — December FOMC legs: post-decision overreaction fade (SPR-003)
-- **Status:** DRAFT (2026-10-22; NOT in LIVE-ARMED — do not trade.
-  Graduation requires ALL of: Oct 27 baseline captured, trigger
-  parameters X_DEV/Y_HRS finalized from that baseline, §2b
-  probationary gates pass, fresh Argon red-team clean, digest line.
+- **Status:** EXPIRED 2026-10-29 (was DRAFT 2026-10-22; NOT in LIVE-ARMED — do not trade.
+  Trigger window was within 6h of the Oct 28 FOMC decision; that window has passed with no entry, and its tracking hypothesis H-033 closed INCONCLUSIVE Oct 29 (benchmark dead). No longer eligible to arm on this decision.
   Tracking hypothesis: H-033. Prep memo:
   scanner/sprints/spr003-fomc-prep-2026-10-22.md.)
 - **Hypothesis:** Kalshi's December-meeting legs (KXFEDDECISION-26DEC)
@@ -1376,6 +1374,7 @@ exposed Oct-2026 key is rotated.
 
 ## T-014 — House control vs House seats implied majority (Kalshi-internal)
 - **Status:** DRAFT (2026-10-29; NOT in LIVE-ARMED — do not trade.
+  Hard window: red-team flags (Argon EXIT 2026-10-29) must be resolved in writing by Nov 2, 2026, when tracking hypothesis H-042 closes; if not resolved by Nov 2, T-014 stays DRAFT and is closed as not armed, it does not linger as an open-ended hold.
   Graduation requires ALL of: §2b probationary gates pass (mechanical
   run 2026-10-29: PASS, see bayes plan below), fresh Argon red-team
   clean, a factors.json entry for T-014 (the live harnesses FAIL
