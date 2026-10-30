@@ -23,10 +23,11 @@ Any market counts — sports, awards, weather, Fed, crypto, anything Kalshi list
    within roughly 1–4 weeks (a match, a meeting, a release, a data print, a
    festival). The test window starts at a date on the calendar, not "sometime."
    If there is no upcoming event to test against, it is not today's hypothesis.
-7. **Stale is administrative.** TESTING with no new data for 10 days gets
-   flagged STALLED; at 21 days (or a passed test window) with no verdict it
-   moves to STALE — kept in the ledger, no longer evaluated daily, revivable
-   any time.
+7. **Stale is administrative — superseded 2026-10-29 by rule 11.**
+   The old 10-day STALLED / 21-day STALE passive path is retired: a test
+   never sits in limbo waiting on a calendar. A collecting test stays
+   TESTING to its hard window; a broken test goes BLOCKED with a
+   fix-or-kill deadline under rule 11.
 8. **No waiting room (2026-10-28, Vinny).** There is no "graduate into
    TESTING" step. A Flash-triage winner enters TESTING in the same run
    that triages it, and the first read is attempted in that same run.
@@ -66,6 +67,31 @@ Any market counts — sports, awards, weather, Fed, crypto, anything Kalshi list
     past the date, they move to STALE or get a verdict, they do not
     linger.
 
+
+11. **No limbo: fix-or-kill (2026-10-29, Vinny).** STALLED as a passive
+    flag is retired. Every missed read is classified the same run:
+    NULL (expected — no tournament that day, completeness gate failed,
+    book thin that day) stays TESTING with a one-line note and its
+    hard window unchanged; BROKEN (source down, quota at zero, script
+    crash, market not found, benchmark dead) goes BLOCKED the same
+    run, with a diagnosis, a proposed solution, a named owner, and a
+    fix-or-kill deadline of at most 3 days (benchmark fallbacks stay
+    stricter at 48 hours). If the fix needs Vinny — an API key, a
+    signup, an account action — the job asks him that same run with
+    the exact action and time estimate, and the test stays BLOCKED
+    only as "waiting on Vinny: <action>" with a kill date: its hard
+    window, or 7 days after the ask, whichever is earlier. At the
+    deadline there are only two outcomes: FIXED (back to TESTING,
+    clock resets) or UNFIXABLE (thrown away as INCONCLUSIVE if it
+    ran but cannot be scored, or STALE if its window is gone), with
+    a writeoff memo logging the exhaustion check: market_find.py on
+    a fresh index plus naming variants plus sibling venue, primary
+    source plus named fallback both tried, alternative read time
+    and leg definition tried, script error fixed and rerun (a crash
+    is a bug, not data absence), catalyst date verified. A test
+    is never "in limbo": it is collecting, it is being fixed with
+    a deadline, or it is thrown away.
+
 ## Format
 
 ### H-NNN — title
@@ -84,7 +110,7 @@ Any market counts — sports, awards, weather, Fed, crypto, anything Kalshi list
 
 ### H-001 — Tennis underdogs shorten into match time
 - **Proposed:** 2026-10-01
-- **Status:** TESTING (hard window: verdict or STALE by Nov 8, 2026 — 21 days after Oct 18 last data; if quota resumes Nov 1 and the <2h bucket is still empty after 7 days, INCONCLUSIVE)
+- **Status:** BLOCKED (2026-10-29 — fix-or-kill, no limbo: fix tennis_clv.py quota-error crash by Oct 30, quota resets Nov 1, kill Nov 4 if no new snapshot or <2h bucket still empty; owner hypothesis job)
 - **Market(s):** KXATPMATCH, KXWTAMATCH
 - **Hypothesis:** Kalshi tour-level underdogs systematically shorten (their YES
   price rises) in the final 2 hours before a match relative to book consensus.
@@ -253,6 +279,7 @@ Any market counts — sports, awards, weather, Fed, crypto, anything Kalshi list
   2026-10-27: NO NEW SNAPSHOT — tennis_clv.py crashed again on the Odds API quota-error string (TypeError on string-indices, same as Oct 19–26); quota still 0 remaining / 500 used (verified via usage headers today). Fresh tournament volume exists but is uncapturable: Vienna R1 (Alcaraz vs Khachanov, Zverev, Medvedev) + Basel R1 played Oct 27, Tokyo WTA R1 starts Oct 28 (Paolini vs Osaka, Fernandez, Rybakina per today's /events pull). Standing data unchanged: 205 rows / 15 snapshots, 67 underdog legs, mean dev_c +1.12c — still opposite of the hypothesis direction; the <2h bucket remains empty. Last new data Oct 18 (day 9) — not STALLED (10-day rule; flags Oct 28). Stays TESTING.
   2026-10-28: NO NEW SNAPSHOT — tennis_clv.py crashed again on the Odds API quota-error string (TypeError on string-indices); quota still 0 remaining / 500 used (verified via usage headers today). Fresh tournament volume exists but is uncapturable: Vienna R2 today (Tiafoe vs Musetti, de Minaur vs Tien), Basel R2 (Djokovic vs Humbert, Fritz vs Hijikata), Tokyo R1 Oct 29 (Mertens vs Fernandez, Pohankova vs Osaka) per today's /events pull. Standing data unchanged: 205 rows / 15 snapshots, 67 underdog legs, mean dev_c +1.12c — still opposite of the hypothesis direction; the <2h bucket remains empty. Last new data Oct 18 (day 10) — FLAGGED STALLED per the 10-day rule. Stays TESTING.
   2026-10-29: NO NEW SNAPSHOT — tennis_clv.py crashed again on the Odds API quota-error string (TypeError); quota still 0 remaining / 500 used. Last new data Oct 18; day 11 with no new data; remains STALLED (flagged Oct 28). Standing data: 205 rows / 15 snapshots, 67 underdog legs, mean dev_c +1.12c, <2h bucket still empty.
+2026-10-29 (fix-or-kill, rule 11): STALLED flag retired. This is BROKEN, not slow: tennis_clv.py crashes on the Odds API quota-error string (TypeError, same since Oct 19) AND quota is 0. Fix tasks: (1) fix the crash to fail loud on a quota-error string, by Oct 30, owner hypothesis job; (2) verify quota reset live Nov 1; (3) capture a snapshot Nov 1-4 including an evening-PT read for the <2h bucket. Kill Nov 4: if no new snapshot or <2h bucket still empty, throw away as INCONCLUSIVE with a writeoff memo. No Vinny action needed for this fix.
 - **Verdict:** pending.
 
 ### H-002 — Books and Kalshi diverge more in-play than pre-game
@@ -334,7 +361,7 @@ Any market counts — sports, awards, weather, Fed, crypto, anything Kalshi list
 
 ### H-003 — Festival-to-release drift in awards markets
 - **Proposed:** 2026-10-01 (Vinny's example)
-- **Status:** TESTING (hard window: (c)/(d) wide-release dates scheduled by Nov 4, 2026, or STALE Nov 4)
+- **Status:** BLOCKED (2026-10-29 — fix-or-kill, no limbo: schedule (c)/(d) wide-release reads by Nov 4, or STALE Nov 4; owner hypothesis job)
 - **Market(s):** Kalshi Best Picture winner, series **KXOSCARPIC**
   (event KXOSCARPIC-27 = 99th Oscars; 41 open legs as of 2026-10-01.
   Pattern: KXOSCAR+PIC/ACTO/ANIMATED/... found via kalshi.com market page.)
@@ -361,6 +388,7 @@ Any market counts — sports, awards, weather, Fed, crypto, anything Kalshi list
   Wildwood, Your Mother...) have no Best Picture leg and are out of sample.
   2026-10-22: no change — next reads (c) wide release, (d) +14d. Last substantive data Oct 18 (day 4); not STALLED. Stays TESTING.
   2026-10-29: no change — last data Oct 18; day 11; remains STALLED (administrative; (c)/(d) wide-release reads unscheduled). Tokyo festival runs through Nov 4 (Behemoth/Fjord/Wild Horse Nine in gala — phase-1b note only, phase 1 printed flat).
+2026-10-29 (fix-or-kill, rule 11): STALLED flag retired. This is unscheduled work, not a dead source: (c) wide-release and (d) +14d reads have no dates. Fix task: name a wide-release date per mapped film and schedule the (c)/(d) reads by Nov 4, owner hypothesis job. Kill Nov 4: if no dates are scheduled, throw away as STALE with a writeoff memo. No Vinny action needed.
 - **Verdict:** 2026-10-06: LFF lineup mapping DONE — the (a)->(b) festival-buzz
   read is live. Next reads: (b) Oct 18 festival close, (c) wide release, (d) +14d.
   2026-10-07: LFF opens today (70th BFI London Film Festival, Oct 7–18).

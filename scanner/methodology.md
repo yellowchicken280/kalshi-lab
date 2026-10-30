@@ -189,6 +189,23 @@ the remaining open-ended entries: H-001 to Nov 8, H-003 to Nov 4
 (schedule wide-release reads or STALE), H-004 to Nov 3 collection
 with a Nov 4 verdict, and the Senate/House cluster to Nov 2.
 
+**No limbo: fix-or-kill (2026-10-29, Vinny).** The old 10-day
+STALLED / 21-day STALE passive path is retired because it let
+broken tests sit for three weeks. Now a missed read is classified
+the same run as NULL (expected, stays TESTING) or BROKEN (goes
+BLOCKED with a diagnosis, a proposed solution, a named owner,
+and a fix-or-kill deadline of at most 3 days; benchmark
+fallbacks stay at 48 hours). If the fix needs Vinny, the job
+asks him that same run with the exact action and time estimate,
+and the test waits only as "waiting on Vinny: <action>" with a
+kill date (its hard window, or 7 days after the ask, whichever
+is earlier). At the deadline it is fixed and back to TESTING,
+or unfixable and thrown away with a writeoff memo. A test is
+collecting, being fixed with a deadline, or thrown away. It is
+never in limbo. Applied Oct 29: H-001 BLOCKED (crash fix by
+Oct 30, quota reset Nov 1, kill Nov 4), H-003 BLOCKED (schedule
+wide-release reads by Nov 4, or STALE Nov 4).
+
 **Brainstorm triage (2026-10-16):** before anything is PROPOSED, draft
 five candidates and run them past gemini-3.8-flash in one red-team pass
 (mechanism plausibility, falsifiability, novelty vs the ledger, edge per
