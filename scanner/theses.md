@@ -320,7 +320,7 @@ exposed Oct-2026 key is rotated.
 
 ## T-003 — Kalshi↔Polymarket politics pairs
 - **Status:** research (auto-arm on FLAG, Vinny 2026-10-29: arming is autonomous, not Vinny-only; never leg alone, paired harness only)
-- **Note 2026-10-29 (judged, not armed):** evaluated Oct 29-30 against its own bar (executable edge >=5c, both sides quotable, resolution equivalent). Latest pair rows Oct 29 22:15 PT show edges -7c to -2c, no FLAG and no NOTE, consistent with weeks of no FLAG and with the literature note that retail cross-venue arb is fee-negative (fee floor 2-3.5c > natural spreads). So T-003 is NOT armed because it fails its own bar, not because permission is missing. Screen continues, and on a future FLAG >=5c with settlement equivalence confirmed and the paired harness, it arms autonomously under the normal gates, without asking Vinny. If no FLAG appears, it stays research, it is not killed for being quiet.
+- **Note 2026-10-29 (judged, not armed):** evaluated Oct 29-30 against its own bar (executable edge >=5c full-size, >=3c probationary net at execution with the conditions in Entry trigger, both sides quotable, resolution equivalent). Latest pair rows Oct 29 22:15 PT show edges -7c to -2c, no FLAG and no NOTE, consistent with weeks of no FLAG and with the literature note that retail cross-venue arb is fee-negative (fee floor 2-3.5c > natural spreads). So T-003 is NOT armed because it fails its own bar, not because permission is missing. Screen continues, and on a future FLAG >=5c with settlement equivalence confirmed and the paired harness, it arms autonomously under the normal gates, without asking Vinny. If no FLAG appears, it stays research, it is not killed for being quiet.
 - **Hypothesis:** the same political event priced on Kalshi and Polymarket can
   diverge beyond resolution-language differences; Polymarket is the deeper
   book, Kalshi the thinner one.
@@ -338,7 +338,21 @@ exposed Oct-2026 key is rotated.
   rebate is −0.0125·p·(1−p) (paid to rest). Paper log:
   results/pmus_pairs.jsonl; FLAG ≥ 5¢, NOTE ≥ 2¢. Runs inside the 2h watch.
 - **Entry trigger:** executable edge ≥ 5¢ on a verified pair, both sides
-  quotable, resolution language confirmed equivalent.
+  quotable, resolution language confirmed equivalent. Probationary trigger
+  (Vinny 2026-10-29, consistency rule: trade any trade that is +EV at
+  execution, not any screen print that says +EV): executable edge ≥ 3¢
+  NET after fees, at execution time, counts as +EV and may arm probationary
+  ONLY if all of these hold at order time: (1) settlement equivalence
+  documented for that pair, (2) both legs quotable at the intended size, not
+  just top-of-book, (3) paired execution via pair_trade.py, fail-closed,
+  never legged alone, (4) red-team clean and normal gates pass, (5)
+  probationary size only. A 3¢ screen print that fails any of these is
+  NOT a trade, it stays a NOTE. A 3¢ pair is still +EV only when it is a
+  true executable net edge: edge = 100 - legs - fees, both legs filled at
+  those asks, settlement equivalent, so one leg pays 100 and the other 0,
+  locking +3¢ per pair before leg risk. Leg risk, stale quotes, thin depth,
+  and settlement divergence are what can turn a 3¢ print into a loss, so
+  they are checked at order time, not assumed away.
 - **Size:** ≤10 contracts.
 - **Invalidation:** wording mismatch found on re-read; volumes too thin to exit.
 - **Next step:** curate 5–10 more pairs (Fed meetings, midterms margins).
