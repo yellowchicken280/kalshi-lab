@@ -202,3 +202,5 @@ lesson, and what it constrains going forward.*
   Constrains: no in-play hypotheses without regime-change evidence.
 
 - **H-051 REJECTED (2026-10-30): Kalshi Liquidity pools are not an edge on liquid control books.** House control (CONTROLH-2026) has no Rewards pool at all (Vinny in-app check Oct 30, no badge), and Senate control (CONTROLS-2026) cannot clear 1c/contract/day even at the $1,000/day program cap because resting depth is 101,669 contracts. Lesson: a pool's existence and size are per-market and only visible in-app, the API carries no pool field, so never cite "liquidity pools" as a generic edge again without checking that market's badge. The quoting direction is not dead — H-050 maker rebate/spread is still testing — but the subsidy leg is.
+
+- **H-003 REJECTED (2026-10-30, Vinny): festival-to-release drift.** Phase 1 (a)->(b) printed flat on 13/14 legs, no repricing, so phase 2 give-back was moot from the start. Lesson: do not keep scheduling phase 2 reads on a test whose phase 1 already failed — a fix-or-kill "fix" that only schedules future reads is checklist activity, not a fix, and a verdict beats a schedule to Jan 8, 2027.

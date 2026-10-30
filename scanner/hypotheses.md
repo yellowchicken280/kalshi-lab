@@ -138,7 +138,7 @@ Any market counts — sports, awards, weather, Fed, crypto, anything Kalshi list
   snapshot today (quota). Remaining: verify quota reset live Nov 1;
   capture a snapshot Nov 1-4 including an evening-PT read for the <2h
   bucket. Kill Nov 4 if no new snapshot or <2h bucket still empty.
-  Back to TESTING.
+  Back to TESTING (superseded Oct 30 — see Verdict, REJECTED).
 - **Verdict:** pending.
 
 ### H-002 — Books and Kalshi diverge more in-play than pre-game
@@ -220,7 +220,7 @@ Any market counts — sports, awards, weather, Fed, crypto, anything Kalshi list
 
 ### H-003 — Festival-to-release drift in awards markets
 - **Proposed:** 2026-10-01 (Vinny's example)
-- **Status:** TESTING (2026-10-30 — fix-or-kill FIXED: (c)/(d) wide-release reads scheduled below, ahead of the Nov 4 deadline; owner hypothesis job)
+- **Status:** REJECTED (2026-10-30, Vinny's explicit call in main chat — keep as REJECTED, do not keep the Jan 8 schedule)
 - **Market(s):** Kalshi Best Picture winner, series **KXOSCARPIC**
   (event KXOSCARPIC-27 = 99th Oscars; 41 open legs as of 2026-10-01.
   Pattern: KXOSCAR+PIC/ACTO/ANIMATED/... found via kalshi.com market page.)
@@ -249,7 +249,7 @@ Any market counts — sports, awards, weather, Fed, crypto, anything Kalshi list
   2026-10-29: no change — last data Oct 18; day 11; remains STALLED (administrative; (c)/(d) wide-release reads unscheduled). Tokyo festival runs through Nov 4 (Behemoth/Fjord/Wild Horse Nine in gala — phase-1b note only, phase 1 printed flat).
 2026-10-29 (fix-or-kill, rule 11): STALLED flag retired. This is unscheduled work, not a dead source: (c) wide-release and (d) +14d reads have no dates. Fix task: name a wide-release date per mapped film and schedule the (c)/(d) reads by Nov 4, owner hypothesis job. Kill Nov 4: if no dates are scheduled, throw away as STALE with a writeoff memo. No Vinny action needed.
   2026-10-30: FIX DONE — subagent verified wide-release dates for all 14 mapped films via web search (no files edited). 13/14 have a dated commercial release; only Artificial lacks a firm date (limited Dec 25, wider expansion January 2027 TBD). Only 5/14 have a confirmed WIDE release: I Love Boosters (May 22, 2026 — already released), Fjord (Oct 9, 2026 — already released), Wild Horse Nine (Nov 6, 2026), Paper Tiger (Nov 20, 2026), Elsinore (US wide Dec 24, 2026). The other 8 are dated LIMITED/platform releases. (c) READ SCHEDULE: Nov 6 — Being Heumann (limited), Club Kid (limited), Wild Horse Nine (wide); Nov 20 — Paper Tiger (wide), Minotaur (US); Dec 4 — Behemoth! (nationwide), Tender Loving Care; Dec 11 — The Debut, Ink (limited); Dec 24 — Elsinore (wide); Dec 25 — Artificial (limited). (d) +14d READS: Nov 20, Dec 4, Dec 18, Dec 25, Jan 7–8; Artificial's (d) unschedulable until Neon names the January expansion date. I Love Boosters / Fjord (c) and (d) reads are already past (May 22 / Jun 5; Oct 9 / Oct 23) — not schedulable, recorded as missed. Full (c)/(d) panel completes ~Jan 8, 2027. Design note: phase 1 printed flat (13/14 no repricing), so the give-back phase is moot for most legs, but the reads stand as scheduled. Back to TESTING.
-- **Verdict:** 2026-10-06: LFF lineup mapping DONE — the (a)->(b) festival-buzz
+- **Verdict:** REJECTED (2026-10-30, Vinny's explicit call in main chat) — phase 1 was flat on 13/14 legs, no repricing, so the give-back phase is moot; the Jan 8, 2027 (c)/(d) read schedule is dropped, not kept. Argon's case stands. Original verdict history follows. 2026-10-06: LFF lineup mapping DONE — the (a)->(b) festival-buzz
   read is live. Next reads: (b) Oct 18 festival close, (c) wide release, (d) +14d.
   2026-10-07: LFF opens today (70th BFI London Film Festival, Oct 7–18).
   The Oct 6 baseline stands as the (a) festival-open read; next read (b)
