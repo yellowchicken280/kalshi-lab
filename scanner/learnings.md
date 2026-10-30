@@ -83,6 +83,8 @@ before drafting new candidates — it is the "don't repeat this" list.
 
 ## Structure
 
+- **Multi-leg pairs pay per-leg minimum fees — the fee floor scales with leg count, not notional (T-015 / H-039, 2026-10-30).** A cross-venue pair built from N Kalshi bucket legs pays N × 1c minimum taker fees (ceil(0.07·C·P·(1−P)) floors at 1c per contract at these prices), plus 1c on the PMUS leg — the X=215 pair paid ~7c per unit against a 5.10c max observed gross dev, so it was fee-negative on every panel day (bayes posterior mean −4.04c net, P(θ>0) = 0.00; Argon EXIT). A pair's gross dev must exceed its LEG COUNT in cents, not just a round-trip fee. Constrains: any future bucket-package pair must state the per-leg fee total upfront; a gross dev below the leg count is dead at drafting, not at the red-team. Process catch recorded: the first T-015 bayes plan used a 2c fee assumption that invented "harness netting" with no evidence — caught and replaced with the 7c per-leg math BEFORE the red-team ran; a fee assumption without a named mechanism is a fabrication, not a simplification.
+
 - **Dead legs are delisted, not left stale (H-014, 2026-10-29).** Kalshi clears eliminated futures legs to empty books (no bid, no ask, not even a 1c wall) — the venue's cleanup behavior, verified across 97 eliminated-leg-days and 3 post-clinch eliminations. A stale-quote candidate on this venue must first produce a surviving quote.
 
 - **In-play sports arb is saturated (H-002, INCONCLUSIVE → faded).**

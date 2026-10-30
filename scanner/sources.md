@@ -679,11 +679,12 @@ screen in methodology §1.
 
 ### S-020 — FEC campaign finance API (Senate/House fundraising fundamentals)
 - **Proposed:** 2026-10-20
-- **Status:** PROPOSED; disposition deadline Nov 4
+- **Status:** TRIAL (entered 2026-10-30 — first dataset built + first consumption; window to Nov 6)
 - **Integration:** SELF — FEC API v1 with the public demo key (no signup); VINNY optional: free personal API key (~2 min at fec.gov) for higher rate limits. Bulk endpoints or the /schedules/ + /candidate/ routes.
 - **Cost:** free.
 - **Feeds:** T-001 / T-002 / H-026 / H-027 / H-028 — the entire Senate/House control cluster gets an independent fundamental: candidate fundraising differentials as a win-probability input alongside the copula model and PMUS cross-checks. Genuinely novel provider (nobody in the lab taps campaign finance).
 - **Trial bar:** within 7 days, pull Q3 fundraising totals for the 14 competitive Senate races, build results/s20_fec_first.json, and show it consumed by ≥1 thesis evaluation (T-002 model input or T-001 cross-check).
+- **Result / Verdict:** 2026-10-30 — ENTERED TRIAL, first dataset built + first consumption. results/s20_fec_first.json: cycle-to-date contributions (coverage through ~Oct 2026, including Q3) for the top fundraiser per party in the 14 competitive Senate races (senate_model.COMPETITIVE). ENDPOINT CORRECTIONS (recorded, not silently fixed): (1) the proposal's `/v1/candidate/` path 404s; the working path is `/v1/candidates/` (plural); (2) `/candidate/{id}/totals/?election_full=true` returns one row per cycle, oldest first — the 2026 row must be selected explicitly (the first run took results[0], the oldest cycle, and understated multi-cycle incumbents, e.g. Warner $0 — caught and fixed before the dataset landed). Corrected totals: Warner $18.5M (VA DEM), Collins $19.1M (ME REP), Ossoff $122.2M (GA DEM), Brown $58.9M (OHs DEM), El-Sayed $47.7M (MI DEM). CONSUMPTION: T-002 calibration cross-check — DEM fundraising share vs senate_model.assemble_probs() P(DEM win), r=0.76 (n=14), recorded in the dataset's `consumption` block. KNOWN HEURISTIC MISSES (next trial step, Flash triage Pitch 5, ranked #3 Oct 30): ME picked Bellows ($381k) while the actual nominee Mills was cut by the 6-candidate-per-state cap; NC picked Tillis ($7.4M), who retired — a committee artifact, not the nominee. Next: nominee-aware mapping to the actual Nov 3 ballot, then a >=20pp residual screen. Trial window to Nov 6.
 
 ---
 
@@ -777,6 +778,7 @@ screen in methodology §1.
 
 ---
   2026-10-29 — PROMOTED ACTIVE: trial bar met in substance — ensemble pulls validated (39 members/station, Oct 27–29 sigmas in results/s28_ensemble_first.json) AND two H-044 evaluations consumed them (day-1 CHI −0.13°F, day-2 LAX +0.05°F vs the Oct 27 forecast vintage). The same-day member-pull validation gap (Oct 28 direct fetch returned means, not members) remains open but does not block ACTIVE: the forecast-vintage consumption path works and is stated upfront in every H-044 read. Window would have run to Nov 3; promoted early on consumed evaluations, like S-015/S-017/S-030.
+  2026-10-30 — SAME-DAY VALIDATION GAP CLOSED: a fresh ensemble pull (forecast_days=3) returns 39 member arrays; Oct 30 sigmas NYC 1.10 / CHI 0.51 / LAX 1.18°F, saved to results/s28_ensemble_oct30.json for reuse Oct 31/Nov 1. H-044's day-3 read (LAX ladder sigma 1.35 vs ensemble 1.18, diff +0.17°F) is the first same-day-vintage comparison.
 ### S-029 — Polymarket international CLOB order books (executable depth, not last-trade)
 - **Proposed:** 2026-10-25
 - **Status:** PROPOSED; disposition deadline Nov 4
@@ -836,7 +838,7 @@ screen in methodology §1.
 
 ### S-034 — Kalshi public trade tape (executed trades, not quotes)
 - **Proposed:** 2026-10-27
-- **Status:** TRIAL (entered 2026-10-29 — first dataset built; window to Nov 5)
+- **Status:** ACTIVE (promoted 2026-10-30 — trial bar met: H25 pull landed + consumed by the H-029 post-mortem on both legs)
 - **Integration:** SELF — Kalshi public trades endpoint (api.elections.kalshi.com/trade-api/v2/markets/{ticker}/trades; keyless, paginated; validate the response shape at integration). No signup, no key.
 - **Cost:** free; ~1 request/day per market batch.
 - **Feeds:** T-005 (broken-quote fade — was a flagged fill real executable flow or a stub print? the tape answers it); H-029's post-mortem (was the decision-week size blowout real flow or quote churn? trades vs quotes separate the two); H-018/H-020 (did the blackout actually suppress flow, or just quotes?); any future maker-toxicity thesis.
@@ -845,6 +847,7 @@ screen in methodology §1.
 
 ---
   2026-10-29 — ENTERED TRIAL, first dataset built: results/s34_trades_first.json (H0 decision-week trades only — per-day trades/contracts/taker sides Oct 20–28; Oct 28: 1,451 trades / 2,122,888 contracts; Oct 26: 1,972 / 1,238,631). ENDPOINT CORRECTION (recorded, not silently fixed): the proposal's `/markets/{ticker}/trades` path 404s; the working path is `GET /trade-api/v2/markets/trades?ticker=...`. RATE-LIMIT STOP: the H25 pull hit HTTP 429 after the H0 pull (20 rapid 1000-row pages) — treated as a hard stop on bulk trades pulls for this run; H25 retry belongs to a later run within the trial window. CONSUMPTION (partial): the H-029 post-mortem note — executed volume exploded into decision week (Oct 26: 1.24M, Oct 28: 2.12M vs Oct 20–25 range 0.14–0.54M), so the depth blowout coincided with real flow, not a withdrawal; Oct 27 taker flow leaned YES (873 yes vs 233 no). Trial bar (H25+H0 across decision week) NOT yet fully met — TRIAL, not ACTIVE, until the H25 pull lands.
+  2026-10-30 — PROMOTED ACTIVE: trial bar met. H25 pull landed via a paced pull (15 pages, 14,759 trades, no 429, all 9 days Oct 20–28), merged into results/s34_trades_first.json under key `h25`. H25 per-day: Oct 20: 203 trades / 286,282 contracts; Oct 28: 878 / 936,648 (taker YES 680 vs NO 198 = 77% YES — buying the hike leg into the decision). Decision-week flow exploded on BOTH legs (H25 Oct 26: 845,879; Oct 28: 936,648; H0 Oct 28: 2,122,888), so the H-029 post-mortem (depth blowout = real flow, not withdrawal) now holds on both legs — the tape's first consumed evaluation on the H25 side. Second consumption: H-053's design premise (Pitch 2 in the Oct 30 triage) is built on this tape. Next trial slot opens: S-020 FEC (started today).
 ### S-035 — Metaculus community forecasts (real-time forecaster consensus API)
 - **Proposed:** 2026-10-28
 - **Status:** PROPOSED; disposition deadline Nov 4

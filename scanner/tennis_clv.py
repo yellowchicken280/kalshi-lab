@@ -49,6 +49,21 @@ WATCH_DEV_C = 3.0
 MAX_SPREAD_C = 4.0  # tennis books run a touch wider than NFL; measure first
 
 
+def _require_list(resp, what):
+    """Fail loud on a non-list API response instead of dying with a bare
+    TypeError downstream. The Odds API returns a quota-error STRING (or
+    error dict) once the monthly quota is exhausted; iterating it as a
+    list of events silently produces string-indices TypeErrors (seen
+    Oct 19-29, H-001 BLOCKED). A fail-loud exit spends 0 credits and
+    writes no snapshot rows."""
+    if isinstance(resp, list):
+        return resp
+    detail = str(resp)[:300]
+    raise SystemExit(
+        f"FAIL LOUD: {what} returned a non-list response (likely Odds API "
+        f"quota error): {detail}; no snapshot written, 0 credits spent")
+
+
 def norm(name):
     return set(name.lower().replace(".", "").split())
 
@@ -92,13 +107,16 @@ def odds_event_map(need_names):
     Discovery (/sports, /events) is free; only matched events get an odds pull.
     """
     key = _odds_key()
-    sports = get_json(f"{ODDS}/sports?apiKey={key}")
+    sports = _require_list(get_json(f"{ODDS}/sports?apiKey={key}"),
+                           "Odds API /sports")
     tour_keys = [s["key"] for s in sports
                  if s["key"].startswith("tennis_") and s.get("active")]
     events = []
     for tk in tour_keys:
         try:
-            evs = get_json(f"{ODDS}/sports/{tk}/events?apiKey={key}")
+            evs = _require_list(
+                get_json(f"{ODDS}/sports/{tk}/events?apiKey={key}"),
+                f"Odds API /events ({tk})")
         except Exception:
             continue
         for e in evs:
@@ -131,10 +149,10 @@ def cmd_snapshot():
         print("no odds events matched kalshi players; 0 credits spent")
         return
     ids = ",".join(matched)
-    odds = get_json(
+    odds = _require_list(get_json(
         f"{ODDS}/sports/upcoming/odds?apiKey={_odds_key()}"
         f"&regions=us&markets=h2h&oddsFormat=american&eventIds={ids}"
-    )
+    ), "Odds API /odds")
     ev_by_id = {e["id"]: e for e in odds}
     ts = datetime.now(timezone.utc).isoformat()
     n = 0

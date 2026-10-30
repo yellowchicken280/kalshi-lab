@@ -1513,6 +1513,156 @@ exposed Oct-2026 key is rotated.
 - **Expected resolution:** catalyst Nov 3, 2026 (midterms, 5 days
   out); position, if entered, settles Nov 3.
 
+## T-015 — House seats: Kalshi buckets vs PMUS thresholds (X=215 concentration)
+- **Status:** DRAFT (2026-10-30; NOT in LIVE-ARMED — do not trade.
+  Hard window: the thesis window closes Nov 2, 2026, when tracking
+  hypothesis H-039 closes; if the gates below have not cleared by
+  then, T-015 closes as not armed, it does not linger as an
+  open-ended hold. Graduation requires ALL of: §2b probationary gates
+  pass (mechanical run 2026-10-30: FAIL, see bayes plan below),
+  fresh Argon red-team clean, a factors.json entry for T-015 (the
+  live harnesses FAIL CLOSED without one), and a digest line. Final
+  arming is a separate decision. Tracking hypothesis: H-039.
+  Graduation package built 2026-10-30 to repair a graduation
+  orphan: H-039 passed its bar on 4 of 6 panel days with catalyst
+  Nov 3 and no draft, plan, or red-team existed.)
+- **Red-team (2026-10-30, Argon, transcript gemini_logs/
+  2026-10-30_160500_redteam-T-015.md): VERDICT: EXIT — not clean,
+  so this draft is NOT armed and must not trade. Three reasons:
+  (1) the ~7c pair fee hurdle exceeds the 5.10c max observed gross
+  dev (P(θ>0) = 0.00); (2) the gross edge is an artifact of the
+  uniform within-bucket split — H-049's low-split bound spans zero
+  on both measured days; (3) unhedged basis risk from the 17-day
+  settlement gap (PMUS Jan 15 vs Kalshi Feb 1). Transcript
+  verified against the delivered verdict — they agree. Same
+  truncation caveat as T-014: second_opinion.py feeds Argon only
+  the first lines of each thesis bullet, so Argon reviewed the
+  numbers via the context block, not the full draft text; the
+  context block carried the full panel, fee math, and caveats, so
+  the verdict is well-grounded. The EXIT is the mechanism working:
+  the graduation package exists, the mechanical gates failed, and
+  the red-team agrees — T-015 stays DRAFT and closes not armed on
+  Nov 2 with H-039.
+- **Hypothesis:** Kalshi's House seats buckets imply P(R ≥ X) above
+  the Polymarket US threshold prices persistently: mean |dev| ≥ 2c
+  across the six thresholds X = 195 / 200 / 205 / 210 / 215 / 220,
+  where dev = Kalshi bucket-implied P(R ≥ X) − PMUS threshold mid.
+  The X=215 leg is the strongest and most persistent, so the trade
+  concentrates there.
+- **Mechanism / evidence:** the bucket book and the PMUS threshold
+  books are quoted by different maker sets on different venues;
+  nobody enforces the bucket-distribution→threshold consistency, and
+  retail threshold flow moves the PMUS leg while bucket makers quote
+  the distribution. Panel (daily ~9am PT reads, H-039): daily mean
+  |dev| 2.23 / 2.62 / 1.37 / 2.36 / 2.36 / 1.10 → panel mean 2.01c
+  (n=6), 4 of 6 days above the ≥2c bar — but the trend is DECLINING
+  (day-6 1.10c) and the panel mean sits barely above the bar.
+  X=215 uniform-split devs: +1.84 / +5.10 / +2.66 / +4.12 / +1.51 /
+  +0.74 → mean +2.66c. The gap is a GROSS measurement; the trade
+  lives or dies on the fee math below, and it dies.
+- **Counterparty:** the PMUS threshold makers / Kalshi bucket
+  makers. **Why-it-survives:** the two venues' books have no
+  arbitrage link forcing convergence except by trading both sides —
+  and the both-sides package is fee-negative (see Trade shape), so
+  the gap persists precisely because the clean arb does not pay.
+- **Settlement / rules divergence — STANDING CAVEAT, NOT BURIED:**
+  Kalshi seats buckets settle on seats held Feb 1, 2027; the PMUS
+  thresholds end Jan 15, 2027 (per the T-012 lesson, settlement
+  equivalence must be verified BEFORE any cross-venue entry, and it
+  is UNVERIFIED here). The majority mapping (R ≥ 215 ⟺ the
+  threshold) holds absent post-election seat changes (vacancy,
+  resignation, party switch between the election and Feb 1). A
+  post-election seat-change event that breaks the mapping before
+  settlement INVALIDATES the thesis outright, and the paired trade
+  below is directional exposure to that mapping, not a locked
+  arbitrage.
+- **Trade shape — READ THIS BEFORE THE TRIGGER:** the concentrated
+  X=215 pair is BUY YES on PMUS gte215 (scc-hrep-rep-2026-11-03-
+  gte215; Oct 30 BBO bid 11 / ask 12, spread 1c) + SELL YES on the
+  Kalshi ≥215 bucket package: 218-222 (mid 6.15), 223-227 (1.25),
+  228-232 (0.55), 233-237 (0.65), Above 237 (1.3), plus 0.6 ×
+  213-217 (3.9) under the uniform split. Kalshi-implied P(R ≥ 215)
+  = 12.24c vs PMUS 11.5c → gross dev +0.74c on Oct 30. The pair
+  pays ~7c in leg fees per unit: 1c PMUS taker +
+  6 × 1c Kalshi taker (the 1c minimum per contract at these
+  prices) — so the net edge at today's dev is −6.26c, and at the
+  panel's BEST day (X=215 dev 5.10c) it is still −1.90c. The pair
+  loses ~7.8c/unit in BOTH resolution states at current devs (if
+  R ≥ 215: PMUS +87c, Kalshi bucket that hits −100c, +12.24c
+  received, −7c fees = −7.76c; if R < 215: PMUS −13c, Kalshi keeps
+  +12.24c, −7c fees = −7.76c). The full 7-leg package is
+  FEE-NEGATIVE at every observed dev and is NOT traded. The only
+  executable variant is a quoting-plan (maker) variant on the PMUS
+  leg — which is H-050's territory and is not yet validated — or a
+  partial-bucket single leg, which is a different, directional
+  trade, not this pair. Execution route if it ever fired:
+  MARKETABLE ONLY via the CA-egress-routed prod client
+  (live_trade.py) for the Kalshi leg + the PMUS client; the T-003
+  paired harness is research/paper-only until armed — never leg a
+  pair alone. Elections category 403s on the direct VM/API path,
+  and manual in-app placement is permanently off the table per
+  Vinny's standing refusal.
+- **Entry trigger (all must hold, at any watch read Oct 30–Nov 2):**
+  (a) settlement-rules equivalence verified IN WRITING (the T-012
+  gate — currently UNVERIFIED); (b) H-049 low-split bound ≥ 1c on
+  the entry day (the X=215 dev must survive the conservative
+  within-bucket split, not just the uniform one); (c) X=215
+  uniform-split dev ≥ 8c (7c pair fees + 1c margin — never printed;
+  panel max 5.10c); (d) PMUS gte215 spread ≤ 1c and Kalshi bucket
+  spreads ≤ 1c with depth ≥ 2× order size on the traded legs
+  (Kalshi bucket spreads are mids-only in the snapshot — verify
+  live at entry); (e) no other open midterm-2026-poll-error
+  position (factor-bucket check); (f) CA-egress route verified up.
+  Direction: fade rich Kalshi ≥215 mass by buying PMUS gte215 and
+  shorting the Kalshi bucket package. One entry only, no adds.
+- **Size:** probationary (§2b/§6): max loss ≤ max(2.5% of Kalshi
+  portfolio value, $2.50). At the live balance Oct 30 ($259.86):
+  cap $6.50 → 49 contracts PMUS gte215 × (12.0c entry + 1.0c fee)
+  = $6.37 max loss on the PMUS leg (50 contracts = $6.50
+  overshoots the $6.4965 cap by half a cent). Recompute from the
+  live balance at arming. Factor bucket:
+  midterm-2026-poll-error (aggregates with T-001 / T-002 / T-014;
+  T-012 is closed, T-001/T-002/T-014 hold no positions — verify at
+  arming). Factor cap (5%) at $259.86: $12.99.
+- **Economics:** at the bayes posterior mean net edge (−4.04c,
+  §2b plan results/h39_bayes_plan.json) the 49-contract position
+  expects −$1.97 (MC mean). Max loss $6.37; the MC's binary-leg
+  proxy is OPTIMISTIC for this pair (see plan note) — the true
+  pair loses ~7.8c/unit in both states at current devs. Plainly:
+  this is a measured gap that does not survive its own fee
+  structure. It is a structural-gap observation that scales with
+  portfolio only if the fee math ever flips.
+- **Exits:** (1) reversion — close at market when the X=215
+  uniform dev ≤ 1c (the H-039 REJECT bar); (2) sign flip — close
+  if the dev < −1c (the model, not the market, was wrong);
+  (3) settlement — the position, if entered, settles Nov 3
+  (PMUS) / Feb 1, 2027 (Kalshi). Probationary status dies at the
+  catalyst regardless; daily realized-loss kill applies.
+- **Invalidation:** X=215 uniform dev ≤ 1c at two consecutive
+  daily reads (H-039 REJECT bar); the H-049 low-split bound at or
+  below zero on the entry day; settlement equivalence failing the
+  written check; a post-election seat-change event breaking the
+  R ≥ 215 ⟺ threshold mapping; either leg unquotable at ≤1c spread;
+  CA-egress route down (no fallback to the direct VM path, no
+  manual placement).
+- **Bayes plan (mechanical, 2026-10-30):** results/
+  h39_bayes_plan.json — skeptical prior N(0,3c); observations net
+  of the 7c pair fee at sigma 2.0c: [−5.16, −1.90, −4.34, −2.88,
+  −5.49, −6.26]; portfolio $259.86 (live read). Posterior mean
+  −4.04c net (> 0 ✗), P(θ>0) = 0.00 (≥ 0.70 ✗), MC mean −$1.97,
+  P(loss > $12.99) = 0.0 (≤ 5% ✓), factor $6.37 ≤ $12.99 ✓,
+  half-size $6.37 ≤ $6.50 ✓ → PROBATIONARY_ARM = false
+  (mechanical gates fail on the posterior; arming still needs a
+  clean red-team + factors.json entry + digest line + a separate
+  arming decision — and the gates to pass first). Process note: the
+  first draft of this plan used a 2c fee assumption that invented
+  'harness netting' with no evidence; it was caught and replaced
+  with the 7c per-leg math BEFORE the red-team ran — the 2c version
+  is not in the record.
+- **Expected resolution:** catalyst Nov 3, 2026 (midterms, 4 days
+  out); position, if entered, settles Nov 3 (PMUS leg) / Feb 1,
+  2027 (Kalshi leg).
+
 ## SPR-001 — FOMC minutes repricing sprint (measure-only)
 - **Status:** armed (measure-only; places NO orders on any book)
 - **Hypothesis (H-009):** Kalshi's October FOMC legs lag CME FedWatch after the FOMC minutes release (Sept 15-16 meeting), and the lag is measurable at 60s polling.

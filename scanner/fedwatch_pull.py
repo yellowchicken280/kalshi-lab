@@ -17,8 +17,8 @@ from cme_fedwatch import get_probabilities
 from live_trade import client
 from hypothesis_reads import book
 
-MEETING = "2026-10-28"
-H25 = "KXFEDDECISION-26OCT-H25"
+MEETING = "2026-12-09"
+H25 = "KXFEDDECISION-26DEC-H25"
 
 probs = get_probabilities(MEETING)
 meet = [m for m in probs["meetings"] if m["date"] == MEETING][0]
