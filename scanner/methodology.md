@@ -206,6 +206,23 @@ never in limbo. Applied Oct 29: H-001 BLOCKED (crash fix by
 Oct 30, quota reset Nov 1, kill Nov 4), H-003 BLOCKED (schedule
 wide-release reads by Nov 4, or STALE Nov 4).
 
+**Bias for action and autonomous inputs (2026-10-29, Vinny).** If the
+red-team is clean and the numeric gates pass, even if borderline,
+ARM probationary — do not hold for more evidence. Hold only if the
+red-team is EXIT or flags are unresolved, or a gate fails
+mechanically. T-014 stays blocked because its red-team was EXIT.
+T-003 arming is autonomous on a FLAG >=5c with settlement
+equivalence and the paired harness, never legged alone; it is not
+armed Oct 29 because its latest edges are -7c to -2c, no FLAG.
+Senate model inputs are autonomous: expand senate_model.py to
+consume polling, ratings, fundraising, or spending without
+Vinny's permission, and tell him only if an external API, key,
+or account action is needed. Supporting sources that feed a
+current TESTING hypothesis or LIVE-ARMED thesis bypass the 2/day
+proposal limit and the PROPOSED cap of 5; the 2/day limit applies
+only to unique new exploration directions. Nov 4 deadline stands,
+no extension assumed.
+
 **Brainstorm triage (2026-10-16):** before anything is PROPOSED, draft
 five candidates and run them past gemini-3.8-flash in one red-team pass
 (mechanism plausibility, falsifiability, novelty vs the ledger, edge per

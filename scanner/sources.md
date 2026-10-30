@@ -1,6 +1,6 @@
 # Information sources registry
 
-Up to two new sources proposed every day, trialed honestly, deprecated when stale.
+Two unique new exploration directions proposed every day, plus unlimited supporting sources for current hypotheses and theses, trialed honestly, deprecated when stale.
 Mirrors the hypotheses ledger: propose broadly, test fast, kill cleanly.
 
 ## Proposal bar (2026-10-19 — Vinny: stop proposing endpoint slices)
@@ -27,7 +27,7 @@ screen in methodology §1.
 - No cap on sources in TRIAL (cap removed 2026-10-18 — Vinny: resources
   are not the constraint and hypothesis velocity is steady; the old 6-cap
   was a WIP limit from when trials needed his time for API keys). The
-  binding constraints are: at most 2 new proposals/day (inflow throttle),
+  binding constraints are: at most 2 unique new exploration directions/day (inflow throttle); supporting sources that feed a current TESTING hypothesis or LIVE-ARMED thesis bypass this limit and the PROPOSED cap of 5, and are added immediately — tell Vinny only if an external API, key, or account action is needed,
   every TRIAL source must meet its 7-day trial bar (auto-evaluated), and
   anything needing Vinny's action or money waits as PROPOSED until he acts.
   Deprecation rules below do the cleanup the cap used to do.
@@ -41,10 +41,7 @@ screen in methodology §1.
 
 ## Deprecation rules (hypotheses too)
 
-- A TESTING hypothesis with no new data for 10 days → flagged STALLED in the
-  daily report.
-- At 21 days with no new data, or its test window passed with no verdict →
-  STALE: kept in the ledger with reason, no longer evaluated daily. Revivable.
+[Superseded 2026-10-29 by hypotheses ledger rule 11: no passive STALLED/STALE limbo. A broken test goes BLOCKED with a 3-day fix-or-kill deadline; a collecting test stays TESTING to its hard window.]
 - CONFIRMED / REJECTED / INCONCLUSIVE remain terminal; STALE is administrative.
 
 ## Format

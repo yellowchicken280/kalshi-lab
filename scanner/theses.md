@@ -319,7 +319,8 @@ exposed Oct-2026 key is rotated.
   (mid 5, |model-mid| 4.3c) pass spread<=8c; neither reaches 10c. No trigger.
 
 ## T-003 — Kalshi↔Polymarket politics pairs
-- **Status:** research
+- **Status:** research (auto-arm on FLAG, Vinny 2026-10-29: arming is autonomous, not Vinny-only; never leg alone, paired harness only)
+- **Note 2026-10-29 (judged, not armed):** evaluated Oct 29-30 against its own bar (executable edge >=5c, both sides quotable, resolution equivalent). Latest pair rows Oct 29 22:15 PT show edges -7c to -2c, no FLAG and no NOTE, consistent with weeks of no FLAG and with the literature note that retail cross-venue arb is fee-negative (fee floor 2-3.5c > natural spreads). So T-003 is NOT armed because it fails its own bar, not because permission is missing. Screen continues, and on a future FLAG >=5c with settlement equivalence confirmed and the paired harness, it arms autonomously under the normal gates, without asking Vinny. If no FLAG appears, it stays research, it is not killed for being quiet.
 - **Hypothesis:** the same political event priced on Kalshi and Polymarket can
   diverge beyond resolution-language differences; Polymarket is the deeper
   book, Kalshi the thinner one.

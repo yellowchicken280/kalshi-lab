@@ -92,6 +92,9 @@ Any market counts — sports, awards, weather, Fed, crypto, anything Kalshi list
     is never "in limbo": it is collecting, it is being fixed with
     a deadline, or it is thrown away.
 
+
+12. **Bias for action, autonomous inputs, supporting sources (2026-10-29, Vinny).** If the red-team is clean and the numeric gates pass, even if borderline (small n, one gate marginal), ARM probationary — do not hold for more evidence. Hold only if the red-team is EXIT or flags are unresolved, or a gate fails mechanically. This replaces the old "ambiguous calls stay PAPER" default for clean-red-team cases; T-014 is still blocked because its red-team was EXIT, not clean. Senate model inputs are autonomous: expand senate_model.py to consume polling, ratings, fundraising, or spending sources without Vinny's permission, and tell him only if an external API, key, or account action is needed. Supporting sources that feed a current TESTING hypothesis or LIVE-ARMED thesis are always eligible, bypass the 2/day proposal limit and the PROPOSED cap of 5, and are added immediately; the 2/day limit applies only to unique new exploration directions, which should be the basis for new hypotheses after. If a supporting source needs Vinny, name the exact action and time estimate that same run. Nov 4 deadline stands, no extension assumed.
+
 ## Format
 
 ### H-NNN — title
@@ -2541,3 +2544,29 @@ Any market counts — sports, awards, weather, Fed, crypto, anything Kalshi list
 - **Result:** 2026-10-29 (day-1, this cron): today's buckets — 213-217 mid 3.35c, buckets ≥218 sum 13.0c, PMUS gte215 13.5c. X=215 dev by split: mass-at-213 −0.50c; low-center (f=0.2) +0.17c; triangular-center (f=0.5) +1.17c; uniform (f=0.6) +1.51c; mass-at-217 +2.85c. Dev range [−0.50c, +2.85c] SPANS ZERO — today's X=215 dev is NOT robust to the low-split bound; the uniform panel mean (+3.05c) sits mid-range, not at a robust bound. Note the smooth-fit direction amplifies the dev (neighbors 208-212: 6.4 and 218-222: 6.25 both exceed 213-217's 3.35, so a smooth interpolation puts MORE mass in 213-217) — the dev's sign depends on the assumed within-bucket shape, which is exactly what this test measures. Row in results/h49_x215_robust.jsonl. Day-2 read adds the panel-mean sensitivity (needs bucket-mid history stored per day — the h39 writer should store bucket mids going forward). Daily reads Oct 29–Nov 2. Stays TESTING.
 - **Verdict:** —
 - **Note:** Flash red-team flag carried forward: the counter-argument IS the hypothesis (the uniform split was naive) — if historical House seat distributions cluster binomially around model means, uniform splitting almost certainly fabricated part of the gap. The verdict must report the full split range, not a single number. Cost: free. Depends on H-039's reads.
+
+---
+
+### H-050 — Maker rebate + spread: resting orders on PMUS beat taker execution on Kalshi (validation-track, quoting direction)
+- **Proposed:** 2026-10-29
+- **Status:** TESTING (validation-track, hard window: collection to Nov 10, 2026, verdict by Nov 11, 2026; does not count toward trade-track WIP cap)
+- **Market(s):** PMUS Senate/House control (gateway BBO) vs Kalshi CONTROLS-2026 / CONTROLH-2026
+- **Hypothesis:** resting paper orders at the BBO on PMUS earn spread + maker rebate net of adverse selection, beating taker execution on Kalshi by >=1c per share over the paper panel.
+- **Mechanism:** PMUS pays makers a rebate of -0.0125*p*(1-p) per share (about 0.3c at 60c), while Kalshi charges takers about 2c at 60c; retail marketable flow hits resting orders, so the maker captures spread plus rebate, and adverse selection is limited on liquid control books where fair value moves slowly except on news days, which are measured separately.
+- **Test:** daily Oct 30-Nov 10: paper-rest at PMUS BBO, simulate a fill when the BBO moves through the order, record spread capture, rebate, and the adverse move in the next hour from snapshot/trade data. Metric: mean net per filled share = spread/2 + rebate - adverse move. Predicts >= +1.0c. REJECT if <=0c. Sample: ~10 days x 2 books, target >=20 paper fills. Free (PMUS gateway + Kalshi snapshot). First read Oct 30: baseline spreads and rebate math.
+- **Counterparty:** marketable retail flow hitting resting orders. **Why-it-survives:** nobody in the lab has measured maker economics, only taker fees; the quoting template exists but no test has ever been run in this direction. **Economics:** validation only, no trade; if paper net >=1c, next step is a quoting plan plus the fill-tracking prerequisite and a probationary live test; if <=0c, kill quoting as a standalone edge.
+- **Result:** 2026-10-29 (baseline, this chat, not a panel read): control books are tight in recent snapshots (1c spreads), PMUS maker rebate at 60c is about 0.3c/share, Kalshi taker fee at 60c is about 2c, so the maker-vs-taker swing is about 2.3c/share before adverse selection. That swing is the thing to measure, not a result. Panel starts Oct 30 (hypothesis job).
+- **Verdict:** —
+
+---
+
+### H-051 — Kalshi Liquidity program pools pay resting liquidity enough to matter (validation-track, quoting direction)
+- **Proposed:** 2026-10-29
+- **Status:** TESTING (validation-track, hard window: collection to Nov 10, 2026, verdict by Nov 11, 2026; does not count toward trade-track WIP cap)
+- **Market(s):** Kalshi CONTROLS-2026 / CONTROLH-2026 (liquid control books, for pool measurement)
+- **Hypothesis:** Kalshi Liquidity program daily pools pay resting liquidity enough that resting paper orders earn >=1c per resting contract per day on at least one liquid market, even when spread capture alone is about zero.
+- **Mechanism:** Kalshi pays per-market daily pools ($1-$1,000/market/day, pro-rata by qualifying resting-liquidity share, US members eligible, makers not excluded, program ends Jan 1, 2027). The lab has cited this as an edge for weeks but has never measured a per-market pool, a resting share, or the qualifying criteria, so the edge is unmeasured, not disproven.
+- **Test:** daily Oct 30-Nov 10: (1) document pool size and qualifying rules per market from Kalshi program docs/API, (2) paper-rest on CONTROLS-2026 and CONTROLH-2026 at BBO, measure time-at-BBO and hypothetical share of the resting book, (3) estimate pool earnings per resting contract per day = pool * share / resting contracts. Predicts >=1c/contract/day on at least one liquid market. REJECT if <0.2c on all measured markets. Sample: 10 days x 2 markets. Free (Kalshi docs + snapshot). First read Oct 30: pool discovery.
+- **Counterparty:** Kalshi's liquidity program, not another trader. **Why-it-survives:** the pool is a subsidy, not a mispricing that other makers arbitrage away instantly, and the lab has never wired it into a read. **Economics:** validation only; if pools are material, next step is a quoting plan with fill-tracking; if pools are $1-5/day on liquid books, kill liquidity as an edge and stop citing it.
+- **Result:** 2026-10-29 (baseline, this chat, not a panel read): program ends Jan 1, 2027, pools $1-$1,000/market/day per MEMORY, and no per-market pool measurement exists in the repo yet. That absence is the laziness Vinny flagged Oct 29. Panel starts Oct 30 (hypothesis job).
+- **Verdict:** —
