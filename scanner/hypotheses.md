@@ -95,6 +95,9 @@ Any market counts — sports, awards, weather, Fed, crypto, anything Kalshi list
 
 12. **Bias for action, autonomous inputs, supporting sources (2026-10-29, Vinny).** If the red-team is clean and the numeric gates pass, even if borderline (small n, one gate marginal), ARM probationary — do not hold for more evidence. Hold only if the red-team is EXIT or flags are unresolved, or a gate fails mechanically. This replaces the old "ambiguous calls stay PAPER" default for clean-red-team cases; T-014 is still blocked because its red-team was EXIT, not clean. Senate model inputs are autonomous: expand senate_model.py to consume polling, ratings, fundraising, or spending sources without Vinny's permission, and tell him only if an external API, key, or account action is needed. Supporting sources that feed a current TESTING hypothesis or LIVE-ARMED thesis are always eligible, bypass the 2/day proposal limit and the PROPOSED cap of 5, and are added immediately; the 2/day limit applies only to unique new exploration directions, which should be the basis for new hypotheses after. If a supporting source needs Vinny, name the exact action and time estimate that same run. Nov 4 deadline stands, no extension assumed.
 
+
+13. **WIP cap lifted (2026-10-30, Vinny).** No cap on trade-track TESTING entries — the 10-entry cap from 2026-10-28 was arbitrary and is removed. Hard windows with a verdict at close, same-day graduation, and fix-or-kill are the discipline, not a count.
+
 ## Format
 
 ### H-NNN — title
@@ -2376,7 +2379,20 @@ Any market counts — sports, awards, weather, Fed, crypto, anything Kalshi list
   hinges on it. NEEDS a 2-min in-app Rewards-badge check by Vinny for
   CONTROLS-2026/CONTROLH-2026, or proceed on the cap upper bound.
   Window to Nov 10, verdict by Nov 11.
-- **Verdict:** —
+  2026-10-30 (day-2, Vinny in-app check): no Rewards badge / no pool
+  shown for CONTROLH-2026 in the Kalshi app, so pool = $0 for House
+  control, earnings 0c/contract/day. Senate control cannot clear the
+  bar even at the $1,000/day program cap: resting 101,669 -> max
+  $0.98/day for 100 contracts = 0.98c/contract/day, just under the
+  1c bar. So the >=1c-on-at-least-one-market prediction is
+  impossible on both measured markets, regardless of the Senate
+  pool's actual size. Verdict below.
+- **Verdict:** REJECTED (2026-10-30) — House control has no liquidity
+  pool (Vinny in-app check, no Rewards shown), Senate control cannot
+  clear 1c/contract/day even at the $1,000/day program cap. Liquidity
+  pools are not an edge on the liquid control books; stop citing
+  pools as an edge without a per-market pool check (in-app Rewards
+  badge is the only source, the API has no pool field).
 
 ---
 

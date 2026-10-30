@@ -200,3 +200,5 @@ lesson, and what it constrains going forward.*
   Constrains: H-018/H-020 (Fed blackout) must name their read cadence.
 - **H-002 (INCONCLUSIVE 2026-10-08):** in-play saturated per Vinny.
   Constrains: no in-play hypotheses without regime-change evidence.
+
+- **H-051 REJECTED (2026-10-30): Kalshi Liquidity pools are not an edge on liquid control books.** House control (CONTROLH-2026) has no Rewards pool at all (Vinny in-app check Oct 30, no badge), and Senate control (CONTROLS-2026) cannot clear 1c/contract/day even at the $1,000/day program cap because resting depth is 101,669 contracts. Lesson: a pool's existence and size are per-market and only visible in-app, the API carries no pool field, so never cite "liquidity pools" as a generic edge again without checking that market's badge. The quoting direction is not dead — H-050 maker rebate/spread is still testing — but the subsidy leg is.

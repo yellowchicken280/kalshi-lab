@@ -96,10 +96,12 @@ Argon-reviewed before commit. A note in a memo is not a fallback plan.
 triage while the paid quota is under 20% or at 0; free sources fill
 the gap until a reset is verified live, not assumed.
 
-**WIP discipline (2026-10-28).** No new PROPOSED trade candidate is
-added while more than 10 trade-track hypotheses sit in TESTING
-without a verdict or a thesis draft. Validation-track items do not
-count toward that cap.
+**WIP discipline (2026-10-30, Vinny: cap lifted).** The 10-entry
+trade-track TESTING cap from 2026-10-28 is REMOVED — Vinny called it
+arbitrary, and the Oct 30 run's 15 TESTING entries are no longer a
+violation. No count cap on TESTING entries; the binding discipline is
+hard windows with a verdict at close, graduation the same day a panel
+clears, and fix-or-kill for broken tests, not a number.
 
 **Triage reweight (2026-10-28).** Flash scoring puts executability,
 catalyst proximity, and dollars at the probationary cap first;
