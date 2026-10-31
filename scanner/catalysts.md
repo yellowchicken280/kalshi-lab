@@ -7,34 +7,40 @@ via web search. Hypotheses in hypotheses.md must name a catalyst from here
 
 ## Sports (auto)
 
-`catalysts.py` FAILED again today (2026-10-30) — same urllib transport
-flakiness (RemoteDisconnected on the /sports fetch). The section below
-was refreshed via curl against the same /events endpoint instead (free;
-/events still returns data despite the /odds quota showing 0 remaining /
-500 used). Lesson (standing): when catalysts.py's urllib fails, curl is
-the fallback, not a skipped refresh.
+`catalysts.py` FAILED again today (2026-10-31) — same urllib transport
+flakiness (IncompleteRead, then RemoteDisconnected on the /sports fetch).
+The section below was refreshed via curl against the same /events endpoint
+instead (free; /events still returns data despite the /odds quota showing
+0 remaining / 500 used). Lesson (standing): when catalysts.py's urllib
+fails, curl is the fallback, not a skipped refresh.
 
 - NFL: Week 8 done (TNF Oct 29: GB 27-19 CAR, verified via press;
   Sun Oct 25: PIT 16-10 NO, MIN 16-10 IND, CIN 35-13 BAL, CLE 27-24
   TEN, TB 43-13 CAR, ATL 29-20 SF, NYG 27-21 HOU OT, DEN 30-16 ARI,
   LAR 35-21 LV, DET 20-17 GB, SEA 20-3 KC in the Sunday-night game;
-  MNF Oct 26: DAL 38-21 PHI). Week 9 slate Sun Nov 1 (ARI@DAL,
-  ATL@TB, BAL@BUF, TEN@CIN, CLE@PIT, MIN@DET, IND@JAX, LV@NYJ,
-  LAC@LAR, KC@DEN, NE@MIA; PHI@WAS Nov 1 evening PT; CHI@SEA
-  Nov 2 evening PT) + TNF Nov 5 JAX@BAL. Week 10 slate Sun Nov 8
-  (CIN@ATL, CLE@NO, DAL@IND, DET@MIA, NYJ@KC, LAR@WAS, NYG@PHI,
-  HOU@LAC, LV@SF, ARI@SEA; TB@CHI Nov 9 evening PT).
+  MNF Oct 26: DAL 38-21 PHI). Week 9 slate Sun Nov 1 per today's
+  /events pull (28 events in the 4-week window): ARI@DAL, ATL@TB,
+  BAL@BUF, TEN@CIN, CLE@PIT, MIN@DET, IND@JAX, LV@NYJ (all 18:00Z);
+  LAC@LAR 21:05Z, KC@DEN + NE@MIA 21:25Z; PHI@WAS Nov 2 01:20Z;
+  CHI@SEA Nov 3 01:20Z; TNF Nov 5 JAX@BAL 01:15Z. Week 10 slate
+  Sun Nov 8 (CIN@ATL 14:30Z; DEN@CAR, CLE@NO, DAL@IND, DET@MIA,
+  NYJ@KC, LAR@WAS, NYG@PHI 18:00Z; HOU@LAC + LV@SF 21:05Z;
+  ARI@SEA 21:25Z; TB@CHI Nov 9 evening PT).
   DATA FREEZE continues: the 2h watch's NFL snapshots stopped Oct 18
   23:18Z (quota 0 remaining; Nov 1 reset expected). H-006 VERDICT
   LANDED Oct 27 (REJECTED).
-- ATP Vienna Open: QFs today Oct 30 (Fery vs Zverev, de Minaur vs
-  Berrettini per /events). ATP Swiss Indoors Basel: QFs today Oct 30
-  (Lehecka vs Kym, Borges vs Struff per /events). WTA Pan Pacific
-  Open (Tokyo): R2/SFs Oct 31 (Rakhimova vs Fernandez, Pohankova vs
-  Shnaider per /events).
-  H-001 now BLOCKED (fix-or-kill: tennis_clv.py quota-crash fix due
-  Oct 30, quota resets Nov 1, kill Nov 4 if no new snapshot or <2h
-  bucket still empty; owner hypothesis job). Last new data Oct 18.
+- ATP Vienna Open: SF today Oct 31 (de Minaur @ Zverev, 16:00Z = 9am
+  PT, per /events — the only Vienna match left in the feed). ATP Swiss
+  Indoors Basel: SF today Oct 31 (Struff @ Lehecka, 16:00Z, per
+  /events). WTA Pan Pacific Open (Tokyo): FINAL Nov 1 03:00Z
+  (Fernandez vs Shnaider, per /events — Oct 31 8pm PT). ATP Paris
+  Masters: R1 starts today Oct 31 16:00Z (Dimitrov, Mannarino, Borges,
+  Altmaier in the feed) with R1 continuing Nov 1 10:00Z (Rublev, Rune,
+  Berrettini, Khachanov, Shapovalov among the 17 upcoming).
+  H-001 status: fix-or-kill FIXED Oct 30 (tennis_clv.py fails loud on
+  quota errors, verified live); quota resets Nov 1, kill Nov 4 if no
+  new snapshot or <2h bucket still empty; owner hypothesis job. Last
+  new data Oct 18.
 - MLB postseason: SEASON OVER — Brewers beat Rays 4-1 in WS Game 5
   Oct 28, winning the first World Series title in franchise history
   (series 4-1; G6/G7 not played). H-014/H-015/H-019/H-032/H-038/H-043
@@ -105,29 +111,31 @@ the fallback, not a skipped refresh.
 
 ## Politics (curated, verified 2026-10-23)
 
-- Nov 3: US midterm elections, 4 days out (Senate/House control;
-  T-001/T-002 anchor; H-026 day-12: B45 premium −0.22c (panel
-  −3.81c), A57 −0.19c (panel −0.63c) — against the lottery story;
-  B45 Kalshi mid jumped 10.5→14.5c overnight; H-027 day-11:
-  violation 0.0c (panel mean |violation| 0.42c) — inside the band;
-  H-028 day-11: devs House D −0.45c, House R +0.45c, Senate ±0.5c
-  — TRIGGER FIRED: PMUS House D 91.0→93.0 (+2.0c day-over-day);
-  Kalshi House D also +1.3c same-day; the concordance observation
-  lands Oct 31; H-035 day-8: mean |dev| 1.29c (panel 1.03c — just
-  above the ≤1c reject bar, verdict held to Nov 2); H-036 day-7:
-  Kalshi seats ladder Σ = 104.5c (panel 105.5 / 104.0 / 102.5 /
-  100.5 / 104.5 / 105.5 / 109.0 / 104.5); H-039 day-6: mean |dev|
-  1.10c (panel 2.01c — barely above the ≥2c bar, declining;
-  GRADUATED Oct 30: T-015 DRAFT, bayes gates FAIL, Argon EXIT —
-  stays DRAFT, closes not armed Nov 2); H-040 day-5: Kalshi Σ
-  104.5c vs PMUS Σ 108.0c (12 legs — gte57 unquotable today) →
-  gap 3.5c, above the bar, still PMUS-side over-round with
-  settlement-rules equivalence UNVERIFIED; H-042 day-4: control D
-  92.45c vs bucket-implied 90.9c → dev +1.55c (panel +4.15 / +3.70
-  / +2.15 / +1.55, mean 2.89c — decaying toward the 1c
-  invalidation bar); H-048 day-2: first real rho fit 0.45, mean
-  |gap| 1.30c (between the bars, no graduation); H-049 day-2:
-  X=215 dev spans zero under the low-split bound again)
+- Nov 3: US midterm elections, 3 days out (Senate/House control;
+  T-001/T-002 anchor; H-026 day-13: B45 premium −0.52c (panel
+  −3.58c), A57 −0.23c (panel −0.60c) — against the lottery story;
+  H-027 day-12: violation 0.0c (panel mean |violation| 0.39c) —
+  inside the band; H-028 day-12: devs House D −0.15c, House R
+  −0.85c, Senate ±0.5c — TRIGGER RESOLVED CONCORDANT: Kalshi
+  House D 92.55→93.85 (+1.30c) vs PMUS's Oct 30 +2.0c move (1/1
+  trigger days); H-035 day-9: mean |dev| 0.86c (panel 1.01c —
+  between the bars, verdict at Nov 2); H-036 day-8: Kalshi seats
+  ladder Σ = 105.5c (trajectory 105.5 / 104.0 / 102.5 / 100.5 /
+  104.5 / 105.5 / 109.0 / 104.5 / 105.5); H-039 day-7: mean |dev|
+  1.56c (panel 1.95c — now just UNDER the ≥2c bar; T-015 DRAFT,
+  gates FAIL, Argon EXIT — closes not armed Nov 2); H-040 day-6:
+  Kalshi Σ 105.5c vs PMUS Σ 111.5c (13 legs, gte57 quotable at
+  1.5c) → gap 6.0c, above the bar, still PMUS-side over-round;
+  H-042 day-5: control D 93.85c vs bucket-implied 89.9c → dev
+  +3.95c (panel +4.15 / +3.70 / +2.15 / +1.55 / +3.95, mean
+  3.10c — above the bar, invalidation line not fired; T-014 DRAFT,
+  Argon EXIT); H-048 day-3: 4th rho fit 0.48, mean |gap| 0.83c
+  (panel 1.00c — exactly AT the ≤1c reject bar); H-054 (new,
+  INCONCLUSIVE day-1): E52 cross-venue discount is a rules spread
+  — Kalshi settles Feb 1, 2027 snapshot, PMUS settles election
+  attribution; H-055 (new, TESTING): FEC fixed screen — MN is the
+  only race with a ≥20pp residual (−0.43), convergence reads Nov
+  1–2)
 
 ## Awards / film (curated, verified 2026-10-23)
 

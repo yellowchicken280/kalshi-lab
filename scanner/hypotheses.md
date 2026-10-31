@@ -125,20 +125,7 @@ Any market counts — sports, awards, weather, Fed, crypto, anything Kalshi list
 - **Test:** tennis_clv.py snapshots every 2h; compare dev_c (consensus minus
   Kalshi mid) at >4h vs <2h before commence, per underdog leg. Need ~30
   underdog-leg snapshots. ~3 Odds API credits/snapshot while tournaments active.
-- **Result:** Panel (results/tennis_snapshots.jsonl): 205 rows, 67 underdog
-  legs (consensus < 0.40), mean dev_c +1.12c, 63/67 positive — Kalshi
-  underdog mids sit BELOW book consensus, the OPPOSITE of the hypothesis
-  direction (predicted underdogs shorten). Only 1 underdog leg <2h
-  pre-match; the <2h bucket is essentially empty. Last snapshot Oct 18.
-  2026-10-30: FIX DONE (fix-or-kill due today) — tennis_clv.py now fails
-  loud on non-list Odds API responses (Argon MINOR, fixed; transcript
-  gemini_logs/2026-10-30_tennis-clv-fail-loud-codereview.md). Live verify:
-  snapshot exits 1 with the quota-error message, 0 credits spent, file
-  unchanged at 205 rows (quota 0/500 used, reset expected Nov 1). No new
-  snapshot today (quota). Remaining: verify quota reset live Nov 1;
-  capture a snapshot Nov 1-4 including an evening-PT read for the <2h
-  bucket. Kill Nov 4 if no new snapshot or <2h bucket still empty.
-  Back to TESTING (superseded Oct 30 — see Verdict, REJECTED).
+- **Result:** 2026-10-31: NULL (expected quota outage) — tennis_clv.py fails loud as designed: Odds API OUT_OF_USAGE_CREDITS, 0 credits spent, file unchanged at 205 rows, last snapshot Oct 18. Panel unchanged (205 rows, 67 underdog legs, mean dev_c +1.12c). Stays TESTING; kill Nov 4 if no new snapshot or <2h bucket still empty (quota resets Nov 1).
 - **Verdict:** pending.
 
 ### H-002 — Books and Kalshi diverge more in-play than pre-game
@@ -527,11 +514,7 @@ Any market counts — sports, awards, weather, Fed, crypto, anything Kalshi list
 - **Test:** each morning, record NWS forecast high vs the probability-weighted
   mean of the Kalshi ladder; track the bias across ~14 days x several cities.
   Free (Kalshi + NWS).
-- **Result:** 2026-10-30 (day-11, via h4_weather_read.py): NYC gate
-  failed (3 two-sided), CHI gate failed (3 two-sided), LAX bias +5.02F
-  (NWS 67, Kalshi mean 72.02, 4 two-sided). Panel n=20 city-days, mean
-  +1.76F (was n=19, +1.59F). Rows in results/h4_weather_bias.jsonl.
-  Verdict by Nov 4.
+- **Result:** 2026-10-31 (day-12, via h4_weather_read.py): CHI only computable, bias -1.6F (NWS 63, Kalshi mean 61.4, 6 two-sided); NYC/LAX gate-failed (3 two-sided each, need >=4). Panel n=21 city-days, mean +1.60F (was n=20, +1.76F). Row in results/h4_weather_bias.jsonl. Verdict by Nov 4.
 - **Verdict:** —
 
 ### H-005 — September CPI ladder overprices the high tail
@@ -1752,12 +1735,7 @@ Any market counts — sports, awards, weather, Fed, crypto, anything Kalshi list
   tail, ~28 leg-days. Predicts ≥ +3c on both tails. REJECT if mean ≤
   0 on both. Free (Kalshi + existing model). Day-0 baseline read
   today; panel starts Oct 19.
-- **Result:** 2026-10-30 (day-12, via h26_tail_read.py): B45 model
-  14.72c vs Kalshi mid 14.5c -> premium -0.22c; A57 model 1.69c vs Kalshi
-  1.5c -> premium -0.19c. Panel n=13: B45 mean -3.81c, A57 mean -0.63c
-  — still against the predicted >=+3c on both. Note: B45 Kalshi mid
-  jumped 10.5->14.5c overnight, nearly closing the gap. Window closes
-  Nov 2.
+- **Result:** 2026-10-31 (day-13, via h26_tail_read.py): B45 model 15.02c vs Kalshi mid 14.5c -> premium -0.52c; A57 model 1.73c vs 1.5c -> premium -0.23c. Panel n=14: B45 mean -3.58c, A57 mean -0.60c — against the predicted >=+3c on both. Window closes Nov 2.
 - **Verdict:** —
 
 ---
@@ -1820,10 +1798,7 @@ Any market counts — sports, awards, weather, Fed, crypto, anything Kalshi list
   doubly-empty voids the day's read; deep-OTM legs with empty YES
   but quoted NO side count as YES bid 0.00 (flagged). Free (Kalshi
   only). Day-0 baseline today.
-- **Result:** 2026-10-30 (day-11, via h27_control_read.py): ladder
-  interval [24.0c, 33.5c], CONTROLS-2026-R mid 30.5c -> violation 0.0c.
-  Panel n=12 days, mean |violation| 0.42c — far below the >=2c bar.
-  Window closes Nov 2.
+- **Result:** 2026-10-31 (day-12, via h27_control_read.py): ladder interval [24.0c, 32.5c], CONTROLS-2026-R mid 28.5c -> violation 0.0c. Panel n=13, mean |violation| 0.39c — far below the >=2c bar. Window closes Nov 2.
 - **Verdict:** —
 
 ---
@@ -1850,13 +1825,7 @@ Any market counts — sports, awards, weather, Fed, crypto, anything Kalshi list
   lag analysis); metric = sign concordance of Kalshi's day-t+1 change
   with PMUS's day-t change on ≥2c PMUS-move days; predicts ≥70%;
   REJECT if ≤50%. Free (Kalshi + PMUS gateway). Consumes S-017.
-- **Result:** 2026-10-30 (day-11, via s17_control_compare.py): devs
-  House D -0.45c (Kalshi 92.55 vs PMUS 93.0), House R +0.45c, Senate R
-  -0.5c, Senate D +0.5c. TRIGGER FIRED for the first time: PMUS House D
-  moved 91.0->93.0 (+2.0c day-over-day, >=2c trigger); Kalshi House D
-  also moved +1.3c same-day (91.25->92.55). The lag test scores
-  Kalshi's Oct 31 change vs PMUS's Oct 30 change — the concordance
-  observation lands in the Oct 31 run. Window closes Nov 2.
+- **Result:** 2026-10-31 (day-12, via s17_control_compare.py): devs House D -0.15c, House R -0.85c, Senate R -0.5c, Senate D +0.5c. TRIGGER RESOLVED: Kalshi House D 92.55 -> 93.85 (+1.30c) vs PMUS's Oct 30 +2.0c move -> CONCORDANT, 1/1 trigger days. PMUS House D 94.0 on Oct 31 (+1.0c, below the >=2c trigger — no new trigger). Window closes Nov 2.
 - **Verdict:** —
 
 ---
@@ -2041,23 +2010,7 @@ Any market counts — sports, awards, weather, Fed, crypto, anything Kalshi list
 - **Mechanism:** venue segmentation on thin ladders; different maker sets; the seats ladder is NOT in T-003's pair registry (verified today — grep for 59842/scc-senate-gop/RSENATESEATS in results/pmus_pairs.jsonl returns 0), so this cross-venue leg is unmeasured. If |dev| ≤1c, the segmentation story dies — that tight read falsifies it. (Different cut from H-026's Kalshi-vs-model tails and H-027's Kalshi-internal control-vs-ladder: this is cross-venue leg-level.)
 - **Test:** anchor Nov 3 midterms. Daily ~9am PT Oct 23–Nov 2: dev = Kalshi E-leg YES mid − PMUS leg BBO mid on matched strikes 46–52 (both venues verified listed today via the market index: Kalshi RSENATESEATS-27 E-series, PMUS event 59842 legs 46/47/48/49/50/51/52). Metric: mean |dev|. Predicts ≥2c. REJECT if ≤1c. Free (Kalshi + PMUS keyless gateway). Feeds T-003's pair backfill. Collection starts tomorrow (this cron).
 - **Counterparty:** the other venue's maker set. **Why-it-survives:** not fungible; thin ladders get less maker attention; unmeasured. **Economics:** the 48 leg quoted 20/21 (1c spread); 2c devs → pair trades via T-003's paired harness; multi-leg capacity.
-- **Result:** 2026-10-30 (day-8, via h35_seats_xvenue.py): E46 0.0,
-  E47 -1.0, E48 -1.0, E49 -1.0, E50 -2.0, E51 -2.0, E52 -2.0 -> day mean
-  |dev| 1.29c. Panel mean n=8 = 1.03c — just above the <=1c reject bar
-  again; verdict held to window close Nov 2. Settlement-rules
-  equivalence still UNVERIFIED. Row in results/h35_seats_xvenue.jsonl.
-  2026-10-30 (midday, 14:12 PT snapshot + fresh PMUS BBOs): E46 0.0,
-  E47 0.0, E48 -1.0, E49 -1.0, E50 -1.0, E51 -2.0, E52 -2.0 -> day mean
-  |dev| 1.0c. Daily panel mean unchanged at 1.03c (n=8 mornings);
-  combined with midday n=9 = 1.03c. Still above the <=1c reject bar,
-  below the >=2c predict bar; no graduation. Rows in
-  results/h35_seats_xvenue.jsonl (run=midday-1412).
-  2026-10-30 (evening, 20:12 PT snapshot + fresh PMUS BBOs): E46 0.0,
-  E47 0.0, E48 -1.0, E49 -1.0, E50 0.0, E51 -2.0, E52 -2.0 -> day mean
-  |dev| 0.86c. Daily panel mean 1.03c (n=8 mornings); combined with
-  midday + evening n=10 = 1.01c. Still above the <=1c reject bar,
-  below the >=2c predict bar; no graduation. Rows in
-  results/h35_seats_xvenue.jsonl (run=evening-2012).
+- **Result:** 2026-10-31 (day-9, via h35_seats_xvenue.py): E46 0.0, E47 0.0, E48 0.0, E49 -1.0, E50 0.0, E51 -2.0, E52 -3.0 -> day mean |dev| 0.86c. Panel mean n=9 mornings = 1.01c — between the <=1c reject bar and >=2c predict bar; verdict at window close Nov 2. Settlement-rules equivalence still UNVERIFIED — and H-054 (entered today) found the Kalshi/PMUS seats contracts differ materially (Feb 1 snapshot vs election attribution), which bears on this panel's devs. Row in results/h35_seats_xvenue.jsonl.
 - **Verdict:** —
 
 ---
@@ -2070,23 +2023,7 @@ Any market counts — sports, awards, weather, Fed, crypto, anything Kalshi list
 - **Mechanism:** 15 legs quoted leg-by-leg to harvest retail flow; nobody enforces the cross-leg Σ=100 constraint; the full package needs 15 taker fills. If Σ stays 98–102c, the adding-up holds — that contained read falsifies it. (Different cut from H-027's control-vs-ladder interval, H-026's tails-vs-model, and H-035's cross-venue leg-level: this is the ladder's INTERNAL sum.)
 - **Test:** anchor Nov 3 midterms. Daily ~9am PT Oct 23–Nov 2: |Σ(15 leg YES mids) − 100c| via the order-book mid convention (h27 leg-read rules; deep-OTM zero-YES-bid legs via the explicit zero path). Sample ~11 daily reads. Predicts persistent deviation ≥3c. REJECT if Σ stays 98–102c. Free (Kalshi only). Collection starts tomorrow (this cron).
 - **Counterparty:** the ladder's maker sets. **Why-it-survives:** the 15-leg package is awkward to execute; deep-OTM legs get thin quoting; H-016's MLB ladder stayed 98–102c but the Senate ladder is thinner and more retail-driven. **Economics:** E48 is 20/21 (1c spread); a 3c+ violation concentrated in 3–4 legs is executable; the full 15-leg basket is fee-negative (Flash). A confirmed persistent violation maps to a concentrated-subset overlay, not the full basket.
-- **Result:** 2026-10-30 (day-7, from snapshot 08:12 PT): Sigma =
-  104.5c (B45 14.5, E45 9.5, E46 11.5, E47 12.5, E48 12.5, E49 10.5,
-  E50 9.5, E51 6.5, E52 5.5, E53 3.5, E54 2.5, E55 1.5, E56 1.5, E57 1.5,
-  A57 1.5), dev +4.5c. Trajectory: 105.5 / 104.0 / 102.5 / 100.5 / 104.5
-  / 105.5 / 109.0 / 104.5. Row in results/h36_seats_sum.jsonl. Window
-  closes Nov 2. NOT graduated as a thesis (sum control per Vinny
-  2026-10-25 direction; full-basket execution fee-negative).
-  2026-10-30 (midday, 14:12 PT snapshot): Sigma = 105.5c (B45 14.5,
-  E45 10.5, E46 11.5, E47 13.5, E48 12.5, E49 9.5, E50 8.5, E51 6.5,
-  E52 6.5, E53 3.5, E54 2.5, E55 1.5, E56 1.5, E57 1.5, A57 1.5), dev
-  +5.5c — up 1c from the morning read as E45/E47/E48/E52/E54 firmed.
-  Row in results/h36_seats_sum.jsonl (run=midday-1412).
-  2026-10-30 (evening, 20:12 PT snapshot): Sigma = 106.5c (B45 14.5,
-  E45 11.5, E46 11.5, E47 13.5, E48 12.5, E49 9.5, E50 8.5, E51 6.5,
-  E52 6.5, E53 3.5, E54 2.5, E55 1.5, E56 1.5, E57 1.5, A57 1.5), dev
-  +6.5c — up 1c from midday as E47/E52 firmed. Row in
-  results/h36_seats_sum.jsonl (run=evening-2012).
+- **Result:** 2026-10-31 (day-8, from snapshot 08:12 PT): Sigma = 105.5c, dev +5.5c. Trajectory: 105.5 / 104.0 / 102.5 / 100.5 / 104.5 / 105.5 / 109.0 / 104.5 / 105.5. Row in results/h36_seats_sum.jsonl. Window closes Nov 2. NOT graduated as a thesis (sum control per Vinny 2026-10-25 direction).
 - **Verdict:** —
 
 ---
@@ -2135,34 +2072,7 @@ Any market counts — sports, awards, weather, Fed, crypto, anything Kalshi list
 - **Mechanism:** venue segmentation on the House seats ladder, unmeasured (the T-003 pair registry has no House seats pair; H-035 covers Senate seats only). Kalshi lists R-seat buckets (Below 193, 193-197, 198-202, 203-207, 208-212, 213-217, 218-222, 223-227, ... — verified Oct 24 via market_find on the fresh index); PMUS lists thresholds (gte180/185/190/195/200/205/210/215/220, event 59841) — the bucket/threshold format mismatch deters anyone from wiring the comparison. If |dev| ≤ 1c, the segmentation story dies — that tight read falsifies it. (Different cut from H-035's Senate exact-seat legs and H-028's House CONTROL lag: this is House SEATS levels, bucket-vs-threshold.)
 - **Test:** anchor Nov 3 midterms. Daily ~9am PT Oct 25–Nov 2: Kalshi-implied P(R≥X) = Σ buckets entirely ≥ X plus a uniform-within-bucket split for the straddling bucket (assumption stated upfront; if the assumption drives the result — i.e., the dev collapses under a non-uniform split sensitivity — the test is INCONCLUSIVE, not confirmed). Thresholds X in {195, 200, 205, 210, 215, 220} or at bucket boundaries as the mapping requires. Metric: mean |dev| over thresholds × days. Predicts ≥ 2c. REJECT if ≤ 1c. Free (Kalshi + PMUS keyless gateway). Settlement caveat (standing T-012 rule): Kalshi settles 2027-02-01, PMUS ends 2027-01-15 — a persistent dev may be rules spread, not segmentation; check equivalence before any paired execution. Collection starts Oct 25 (this cron).
 - **Counterparty:** the other venue's maker set; paired execution via the existing paired harness IF equivalence clears, else a Kalshi-side fade. **Why-it-survives:** unmeasured pair + format mismatch; nobody's CDF-mapping code wires buckets to thresholds. **Economics:** PMUS threshold legs liquid (Senate 48 leg quoted 20/21); 2c dev → ~$0.50/trade at the $13.29 cap, daily panel through Nov 3 with rapid resolution (election Nov 3, not an 8-month lockup).
-- **Result:** 2026-10-30 (day-6): X=195 -2.0, X=200 +1.9, X=205
-  +0.18, X=210 +1.72, X=215 +0.74, X=220 -0.06 -> day mean |dev| 1.10c
-  (all six quotable). Panel mean n=6 = 2.01c — barely above the >=2c
-  bar, declining trend (daily means 2.23, 2.62, 1.37, 2.36, 2.36,
-  1.10). GRADUATED 2026-10-30: thesis draft T-015 + bayes_arm plan
-  (results/h39_bayes_plan.json) + Argon red-team (transcript
-  gemini_logs/2026-10-30_160500_redteam-T-015.md). Mechanical gates
-  FAIL (posterior mean -4.04c net, P(theta>0)=0.00 — the 7-leg pair
-  pays ~7c in leg fees vs a 5.10c max observed dev) and Argon returned
-  EXIT (fee hurdle, uniform-split artifact per H-049, unverified
-  settlement equivalence). T-015 stays DRAFT, closes not armed Nov 2
-  with H-039. Settlement-rules equivalence still UNVERIFIED. Row in
-  results/h39_house_xvenue.jsonl.
-  2026-10-30 (midday, 14:12 PT snapshot + fresh PMUS BBOs): X=195 -2.3,
-  X=200 +2.6, X=205 +0.8, X=210 +2.53, X=215 +2.52, X=220 +0.18 -> day
-  mean |dev| 1.82c. Daily panel mean stays 2.01c (n=6 mornings);
-  combined with midday n=7 = 1.98c, just under the >=2c bar. T-015
-  already graduated this morning (gates FAIL, Argon EXIT, DRAFT not
-  armed) — the midday read changes nothing; it closes not armed Nov 2
-  with H-039. Rows in results/h39_house_xvenue.jsonl (run=midday-1412).
-  2026-10-30 (evening, 20:12 PT snapshot + fresh PMUS BBOs): X=195 -2.0,
-  X=200 +3.7, X=205 +1.78, X=210 -1.51, X=215 +1.62, X=220 +0.36 -> day
-  mean |dev| 1.83c. Daily panel mean stays 2.01c (n=6 mornings);
-  combined with midday + evening n=8 = 1.96c, just under the >=2c bar.
-  T-015 already graduated this morning (gates FAIL, Argon EXIT, DRAFT
-  not armed) — the evening read changes nothing; it closes not armed
-  Nov 2 with H-039. Rows in results/h39_house_xvenue.jsonl
-  (run=evening-2012).
+- **Result:** 2026-10-31 (day-7): X=195 -3.3, X=200 -2.8, X=205 -0.52, X=210 -1.23, X=215 +1.29, X=220 -0.2 -> day mean |dev| 1.56c. Panel mean n=7 mornings = 1.95c — now just UNDER the >=2c bar (was 2.01c). T-015 already graduated 2026-10-30 (gates FAIL, Argon EXIT, DRAFT not armed) — closes not armed Nov 2 with H-039. Settlement-rules equivalence still UNVERIFIED. Row in results/h39_house_xvenue.jsonl.
 - **Verdict:** —
 
 ---
@@ -2175,26 +2085,7 @@ Any market counts — sports, awards, weather, Fed, crypto, anything Kalshi list
 - **Mechanism:** the two venues' ladder books are quoted by different maker sets and nobody enforces cross-venue adding-up; the partitions are mappable (Kalshi B45→PMUS lte45, E46–E56→PMUS 46–56, E57+A57→PMUS gte57), so the Σ comparison is apples-to-apples despite different leg counts. If |Σ_K − Σ_P| ≤ 1c, the segmentation story dies — that tight read falsifies it. (Different cut from H-036's Kalshi-INTERNAL Σ, H-035's leg-level devs, and H-027's control-vs-ladder interval: this is Σ-vs-Σ, the venue-level adding-up gap.)
 - **Test:** anchor Nov 3 midterms. Daily ~9am PT Oct 26–Nov 2: Σ(Kalshi 15 mids, h27 leg-read rules) vs Σ(PMUS 13 BBO mids). Metric: mean |Σ_K − Σ_P| over ~8 days. Predicts ≥ 2c. REJECT if ≤ 1c. Free (Kalshi + PMUS keyless gateway). Caveat (standing T-012 rule): settlement-rules equivalence is UNVERIFIED — Kalshi settles seats held 2027-02-01, PMUS resolves on election-night attribution; a persistent Σ gap may be rules spread, not segmentation, and must be checked before any paired execution. Collection starts Oct 26 (this cron).
 - **Counterparty:** the other venue's ladder maker set. **Why-it-survives:** not fungible; ladder Σ is an unmeasured aggregate (everyone measures legs, nobody sums both venues); H-035 already shows leg-level devs averaging 1.21c with a consistent Kalshi-below-PMUS sign, which predicts a Σ gap in the same direction. **Economics:** E48 20/21 liquid; a 2c Σ gap concentrated in 3–4 legs → ~$0.50/trade at the $13.29 cap, daily panel through Nov 3 with rapid resolution (election Nov 3, not a lockup).
-- **Result:** 2026-10-30 (day-5): Kalshi Sigma 104.5c vs PMUS Sigma
-  108.0c (12 legs; gte57 unquotable again — market not OPEN) -> gap
-  3.5c (5.0c if gte57 at prior 1.5c). Panel gaps: 9.0 / 6.0 / 6.0 / 3.0
-  / 3.5, mean 5.5c, above the >=2c bar. PMUS-side over-round, not
-  directly executable; settlement equivalence UNVERIFIED. Row in
-  results/h40_senate_sum_xvenue.jsonl. Window closes Nov 2. NOT
-  graduated as a thesis (cheap control only, per Vinny 2026-10-25
-  direction).
-  2026-10-30 (midday, 14:12 PT snapshot + fresh PMUS BBOs): Kalshi
-  Sigma 105.5c vs PMUS Sigma 110.0c (12 legs; gte57 unquotable again —
-  gateway returns no market data) -> gap 4.5c (PMUS over-rounds more).
-  Panel gaps: 9.0 / 6.0 / 6.0 / 3.0 / 3.5 / 4.5 (midday), mean 5.33c,
-  above the >=2c bar. Row in results/h40_senate_sum_xvenue.jsonl
-  (run=midday-1412).
-  2026-10-30 (evening, 20:12 PT snapshot + fresh PMUS BBOs): Kalshi
-  Sigma 106.5c vs PMUS Sigma 111.5c (12 legs; gte57 unquotable again —
-  gateway returns no market data) -> gap 5.0c (PMUS over-rounds more).
-  Panel gaps: 9.0 / 6.0 / 6.0 / 3.0 / 3.5 / 4.5 (midday) / 5.0
-  (evening), mean 5.29c, above the >=2c bar. Row in
-  results/h40_senate_sum_xvenue.jsonl (run=evening-2012).
+- **Result:** 2026-10-31 (day-6): Kalshi Sigma 105.5c vs PMUS Sigma 111.5c (13 legs; gte57 quotable today at 1.5c) -> gap +6.0c. Panel gaps 9.0 / 6.0 / 6.0 / 3.0 / 3.5 / 6.0, mean 5.58c, above the >=2c bar. PMUS-side over-round, not directly executable; settlement equivalence UNVERIFIED. Row in results/h40_senate_sum_xvenue.jsonl. Window closes Nov 2. NOT graduated as a thesis (cheap control only).
 - **Verdict:** —
 
 ---
@@ -2226,26 +2117,7 @@ Any market counts — sports, awards, weather, Fed, crypto, anything Kalshi list
 - **Mechanism:** the control market and the seats buckets are quoted by different maker sets on the same venue; nobody enforces the distribution→binary consistency (P(D majority) is exactly P(R≤217)); retail control flow moves the binary while bucket makers quote the distribution.
 - **Test:** anchor Nov 3 midterms. Daily ~9am PT Oct 27–Nov 2: implied = sum of bucket mids entirely ≤217 (Below 193 through 213-217); dev = CONTROLH-2026-D mid − implied. Metric: mean |dev|. Predicts ≥2c. REJECT if ≤1c. Free (Kalshi only). DAY-1 GATES (before the first read counts): (1) reconcile the control-mid convention (the s17 row's 90.35 vs the order-book bid/ask convention) and (2) read both contracts' settlement rules for definition divergence (vacancies, independents caucusing, speaker-vote rules) — if the rules differ materially, the test is INCONCLUSIVE, not confirmed. Day-0 spot check Oct 26 (unreconciled): control D ~90.0–90.35 vs implied 84.0 → gap ~6.0–6.35c.
 - **Counterparty:** the control book's retail flow / bucket makers. **Why-it-survives:** same-venue cross-book consistency is unmeasured; the two books have different maker sets and no arbitrage link forces convergence except by trading both sides. **Economics:** control legs liquid (1c spreads); at the $13.29 cap on a ~90c leg (~14 contracts), a 2c gap ≈ $0.28/trade, a 6c gap ≈ $0.89/trade; rapid resolution Nov 3. (Different cut from H-027's Senate control-vs-ladder interval, H-028's House control vs PMUS, and H-039's Kalshi buckets vs PMUS thresholds: this is Kalshi-INTERNAL House control vs House seats distribution.)
-- **Result:** 2026-10-30 (day-4, from snapshot): buckets Sigma =
-  100.8c; implied P(R<=217)=90.9c; CONTROLH-2026-D 92.45c -> dev
-  +1.55c. Panel: +4.15 / +3.70 / +2.15 / +1.55, mean 2.89c — still
-  above the >=2c bar but decaying toward the 1c invalidation bar
-  (fires at two consecutive reads <=1c; not yet). T-014 thesis draft
-  exists (DRAFT, NOT live-armed, Argon EXIT 2026-10-29). Window
-  closes Nov 2.
-  2026-10-30 (midday, 14:12 PT snapshot): buckets Sigma = 100.5c;
-  implied P(R<=217)=90.0c; CONTROLH-2026-D 93.65c -> dev +3.65c.
-  Panel: +4.15 / +3.70 / +2.15 / +1.55 / +3.65 (midday), mean 3.04c —
-  above the >=2c bar; the morning's decay toward the 1c invalidation
-  line reversed as the control leg firmed 1.2c while the buckets sat
-  still. No new graduation; T-014's red-team flags hold until resolved
-  in writing.
-  2026-10-30 (evening, 20:12 PT snapshot): buckets Sigma = 100.8c;
-  implied P(R<=217)=90.9c; CONTROLH-2026-D 93.55c -> dev +2.65c.
-  Panel: +4.15 / +3.70 / +2.15 / +1.55 / +3.65 (midday) / +2.65
-  (evening), mean 2.98c — above the >=2c bar; the invalidation line
-  (two consecutive reads <=1c) has not fired. No new graduation;
-  T-014's red-team flags hold until resolved in writing.
+- **Result:** 2026-10-31 (day-5, from snapshot): buckets Sigma <=217 = 89.9c, CONTROLH-2026-D 93.85c -> dev +3.95c. Panel +4.15 / +3.70 / +2.15 / +1.55 / +3.95, mean 3.10c — above the >=2c bar; invalidation line (two consecutive reads <=1c) not fired. T-014 thesis draft exists (DRAFT, NOT live-armed, Argon EXIT 2026-10-29); red-team flags hold until resolved in writing. Window closes Nov 2.
 - **Verdict:** —
 
 ---
@@ -2275,43 +2147,7 @@ Any market counts — sports, awards, weather, Fed, crypto, anything Kalshi list
 - **Counterparty:** weather-ladder makers and retail point-bettors.
 - **Why-it-survives:** nobody prices distribution width on weather ladders; the width is invisible to point bettors, and weather is deeply neglected by institutional quants relative to macro/politics.
 - **Economics:** ladder legs trade at 1c spreads; a systematic 1°F+ width gap misprices ATM-adjacent legs by 1–3c; at the $13.29 cap that is ~$0.20–0.40/trade per city-day, daily, with next-day settlement (no lockup).
-- **Result:** 2026-10-30 (day-3): LAX only (NYC/CHI gate-failed in
-  h4). Ladder sigma 1.35F (mu 72.20, sse 0.0014; fit from upper-edge
-  cumprob points + upper-tail CDF point, normal-CDF grid fit) vs
-  ensemble 1.18F -> diff +0.17F. Panel: -0.13, +0.05, +0.17 -> mean
-  +0.03F, far below the >=1.0F bar. S-028 same-day validation gap
-  CLOSED: fresh ensemble pull (forecast_days=3) returns 39 member
-  arrays; Oct 30 sigmas NYC 1.10 / CHI 0.51 / LAX 1.18F, saved to
-  results/s28_ensemble_oct30.json for reuse Oct 31/Nov 1. Row in
-  results/h44_weather_width.jsonl. Window to Nov 3.
-  2026-10-30 (midday tail check, 14:12 PT, task item 4): today's
-  ladders read directly — NYC/CHI books effectively resolved (all legs
-  0.5c zero-bid except 99c YES-bid stubs on NYC B69.5 and CHI T60, no
-  ask side); LAX live (B71.5 91.0c, B73.5 8.5c). IEM ASOS observed max
-  so far: NYC 70.0F, CHI 57.0F, LAX 70.0F (NWS forecast highs 69/57/67;
-  ensemble means 70.4/60.1/70.28). NO tail leg priced >=5c anywhere;
-  the LAX >74/<67 tails sit at 0.5c (correctly ~0 — observed max
-  already 70.0). LAX B71.5 at 91c vs ensemble 70.28F is the standing
-  LAX warmth pattern (H-004/H-046), not a new tail dislocation; no
-  trade (no TWC-anchored edge, no written trigger). Anchor note: no
-  direct TWC feed exists in the lab — the anchor used was the IEM ASOS
-  station observation (the record TWC settles on) + the Open-Meteo
-  ensemble; the IEM daily.py endpoint 422s on year/month/day params,
-  use /api/1/daily.json?network=&station=&date= instead.
-  2026-10-30 (evening tail check, 20:12 PT, task item 4): today's
-  ladders read directly — NYC/CHI books effectively resolved (all legs
-  0.5c zero-bid except one-sided winner stubs: NYC B69.5, CHI T60, no
-  ask side); LAX nearly resolved (all legs 0.5c zero-bid except B71.5
-  one-sided, no NO levels — the 71-72 bucket holds the winner). IEM
-  ASOS observed max so far: NYC 70.0F, CHI 57.0F, LAX 72.0F (up from
-  70.0 at midday; NWS forecast highs 69/57/67). NO tail leg priced
-  >=5c anywhere; the LAX >74/<67 tails sit at 0.5c (correctly ~0 —
-  observed max already 72.0). The LAX actual (72 vs NWS 67) is the
-  standing LAX warmth pattern (H-004/H-046), not a new tail
-  dislocation; no trade (no TWC-anchored edge, no written trigger).
-  Tomorrow's Oct 31 ladders are listed (5 open legs each city), so the
-  morning read can proceed. Row in results/h4_weather_bias.jsonl
-  (type=evening-tail).
+- **Result:** 2026-10-31 (day-4): CHI ladder sigma 0.55F (mu 60.90, sse 0.0050) vs ensemble 1.37F -> diff -0.82F. Panel n=4, mean -0.18F — far below the >=1.0F bar. Ensemble fix: api.open-meteo.com/v1/ensemble 404s; correct host is ensemble-api.open-meteo.com/v1/ensemble (39 members, temperature_2m_max_memberNN keys, degC x1.8). Oct 31 ensemble: NYC mean 58.63/sigma 0.89; CHI 58.52/1.37; LAX 69.85/1.16, saved to results/s28_ensemble_oct31.json. Row in results/h44_weather_width.jsonl. Window to Nov 3.
 - **Verdict:** —
 - **Note:** Flash red-team flag carried forward: makers may price off HRRR/ECMWF regional models rather than DWD ICON — a systematic gap could be a model difference (ICON physics vs HRRR urban heat-island adjustment at Central Park/Midway), not a market mispricing. If the gap is large and persistent, the verdict must check it against a second ensemble model (e.g. GFS ensemble) before claiming an edge. Cost: free (Kalshi + NWS + Open-Meteo keyless). Depends on S-028 (TRIAL, endpoint validated 2026-10-27).
 
@@ -2327,12 +2163,7 @@ Any market counts — sports, awards, weather, Fed, crypto, anything Kalshi list
 - **Counterparty:** October ladder makers and retail flow.
 - **Why-it-survives:** thin book, no daily nowcast→ladder screen exists in the lab or (to our knowledge) in retail tooling; the nowcast is public but unmonitored as a ladder fair.
 - **Economics:** October ladder legs trade at 1c spreads; a 0.05pp mu gap moves at-the-money legs by several cents; at the $13.29 cap on an ATM leg that is roughly $0.50–1.00 per trade, with a Nov 10 print resolving in 14 days (no lockup).
-- **Result:** 2026-10-30 (day-3): 9/12 legs two-sided, mu 0.220%,
-  sigma 0.08, sse 0.0032, nowcast 0.2421% (checked 2026-10-30T15:12Z,
-  unchanged) -> dev -0.0221pp. Panel mean n=3 = -0.0204pp — just
-  outside the <=0.02pp reject band. Note: egress tunnel was down at
-  first attempt; egress_ensure.sh restored it (proxy:200) before the
-  successful read. Row in results/h45_cpi_mu.jsonl. Window to Nov 9.
+- **Result:** 2026-10-31 (day-4): 9/12 legs two-sided, mu 0.220%, sigma 0.10, sse 0.0046, nowcast 0.2421% (checked 2026-10-31T15:12Z, unchanged) -> dev -0.0221pp. Panel mean n=4 = -0.0208pp — just outside the <=0.02pp reject band. Row in results/h45_cpi_mu.jsonl. Window to Nov 9.
 - **Verdict:** —
 - **Note:** Flash red-team flag carried forward: the Cleveland Fed nowcast is itself biased vs private consensus (post-pandemic residual seasonality, energy passthrough lags) — a persistent gap could be nowcast error, not market error. The verdict must note this confound; a ladder-vs-survey-consensus check would separate the two if a consensus input is available. Cost: free (Kalshi + Cleveland Fed keyless feed). Catalyst: October CPI print, Nov 10, 8:30am ET.
 
@@ -2351,14 +2182,7 @@ Any market counts — sports, awards, weather, Fed, crypto, anything Kalshi list
 - **Counterparty:** weather-ladder point bettors (the flow that would have to be wrong for the ladder to lose to the forecast).
 - **Why-it-survives:** nobody scores the weather ladder as a forecaster — it is traded as a betting book, not evaluated as a model, and settlement actuals are public but unwired into the lab's reads until S-030.
 - **Economics:** thin as a standalone trade (~$0.20–0.40/trade per city-day) — its value is as the model-validation leg for H-004: if the ladder loses to the forecast by ≥0.5°F, the warmth bias is a real edge input; if it wins, H-004's bias is forecast error, not market error, and the lab stops trading it. Daily settlement, no lockup.
-- **Result:** 2026-10-30 (day-2): IEM daily API gives LAX Oct 29
-  actual 73.0F. Oct 29 h4 LAX: NWS 70 / ladder 72.37 -> ladder err 0.63
-  vs NWS err 3.0. New panel file results/h46_weather_skill.jsonl
-  (day-1: Oct 28 CHI ladder err 0.07 vs NWS 2.0; LAX 0.27 vs 2.0).
-  Panel n=3: MAE ladder 0.32F vs NWS 2.33F, ladder-minus-NWS -2.01F —
-  strongly against H-046's prediction (ladder worse by >=0.5F).
-  NYC/CHI Oct 29 had no ladder mean (gate-failed), so no skill points.
-  Verdict by Nov 11.
+- **Result:** 2026-10-31 (day-3): Oct 30 LAX skill point added — NWS 67, ladder mean 72.02, ASOS actual 72.0 -> ladder err 0.02 vs NWS err 5.0. Panel n=4: MAE ladder 0.25F vs NWS 3.0F, ladder-minus-NWS -2.75F — strongly against the prediction (ladder worse by >=0.5F). Row in results/h46_weather_skill.jsonl. Verdict by Nov 11.
 - **Verdict:** —
 - **Note:** BACKFILL PRIOR (2026-10-28, S-030 first dataset, results/s30_asos_first.json): on completed H-004 panel days Oct 20–27 (n=16), the ladder BEAT the forecast against actuals (MAE 0.78°F vs 1.94°F, ladder-minus-NWS −1.16°F), driven by LAX days where NWS underforecast by 4–6°F while the ladder tracked actuals. This backfill is a design-validation, NOT the forward test panel — but it means H-046 starts against its own prediction, and a forward confirm would be a genuine inversion of the H-004 edge story. Flash red-team flag carried forward: the Kalshi contract settles on the ASOS maximum calendar-day temperature in the daily climate report — which is exactly what S-030 pulls, so the test is apples-to-apples on settlement; the NWS point forecast predicts the meteorological daytime peak and can miss midnight/pre-frontal spikes, which is a forecast-side confound to note, not a ladder-side excuse. Cost: free. Depends on S-030 (TRIAL).
 
@@ -2389,36 +2213,7 @@ Any market counts — sports, awards, weather, Fed, crypto, anything Kalshi list
 - **Mechanism:** interior legs are quoted by ladder makers tracking the ladder's own shape; tail legs are thin and retail-driven, priced off stale polling-error correlation (the lab's imported rho=0.65 vs the market-implied ~0.15–0.25 from the T-002 recalibration lesson). If the tails are priced off a different (fatter) rho than the interior, the ladder is internally inconsistent — a within-venue consistency gap, not a model-vs-market gap. If the interior-fitted rho predicts the tails within 1c, the ladder is consistent and the story dies.
 - **Test:** anchor Nov 3 midterms. Daily Oct 29–Nov 2: fit rho via senate_model.simulate() with live race probs (Kalshi race quotes), choosing the rho whose simulated interior-leg distribution best matches the traded interior mids; predict B45/A57 from the fitted rho; compare to traded tail mids. Metric: mean |fitted tail − traded tail| over days. Predicts ≥2c. REJECT if ≤1c. Free (Kalshi only).
 - **Counterparty:** tail-leg makers pricing off stale correlation. **Why-it-survives:** fitting rho to 15 interior legs and checking tails is work nobody does on a 5-day fuse; the tails are thin and retail-driven. **Economics:** B45 bid 10 / ask 11 (spread 1c, live Oct 29), taker fee at 11c = 1c; if fitted-rho fair is ≥2c above the ask, edge net of fee ~1c+; probationary cap $6.50 max loss (2.5% of ~$260) → ~59 contracts → ~$0.60–1.20/trade; resolves Nov 3. Leg/side: BUY B45 YES at 11c ask, marketable (contingent on the fitted gap clearing 2c).
-- **Result:** 2026-10-30 (day-2): FIRST REAL rho fit —
-  senate_model.assemble_probs() returned 35 race probs, missing
-  competitive: [] (no 429 today). rho_fit = 0.45, interior SSE 1.69
-  (tight fit on E46-E54 traded mids from snapshot). B45 fitted 12.75c
-  vs traded 14.5c -> gap -1.75c; A57 fitted 0.66c vs traded 1.5c ->
-  gap -0.84c. Mean |gap| 1.30c — between the <=1c reject bar and >=2c
-  predict bar. Day-1 was a partial normal-baseline only (not a rho
-  fit), so the rho panel is n=1. Tails trade ABOVE the fitted-rho
-  prediction (market prices fatter tails than interior-implied rho).
-  Ladder over-round (104.5c) not normalized out — normalized B45 gap
-  would be -1.13c. Row in results/h48_tail_rho.jsonl. Window closes
-  Nov 2. Does NOT clear its >=2c bar — no graduation.
-  2026-10-30 (midday, 2nd rho fit): senate_model.assemble_probs()
-  33/35 race probs (no competitive missing; 2 safe seats on priors).
-  rho_fit = 0.50, interior SSE 5.41 (looser than the morning's 1.69 as
-  E47/E48/E50/E52/E54 moved). B45 fitted 12.94c vs traded 14.5c ->
-  gap -1.56c; A57 fitted 0.89c vs traded 1.5c -> gap -0.61c. Mean
-  |gap| 1.08c — between the <=1c reject bar and >=2c predict bar;
-  rho-fit panel n=2, mean |gap| 1.19c. Tails trade ABOVE the
-  fitted-rho prediction again. Row in results/h48_tail_rho.jsonl
-  (run=midday-1412).
-  2026-10-30 (evening, 3rd rho fit): senate_model.assemble_probs()
-  35/35 race probs (no competitive missing). rho_fit = 0.52, interior
-  SSE 5.34. B45 fitted 13.43c vs traded 14.5c -> gap -1.07c; A57
-  fitted 0.98c vs traded 1.5c -> gap -0.52c. Mean |gap| 0.80c — below
-  the <=1c reject bar on this read alone; rho-fit panel n=3 mean
-  |gap| (1.30 / 1.08 / 0.80) = 1.06c, still between the bars, decaying
-  toward rejection. Tails trade ABOVE the fitted-rho prediction a
-  third straight read. Row in results/h48_tail_rho.jsonl
-  (run=evening-2012). Window closes Nov 2. No graduation.
+- **Result:** 2026-10-31 (day-3, 4th rho fit): senate_model.assemble_probs() 35 race probs, missing competitive []. rho_fit = 0.48, interior SSE 6.41. B45 fitted 13.54c vs traded 14.5c -> gap -0.96c; A57 fitted 0.80c vs traded 1.5c -> gap -0.70c. Mean |gap| 0.83c. Rho panel n=4 mean |gap| 1.00c (1.30 / 1.08 / 0.80 / 0.83) — exactly AT the <=1c reject bar; tails trade ABOVE the fitted-rho prediction for the 4th straight read. Row in results/h48_tail_rho.jsonl. Window closes Nov 2. Does NOT clear its >=2c bar — no graduation.
 - **Verdict:** —
 - **Note:** Flash red-team flag carried forward: tail pricing may be longshot bias / inventory premium for un-hedgeable jump risk, not a correlation misfit — the fitted-rho test separates the two only if the interior fit is tight (if interior legs themselves deviate from the fitted copula by >1c, the model, not the tails, is wrong). Cost: free. Depends on senate_model.py + live race quotes.
 
@@ -2462,44 +2257,13 @@ Any market counts — sports, awards, weather, Fed, crypto, anything Kalshi list
 
 ### H-050 — Maker rebate + spread: resting orders on PMUS beat taker execution on Kalshi (validation-track, quoting direction)
 - **Proposed:** 2026-10-29
-- **Status:** TESTING (validation-track, hard window: collection to Nov 10, 2026, verdict by Nov 11, 2026; does not count toward trade-track WIP cap)
+- **Status:** REJECTED (2026-10-30 — see Verdict)
 - **Market(s):** PMUS Senate/House control (gateway BBO) vs Kalshi CONTROLS-2026 / CONTROLH-2026
 - **Hypothesis:** resting paper orders at the BBO on PMUS earn spread + maker rebate net of adverse selection, beating taker execution on Kalshi by >=1c per share over the paper panel.
 - **Mechanism:** PMUS pays makers a rebate of -0.0125*p*(1-p) per share (about 0.3c at 60c), while Kalshi charges takers about 2c at 60c; retail marketable flow hits resting orders, so the maker captures spread plus rebate, and adverse selection is limited on liquid control books where fair value moves slowly except on news days, which are measured separately.
 - **Test:** daily Oct 30-Nov 10: paper-rest at PMUS BBO, simulate a fill when the BBO moves through the order, record spread capture, rebate, and the adverse move in the next hour from snapshot/trade data. Metric: mean net per filled share = spread/2 + rebate - adverse move. Predicts >= +1.0c. REJECT if <=0c. Sample: ~10 days x 2 books, target >=20 paper fills. Free (PMUS gateway + Kalshi snapshot). First read Oct 30: baseline spreads and rebate math.
 - **Counterparty:** marketable retail flow hitting resting orders. **Why-it-survives:** nobody in the lab has measured maker economics, only taker fees; the quoting template exists but no test has ever been run in this direction. **Economics:** validation only, no trade; if paper net >=1c, next step is a quoting plan plus the fill-tracking prerequisite and a probationary live test; if <=0c, kill quoting as a standalone edge.
-- **Result:** 2026-10-30 (day-1 baseline, results/
-  h50_maker_panel.jsonl): PMUS control books LOCKED (0c spreads all
-  four legs: House D 93/93, House R 7/7, Senate R 31/31, Senate D
-  70/70) — no spread to capture; only maker economics is the
-  0.08-0.27c rebate (0.0125*p*(1-p)). Kalshi spreads: CONTROLS D/R
-  1.0c, CONTROLH D/R 0.1c. Kalshi taker fees 1-2c. Maker-vs-taker swing
-  1-2.3c before adverse selection. Paper-rest design: rest BUY at PMUS
-  bid / SELL at PMUS ask; fill check vs tomorrow's BBO; first fill
-  observation lands Oct 31. Window to Nov 10, verdict by Nov 11.
-  2026-10-30 (midday BBO check vs the morning paper rest): PMUS House
-  D 94/94 (was 93/93), House R 7/7, Senate R 29/29 (was 31/31), Senate
-  D 71/71 (was 70/70) — books still LOCKED (0c spreads). 4 of 8 paper
-  rests would have filled by midday: House D SELL @93 (adverse +1.0c),
-  House R BUY @7 and SELL @7 (adverse 0.0c), Senate R BUY @31 (adverse
-  +2.0c), Senate D SELL @70 (adverse +1.0c). Net per filled share = 0
-  spread + 0.08-0.27c rebate - adverse = negative on 3 of 4 fills —
-  adverse selection already swamping the rebate intraday, consistent
-  with the morning note that any fill on a locked book is adverse by
-  construction. Bonus intraday check, not the panel metric; the first
-  design fill observation still lands Oct 31. Row in
-  results/h50_maker_panel.jsonl (run=midday-1412, type=midday).
-  2026-10-30 (evening BBO check vs the morning paper rest): PMUS House
-  D 94/94 (was 93/93), House R 6/7 (spread opened to 1c), Senate R
-  29/29 (was 31/31), Senate D 70/70 (back to 70/70) — 5 of 8 paper
-  rests would have filled by evening: House D SELL @93 (adverse +1.0c),
-  House R BUY @7 (adverse +0.5c), Senate R BUY @31 (adverse +2.0c),
-  Senate D BUY @70 and SELL @70 (adverse 0.0c). Net per filled share =
-  0 spread + 0.07-0.26c rebate - adverse = -0.93 / -0.42 / -1.74 /
-  +0.26 / +0.26c — negative on 3 of 5 fills, adverse selection still
-  swamping the rebate intraday. Bonus intraday check, not the panel
-  metric; the first design fill observation still lands Oct 31. Row in
-  results/h50_maker_panel.jsonl (run=evening-2012, type=evening).
+- **Result:** 2026-10-31 (day-2, first design fill observation, results/h50_maker_panel.jsonl): 5 of 8 paper rests filled, mean net -0.65c per filled share (fills: -0.92, +0.08, +0.08, -1.73, -0.74) — against the >=+1.0c bar; adverse selection swamping the rebate, consistent with Oct 30 intraday checks. Oct 31 PMUS BBOs: House D 94/94, House R 7/7, Senate R 29/29, Senate D 71/71. Window to Nov 10, verdict by Nov 11.
 - **Verdict:** —
 
 ---
@@ -2554,7 +2318,7 @@ Any market counts — sports, awards, weather, Fed, crypto, anything Kalshi list
 - **Test:** daily Oct 30-Nov 9: normal-CDF fit to the two-sided core legs (same fit_normal as H-045; thresholds 0.0-1.0, 0.1 steps); metric mean(mu - core nowcast) in pp. Predicts |mean| >= 0.05pp. REJECT if |mean| <= 0.02pp. Sample: ~10 daily reads. Free (Kalshi + Cleveland Fed nowcast). First read Oct 30: day-1 fit.
 - **Counterparty:** CPI-ladder makers who quote headline and core off the same stale nowcast vintage. **Why-it-survives:** the core ladder is a separate book from the headline ladder with its own maker set, and the core nowcast is a separate series — the cross-check is unwired on both sides. **Economics:** central leg KXCPICORE-26OCT-T0.2 at 45c ask, fee 2c; a 0.05pp mu dev moves the T0.2 leg by ~25c (normal-CDF slope at sigma ~0.08pp), so at the 0.05pp bar the 13-contract probationary position (13 x 47c = $6.11 max loss) expects ~$3.25. Catalyst: Oct CPI print Nov 10.
 - **Trade shape:** leg KXCPICORE-26OCT-T0.2, side YES if fitted mu sits below the core nowcast by >= 0.05pp (NO if above), spread 1c (bid 44/ask 45, verified Oct 30), fee 2c at 45c, size 13 contracts, route marketable via the CA-egress prod client (Economics category).
-- **Result:** 2026-10-30 (day-1): 7/11 legs two-sided, mu 0.180%, sigma 0.10, sse 0.0047, core nowcast 0.2114% -> dev -0.0314pp — between the 0.02pp reject band and the 0.05pp confirm bar, neutral on day 1 (same zone as H-045's day-1). Row in results/h52_core_cpi_mu.jsonl. Flash-triage winner #1, 2026-10-30, ranked 1st (tied 29/35 with H-053).
+- **Result:** 2026-10-31 (day-2): 7/11 legs two-sided, mu 0.180%, sigma 0.11, sse 0.0136, core nowcast 0.2114% -> dev -0.0314pp (same as day-1). Panel mean n=2 = -0.0314pp — between the 0.02pp reject band and the 0.05pp confirm bar. Row in results/h52_core_cpi_mu.jsonl. Window to Nov 9, verdict by Nov 10.
 - **Verdict:** —
 
 ---
@@ -2568,24 +2332,33 @@ Any market counts — sports, awards, weather, Fed, crypto, anything Kalshi list
 - **Test:** daily Oct 30-Nov 20: FedWatch Dec 9 hike prob (fedwatch_pull.py, rolled to December Oct 30, Argon CLEAN) vs Kalshi Dec-H25 mid. Metric: mean dev = FedWatch hike prob - Kalshi mid, in cents. Predicts >= 5c. REJECT if <= 2c. Sample: 15 daily reads. Free (Kalshi + FedWatch). First read Oct 30: day-1 dev.
 - **Counterparty:** December-leg retail flow and the thin back-month maker set. **Why-it-survives:** the December legs are a different book from October's; the back-month lag is a book-structure effect, not a single mispricing anyone arbitrages — and the clean arb (futures vs Kalshi) is not executable from the lab's seat. **Economics:** BUY YES Dec-H25 at ask 72c, fee 2c; executable gross edge 79.9-72 = 7.9c, net 5.9c. Probationary cap $6.50 -> 8 contracts x 74c = $5.92 max loss; expected +$0.47 at the 5.9c net edge if the gap is real. Catalyst Dec 9 (test window is the dev persistence, Nov 1-20).
 - **Trade shape:** leg KXFEDDECISION-26DEC-H25, side BUY YES, spread 1.0c (bid 71/ask 72, Oct 30 snapshot), fee 2c at 72c, size 8 contracts, route marketable via the CA-egress prod client (Economics category).
-- **Result:** 2026-10-30 (day-1): FedWatch fresh pull (trade_date Oct 29): hike 79.9% (hold 20.1%); Kalshi Dec-H25 mid 71.5c (bid 71/ask 72) -> dev -8.4c (Kalshi below FedWatch) — above the >=5c bar on day 1. fedwatch_pull.py rolled to December (MEETING 2026-12-09, H25 KXFEDDECISION-26DEC-H25), Argon CLEAN (transcript gemini_logs/2026-10-30_fedwatch-december-rollover-codereview.md), verified live (row in results/fedwatch_daily.jsonl). Row in results/h53_dec_fedwatch.jsonl. Flash-triage winner #2, 2026-10-30, ranked 2nd (tied 29/35 with H-052).
-  2026-10-30 (midday, 14:12 PT snapshot): FedWatch unchanged
-  (trade_date Oct 29, hike 79.9%); Kalshi Dec-H25 mid 68.5c (bid
-  68/ask 69, down 3c from the morning's 71.5) -> dev -11.4c — SECOND
-  observation above the >=5c bar. GRADUATION CHECK: 2 observations
-  above bar, but the catalyst (Dec 9 meeting) is 40 days out, outside
-  the 14-day graduation window, so NO thesis draft / bayes_arm plan /
-  Argon red-team is queued this run; the panel keeps collecting to its
-  Nov 20 window (verdict by Nov 21). Row in
-  results/h53_dec_fedwatch.jsonl (run=midday-1412).
-  2026-10-30 (evening, 20:12 PT snapshot): FedWatch unchanged
-  (trade_date Oct 29, hike 79.9%); Kalshi Dec-H25 mid 69.5c (bid
-  69/ask 70, up 1c from the midday's 68.5) -> dev -10.4c — THIRD
-  observation above the >=5c bar; panel mean |dev| (8.4 / 11.4 / 10.4)
-  = 10.07c. GRADUATION CHECK: 3 observations above bar, but the
-  catalyst (Dec 9 meeting) is still 40 days out, outside the 14-day
-  graduation window, so NO thesis draft / bayes_arm plan / Argon
-  red-team is queued this run; the panel keeps collecting to its
-  Nov 20 window (verdict by Nov 21). Row in
-  results/h53_dec_fedwatch.jsonl (run=evening-2012).
+- **Result:** 2026-10-31 (day-2): FedWatch STALE (last good Oct 29, hike 79.9% — pull attempted, CME HTTP/2 stream reset; fedwatch_status.json shows 1 consecutive failure from the 08:02 PT attempt, treat as 2 in substance); Kalshi Dec-H25 mid 69.5c (bid 69/ask 70) -> dev -10.4c — 4th observation above the >=5c bar; panel mean |dev| 10.15c (8.4 / 11.4 / 10.4 / 10.4). Catalyst Dec 9 is 39 days out, outside the 14-day graduation window — NO thesis draft. Row in results/h53_dec_fedwatch.jsonl. Window to Nov 20, verdict by Nov 21.
+- **Verdict:** —
+
+---
+
+### H-054 — Senate seats E52 leg: persistent cross-venue discount (concentrated subset of H-035)
+- **Proposed:** 2026-10-31
+- **Status:** INCONCLUSIVE (2026-10-31 — day-1 settlement-rules gate: Kalshi Feb 1 snapshot vs PMUS election attribution; see Verdict)
+- **Market(s):** Kalshi RSENATESEATS-27-E52 vs PMUS scc-senate-gop-2026-11-03-52
+- **Hypothesis:** the E52 leg (P(R=52)) is discounted >=2c on Kalshi vs PMUS while neighboring legs agree — a leg-specific mispricing, not a ladder-wide gap.
+- **Mechanism:** PMUS's deeper book prices a fatter mass at 52; Kalshi's thin leg gets less maker attention. (As written; the day-1 rules audit found the contracts differ, so the mechanism as stated does not hold — see Result.)
+- **Test:** anchor Nov 3 midterms. Day-1 gate (Oct 31, this cron): read both contracts' settlement rules before any panel point counts; if the rules differ materially the test is INCONCLUSIVE, not confirmed. Panel (had the gate passed): daily Oct 31–Nov 2, mean E52 dev <= -2c -> CONFIRM; closes to >= -1c -> REJECT. Free (Kalshi + PMUS gateway).
+- **Counterparty:** PMUS's deeper seats book vs Kalshi's thin E52 leg. **Why-it-survives:** H-035 measures the ladder mean and misses leg-level persistence; E52 printed -2.0 / -2.0 / -2.0 / -3.0c on Oct 30–31 while E46–E48 sat at 0.0c. **Economics:** E52 Kalshi 5.5c mid (bid 5/ask 6), fee 1c; PMUS 8.5c mid; gross gap 3.0c, net 2.0c after the Kalshi taker fee. Probationary cap $6.50 max loss at 6c/contract = ~108 contracts -> ~$2.16 if the gap converges by Nov 2. Catalyst Nov 3.
+- **Trade shape:** leg RSENATESEATS-27-E52, side BUY YES at 6c ask, spread 1c, fee 1c, size ~108 contracts, route marketable via CA egress. (Paired execution via the T-003 harness only if settlement equivalence clears AND the FLAG reaches 5c net; at 2-3c gross this is a Kalshi-side convergence bet, not a pair.)
+- **Result:** 2026-10-31 (day-1, rules audit, this cron): Kalshi E52 — "If the Republican party has exactly 52 Senate seats on Feb 1, 2027, then the market resolves to Yes." PMUS 52 — settles Yes if the Republican seat count is exactly 52 "as a result of the 2026 United States midterm election", with election-attribution rules: contested seats attributed to the party under which the member was ELECTED (party switches/vacancies between election day and formal organization of Congress do not change attribution); non-contested seats to the party holding the seat as of election day; independents who caucus or announce intent to caucus with Republicans count, with a Jan 4, 11:59 PM ET cutoff after which an unannounced independent counts for no party. GATE FAILS: the contracts differ materially — Kalshi is a Feb 1, 2027 snapshot, PMUS is an election-attribution rule frozen at the election. The observed discount runs in the direction the rules spread predicts (a post-election vacancy or party switch drops Kalshi's count but not PMUS's), so the dev cannot be read as a mispricing. Panel point today (E52 dev -3.0c, Kalshi 5.5 vs PMUS 8.5) is recorded in results/h35_seats_xvenue.jsonl but does not count toward a verdict. Flash-triage winner #1, 2026-10-31, ranked 1st (26/35).
+- **Verdict:** INCONCLUSIVE (2026-10-31) — settlement-rules equivalence fails: Kalshi's Feb 1 snapshot vs PMUS's election-attribution rule are different contracts. The 2-3c E52 discount is at least partly the price of post-election vacancy/party-switch risk, which Kalshi's snapshot bears and PMUS's attribution rule does not. Magnitude caveat: a naive vacancy/switch probability (~1-2%) prices well under 3c, so a residual gap remains unexplained — but the test as designed cannot separate a mispricing from the rules spread, so it closes here rather than continuing to Nov 2. Lesson in learnings.md. The H-035 ladder-mean panel inherits the same caveat: its devs are partly a rules spread, not pure cross-venue mispricing.
+
+---
+
+### H-055 — FEC fundraising residuals vs Kalshi Senate race prices
+- **Proposed:** 2026-10-31
+- **Status:** TESTING (hard window: collection to Nov 2, 2026, verdict Nov 3, 2026)
+- **Market(s):** Kalshi Senate race markets SENATE<ST>-26-D (MN: SENATEMN-26-D); FEC campaign finance API (S-020)
+- **Hypothesis:** after nominee-aware mapping, >=1 competitive Senate race shows |DEM fundraising share - Kalshi P(DEM win)| >= 20pp, and the Kalshi race price moves >=5pp toward the fundraising-implied value by Nov 2.
+- **Mechanism:** fundraising is a slow-moving fundamental; Kalshi's per-race books price off polls and headlines. A >=20pp divergence persisting into the final 72 hours is a fundamentals-vs-market gap.
+- **Test:** anchor Nov 3 midterms. Day-1 (Oct 31, this cron): nominee-aware fixed screen of the S-020 dataset (results/s20_fec_fixed.json) — the top-fundraiser heuristic misidentified the nominee in 8 of 14 races (AK Diener vs Peltola; ME Bellows vs Jackson; NC Tillis vs Whatley; IA Norris vs Turek; MI Heurtebise vs Rogers; MN Craig/Hann vs Flanagan/Tafoya; NH Shaheen/Brown vs Pappas/Sununu; TX Allred/Cornyn vs Talarico/Paxton). Fixed residuals: MN -0.43 (only race >=20pp), NC -0.19, IA +0.19, TX +0.16, ME -0.14, NH -0.11, AK +0.07, MI -0.06. Daily Nov 1-2: re-read the Kalshi MN race price (SENATEMN-26-D, P(DEM) 0.91 on Oct 31) — moves >=5pp toward fundraising-implied (<=0.86) -> CONFIRM direction. If the fix had collapsed all residuals <20pp, the hypothesis would have REJECTED day-1. Free (FEC DEMO_KEY + Kalshi). Sample: 14 races screened, 1 candidate race (MN), 2 convergence reads.
+- **Counterparty:** retail race bettors pricing the headline race, not the money race. **Why-it-survives:** FEC filings are public but nobody wires them into a daily race screen; the nominee-mapping friction is the moat, and the market has 3 days to close the gap. **Economics:** race legs ~30-70c, 1c spreads, 1-2c fees; a 20pp divergence closing halfway = ~10c x ~15 contracts at the probationary cap = ~$1.50/trade. Flash-triage: ranked 3rd (17/35) 2026-10-31; entered as the second TESTING slot over Flash's #2 (SPF, P5) because P5's CONFIRM bar is invalid — the SPF Q4 survey releases after the Nov 10 print, so a ladder-vs-SPF deviation measures SPF staleness, not market error (see gemini_logs/2026-10-31_brainstorm-triage.md, operator decision note). Flash's P1 red-team (fundraising != win prob; McGrath/Harrison; partisan gravity; stale/lumpy filings) is carried as the standing objection — the Nov 1-2 price-move test is what adjudicates it.
+- **Trade shape:** leg SENATEMN-26-D, side SELL YES at ~91c bid (or BUY SENATEMN-26-R YES at ~10c ask), spread 1c, fee 1c, size at probationary cap (~72 contracts selling D YES at 91c, max loss 9c/contract), route marketable via CA egress (Economics category). Contingent on the Nov 1 read still showing the MN residual >=20pp and the price not already having moved.
+- **Result:** 2026-10-31 (day-1 fixed screen, this cron): nominee-aware mapping via FEC API (DEMO_KEY; calibration: Ossoff totals receipts $115.9M vs file's $122.2M contributions — different field, shares computed internally consistently from the totals endpoint, coverage Oct 14). Fixed residuals: MN -0.43 (Flanagan $11.6M vs Tafoya $12.5M, DEM share 0.48 vs Kalshi P(DEM) 0.91) — the only race clearing the 20pp bar; NC -0.19, IA +0.19, TX +0.16 (Talarico $146.3M vs Paxton $22.3M — a 6.5:1 money advantage the market prices at only 0.705, the partisan-gravity case Flash warned about), ME -0.14, NH -0.11, AK +0.07, MI -0.06. The three largest raw residuals were mapping artifacts (AK -0.69 -> +0.07, ME -0.67 -> -0.14, NC -0.25 -> -0.19). MN race leg SENATEMN-26-D P(DEM) 0.91 on Oct 31. Convergence reads Nov 1-2. Row in results/s20_fec_fixed.json.
 - **Verdict:** —

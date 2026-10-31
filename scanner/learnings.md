@@ -87,6 +87,8 @@ before drafting new candidates — it is the "don't repeat this" list.
 
 - **Dead legs are delisted, not left stale (H-014, 2026-10-29).** Kalshi clears eliminated futures legs to empty books (no bid, no ask, not even a 1c wall) — the venue's cleanup behavior, verified across 97 eliminated-leg-days and 3 post-clinch eliminations. A stale-quote candidate on this venue must first produce a surviving quote.
 
+- **Cross-venue devs are rules spreads until proven otherwise (H-054, 2026-10-31).** Kalshi's Senate seats legs settle on a Feb 1, 2027 snapshot; PMUS's settle on election attribution frozen at the election (contested seats keep the elected party through switches/vacancies; independents count only if they caucus, with a Jan 4 cutoff). The E52 "discount" (Kalshi 5.5c vs PMUS 8.5c) runs exactly in the direction that rules difference predicts — a post-election vacancy or party switch drops Kalshi's count but not PMUS's. Constrains: every cross-venue pair design must read BOTH contracts' settlement rules on day 1 before any panel point counts; a dev between non-equivalent contracts is a rules spread, not a mispricing, and the H-035 ladder-mean panel inherits the same caveat (its devs are partly this spread, not pure cross-venue mispricing). Magnitude note: a naive vacancy/switch probability prices well under 3c, so the rules spread explains the direction, not the full size — but a test that cannot separate the two closes INCONCLUSIVE, it does not keep collecting.
+
 - **In-play sports arb is saturated (H-002, INCONCLUSIVE → faded).**
   Vinny's read 2026-10-08: effort belongs elsewhere. Do not revive
   in-play divergence hypotheses without new evidence the regime changed.
@@ -200,6 +202,8 @@ lesson, and what it constrains going forward.*
   Constrains: H-018/H-020 (Fed blackout) must name their read cadence.
 - **H-002 (INCONCLUSIVE 2026-10-08):** in-play saturated per Vinny.
   Constrains: no in-play hypotheses without regime-change evidence.
+
+- **H-054 INCONCLUSIVE (2026-10-31):** the E52 leg's persistent -2 to -3c cross-venue discount died on the day-1 settlement-rules gate — Kalshi settles the seats ladder on a Feb 1, 2027 snapshot while PMUS settles on election attribution frozen at the election, so the discount is at least partly the price of post-election vacancy/party-switch risk, not a mispricing. Constrains: read both contracts' rules on day 1 before any panel point counts (see the Structure entry); a dev between non-equivalent contracts is a rules spread, and a test that cannot separate the two closes INCONCLUSIVE rather than collecting to its window.
 
 - **H-051 REJECTED (2026-10-30): Kalshi Liquidity pools are not an edge on liquid control books.** House control (CONTROLH-2026) has no Rewards pool at all (Vinny in-app check Oct 30, no badge), and Senate control (CONTROLS-2026) cannot clear 1c/contract/day even at the $1,000/day program cap because resting depth is 101,669 contracts. Lesson: a pool's existence and size are per-market and only visible in-app, the API carries no pool field, so never cite "liquidity pools" as a generic edge again without checking that market's badge. The quoting direction is not dead — H-050 maker rebate/spread is still testing — but the subsidy leg is.
 
