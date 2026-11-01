@@ -102,6 +102,8 @@ before drafting new candidates — it is the "don't repeat this" list.
 
 - **A persistent gap against a broken benchmark measures the benchmark, not the market (H-053, 2026-11-01).** H-053's panel showed a ~10c Dec-hike dev for 7 straight observations — but the benchmark had been frozen at Oct 29 for three days while futures moved 9.2pp toward hold on Oct 30; the first fresh settle (Yahoo ZQ closes through the package's own calc, reproducing Oct 29 exactly) collapsed the recomputed panel to 1.0c. A gap series computed against a stale benchmark is not evidence of a market lag — it is evidence the benchmark is stale. Build the fallback BEFORE reading the panel as evidence, and never let a gap panel accumulate against a benchmark whose last-good date is older than the panel's reads.
 
+- **PMUS wide-spread BBOs flicker; second-pull on wide spreads (H-039, 2026-11-01).** The gte200 threshold printed 30/34 (mid 32.0) on the first pull and 27/34 (mid 30.5) a minute later — a 3c bid flicker on a 4–7c spread — while gte195/205/210 re-pulled identical. A single-pull mid on a wide-spread PMUS leg is noisy; second-pull any leg whose spread is ≥3c and report the dev as a range when the pulls disagree (X=200 dev 4.55–6.05c this run; the panel mean 7.7–7.95c either way, still far above the ≥2c bar, so the conclusion is robust to the flicker — but a borderline panel would not be). Constrains: panel verdicts must state the spread alongside the mid on wide-spread legs; a gap inside the spread is not an edge.
+
 - **Gamma duplicate-event trap (2026-10-21).** Polymarket's international
   search returns resolved/duplicate events alongside live ones — pairing
   their stale 0/100 outcome prices against Kalshi mids faked devs up to
