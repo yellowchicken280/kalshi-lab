@@ -80,7 +80,9 @@ def _fetch_json(url, retries=5):
 
 
 def pmus_bbo(slug):
-    """Returns (bid, ask) in cents for the YES side of a PMUS market slug."""
+    """Returns (bid, ask) in cents for the YES side of a PMUS market slug,
+    defaulting a missing bid to 0 and a missing ask to 100, or (None, None)
+    if the market is not open or the book is completely empty."""
     url = GW + "/v1/markets/" + urllib.parse.quote(slug) + "/bbo"
     try:
         md = _fetch_json(url)["marketData"]
@@ -88,8 +90,12 @@ def pmus_bbo(slug):
         raise RuntimeError(f"bbo fetch failed after retries ({type(e).__name__})") from e
     if md.get("state") != "MARKET_STATE_OPEN":
         return None, None
-    bid = round(float(md["bestBid"]["value"]) * 100)
-    ask = round(float(md["bestAsk"]["value"]) * 100)
+    best_bid = md.get("bestBid")
+    best_ask = md.get("bestAsk")
+    if best_bid is None and best_ask is None:
+        return None, None
+    bid = round(float(best_bid["value"]) * 100) if best_bid is not None else 0
+    ask = round(float(best_ask["value"]) * 100) if best_ask is not None else 100
     return bid, ask
 
 

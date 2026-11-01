@@ -7,12 +7,7 @@ via web search. Hypotheses in hypotheses.md must name a catalyst from here
 
 ## Sports (auto)
 
-`catalysts.py` FAILED again today (2026-10-31) — same urllib transport
-flakiness (IncompleteRead, then RemoteDisconnected on the /sports fetch).
-The section below was refreshed via curl against the same /events endpoint
-instead (free; /events still returns data despite the /odds quota showing
-0 remaining / 500 used). Lesson (standing): when catalysts.py's urllib
-fails, curl is the fallback, not a skipped refresh.
+`catalysts.py` ran clean today (2026-11-01, 08:46 PT run) after the Oct 31 urllib flakiness — sports section below is today's /events pull. Standing lesson: when catalysts.py's urllib fails, curl is the fallback, not a skipped refresh. Odds API quota reset Nov 1 (tennis_clv.py spent 1 credit today, snapshot landed).
 
 - NFL: Week 8 done (TNF Oct 29: GB 27-19 CAR, verified via press;
   Sun Oct 25: PIT 16-10 NO, MIN 16-10 IND, CIN 35-13 BAL, CLE 27-24
