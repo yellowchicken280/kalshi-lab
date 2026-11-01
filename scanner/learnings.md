@@ -119,6 +119,8 @@ before drafting new candidates — it is the "don't repeat this" list.
 - **Use true sim tails, not binned distributions (2026-10-14).** For
   tail legs, sum raw simulate() totals — the 40–60 binning understated
   B45/A57 fairs by ~2c.
+- **Regression-check any implied-probability helper against a hand-computed row before its first panel write (2026-10-31 evening).** The H-039 implied helper counted the straddling 5-seat bucket whole instead of (hi−x+1)/5, inflating implieds by up to +5.4c — caught only because the X=215 split range failed to match the Oct 30 verified 12.12c check; the bad rows were deleted and rewritten from second-pull BBOs. A helper that touches every threshold can fake a panel-wide blowout.
+- **Kalshi 429 hard stop, first live fire (2026-10-31 evening).** A burst of ~45 direct-API calls in ~2 min tripped HTTP 429 on a weather list fetch; the stop blocked the fresh T-003 screen and the FedWatch retry (the 2h watch's screen was cited instead; a CME-only FedWatch check is not a Kalshi call and was allowed). Inline multi-read scripts need a per-call 429 gate that aborts remaining Kalshi calls immediately — the evening script's weather loop ran LAX after CHI's 429. Spread direct-API bursts with sleeps, or use the shared snapshot where the design allows.
 
 ---
 
