@@ -220,9 +220,10 @@ Senate model inputs are autonomous: expand senate_model.py to
 consume polling, ratings, fundraising, or spending without
 Vinny's permission, and tell him only if an external API, key,
 or account action is needed. Supporting sources that feed a
-current TESTING hypothesis or LIVE-ARMED thesis bypass the 2/day
-proposal limit and the PROPOSED cap of 5; the 2/day limit applies
-only to unique new exploration directions. Nov 4 deadline stands,
+current TESTING hypothesis or LIVE-ARMED thesis bypass the
+PROPOSED cap of 5. Two new exploration directions per day is the
+daily FLOOR, not a cap (2026-11-02, Vinny) — find two every day,
+more when the material allows. Nov 4 deadline stands,
 no extension assumed.
 
 **Brainstorm triage (2026-10-16):** before anything is PROPOSED, draft

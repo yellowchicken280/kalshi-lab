@@ -27,7 +27,7 @@ screen in methodology §1.
 - No cap on sources in TRIAL (cap removed 2026-10-18 — Vinny: resources
   are not the constraint and hypothesis velocity is steady; the old 6-cap
   was a WIP limit from when trials needed his time for API keys). The
-  binding constraints are: at most 2 unique new exploration directions/day (inflow throttle); supporting sources that feed a current TESTING hypothesis or LIVE-ARMED thesis bypass this limit and the PROPOSED cap of 5, and are added immediately — tell Vinny only if an external API, key, or account action is needed,
+  binding constraints are: TWO new exploration directions per day is the daily FLOOR, not a cap (2026-11-02, Vinny: "the two per day shouldnt be a limit though, we should find two new exploration directions every day") — find two every day, more when the material allows; supporting sources that feed a current TESTING hypothesis or LIVE-ARMED thesis bypass the PROPOSED cap of 5, and are added immediately — tell Vinny only if an external API, key, or account action is needed,
   every TRIAL source must meet its 7-day trial bar (auto-evaluated), and
   anything needing Vinny's action or money waits as PROPOSED until he acts.
   Deprecation rules below do the cleanup the cap used to do.
