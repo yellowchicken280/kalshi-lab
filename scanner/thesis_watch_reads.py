@@ -11,17 +11,15 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from live_trade import client as prod_client
 
-def _load_nowcast():
-    # Freshness-checked by the watch (step 0); state file is the book of record.
-    # Fail LOUDLY if unreadable — silently falling back to a hardcoded value
-    # would price the CPI ladder and evaluate triggers against stale data.
-    p = Path(__file__).resolve().parent / "results" / "nowcast_state.json"
-    try:
-        return float(json.loads(p.read_text())["cpi_mom"])
-    except Exception as e:
-        raise RuntimeError(f"nowcast_state.json unreadable at {p}: {e}") from e
-
-NOWCAST, SIGMA = _load_nowcast(), 0.19
+# T-009 prices the OCTOBER ladder only: its fair uses the October nowcast.
+# October ended 2026-10-31, so the month-end nowcast is final: 0.2421,
+# verified 2026-11-02 via `nowcast_watch.py show --month 2026-10` (the feed
+# still serves the archived October chart). A pinned constant is correct
+# here -- the value cannot move again before the ladder settles (~Nov 10).
+# Do NOT re-point this at nowcast_state.json: after the Nov 1 rollover it
+# holds November's nowcast (0.5415), which mispriced every Oct leg on the
+# 2026-11-02 07:12 PT run (T0.3 fair printed 84.32 vs correct 28.51).
+NOWCAST, SIGMA = 0.2421, 0.19
 
 def norm_cdf(x):
     return 0.5 * (1 + math.erf(x / math.sqrt(2)))
