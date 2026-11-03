@@ -25,17 +25,46 @@ umask 077
 REPO=/home/hatch/workspace/kalshi
 PORT=11080
 
+# A listening socket is NOT proof the tunnel serves: a freshly restarted
+# ssh accepts TCP before the handshake completes, and a wedged session can
+# hold the port while SOCKS is dead. Seen 2026-11-02 23:12 PT: nc -z passed
+# the fast path, then live_trade.py refused "127.0.0.1:11080 not accepting
+# connections" — the ensure script had false-passed on a dead tunnel.
+# Prove it with a real SOCKS5 request instead. Without --fail, curl exits 0
+# on ANY received HTTP response (2xx/3xx/4xx/5xx, including Cloudflare
+# 504/520-526) and non-zero only on transport/proxy/TLS failure or timeout
+# — so the exit code alone is the signal; no status whitelist.
+# tunnel_ok retries 3x so one latency spike cannot trigger a needless
+# tunnel restart (root caller) or a permission-denied abort (non-root
+# caller, which cannot take the lock below).
+socks_ok() {
+    curl -s -o /dev/null --socks5-hostname 127.0.0.1:"$PORT" --max-time 5 \
+        https://api.elections.kalshi.com/trade-api/v2/exchange/status
+}
+
+tunnel_ok() {
+    for _ in 1 2 3; do
+        if socks_ok; then
+            return 0
+        fi
+        sleep 1
+    done
+    return 1
+}
+
 # Fast path before taking the lock: the lock file lives in root-owned /run,
 # so a non-root caller can still succeed here when the tunnel is healthy.
-if nc -z -w2 127.0.0.1 "$PORT" 2>/dev/null; then
+if tunnel_ok; then
     exit 0
 fi
 
 # Serialize installers: a second caller waits, then re-checks the port
 # (the first may have finished the install while it waited).
+# Single probe here: the pre-lock tunnel_ok already retried 3x, so this
+# only needs to catch a peer having fixed it during the wait.
 exec 9>/run/kalshi-egress-ensure.lock
 flock 9
-if nc -z -w2 127.0.0.1 "$PORT" 2>/dev/null; then
+if socks_ok; then
     exit 0
 fi
 
@@ -77,8 +106,10 @@ systemctl enable kalshi-egress-tunnel
 systemctl restart kalshi-egress-tunnel
 
 # Wait for the CONNECT + SSH handshake (can take ~10-20s through the proxy).
-for _ in $(seq 1 60); do
-    if nc -z -w2 127.0.0.1 "$PORT" 2>/dev/null; then
+# Poll the real SOCKS check, not nc -z: the socket listens before the
+# handshake completes, so a port check would declare victory too early.
+for _ in $(seq 1 40); do
+    if socks_ok; then
         exit 0
     fi
     sleep 1
