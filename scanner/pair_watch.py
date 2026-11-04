@@ -68,8 +68,10 @@ one leg always wins, which is false here (and the pair is not a
 hedge: it pays $1 with probability ~90% and $0 with probability
 ~10%). The trigger is on the fair-sum edge, not sum<100.
 
-Books are read from the public Kalshi API (no auth, no egress tunnel
-needed for quotes). Orderbook parse per AGENTS.md: orderbook_fp
+Books are read from the Kalshi API via KalshiClient (prod, CA SOCKS
+tunnel -- the platform proxy credential rotates per invocation, so
+urllib + env-proxy 407s in a long-lived service). Orderbook parse per
+AGENTS.md: orderbook_fp
 yes_dollars/no_dollars are YES/NO BIDS sorted ascending; best bid is
 the LAST element; YES ask = 1 - best NO bid; the size at the YES ask
 is proxied by the best NO bid size.
@@ -190,7 +192,6 @@ EGRESS_ENSURE = BASE / "egress_ensure.sh"
 LIVE_ORDER_TIMEOUT_S = 120  # one live_trade.py invocation, at most
 EGRESS_TIMEOUT_S = 60
 THESIS = "T-016"
-API = "https://api.elections.kalshi.com/trade-api/v2"
 PMUS_GW = "https://gateway.polymarket.us"
 KILL_SWITCH = Path.home() / ".kalshi" / "kill_switch"
 
@@ -439,17 +440,62 @@ def spread_ok(book, cap):
     return (s is not None and s <= cap and not book["crossed"])
 
 
+_KALSHI_PROD_CLIENT = None
+
+
+def _kalshi_prod_client():
+    """Prod KalshiClient via the CA SOCKS tunnel (cached).
+
+    The platform proxy credential rotates per invocation, so a
+    long-lived service cannot use urllib + env-proxy for Kalshi
+    reads (it 407s within minutes). The SOCKS tunnel is a long-lived
+    SSH connection that does not re-authenticate, so reads through
+    KalshiClient (requests, trust_env=False, SOCKS proxy) are stable
+    in the service. Created lazily and cached; if init fails (tunnel
+    down) the failure is NOT cached, so the next poll retries.
+    """
+    global _KALSHI_PROD_CLIENT
+    if _KALSHI_PROD_CLIENT is None:
+        _KALSHI_PROD_CLIENT = _kalshi_client()
+    return _KALSHI_PROD_CLIENT
+
+
+def _kalshi_call(fn):
+    """Run a KalshiClient call; map an HTTP 429 to Kalshi429.
+
+    The client raises RuntimeError for every HTTP >= 400, so a 429
+    would otherwise bypass the loop's backoff and be treated as a
+    generic error. Requests-level network errors (ConnectionError,
+    Timeout, ProxyError) are NOT RuntimeError, so they are converted
+    here: the loop's handlers expect (Unquotable, RuntimeError), and
+    an unconverted network error would bypass the error-row path.
+    Other errors propagate as RuntimeError.
+    """
+    try:
+        return fn()
+    except Kalshi429:
+        raise
+    except RuntimeError as e:
+        if "429" in str(e):
+            raise Kalshi429(str(e))
+        raise
+    except Exception as e:
+        raise RuntimeError(str(e))
+
+
 def get_orderbook(ticker):
     """Return executable YES bid/ask (cents) + ask-side depth for a ticker.
 
-    A YES buy only needs the ask side: YES ask = 1 - best NO bid, and
-    the depth at the ask is proxied by the best NO bid size (the contra
-    side a YES buyer lifts). The YES bid side may be absent (one-sided
-    book) without blocking a buy; yes_bid_c is None then. Raises
-    Unquotable only when there is no NO bid at all, i.e. no executable
-    YES ask exists.
+    Reads go through KalshiClient (prod, CA SOCKS tunnel), NOT urllib:
+    the platform proxy credential rotates per invocation, so urllib +
+    env-proxy 407s inside a long-lived service. A YES buy only needs
+    the ask side: YES ask = 1 - best NO bid, and the depth at the ask
+    is proxied by the best NO bid size (the contra side a YES buyer
+    lifts). The YES bid side may be absent (one-sided book) without
+    blocking a buy; yes_bid_c is None then. Raises Unquotable only
+    when there is no NO bid at all, i.e. no executable YES ask exists.
     """
-    d = fetch_json(f"{API}/markets/{ticker}/orderbook")
+    d = _kalshi_call(lambda: _kalshi_prod_client().get_orderbook(ticker))
     return parse_orderbook(d, ticker)
 
 
@@ -1241,7 +1287,7 @@ def check_other_races():
             # None on this path (that branch was dead code).
             decided_via = None
             try:
-                mkt = fetch_json(f"{API}/markets/{t}")
+                mkt = _kalshi_call(lambda: _kalshi_prod_client().get_market(t))
                 m = mkt.get("market", {})
                 direction = _market_decided(m)
                 if direction is not None:
