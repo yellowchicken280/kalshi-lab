@@ -1,6 +1,7 @@
 # pair_watch_loop.service -- systemd unit for the T-016 tonight-only
-# pair-trade monitor loop (pair_watch.py --loop). DRY-RUN ONLY: the
-# script has no --live flag and never places an order.
+# pair-trade monitor loop (pair_watch.py --loop --live). LIVE: a
+# re-verified trigger places BOTH legs via live_trade.py --live
+# --marketable --thesis T-016; the loop itself never places an order.
 #
 # INSTALL (parent / Vinny decision only -- do NOT install from the
 # subagent build; the loop is not started by the builder):
@@ -18,7 +19,7 @@
 # service if the state file goes stale; systemd Restart=always covers
 # crashes. Both are belt-and-braces for the same failure mode.
 [Unit]
-Description=T-016 tonight-only pair-trade monitor loop (dry-run)
+Description=T-016 tonight-only pair-trade monitor loop (live)
 After=network-online.target kalshi-egress-tunnel.service
 Wants=network-online.target
 
@@ -26,13 +27,13 @@ Wants=network-online.target
 Type=simple
 User=hatch
 WorkingDirectory=/home/hatch/workspace/kalshi/scanner
-ExecStart=/home/hatch/workspace/kalshi/.venv/bin/python pair_watch.py --loop --interval 30 --heartbeat-min 30
+ExecStart=/home/hatch/workspace/kalshi/.venv/bin/python pair_watch.py --loop --live --interval 30 --heartbeat-min 30
 Restart=always
 RestartSec=10
 StandardOutput=journal
 StandardError=journal
-# The loop is dry-run only and never orders; it still respects the
-# kill switch file and the daily-loss kill at fire time.
+# The loop never orders itself; live_trade.py places the legs. The loop
+# still respects the kill switch file and the daily-loss kill at fire time.
 
 [Install]
 WantedBy=multi-user.target

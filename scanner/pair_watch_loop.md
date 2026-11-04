@@ -1,4 +1,4 @@
-# T-016 loop supervision plan (tonight only, dry-run)
+# T-016 loop supervision plan (tonight only, live)
 
 Vinny, 2026-11-03 23:16 PT: no 30-minute cron loop. Constant
 monitoring with triggers, because the volatile moments are fast and
@@ -10,7 +10,7 @@ Vinny confirms the loop parameters.
 
 ## What runs
 
-- `pair_watch.py --loop --interval 30 --heartbeat-min 30`
+- `pair_watch.py --loop --live --interval 30 --heartbeat-min 30`
   - Every 30s: T-016 core read (MS + B45 + AK books), live fair,
     trigger decision, B45 triangulation.
   - Every 10th poll (~5 min): full screens -- ladder sum, control vs
@@ -32,10 +32,11 @@ Vinny confirms the loop parameters.
     sum within 5c of the trigger), errors, fills, and a heartbeat
     every 30 min -- NOT a row per poll. Stdout gets one compact line
     per poll (goes to the service journal).
-- The script is DRY-RUN ONLY. It has no `--live` flag and never
-  places an order. A "fill" in the loop is a SIMULATED fill recorded
-  in the state file so the idempotency logic can be exercised and
-  verified before any live arming decision.
+- The script runs LIVE with `--live`: a re-verified trigger places
+  BOTH legs via `live_trade.py --live --marketable --thesis T-016`.
+  A "fill" in the loop is a REAL fill, recorded in
+  `results/live_trades.jsonl`; the state file tracks the night cap
+  and the re-arm rule.
 
 ## Install and start (parent only)
 
@@ -86,9 +87,9 @@ fired, with a verdict note from the logged rows.
 
 ## What to watch for overnight
 
-- A `fill` row in `pair_watch.jsonl` (simulated) means the trigger
-  fired and re-verified -- the parent decides whether to arm live
-  on that evidence; the loop itself never orders.
+- A `fill` row in `pair_watch.jsonl` means the trigger fired,
+  re-verified, and both legs were placed LIVE (check
+  `results/live_trades.jsonl` for the orders).
 - A `loop_429` row means Kalshi rate-limited the loop; the backoff
   handles it, but repeated 429s mean the poll rate should drop
   (restart with `--interval 60`).

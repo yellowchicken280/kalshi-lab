@@ -26,6 +26,7 @@ PMUS live orders additionally require the key-rotation interlock
 exposed Oct-2026 key is rotated.
 
 - T-001, T-002, T-005, T-007, T-008, T-009
+- T-016 (added 2026-11-04 ~01:30 PT): tonight-only MS/B45 pair + AK/MS triangulation; probationary, Vinny-authorized (2026-11-03 23:01 PT, parameters confirmed 23:07 PT, partial fills confirmed 2026-11-04 00:18 PT); max 100 pairs total, trigger sum of YES asks <= 85c, net >= 2c/pair after fees, partial fills allowed; factor t016-ms-b45-pair, cap 40% (Vinny §6 override — the 5% cap would block the ~$85 max loss he authorized); window closes 2026-11-04 08:00 PT; disarm at close.
 - T-012 (added 2026-10-21): one-shot cross-venue level fade, E48 only,
   6ct max, no adds — EXITED 2026-10-22 07:52 PT (thesis CLOSED, position
   flat; disarmed 2026-10-22 22:12 PT by the watch, conservative direction
@@ -1664,8 +1665,7 @@ exposed Oct-2026 key is rotated.
   2027 (Kalshi leg).
 
 ## T-016 — MS Senate + seats-ladder pair re-entry (same-venue, tonight only)
-- **Status:** DRAFT (2026-11-03 ~23:05 PT; NOT in LIVE-ARMED — do not
-  trade. Live execution path built 2026-11-04 (~00:30 PT, --live via
+- **Status:** LIVE-ARMED (probationary, 2026-11-04 ~01:35 PT; Vinny-authorized 2026-11-03 23:01 PT, parameters confirmed 23:07 PT, partial fills confirmed 2026-11-04 00:18 PT; graduation bars waived by direct Vinny order for tonight only, not by gate pass. Live execution path built 2026-11-04 (~00:30 PT, --live via
   live_trade.py); full Argon review of the whole pair_watch.py done
   2026-11-04 (5 chunks: MINOR / BLOCKER / BLOCKER / BLOCKER / MINOR —
   all BLOCKERs fixed, selftest 112 PASS); final diff review
@@ -1688,8 +1688,8 @@ exposed Oct-2026 key is rotated.
   pre_order_guards portfolio default can drift from live -- the
   authoritative kill check is live_trade's at order time, so it is
   reported, not fixed). Live path fully reviewed and clean. The
-  parent arms + starts the loop after the review is clean. Hard window closes 2026-11-04
-  08:00 PT: if no trigger has fired by then, this draft closes STALE
+  parent armed + started the loop 2026-11-04 ~01:35 PT after the review came back clean. Hard window closes 2026-11-04
+  08:00 PT: if no trigger has fired by then, disarm and close STALE
   with a learnings entry, no silent extension. It does not auto-extend
   if the MS race is still uncalled.)
 - **Authorization (Vinny, chat 2026-11-03 ~23:01 PT, parameters
