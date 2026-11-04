@@ -25,8 +25,14 @@ Wants=network-online.target
 
 [Service]
 Type=simple
-User=hatch
+User=root
 WorkingDirectory=/home/hatch/workspace/kalshi/scanner
+Environment=HOME=/home/hatch
+# Kalshi reads AND orders go via KalshiClient (CA SOCKS tunnel), not the
+# platform proxy -- the proxy credential rotates per invocation, so no
+# env-proxy is set here. Path.home() must be /home/hatch for the
+# ~/.kalshi keys and kill switch. PMUS screens use urllib + env-proxy
+# and will skip in the service (caught, not fatal).
 ExecStart=/home/hatch/workspace/kalshi/.venv/bin/python pair_watch.py --loop --live --interval 30 --heartbeat-min 30
 Restart=always
 RestartSec=10
