@@ -7,13 +7,13 @@ via web search. Hypotheses in hypotheses.md must name a catalyst from here
 
 ## Sports (auto)
 
-`catalysts.py` ran clean today (2026-11-02, 08:46 PT run). Note: catalysts.py only PRINTS the sports section — the operator pastes it into this file (it does not write catalysts.md itself). Odds API quota reset Nov 1 (tennis_clv.py spent 1 credit Nov 1 and 1 today, snapshots landed).
+`catalysts.py` FAILED today (2026-11-04, 08:46 PT run): urllib `RemoteDisconnected` ×3 on the Odds API /sports endpoint, while curl to the same endpoints returns HTTP 200 — the script needs a transport fix (curl-based fetch or a urllib fix), recorded here, not silently worked around. Sports section below was pulled via curl this run. Note: catalysts.py only PRINTS the sports section — the operator pastes it into this file (it does not write catalysts.md itself). Odds API: tennis_clv.py spent 1 credit today (Paris R2 snapshot landed, 20 legs); the NBA /odds pull via urllib 400'd while curl worked (same urllib-vs-curl discrepancy) — the H-062 driver ran from the curl-fetched JSON.
 
-- NFL: Week 9 slate played Sun Nov 1 (results not re-verified in this run). MNF tonight Nov 2: CHI@SEA 17:20 PT (01:20Z Nov 3). TNF Nov 5: JAX@BAL 17:15 PT (01:15Z Nov 6). Week 10 slate Sun Nov 8 (CIN@ATL 06:30 PT; DEN@CAR, CLE@NO, DAL@IND, DET@MIA, NYJ@KC, LAR@WAS, NYG@PHI 10:00 PT; HOU@LAC + LV@SF 13:05 PT; ARI@SEA + GB@NE 13:25 PT; TB@CHI Mon Nov 9 evening PT). Week 11: BUF@MIN Mon Nov 9 17:15 PT (01:15Z Nov 10).
-  H-006 VERDICT LANDED Oct 27 (REJECTED). H-056 (injury-news amplification) TESTING, window to Nov 9 — day-1 (Nov 1): injury games mean |dev| 0.42c vs clean 0.51c, against the hypothesis on day 1.
-- ATP Paris Masters: R1 today Nov 2 (Droguet/Molcan 17:00Z, Khachanov/Shapovalov 18:00Z, van de Zandschulp/Humbert 19:30Z) + R1 continuing Nov 3 (Djokovic, Rublev, Rune, Fritz, Shelton, Ruud among the 18 upcoming) and R2 Nov 4 (Musetti/Zverev, Medvedev/Buse). H-001: <2h bucket FILLING — today's 08:47 PT snapshot caught 2 pre-match <2h underdog legs (Droguet 0.22h out, dev -0.3c; Shapovalov 1.22h out, dev +0.82c); bucket now 3 rows (mean dev_c +1.00c) vs >4h +0.85c — against the shortening prediction on tiny n; kill Nov 4 if the bucket stalls.
+- NFL: TNF Nov 5: JAX@BAL 17:15 PT (01:15Z Nov 6). Week 10 slate Sun Nov 8 (CIN@ATL 06:30 PT; DEN@CAR, CLE@NO, DAL@IND, DET@MIA, NYJ@KC, LAR@WAS, NYG@PHI 10:00 PT; HOU@LAC + LV@SF 13:05 PT; ARI@SEA + GB@NE 13:25 PT; TB@CHI Mon Nov 9 evening PT). Week 11: BUF@MIN Mon Nov 9 17:15 PT (01:15Z Nov 10).
+  H-006 VERDICT LANDED Oct 27 (REJECTED). H-056 (injury-news amplification) TESTING, window to Nov 9 — NULL Nov 3 and Nov 4 (no game day); panel unchanged (injury n=8, mean 0.44c vs clean 0.51c). Next window: TNF Nov 5.
+- ATP Paris Masters: R2 today Nov 4 (Musetti/Zverev, Medvedev/Buse among the R2 matches; today's 08:47 PT snapshot caught 3 pre-match <2h underdog legs — Tirante, Michelsen, Berrettini) and R3 Nov 5. H-001 VERDICT LANDED Nov 4: INCONCLUSIVE — the <2h bucket reached only n=7 of the ~30-leg bar at window close (mean dev_c +0.54c vs >4h +0.85c, direction matches but ~1.5 SE, noise); the 00:12 PT fix-task cycle never ran.
 - MLB postseason: SEASON OVER — Brewers beat Rays 4-1 in WS Game 5 Oct 28, winning the first World Series title in franchise history (series 4-1; G6/G7 not played). All WS windows closed — verdicts in the Oct 29 run (H-014 REJECTED; H-015/H-019/H-043 INCONCLUSIVE; H-032 REJECTED; H-038 REJECTED).
-- NBA 2026-27: regular season underway. H-017 VERDICT LANDED Oct 27 (CONFIRMED on the metric, structural observation only). H-025 anchor (window blown; redesigned NBA cross-venue read is a future candidate, not a revival).
+- NBA 2026-27: regular season underway. H-017 VERDICT LANDED Oct 27 (CONFIRMED on the metric, structural observation only). H-062 (NBA moneylines trade wide vs book consensus) TESTING, window to Nov 9, verdict Nov 10 — day-2 read Nov 4: full slate 12 games / 24 legs, mean |dev| 0.85c, max 2.26c, zero legs >= 3.5c (day-1 partial: 10 legs, mean 1.34c, DAL +3.12c — decayed to -1.40c as tip approached). Between the bars, trending against the "NBA trades wide" story on a full slate.
 
 ## Econ / Fed (curated, verified 2026-10-23)
 
@@ -54,6 +54,7 @@ via web search. Hypotheses in hypotheses.md must name a catalyst from here
   FedWatch leg, which never arrived); the recovered feed is live
   for H-041's Nov 18 reads.
   UPDATE 2026-11-02: FedWatch last_good still Oct 30 (hike 70.7% / hold 29.3% — no fresh ZQ close available Monday morning); Kalshi Dec-H25 70.5c. H-053 VERDICT LANDED Nov 1: REJECTED — recomputed vs the fresh Oct 30 benchmark the panel mean |dev| is 1.0c (n=7); the ~10c panel was a stale-benchmark artifact. H-045 day-5: Oct CPI ladder mu 0.220% vs nowcast 0.2421% → dev −0.0221pp (panel −0.0211pp, just outside the reject band). H-052 day-3: core mu 0.19% vs core nowcast 0.2114% → dev −0.0214pp (panel −0.0281pp, between bars). Window to Nov 9, print Nov 10.
+  UPDATE 2026-11-04: FedWatch last_good still Nov 2 (hike 74.4% — the CME pull failed again Nov 4 on HTTP/2 stream resets, consecutive_failures 1; skip the pull under the cached-failure rule, use last_good labeled stale). Kalshi Dec-H25 80.5c (bid 80 / ask 81) — up from 70.5c Nov 1, a +10c repricing; Kalshi now sits +6.1c ABOVE the last-good FedWatch, so H-053's REJECTED verdict benchmark is stale again (flagged, not re-litigated — H-063 measures flow, not the level). H-063 (Dec-hike taker flow predicts the next-day move) TESTING, window to Nov 10, verdict Nov 11 — day-1 baseline: Nov 3 flow 64.1% YES, Nov 4 so far 67.1% YES (both below the >=70% trade rule — no signal); first scored observation lands Nov 5. H-045 day-8: mu frozen at 0.220% for 8 days, dev −0.0221pp (panel −0.0215pp, just outside the reject band). H-052 day-6: core mu frozen at 0.19% for 4 days, dev −0.0214pp (panel −0.0247pp, between bars). H-058 day-3: wedge dev glued at −0.0007pp for the 3rd straight day; S-037 day-1 (TRIAL): retail gasoline fell −2.6% w/w ($4.405 → $4.29) and the wedge did NOT respond — first observation says the wedge is co-integrated to a frozen nowcast vintage, not stale to energy news. S-038 (ALFRED CPI vintages) + S-039 (Kalshi↔PMUS settlement-rules clauses) proposed today, disposition deadline Nov 11. Print Nov 10; minutes Nov 18.
 - Nov 18: FOMC minutes for the Oct 27–28 meeting (Fed calendar
   trackers; H-009 revival window)
 - Nov 10: October CPI (BLS schedule, 8:30am ET — confirmed 2026-10-12)
@@ -61,27 +62,8 @@ via web search. Hypotheses in hypotheses.md must name a catalyst from here
 
 ## Politics (curated, verified 2026-10-23)
 
-- Nov 3: US midterm elections, TOMORROW (Senate/House control;
-  T-001/T-002 anchor; Nov 2 cluster verdicts land in today's run.
-  Nov 1 panel state: H-026 day-14: B45 premium −1.82c (panel
-  −3.46c), A57 −1.13c (panel −0.64c) — against the lottery story;
-  H-027 day-13: violation 0.0c (panel mean |violation| 0.29c) —
-  inside the band; H-028 day-13: 1/1 trigger days concordant, no
-  new ≥2c trigger (PMUS House D flat 94.0); H-035 day-10: mean
-  |dev| 1.43c (morning panel 1.05c — between the bars, verdict
-  Nov 2); H-036 day-9: Kalshi seats ladder Σ = 103.5c
-  (trajectory 105.5 / 104.0 / 102.5 / 100.5 / 104.5 / 105.5 /
-  109.0 / 104.5 / 105.5 / 103.5); H-039 day-8: mean |dev| 9.68c
-  (morning panel 2.92c — above the ≥2c bar; T-015 DRAFT, gates
-  FAIL, Argon EXIT — closes not armed Nov 2); H-040 day-7:
-  Kalshi Σ 103.5c vs PMUS Σ 111.5c → gap 8.0c, panel 5.93c,
-  above the bar, still PMUS-side over-round; H-042 day-6:
-  control D 93.45c vs bucket-implied 86.65c → dev +6.80c
-  (morning panel 3.72c — above the bar, invalidation line not
-  fired; T-014 DRAFT, Argon EXIT); H-048 day-4: 7th rho fit
-  0.56, mean |gap| 0.88c (panel 0.93c — at/below the ≤1c
-  reject bar); H-055 day-2: MN P(DEM) UNCHANGED 91.0c, final
-  convergence read Nov 2, verdict Nov 3)
+- Nov 3: US midterm elections — CALLED Nov 4: AP called the House for Democrats ~1:28am ET Nov 4 (222 called, 41 leading; 218th seat TX-35 Garcia) and the Senate for Democrats overnight. Control + race books settled/closed (Kalshi control legs null in the Nov 4 08:02 PT snapshot; PMUS control legs return no BBO; all five remaining competitive race series return zero open markets). The Nov 1 panel state lives in the ledger (hypotheses.md).
+  H-059 (election-night cross-venue convergence) read #2 Nov 4 morning: Kalshi-implied P(R≥218) ~0c, PMUS 1.1c, PredictIt ~0.05c vs the called outcome 0 — no venue ≥2c, no laggard; next reads Nov 4 14:12/20:12, Nov 5 08:46, verdict Nov 6. H-061 (race-leg repricing lag) read #2 NULL — books close on call, so no race-leg mid exists at this cadence; verdict Nov 5 will be INCONCLUSIVE on the design. H-050 VERDICT LANDED Nov 4: REJECTED — the design panel froze at 28 fills, mean net −0.39c; the books settled, so no further clean observations could land.
 
 ## Awards / film (curated, verified 2026-10-23)
 
@@ -93,7 +75,7 @@ via web search. Hypotheses in hypotheses.md must name a catalyst from here
   is dropped, not kept.
 - Oct 26 – Nov 4: 39th Tokyo International Film Festival (dates
   re-verified 2026-10-30 via web search: Oct 26–Nov 4, official
-  TIFF site + Wikipedia; runs through Nov 4; gala includes
+  TIFF site + Wikipedia; ENDS TODAY Nov 4; gala includes
   Behemoth!, Fjord, Wild Horse Nine — three of H-003's mapped LFF
   films; phase-1b note only, phase 1 printed flat — NOT a new
   hypothesis per the learnings constraint)
