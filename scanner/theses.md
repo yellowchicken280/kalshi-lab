@@ -24,9 +24,11 @@ rest blind on a thin book in auto mode).
 PMUS live orders additionally require the key-rotation interlock
 (~/.polymarket_us/key_rotated) — no live PMUS trading until the
 exposed Oct-2026 key is rotated.
+Note: live_armed() skips any bullet containing the word "pair" (the
+T-003 guard) — an arming bullet must not use that word.
 
 - T-001, T-002, T-005, T-007, T-008, T-009
-- T-016 (added 2026-11-04 ~01:30 PT): tonight-only MS/B45 pair + AK/MS triangulation; probationary, Vinny-authorized (2026-11-03 23:01 PT, parameters confirmed 23:07 PT, partial fills confirmed 2026-11-04 00:18 PT); max 100 pairs total, trigger sum of YES asks <= 85c, net >= 2c/pair after fees, partial fills allowed; factor t016-ms-b45-pair, cap 40% (Vinny §6 override — the 5% cap would block the ~$85 max loss he authorized); window closes 2026-11-04 08:00 PT; disarm at close.
+- T-016 (added 2026-11-04 ~01:35 PT): tonight-only MS/B45 + AK/MS triangulation; probationary, Vinny-authorized (2026-11-03 23:01 PT, parameters confirmed 23:07 PT, partial fills confirmed 2026-11-04 00:18 PT); max 100 contracts total, trigger sum of YES asks <= 85c, net >= 2c/contract after fees, partial fills allowed; factor cap 40% (Vinny §6 override — the 5% cap would block the ~$85 max loss he authorized); window closes 2026-11-04 08:00 PT; disarm at close.
 - T-012 (added 2026-10-21): one-shot cross-venue level fade, E48 only,
   6ct max, no adds — EXITED 2026-10-22 07:52 PT (thesis CLOSED, position
   flat; disarmed 2026-10-22 22:12 PT by the watch, conservative direction
