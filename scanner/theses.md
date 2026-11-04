@@ -28,7 +28,6 @@ Note: live_armed() skips any bullet containing the word "pair" (the
 T-003 guard) — an arming bullet must not use that word.
 
 - T-001, T-002, T-005, T-007, T-008, T-009
-- T-016 (added 2026-11-04 ~01:35 PT): tonight-only MS/B45 + AK/MS triangulation; probationary, Vinny-authorized (2026-11-03 23:01 PT, parameters confirmed 23:07 PT, partial fills confirmed 2026-11-04 00:18 PT); max 100 contracts total, trigger sum of YES asks <= 85c, net >= 2c/contract after fees, partial fills allowed; factor cap 40% (Vinny §6 override — the 5% cap would block the ~$85 max loss he authorized); window closes 2026-11-04 08:00 PT; disarm at close.
 - T-012 (added 2026-10-21): one-shot cross-venue level fade, E48 only,
   6ct max, no adds — EXITED 2026-10-22 07:52 PT (thesis CLOSED, position
   flat; disarmed 2026-10-22 22:12 PT by the watch, conservative direction
@@ -1667,7 +1666,7 @@ T-003 guard) — an arming bullet must not use that word.
   2027 (Kalshi leg).
 
 ## T-016 — MS Senate + seats-ladder pair re-entry (same-venue, tonight only)
-- **Status:** LIVE-ARMED (probationary, 2026-11-04 ~01:35 PT; Vinny-authorized 2026-11-03 23:01 PT, parameters confirmed 23:07 PT, partial fills confirmed 2026-11-04 00:18 PT; graduation bars waived by direct Vinny order for tonight only, not by gate pass. Live execution path built 2026-11-04 (~00:30 PT, --live via
+- **Status:** CLOSED 2026-11-04 08:00 PT (was LIVE-ARMED probationary from ~01:35 PT; Vinny-authorized 2026-11-03 23:01 PT, parameters confirmed 23:07 PT, partial fills confirmed 2026-11-04 00:18 PT; graduation bars waived by direct Vinny order for tonight only, not by gate pass. Live execution path built 2026-11-04 (~00:30 PT, --live via
   live_trade.py); full Argon review of the whole pair_watch.py done
   2026-11-04 (5 chunks: MINOR / BLOCKER / BLOCKER / BLOCKER / MINOR —
   all BLOCKERs fixed, selftest 112 PASS); final diff review
@@ -1693,7 +1692,54 @@ T-003 guard) — an arming bullet must not use that word.
   parent armed + started the loop 2026-11-04 ~01:35 PT after the review came back clean. Hard window closes 2026-11-04
   08:00 PT: if no trigger has fired by then, disarm and close STALE
   with a learnings entry, no silent extension. It does not auto-extend
-  if the MS race is still uncalled.)
+  if the MS race is still uncalled. Triggers did fire, so the close is
+  CLOSED, not STALE.)
+- **Learnings (window closed 2026-11-04 08:00 PT):** 207 pair_watch rows
+  (193 clean reads, 14 errors), 620 polls. Fills — fire #1 01:37 PT:
+  sum 84c, net +8.03c/pair, fair 94.7c, 3 pairs MS 3 @ 17c + B45 3 @
+  67c, cost $2.60 (orders 01a1a5eb-6958 / 01a1a5eb-78f8). Fire #2 02:06
+  PT: sum 80c (pre-fire poll 77c), net +11.2c/pair, fair 94.2c — MS 4
+  @ 18c FILLED (01a1a605-e2b0), B45 4 @ 59c REFUSED (ask moved 59→65c
+  between re-verify and order; marketable check correctly refused the
+  stale price). Loop HALTED by design 02:06–07:59 PT, monitoring-only.
+  Vinny's call 07:58 PT: complete the hedge — B45 4 @ 88c FILLED
+  (01a1a749-5378, $3.55), halt cleared. Night total: $6.92 spent
+  (notional $6.76 + fees $0.16); positions MS +7 (3 @ 17 + 4 @ 18),
+  B45 +7 (3 @ 67 + 4 @ 88) — 7 fully hedged pairs, STILL OPEN at
+  close, held per thesis exits; unrealized ≈ −$0.17 at close mids
+  (MS 7.7c, B45 86.5c); realized $0. The 01:04 PT dip (sum 83c, net
+  +6.43c, 21 pairs) was dry-run only — live path not yet armed
+  (armed ~01:35 PT). The 01:38 trigger (sum 82c, net +10.13c) correctly
+  did not fire: re-arm rule (sum must rise above 90c first); sum hit
+  91c at 01:43, re-armed, dipped to 80c at 02:06 → fire #2. Errors:
+  7× Kalshi elections-API SSL errors 01:24–01:28 PT (SENATEMS-26-R
+  orderbook, incl. one proxy 407) — recovered after reads moved to
+  KalshiClient via the CA tunnel (commit 611e209); 7× egress-tunnel-down
+  errors 04:39–04:40 and 06:39–06:40 PT — fail-closed, no orders
+  attempted; VM replaced 3× overnight (02:38, 04:38, ~06:38 PT),
+  watchdog reinstalled service + tunnel each time; PMUS BBO reads in
+  the loop failed all night with SSL WRONG_VERSION_NUMBER (19 rows,
+  transport only — pmus_pairs.py itself read AK fine). Halt process:
+  the 03:12 PT watch run cleared the 02:06 halt on its own and
+  re-halted ~1 min later after re-reading memory (Vinny's call was
+  pending) — rule now in pair_watch_loop.md: only the parent clears a
+  halt, after Vinny decides. Hunt: no other pair trades. Triangulation
+  flagged B45 cheap vs race-implied 17× (edge up to +13.9c at rho 0.5)
+  but always the same B45 dislocation as the pair trade — no E45/E46
+  or race-leg flags, no standalone trades (live path fires the pair
+  only). T-003 PMUS screen every watch run: 13 pairs, 0 FLAG/NOTE; AK
+  Senate edges −2/−3c. Cost of the halt: the 02:06 refusal halted with
+  ~+9c edge still live; waiting 5.5h for Vinny's call cost B45
+  65c→88c and MS 17c→8c. Vinny's standing rule from this (AGENTS.md,
+  2026-11-04): re-attempt a refused leg at the fresh executable price
+  if the net edge still clears the bar (≥2c) — halt only when the edge
+  is gone, the book is unreadable, or a non-price guard trips. Note:
+  "partial fills confirmed 00:18 PT" in the arming record is Vinny's
+  00:18 PT direction allowing partial fills, not a fill time (the
+  03:12 PT watch flag on that timestamp was a misread). Close: loop
+  stopped + disabled 08:00 PT (watchdog restarted it once at 07:58
+  after the first stop — watchdog cron deleted first, then re-stopped;
+  verified inactive); watchdog cron deleted; T-016 disarmed.
 - **Authorization (Vinny, chat 2026-11-03 ~23:01 PT, parameters
   confirmed 23:07 PT):** Vinny exited his personal pair (YES Hyde-Smith
   SENATEMS-26-R 66.7ct @ ~18c + YES Below-45 RSENATESEATS-27-B45 156.36ct
