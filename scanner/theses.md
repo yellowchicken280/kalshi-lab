@@ -1663,6 +1663,264 @@ exposed Oct-2026 key is rotated.
   out); position, if entered, settles Nov 3 (PMUS leg) / Feb 1,
   2027 (Kalshi leg).
 
+## T-016 — MS Senate + seats-ladder pair re-entry (same-venue, tonight only)
+- **Status:** DRAFT (2026-11-03 ~23:05 PT; NOT in LIVE-ARMED — do not
+  trade. Dry-run monitor only; the parent loop runs after Vinny confirms
+  parameters. Hard window closes 2026-11-04 08:00 PT: if no trigger has
+  fired by then, this draft closes STALE with a learnings entry, no
+  silent extension. It does not auto-extend if the MS race is still
+  uncalled.)
+- **Authorization (Vinny, chat 2026-11-03 ~23:01 PT, parameters
+  confirmed 23:07 PT):** Vinny exited his personal pair (YES Hyde-Smith
+  SENATEMS-26-R 66.7ct @ ~18c + YES Below-45 RSENATESEATS-27-B45 156.36ct
+  @ ~62c; exit confirmed flat on the account 23:05 PT via live_trade.py
+  positions) and authorized the lab to watch the pair and re-enter when
+  the sum dips, max 100 pairs, trigger sum of executable YES asks <=
+  85c. Separately authorized hunting other pair trades tonight, $20 max
+  cost per new pair, no per-trade permission. Tonight only.
+  **Loop decision (Vinny 2026-11-03 23:16 PT):** no 30-minute cron loop
+  — CONSTANT monitoring with triggers, because the volatile moments are
+  fast and that is when mispricings emerge. The monitor is now a
+  persistent loop (`pair_watch.py --loop`, 30s polls); see Monitor below.
+- **Hypothesis (triangulation is the primary structure):** with all
+  other races decided, R total = N + (AK red ? 1 : 0) + (MS red ? 1 : 0),
+  so the ladder legs must equal the joint probabilities implied by the
+  AK and MS race markets. On election night the legs are priced by
+  different crowds (race markets vs ladder market) and can jointly
+  cheapen below their fair sum on whipsaw: the ladder swung ~60c between
+  the 21:12 PT watch read (B45 10/12, E45 82/83) and the 23:00 PT read
+  (B45 74/76, E45 19/21) as Colom pulled ahead in MS. A dip in the sum
+  of asks below the fair sum, net of fees, is a re-entry edge. The
+  MS/B45 pair is the special case of the triangulation (B45 = P(0 reds
+  among AK+MS)); the same screen flags any ladder leg (B45/E45/E46)
+  whose price deviates from the race-implied probability by at least
+  the net-edge bar after fees, in either direction (ladder leg cheap
+  vs race-implied -> buy the ladder leg; ladder leg rich vs
+  race-implied -> buy the race legs).
+- **Which races are actually still uncalled (verified 2026-11-03
+  ~23:20-23:27 PT, NOT assumed):** AP lists FIVE Senate races still
+  uncalled — AK, MI, MS, MT, NE. But the race markets show only TWO
+  are genuinely live (orderbook endpoint):
+  AK SENATEAK-26-R bid/ask 14/15c (Peltola leads 54.1-42.8, 54% in);
+  MS SENATEMS-26-R bid/ask 27/28c (28-vote tie, affidavits out);
+  MI SENATEMI-26-R ask 0.1c — market-decided D (El-Sayed projected);
+  MT SENATEMT-26-R bid 99.9c — market-decided R;
+  NE SENATENE-26-R bid/ask 99.4/99.8c — market-decided R.
+  So the 2-variable triangulation is valid as a MATERIAL description,
+  with MI/MT/NE folded into N as decided. The monitor re-checks MI/MT/NE
+  on EVERY core read (including light loop polls and the pre-fire
+  re-verify): if any goes live again (mid in 2-98c), becomes
+  unreadable, or settles/trades in the WRONG direction (MI red, or
+  MT/NE blue — a flipped N_BASE, not a pass), the triangulation gate
+  closes (fair_ok=False, fair/net/dist cleared, flags suppressed, no
+  fire) — decidedness is checked on EXECUTABLE prices (YES ask <= 2c
+  for a D decision, YES bid >= 98c for an R decision), never on mid_c,
+  which a one-sided book distorts (CORRECTED 2026-11-04, Argon v4).
+  A settled market counts as decided (MI was determined 2026-11-04
+  07:34Z, result "no", and reads as decided D); settled markets are
+  cached so they are not re-fetched every poll.
+  N = 44 (31 seats not up this year held by R + 13 R-won among decided /
+  leading 2026 races excluding AK/MS: 8 called + 5 leading-R per AP/NBC
+  projections as of 23:20 PT Nov 3; R total = 44 + AK + MS). N = 44 is
+  MARKET-IMPLIED and verified by joint consistency, not a headcount:
+  the ladder distribution (B45 63.5 / E45 31.5 / E46 4.0c at 23:40 PT)
+  matches the race-implied distribution at N = 44 (A~0.20, M~0.255 ->
+  P(0 reds)=0.596, P(1)=0.353, P(2)=0.051 independence) at two separate
+  times (21:12 and 23:40 PT). N = 45 would make B45 (R<=44) impossible
+  (0c, but it trades at 63c) and N = 40 would make it certain (100c) --
+  both contradicted by the ladder. CORRECTION (Argon v3, 2026-11-04):
+  an earlier draft said N = 40 — wrong; the ladder itself rules it
+  out. If a race is called overnight, re-verify N from the called
+  count, but the market-implied N = 44 is what the two books jointly
+  price.
+- **Fair-value math (LIVE fair, re-based every poll — NOT a fixed 90c):**
+  fair_sum = 100 * (P(MS red) + P(R <= 44)), with P(MS red) = mid(MS
+  race book) and P(R <= 44) = race-implied P(0 reds among AK+MS) at
+  rho = 0.3 from the live AK/MS mids (independence is the base case;
+  AK/MS are positively correlated through the national environment, so
+  the fair is reported as a range over rho in 0-0.5). A fixed fair would
+  go stale the moment a race resolves; the live fair re-bases itself.
+  The fair is UNCOMPUTABLE — and nothing fires — when either race book
+  is one-sided, crossed, or dead (the B1 guard: a dead MS book can never
+  produce a phantom trigger), or when the fair falls outside [0, 100]c
+  (bad input, not an edge — a sum of two probabilities is bounded by
+  construction, so the band only catches a corrupted computation;
+  CORRECTED 2026-11-04, Argon v4: the old 70c floor was wrong, a
+  legitimate fair can fall to ~52c if AK rallies while MS stays blue). Reference point: at 23:00 PT the fixed
+  basis was P(MS red) = 0.15 (vote-count basis: 28-vote tie, Colom
+  462,779 vs Hyde-Smith 462,751, 99.83% precincts, ~15,000 affidavit
+  ballots outstanding, likely recount; affidavit ballots lean Democratic
+  in MS; range 0.10-0.25) + P(R <= 44) = 0.75 (ladder-implied) = 90c.
+  senate_model --dist is INVALID tonight and must not be used: run
+  2026-11-03 ~23:05 PT gave 2/35 Kalshi quotes, 13/14 competitive races
+  on holder priors, modal R=51 — a stale pre-election prior, not the
+  decided election.
+  - Joint structure (CORRECTED 2026-11-04, Argon v3): under N = 44 the
+    legs are MUTUALLY EXCLUSIVE. MS red means R >= 45, so B45 loses;
+    both-win = 0 (an earlier draft said both can win — wrong).
+    Both-lose = P(MS blue AND AK red) ~15%; exactly one wins ~85%.
+    The pair pays $100 with probability ~85% and $0 with probability
+    ~15% — it is NOT a hedge. EV per pair = fair_sum - sum_asks -
+    fees still holds (EV = P(MS red) + P(B45) regardless of the
+    joint structure). At sum 85c and exact fees ~2.2-3.0c/pair (100x:
+    MS leg 0.90c + B45 leg 1.28c via live_trade.taker_fee_cents),
+    net edge = fair_sum - 85 - fees. The "sum < 100c locks a profit"
+    reading is FALSE here: it assumes exactly one leg always wins.
+    Vinny's original pair showed the trap concretely: with unequal
+    legs (66.7ct vs 156.36ct) the MS-red branch paid only $66.70 on
+    $109.04 in (-$42.34) even though the sum was 80c. With equal
+    100-pair legs the edge is the fair-sum edge above.
+  - Triangulation flag bar: a ladder leg is flagged only if its
+    EXECUTABLE edge is >= 3c after fees at ALL of rho 0, 0.3, 0.5
+    (cheap = buy YES @ ask; rich = buy NO @ 100-bid; never mids —
+    Argon v3 B6). A deviation inside the correlation band is
+    uncertainty, not a dislocation. The correlation adjustment is
+    clamped to the Frechet-Hoeffding bounds (Argon v3 B2) so a
+    diverging race pair can never produce a negative joint
+    probability or a fair above 100c. Legs beyond N+2 (E47+) have
+    implied prob 0 with no executable hedge (no third live race to
+    buy), so they are never flagged. Flags are suppressed entirely
+    when the triangulation gate is closed.
+- **Counterparty:** race-market flow traders dumping Hyde-Smith YES as
+  the count moves, and ladder makers repricing the whole distribution
+  on MS news. **Why it survives:** the two books are quoted by
+  different maker sets with no cross-book arbitrage link; election-night
+  whipsaw moves both books faster than either crowd reprices the joint
+  distribution. **Economics:** at the trigger (sum 85c) net is roughly
+  fair_sum - 85 - ~2.5c/pair; 100 pairs = ~$85 premium. Capacity is the
+  trigger itself — it only pays when the sum dips.
+- **Entry trigger (ALL must hold, parameters confirmed by Vinny):**
+  (a) sum of executable YES asks (MS ask + B45 ask) <= 85c;
+  (b) net edge >= 2c/pair after EXACT taker fees (pair_watch.py);
+  (c) both books two-sided with ask-side depth >= 100 pairs on each
+  leg (best-NO-bid size proxy — see pair_watch.py); (d) no kill switch,
+  and the daily realized-loss kill (max $10 / 10% of portfolio) not
+  tripped, both evaluated at fire time; (e) CA-egress route verified up
+  before any live order (Elections category 403s on the direct VM/API
+  path); (f) live fair computable from quotable race books and inside
+  70-110c (pair_watch.py blocks firing otherwise — a human re-bases
+  the fair, the monitor never auto-adjusts it). One entry only, no adds,
+  tonight only.
+- **Size:** max 100 pairs (100 contracts per leg), confirmed by Vinny
+  23:07 PT. **SIZE OVERRIDE (recorded, not a methodology change):**
+  100 pairs at ~85c = ~$85 premium; max loss if both legs lose is
+  ~$87 incl. fees — far above the §6 cap max(5% of ~$260, $5) ≈ $13
+  and the §2b probationary cap ≈ $6.50. Per methodology §0.6 Vinny can
+  override any gate; this override is recorded here, applies to T-016
+  and to tonight's new-pair hunt ($20 max cost per pair) only, and
+  does not change §6 for any other thesis.
+- **Execution (fail-closed; DRY-RUN ONLY under this draft):**
+  pair_watch.py prints what it WOULD execute and logs it; it has no
+  --live flag and places no orders. Before any live order, the execution
+  path needs a reviewed paired route: pair_trade.py is built for
+  cross-venue T-003 pairs, not same-venue Kalshi pairs — a same-venue
+  atomic path (verify both asks + depth first, place both legs, abort
+  both if either cannot fill at the trigger ask, never chase a single
+  leg) must exist and be Argon-reviewed. NO live order under this draft
+  alone; arming is a separate decision with the §2b gates, a factors.json
+  entry (harness fails closed without one — NOT added now, draft only,
+  same as T-014/T-015), a fresh red-team, and a digest line.
+- **Cross-venue / Polymarket leg (Vinny 2026-11-03 23:14 PT):**
+  PMUS is in the hunt via pair_watch.py: (a) the existing T-003
+  pmus_pairs.py screen (13 pairs incl. AK Senate + control, 0 FLAG/NOTE
+  at the 23:40 PT dry-run); (b) PMUS AK/MS race BBOs vs Kalshi race mids
+  as cross-venue race pairs (buy R cheap venue + buy D other venue,
+  flag >= 3c net) — AK agreed across venues at the dry-run (Kalshi mid
+  20.0c, PMUS rep 20/21, edges -7.0/-4.0c, no flag); (c) PMUS seats-ladder
+  legs (slugs from the Nov 3 market index: senate-gop-2026-11-03-lte45 /
+  -46 ... -56 / -gte57; lte45 = P(R<=45), -46 = P(R=46)) vs the
+  race-implied distribution. **OPEN (23:40 PT): PMUS MS race + PMUS
+  ladder /bbo both return gateway code 5 ("unable to process your
+  request") — unreadable tonight, logged as skipped, non-fatal.** Needs
+  a fresh market_find.py enumeration to confirm whether the slugs
+  changed or the markets are halted; do not guess slugs. PMUS live
+  execution goes ONLY through the existing pair_trade.py paired harness
+  + the T-003 arming bars (FLAG >=5c net full-size, >=3c net
+  probationary at execution, settlement equivalence, depth at size,
+  clean red-team, probationary size). Never live-trade a PMUS leg alone;
+  no new PMUS execution path is invented here.
+- **Settlement / rules — STANDING CAVEAT:** the seats ladder tests seats
+  held Feb 1, 2027 (rules_primary); early close is UNVERIFIED (H-054
+  lesson) — capital may lock to Feb 1. The MS market settles on the
+  swearing-in / media-consensus accelerated determination; a recount
+  could take weeks. A position entered tonight is a multi-week to
+  multi-month lockup, not an overnight flip.
+- **Exits:** (1) settlement of either leg; (2) basis break — close at
+  market if the vote-count basis breaks (e.g. affidavit ballots counted
+  and the Colom lead grows beyond recount range, P(MS red) -> ~0) or
+  if ex-MS seats resolve R >= 45 (B45 -> 0); (3) fair uncomputable — do
+  not enter on a dead race book, re-base first. Daily realized-loss kill applies.
+- **Invalidation:** MS race called for Colom beyond recount range;
+  either market settles/closes before entry; a third race (MI/MT/NE)
+  goes live again, invalidating the 2-variable triangulation; the live
+  fair falls outside 70-110c.
+- **Other-pairs hunt (Vinny 2026-11-03 ~23:02 PT):** $20 max cost per
+  new pair, no per-trade permission, tonight only. Rules: net edge
+  >= 3c after fees to paper-log (results/pair_watch.jsonl); paper-log
+  first — no new pair trades on a screen print alone. Screens in
+  pair_watch.py: ladder sum (all 15 RSENATESEATS-27 legs, buy-all arb),
+  triangulation legs (B45/E45/E46 vs race-implied, rho-banded),
+  control vs seats (CONTROLS-2026-D vs ladder-implied P(Dem control),
+  skipped when unquotable), T-003 pmus_pairs.py screen, PMUS race pairs
+  (AK/MS), PMUS ladder legs. New pairs need their own thesis draft +
+  the same gates as T-016 before any live order; this draft authorizes
+  the HUNT, not any new pair's execution.
+- **Factor:** midterm-2026-poll-error (aggregates with T-001 / T-002 /
+  T-012 / T-014 / T-015; T-012 closed, T-001/T-002 hold no Senate
+  positions tonight — verify at arming).
+- **Monitor:** scanner/pair_watch.py (Argon-reviewed, see commit) +
+  scanner/pair_watch_loop.service + scanner/pair_watchdog.py +
+  scanner/pair_watch_loop.md (supervision plan; service NOT installed
+  and loop NOT started by the builder — parent decision after Vinny
+  confirms loop parameters).
+  Loop mode (`--loop`, 30s polls, per Vinny 23:16 PT — no 30-min cron):
+  core read + B45 triangulation every poll; full screens every 10th
+  poll, AFTER the trigger decision (screens never block or discard a
+  trigger — Argon v3 B4); on a trigger, RE-VERIFY on a fresh read
+  immediately before any (simulated) order, never trade on a stale
+  poll; idempotency = max 100 pairs TOTAL across the night
+  (--max-pairs-night, state file results/pair_watch_state.json) +
+  re-arm rule (sum must rise back above trigger+5c before the next
+  fire; --pairs is the per-fire size, default 100); kill switch +
+  daily-loss kill evaluated at fire time via the canonical live_trade
+  helpers (ET trading day — Argon v3 B5); on Kalshi 429 or tunnel
+  failure, pause with backoff (60s, doubling to 300s cap) and never
+  trade on stale data; JSONL rows only for fires, near-misses, errors,
+  fills, and a heartbeat every 30 min — NOT a row per poll.
+  Dry-run 2026-11-04 ~00:15 PT (one-shot, full screens, v7 code):
+  MS ask 19.0c + B45 ask 69.0c = sum 88.0c vs trigger <=85c; live fair
+  sum 93.0c (range 89.0-95.6c at rho 0-0.5); fees 2.58c/pair; net edge
+  +2.42c/pair (above the 2c bar, but the SUM gate is the block) — NO
+  TRADE. Depth OK now (B45 ask-depth 166.59 >= 100); spreads tight
+  (MS 1c, AK 1c, B45 1c, all <= 10c cap). Triangulation: no flags
+  (B45 edge_ask 0.0/+4.0/+6.6c across rho — rho 0 is 0.0c < 3c bar,
+  so the band rule correctly holds the flag). Ladder sum 113c (net
+  -17.09c, no candidate); control book unquotable (resolved); T-003
+  screen 0 FLAG/NOTE; PMUS AK pair edges -2.85/-2.8c (no flag); PMUS
+  MS + PMUS ladder /bbo gateway code 5 / HTTP 404 (unreadable, logged
+  skipped). LIVE CATCH in the v7 dry-run just before this one: MI
+  went unknown (tri_ok=False, fair invalid) when its market moved
+  from "determined" to "finalized" — the status set now accepts
+  finalized (Kalshi lifecycle: active -> determined -> finalized).
+  The gate closed fail-closed, not misread. Spread gate (Argon v6
+  B1): core books must be <= 10c spread or the fair is untrusted
+  (a 0.1c stub bid under a 35c ask makes mid_c a phantom mid).
+  Earlier dry-runs: 23:50 PT sum 79.0c, fair 89.5c, net +7.48c
+  (TRIGGER MET ON PRICE, blocked only by B45 depth 32 < 100; B45
+  triangulation FLAG +3.8/+9.0/+12.4c — the flag is gone now, B45 ask
+  rose 55 -> 69c); 23:25 PT sum 90.0c, fair 90.3c, net -2.67c (NO
+  TRADE; B45 depth 81.05 < 100); loop dry-run ~23:27 PT (3 polls, 5s
+  interval): sums 94.0/95.0/95.0c, nets -11.12/-10.1c, 0/100 pairs
+  committed (simulated), clean LOOP END. The sum whipsawed 91c (23:00)
+  -> 93c (23:10) -> 95c (23:13) -> 95c (23:20) -> 90c (23:25) ->
+  94-95c (23:27) -> 79c (23:50) -> 87c (loop poll 2-3) -> 91c (v5) ->
+  93c (v6) -> 91c (v7 gate-closed) -> 88c (v7 fixed) — the monitor
+  must use fresh reads every check, never a stale print. OPEN
+  DECISION for the parent/Vinny: the pair is 3c above the trigger
+  with net edge already +2.42c; a partial-size fire (e.g. 30 pairs)
+  or a lower trigger would need a parameter change, not a unilateral
+  call tonight.
+
 ## SPR-001 — FOMC minutes repricing sprint (measure-only)
 - **Status:** armed (measure-only; places NO orders on any book)
 - **Hypothesis (H-009):** Kalshi's October FOMC legs lag CME FedWatch after the FOMC minutes release (Sept 15-16 meeting), and the lag is measurable at 60s polling.

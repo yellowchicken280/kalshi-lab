@@ -1,0 +1,38 @@
+# pair_watch_loop.service -- systemd unit for the T-016 tonight-only
+# pair-trade monitor loop (pair_watch.py --loop). DRY-RUN ONLY: the
+# script has no --live flag and never places an order.
+#
+# INSTALL (parent / Vinny decision only -- do NOT install from the
+# subagent build; the loop is not started by the builder):
+#   sudo cp scanner/pair_watch_loop.service /etc/systemd/system/
+#   sudo systemctl daemon-reload
+#   sudo systemctl enable --now pair_watch_loop
+# VERIFY:
+#   sudo systemctl status pair_watch_loop
+#   sudo journalctl -u pair_watch_loop -f
+#   tail -f ~/workspace/kalshi/scanner/results/pair_watch.jsonl
+# STOP (morning, or when the thesis window closes 2026-11-04 08:00 PT):
+#   sudo systemctl stop pair_watch_loop
+#   sudo systemctl disable pair_watch_loop
+# The watchdog cron (pair_watchdog.py, every 5 min) restarts the
+# service if the state file goes stale; systemd Restart=always covers
+# crashes. Both are belt-and-braces for the same failure mode.
+[Unit]
+Description=T-016 tonight-only pair-trade monitor loop (dry-run)
+After=network-online.target kalshi-egress-tunnel.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=hatch
+WorkingDirectory=/home/hatch/workspace/kalshi/scanner
+ExecStart=/home/hatch/workspace/kalshi/.venv/bin/python pair_watch.py --loop --interval 30 --heartbeat-min 30
+Restart=always
+RestartSec=10
+StandardOutput=journal
+StandardError=journal
+# The loop is dry-run only and never orders; it still respects the
+# kill switch file and the daily-loss kill at fire time.
+
+[Install]
+WantedBy=multi-user.target
