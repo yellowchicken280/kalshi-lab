@@ -25,6 +25,23 @@ def factor_for(table, thesis):
     return entry["factor"], float(entry.get("cap_pct", DEFAULT_CAP_PCT))
 
 
+def bucket_cap_for(table, thesis):
+    """Bucket-cap percent for a thesis: the entry's explicit
+    bucket_cap_pct when present, else DEFAULT_CAP_PCT (5.0).
+
+    A Vinny override (§0.6) that widens a thesis's position cap
+    must widen its factor bucket by the same amount, or the bucket
+    silently re-imposes the standard 5% on the pair as a whole:
+    T-016's two legs share one factor, so a 5% bucket would refuse
+    any pair fire above ~11 pairs even with a widened position cap.
+    Entries without bucket_cap_pct behave exactly as before.
+    """
+    entry = table.get(thesis)
+    if isinstance(entry, dict) and entry.get("bucket_cap_pct") is not None:
+        return float(entry["bucket_cap_pct"])
+    return DEFAULT_CAP_PCT
+
+
 def cap_cents(portfolio_c, pct):
     """max(pct% of portfolio, pct*100 cents): the flat floor is 500c at
     the standard 5% and 250c at the probationary 2.5% (Vinny 2026-10-21:
@@ -62,6 +79,25 @@ def max_loss_after_c(qty, before_ml, dq, px):
     if abs(dq) <= abs(qty):
         return before_ml * (1.0 - abs(dq) / abs(qty))
     return lot_max_loss_c(qty + dq, px)
+
+
+def lot_after(qty, avg_c, dq, px):
+    """(qty, avg_c) after applying a signed YES delta dq at YES
+    price px to a lot. Same-side adds average in at the trade
+    price; a partial close keeps the lot average; a flip opens
+    the remainder at the trade price -- the lot semantics
+    max_loss_after_c assumes. Shared by the harnesses' sizing
+    pre-checks (pair_watch.precheck_pair_sizing) so a simulated
+    fill cannot drift from the gate's own math (Argon 2026-11-04
+    full-review P2 P2)."""
+    new_q = qty + dq
+    if qty == 0:
+        return new_q, (px if new_q else avg_c)
+    if (qty > 0) == (dq > 0):
+        return new_q, (qty * avg_c + dq * px) / new_q
+    if abs(dq) <= abs(qty):
+        return new_q, avg_c
+    return new_q, px
 
 
 def order_max_losses(q, avg, dq, px, venue_qty):
@@ -110,7 +146,8 @@ def evaluate(table, thesis, portfolio_c, lots, key2thesis, key, dq, px,
                       f"(methodology §6 sizing rule)")
     factor, cap_pct = f
     pos_cap = cap_cents(portfolio_c, cap_pct)
-    bucket_cap = cap_cents(portfolio_c, DEFAULT_CAP_PCT)
+    bucket_pct = bucket_cap_for(table, thesis)
+    bucket_cap = cap_cents(portfolio_c, bucket_pct)
     q, avg = lots.get(key, (0.0, 0.0))
     before_ml = lot_max_loss_c(q, avg)
     after_ml, venue_after_ml = order_max_losses(q, avg, dq, px,
@@ -145,7 +182,7 @@ def evaluate(table, thesis, portfolio_c, lots, key2thesis, key, dq, px,
         raise Refusal(
             f"sizing: factor '{factor}' bucket after this order would "
             f"be {bucket_after:.0f}c (was {bucket_before:.0f}c), over "
-            f"the 5% bucket cap {bucket_cap:.0f}c "
+            f"the {bucket_pct:g}% bucket cap {bucket_cap:.0f}c "
             f"(portfolio ${portfolio_c / 100:.2f})")
     return info
 

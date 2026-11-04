@@ -1665,11 +1665,33 @@ exposed Oct-2026 key is rotated.
 
 ## T-016 — MS Senate + seats-ladder pair re-entry (same-venue, tonight only)
 - **Status:** DRAFT (2026-11-03 ~23:05 PT; NOT in LIVE-ARMED — do not
-  trade. Dry-run monitor only; the parent loop runs after Vinny confirms
-  parameters. Hard window closes 2026-11-04 08:00 PT: if no trigger has
-  fired by then, this draft closes STALE with a learnings entry, no
-  silent extension. It does not auto-extend if the MS race is still
-  uncalled.)
+  trade. Live execution path built 2026-11-04 (~00:30 PT, --live via
+  live_trade.py); full Argon review of the whole pair_watch.py done
+  2026-11-04 (5 chunks: MINOR / BLOCKER / BLOCKER / BLOCKER / MINOR —
+  all BLOCKERs fixed, selftest 112 PASS); final diff review
+  2026-11-04 ~02:00 PT: VERDICT MINOR, BLOCKERs None; four of its
+  MINORs fixed the same run (M2, M3, M4, P1/M1), selftest 118 PASS.
+  Delta re-review 2026-11-04 ~02:15 PT: VERDICT BLOCKER — B1 (the
+  M3 max()-merge tore a parent's downward reconciliation) and B2
+  (exit 0 is not proof of a full fill); both fixed the same run
+  (diff-merge vs poll-top snapshot; short/unknown fill on exit 0
+  now reports "unknown" and halts), selftest 119 PASS. Second delta
+  re-review 2026-11-04 ~02:45 PT: VERDICT MINOR, BLOCKERs None;
+  four of its MINORs fixed the same run (M1, M2, M4, M5), selftest
+  123 PASS. Third delta re-review 2026-11-04 ~03:15 PT: VERDICT
+  MINOR, BLOCKERs None; its M1(a)(b) (order id in the halt record,
+  reconcile from account positions) and M2 (FILLED whitelist:
+  live_trade.py now prints an explicit FILLED marker only on
+  status "executed", pair_watch requires it for "ok") fixed the
+  same run, selftest 126 PASS; a fourth delta re-review 2026-11-04
+  ~03:30 PT: VERDICT MINOR, BLOCKERs None (one MINOR: the
+  pre_order_guards portfolio default can drift from live -- the
+  authoritative kill check is live_trade's at order time, so it is
+  reported, not fixed). Live path fully reviewed and clean. The
+  parent arms + starts the loop after the review is clean. Hard window closes 2026-11-04
+  08:00 PT: if no trigger has fired by then, this draft closes STALE
+  with a learnings entry, no silent extension. It does not auto-extend
+  if the MS race is still uncalled.)
 - **Authorization (Vinny, chat 2026-11-03 ~23:01 PT, parameters
   confirmed 23:07 PT):** Vinny exited his personal pair (YES Hyde-Smith
   SENATEMS-26-R 66.7ct @ ~18c + YES Below-45 RSENATESEATS-27-B45 156.36ct
@@ -1792,8 +1814,16 @@ exposed Oct-2026 key is rotated.
 - **Entry trigger (ALL must hold, parameters confirmed by Vinny):**
   (a) sum of executable YES asks (MS ask + B45 ask) <= 85c;
   (b) net edge >= 2c/pair after EXACT taker fees (pair_watch.py);
-  (c) both books two-sided with ask-side depth >= 100 pairs on each
-  leg (best-NO-bid size proxy — see pair_watch.py); (d) no kill switch,
+  (c) both books two-sided with ask-side depth >= 1 pair on each
+  leg (best-NO-bid size proxy — see pair_watch.py) — PARTIAL-SIZE
+  FIRING (Vinny-confirmed 2026-11-04 00:18 PT): the fire commits
+  min(--pairs, ask-side depth at the trigger asks, remaining night
+  cap) pairs, so a dip with only 32 pairs at the B45 ask fires for
+  32 pairs instead of being blocked. The old depth >= 100
+  requirement is superseded; the 23:50 PT dip to 79c (net +7.48c)
+  was blocked by it. The net edge is re-checked AT the fire size
+  (fees are ceil'd per order, so a small fire pays slightly more
+  per pair) and must still clear the 2c bar; (d) no kill switch,
   and the daily realized-loss kill (max $10 / 10% of portfolio) not
   tripped, both evaluated at fire time; (e) CA-egress route verified up
   before any live order (Elections category 403s on the direct VM/API
@@ -1808,18 +1838,88 @@ exposed Oct-2026 key is rotated.
   and the §2b probationary cap ≈ $6.50. Per methodology §0.6 Vinny can
   override any gate; this override is recorded here, applies to T-016
   and to tonight's new-pair hunt ($20 max cost per pair) only, and
-  does not change §6 for any other thesis.
-- **Execution (fail-closed; DRY-RUN ONLY under this draft):**
-  pair_watch.py prints what it WOULD execute and logs it; it has no
-  --live flag and places no orders. Before any live order, the execution
-  path needs a reviewed paired route: pair_trade.py is built for
-  cross-venue T-003 pairs, not same-venue Kalshi pairs — a same-venue
-  atomic path (verify both asks + depth first, place both legs, abort
-  both if either cannot fill at the trigger ask, never chase a single
-  leg) must exist and be Argon-reviewed. NO live order under this draft
-  alone; arming is a separate decision with the §2b gates, a factors.json
-  entry (harness fails closed without one — NOT added now, draft only,
-  same as T-014/T-015), a fresh red-team, and a digest line.
+  does not change §6 for any other thesis. Implemented in code as a
+  factors.json entry for T-016 (ISOLATED factor 't016-ms-b45-pair',
+  cap_pct 40, bucket_cap_pct 40 — Argon 2026-11-04 B2: sharing
+  'midterm-2026-poll-error' with T-001/T-002/T-012 let another
+  thesis's exposure refuse the second leg after the first filled,
+  and the 35% cap left only ~$3-11 headroom over the pair's $85 max
+  loss; at the ~$274 portfolio (2026-11-04 ~00:50 PT) the 40% caps
+  are ~$109.60, ~$24.60 headroom — enough for the mark-to-market
+  portfolio dip between the two leg subprocesses. The monitor ALSO
+  pre-checks both legs' sizing combined before placing leg 1
+  (precheck_pair_sizing). A 32-pair fire is ~$25.28 max loss.)
+- **Execution (fail-closed; LIVE PATH BUILT 2026-11-04, NOT YET ARMED):**
+  pair_watch.py --loop --live places BOTH legs via live_trade.py
+  (`buy <ticker> yes <n> <ask_c> --thesis T-016 --live --marketable`,
+  ask CEIL'd to whole cents — a fractional ask is only fillable at
+  its ceiling, Argon 2026-11-04 B3), so the thesis gate, sizing, kill
+  switch, and journaling all apply — never a raw API call. Sequence
+  per fire: (1) poll trigger, (2) verify the CA-egress route is up
+  BEFORE the re-verify (a healed tunnel would stale the read,
+  Argon M2), (3) re-verify on a FRESH read, (4) recompute fees + net
+  edge at the fire size (min(--pairs, available depth, remaining
+  night cap)) and require >= 2c/pair, (5) check T-016 LIVE-ARMED,
+  (6) pre-check BOTH legs' sizing combined (precheck_pair_sizing —
+  leg 1 against the live journal, leg 2 against the journal with
+  leg 1 applied; any refusal or unreadable balance blocks the fire
+  with no leg placed, Argon B2), (7) COMMIT the state
+  (pairs_committed += fire_n, rearmed=False) BEFORE any order — an
+  over-count on crash is the safe direction — and set the in-flight
+  halt AT commit time, so a crash or interrupt inside the leg
+  subprocesses leaves the loop halted, never unhalted with an unknown
+  leg (Argon 2026-11-04 full review P3 B2); (8) place the thinnest
+  ask-depth leg first; if the FIRST leg is refused, roll the WHOLE
+  pre-fire state back (pairs_committed, rearmed, last_fire_ts,
+  last_fire_sum_c, halt) and leave the dip live (Argon P3 B1).
+  A leg is "refused" ONLY on exit 2 carrying live_trade's explicit
+  "REFUSED:" marker with no order id parsed — every die() runs
+  before create_order; the exit code is part of the test, so a
+  Traceback that happens to contain the string "REFUSED:" (exit 1)
+  is "unknown", never "refused" (Argon 2026-11-04 final-review M4).
+  ANY other nonzero exit (a crash after POST /orders, a timeout) is
+  "unknown" and HALTS with the commit kept, never a rollback
+  (Argon P2 B1). Exit 0 is NOT proof of a full fill (Argon
+  2026-11-04 final-review-delta B2): "ok" is a WHITELIST on
+  live_trade's explicit FILLED marker ("FILLED marketable order
+  <id>"), printed only when the 2s fill check sees status
+  "executed" (Kalshi: fully filled; statuses are resting /
+  canceled / executed per docs.kalshi.com) -- an exit-0 without
+  the marker (resting remainder canceled, fill check failed,
+  unexpected status, no order line) reports "unknown" and halts
+  (Argon 2026-11-04 final-review-delta3 M2). The order id is
+  recorded in the halt record and the log row on any unknown
+  outcome, so the parent can look the fill up directly (Argon
+  delta3 M1). The parent reconciles actual fills from the ACCOUNT
+  positions/fills, not just the journal (a canceled order row is
+  skipped entirely by live_trade's _compute_journal_pnl_events, so
+  a partial fill is invisible to the journal); to make a reconciled
+  partial fill visible to later sizing pre-checks, journal it as a
+  manual order row with a FRESH order id (re-using the canceled
+  id would be skipped again). The kill switch is re-checked inside _live_fire
+  before the pre-check (Argon P4 M1), and the live-armed gate is
+  checked before the egress check (Argon P4 M2). The egress route
+  itself is verified by the caller before the re-verify and NOT
+  re-run inside _live_fire (Argon final-review P1/M1 — the re-run
+  duplicated a slow shell spawn seconds after the pre-verify check;
+  a tunnel death in that window fails the leg subprocess, which
+  classifies as "unknown" and halts). The sizing pre-check deducts
+  leg 1's worst-case mark-to-market dip (spread + taker fee) from
+  the simulated portfolio before evaluating leg 2 (Argon
+  final-review M2), so leg 2 is simulated against the portfolio
+  that will actually exist when its subprocess runs. If the second leg is
+  refused after
+  the first filled, or any leg's outcome is UNKNOWN, the loop HALTS
+  (state["halted"]): the commit is KEPT (the attempted pairs count
+  against the night cap) and no further automated fire occurs until
+  the parent reconciles from the live journal and clears the halt —
+  a re-arm bounce must never re-buy the first leg (Argon B1). The
+  naked leg is logged LOUD and never chased. One-shot mode refuses
+  --live outright. Arming is a separate decision: T-016 must be in
+  LIVE-ARMED in theses.md with the §2b gates, the factors.json entry
+  (added 2026-11-04), a fresh red-team, and a digest line. NO live
+  order until armed; the parent arms + starts the loop after the
+  full Argon review is clean.
 - **Cross-venue / Polymarket leg (Vinny 2026-11-03 23:14 PT):**
   PMUS is in the hunt via pair_watch.py: (a) the existing T-003
   pmus_pairs.py screen (13 pairs incl. AK Senate + control, 0 FLAG/NOTE
@@ -1865,9 +1965,10 @@ exposed Oct-2026 key is rotated.
   (AK/MS), PMUS ladder legs. New pairs need their own thesis draft +
   the same gates as T-016 before any live order; this draft authorizes
   the HUNT, not any new pair's execution.
-- **Factor:** midterm-2026-poll-error (aggregates with T-001 / T-002 /
-  T-012 / T-014 / T-015; T-012 closed, T-001/T-002 hold no Senate
-  positions tonight — verify at arming).
+- **Factor:** t016-ms-b45-pair, ISOLATED to T-016 (Argon 2026-11-04
+  B2 — sharing 'midterm-2026-poll-error' with T-001/T-002/T-012
+  risked a naked leg; the pair's two legs aggregate only with each
+  other). Cap 40% / bucket 40% (see Size override).
 - **Monitor:** scanner/pair_watch.py (Argon-reviewed, see commit) +
   scanner/pair_watch_loop.service + scanner/pair_watchdog.py +
   scanner/pair_watch_loop.md (supervision plan; service NOT installed
@@ -1877,16 +1978,36 @@ exposed Oct-2026 key is rotated.
   core read + B45 triangulation every poll; full screens every 10th
   poll, AFTER the trigger decision (screens never block or discard a
   trigger — Argon v3 B4); on a trigger, RE-VERIFY on a fresh read
-  immediately before any (simulated) order, never trade on a stale
-  poll; idempotency = max 100 pairs TOTAL across the night
-  (--max-pairs-night, state file results/pair_watch_state.json) +
-  re-arm rule (sum must rise back above trigger+5c before the next
-  fire; --pairs is the per-fire size, default 100); kill switch +
-  daily-loss kill evaluated at fire time via the canonical live_trade
-  helpers (ET trading day — Argon v3 B5); on Kalshi 429 or tunnel
-  failure, pause with backoff (60s, doubling to 300s cap) and never
-  trade on stale data; JSONL rows only for fires, near-misses, errors,
-  fills, and a heartbeat every 30 min — NOT a row per poll.
+  immediately before any order, never trade on a stale poll; the fire
+  commits min(--pairs, ask-side depth at the trigger asks, remaining
+  night cap) pairs — partial-size firing, Vinny-confirmed 2026-11-04
+  00:18 PT — and re-checks the net edge AT the fire size; live fires
+  go through live_trade.py --live --marketable (see Execution above)
+  and need T-016 LIVE-ARMED plus the egress route up; idempotency =
+  max 100 pairs TOTAL across the night (--max-pairs-night, state file
+  results/pair_watch_state.json) + re-arm rule (sum must rise back
+  above trigger+5c before the next fire; --pairs is the per-fire size,
+  default 100); a partial fill or unknown outcome HALTS the loop
+  (state["halted"], commit kept) until the parent reconciles and
+  clears it (Argon 2026-11-04 B1); the loop re-reads the state file
+  at the top of EVERY poll, so a parent-cleared halt is picked up
+  within one poll (Argon P4 B1; verified live 2026-11-04: an external
+  edit to 50 committed was picked up by the next poll); poll-end
+  saves write ONLY the keys the loop mutated this poll (diff vs a
+  poll-top snapshot — Argon final-review-delta B1), so a parent's
+  mid-poll reconciliation (pairs_committed lowered to actual fills,
+  rearmed set, halt cleared) survives intact; the earlier max()-based
+  merge was wrong (reconciliation lowers pairs_committed, and max()
+  tore that edit apart) and is replaced; the loop NEVER re-arms
+  while halted (Argon final-review-delta2 M1 — the parent owns
+  rearmed after a halt); the per-poll
+  status line shows trigger/suppressed/fired/HALTED (Argon P4 B2);
+  kill switch + daily-loss kill
+  evaluated at fire time via the canonical live_trade helpers (ET
+  trading day — Argon v3 B5); on Kalshi 429 or tunnel failure, pause
+  with backoff (60s, doubling to 300s cap) and never trade on stale
+  data; JSONL rows only for fires, near-misses, errors, fills, and a
+  heartbeat every 30 min — NOT a row per poll.
   Dry-run 2026-11-04 ~00:15 PT (one-shot, full screens, v7 code):
   MS ask 19.0c + B45 ask 69.0c = sum 88.0c vs trigger <=85c; live fair
   sum 93.0c (range 89.0-95.6c at rho 0-0.5); fees 2.58c/pair; net edge
@@ -1906,9 +2027,12 @@ exposed Oct-2026 key is rotated.
   B1): core books must be <= 10c spread or the fair is untrusted
   (a 0.1c stub bid under a 35c ask makes mid_c a phantom mid).
   Earlier dry-runs: 23:50 PT sum 79.0c, fair 89.5c, net +7.48c
-  (TRIGGER MET ON PRICE, blocked only by B45 depth 32 < 100; B45
-  triangulation FLAG +3.8/+9.0/+12.4c — the flag is gone now, B45 ask
-  rose 55 -> 69c); 23:25 PT sum 90.0c, fair 90.3c, net -2.67c (NO
+  (TRIGGER MET ON PRICE, blocked only by B45 depth 32 < 100 under the
+  old depth gate; under the Vinny-confirmed partial-size rule
+  (2026-11-04 00:18 PT) this fires for 32 pairs — selftest covers
+  the exact scenario: available 32, would_execute True, fire size
+  32; B45 triangulation FLAG +3.8/+9.0/+12.4c — the flag is gone now,
+  B45 ask rose 55 -> 69c); 23:25 PT sum 90.0c, fair 90.3c, net -2.67c (NO
   TRADE; B45 depth 81.05 < 100); loop dry-run ~23:27 PT (3 polls, 5s
   interval): sums 94.0/95.0/95.0c, nets -11.12/-10.1c, 0/100 pairs
   committed (simulated), clean LOOP END. The sum whipsawed 91c (23:00)

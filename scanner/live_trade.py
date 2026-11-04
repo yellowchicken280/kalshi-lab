@@ -621,6 +621,24 @@ def place(c, ticker, side, action, count, price_c, thesis, live, marketable):
                   f"(book moved; not filled)")
             journal_append({"kind": "cancel", "order_id": oid,
                             "note": "auto-cancel: marketable order resting"})
+        elif st == "executed":
+            # Explicit full-fill marker (Argon 2026-11-04
+            # final-review-delta3 M2): Kalshi reports a fully-filled
+            # order as "executed" (docs.kalshi.com Get Orders:
+            # statuses are resting / canceled / executed).
+            # pair_watch whitelists on this line -- an exit-0
+            # without it is "unknown", never "ok". A blacklist on
+            # the two known failure lines cannot cover a status
+            # this branch never prints.
+            print(f"FILLED marketable order {oid} ({count}x filled)")
+        elif st is not None:
+            # Not resting, not executed (e.g. server-side canceled,
+            # possibly after a partial fill): NOT a fill. Say so
+            # loudly; the caller must treat it as unknown.
+            print(f"marketable order {oid} unexpected status {st!r} "
+                  f"-- verify manually")
+            journal_append({"kind": "note", "ticker": ticker,
+                            "note": f"marketable order {oid} status {st!r}"})
 
 
 def cmd_close(c, ticker, thesis, live):
