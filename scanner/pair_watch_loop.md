@@ -71,6 +71,30 @@ screen/tmux session plus the same watchdog cron (it restarts via
 otherwise -- in the fallback case, restart the background process
 by hand from the watchdog log alert).
 
+## Halt (partial fill)
+
+If one leg fills and the other is refused, the loop FIRST re-attempts
+the missing leg at the FRESH executable price (new re-verify + order),
+as long as the net edge at that price still clears the bar (>= 2c).
+Only halt when the edge is actually gone (net < bar), the book is
+one-sided/crossed/unreadable, or a non-price guard trips (kill
+switch, sizing, etc.). A few cents of slippage on a hedge leg is NOT
+a halt reason -- do not halt over a small move; completing the hedge
+is the default, not a decision to queue to Vinny. (Vinny, 2026-11-04
+07:58: "u shoulda have bought it right away even tho the current
+sum at the time was only 2c higher, be more flexible." The 02:06
+refusal halted on a B45 move 59c -> 65c while the net edge was still
+~+9c; waiting 5.5h for his call cost real money -- B45 65c -> 88c,
+MS 17c -> 8c. The halt rule as first written was too rigid.)
+
+Once halted, only the PARENT clears the halt, after Vinny decides
+what to do with the naked leg (complete the hedge / exit it / leave
+it). The thesis watch and the watchdog must NEVER clear a halt on
+their own, and must never place an order to complete a refused leg
+except through the re-attempt rule above. (2026-11-04 03:12 watch
+run cleared the 02:06 halt on its own and re-halted ~1 min later;
+no orders fired, but the clear itself was the error.)
+
 ## Stop (morning)
 
 The T-016 hard window closes **2026-11-04 08:00 PT**. At close (or
