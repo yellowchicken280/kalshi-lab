@@ -1,0 +1,122 @@
+{
+ "baselines": {
+  "H-069": {
+   "date": "2026-11-05",
+   "note": "dev is computed fresh each poll from the live race legs; no level baseline needed"
+  },
+  "H-070": {
+   "cpi_t01_c": 94.5,
+   "cpi_t02_c": 56.5,
+   "cpi_t03_c": 14.5,
+   "cpi_t04_c": 2.5,
+   "date": "2026-11-05",
+   "dec_h0_c": 32.5,
+   "dec_h25_c": 66.5,
+   "fedwatch_hike_pct": 82.7,
+   "fedwatch_trade_date": "2026-11-04"
+  },
+  "H-071": {
+   "date": "2026-11-05",
+   "dec_h25_c": 66.5,
+   "jan_h25_c": 23.5,
+   "mar_h25_c": 48.5
+  }
+ },
+ "confirm_bar_c": 5.0,
+ "heartbeat_min": 30,
+ "interval_s": 60,
+ "legs": [
+  {
+   "hypotheses": [
+    "H-069"
+   ],
+   "ticker": "SENATEMS-26-R"
+  },
+  {
+   "hypotheses": [
+    "H-069"
+   ],
+   "ticker": "SENATEMS-26-D"
+  },
+  {
+   "hypotheses": [
+    "H-069"
+   ],
+   "ticker": "SENATEAK-26-R"
+  },
+  {
+   "hypotheses": [
+    "H-069"
+   ],
+   "ticker": "SENATEAK-26-D"
+  },
+  {
+   "hypotheses": [
+    "H-069"
+   ],
+   "ticker": "RSENATESEATS-27-B45"
+  },
+  {
+   "hypotheses": [
+    "H-069"
+   ],
+   "ticker": "RSENATESEATS-27-E45"
+  },
+  {
+   "hypotheses": [
+    "H-069"
+   ],
+   "ticker": "RSENATESEATS-27-E46"
+  },
+  {
+   "hypotheses": [
+    "H-070"
+   ],
+   "ticker": "KXCPI-26OCT-T0.1"
+  },
+  {
+   "hypotheses": [
+    "H-070"
+   ],
+   "ticker": "KXCPI-26OCT-T0.2"
+  },
+  {
+   "hypotheses": [
+    "H-070"
+   ],
+   "ticker": "KXCPI-26OCT-T0.3"
+  },
+  {
+   "hypotheses": [
+    "H-070"
+   ],
+   "ticker": "KXCPI-26OCT-T0.4"
+  },
+  {
+   "hypotheses": [
+    "H-070",
+    "H-071"
+   ],
+   "ticker": "KXFEDDECISION-26DEC-H25"
+  },
+  {
+   "hypotheses": [
+    "H-070"
+   ],
+   "ticker": "KXFEDDECISION-26DEC-H0"
+  },
+  {
+   "hypotheses": [
+    "H-071"
+   ],
+   "ticker": "KXFEDDECISION-27JAN-H25"
+  },
+  {
+   "hypotheses": [
+    "H-071"
+   ],
+   "ticker": "KXFEDDECISION-27MAR-H25"
+  }
+ ],
+ "wake_threshold_c": 2.0
+}

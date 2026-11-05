@@ -1,0 +1,37 @@
+# price_watch_loop.service -- systemd unit for the hibernation-mode
+# price-move watcher (price_watch.py --loop). READ-ONLY: it never
+# places, modifies, or cancels an order. Install/start/stop and
+# the watchdog pattern are documented in scanner/price_watch.md
+# (do NOT install from the builder; the parent wires it).
+[Unit]
+Description=Hibernation-mode price-move watcher for H-069/H-070/H-071 (read-only)
+After=network-online.target kalshi-egress-tunnel.service
+Wants=network-online.target
+
+# User=root is REQUIRED, not a shortcut: there is no `hatch` user
+# on this VM (`id hatch` -> no such user; everything on the VM,
+# including the lab crons and the pair_watch service, runs as
+# root, and results/ is root-owned). Running as any other user
+# would fail to start. All lab processes run as root, so no
+# hatch-owned process exists to be broken by root-owned files.
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/home/hatch/workspace/kalshi/scanner
+Environment=HOME=/home/hatch
+# Kalshi reads go via KalshiClient (CA SOCKS tunnel), not the
+# platform proxy -- the proxy credential rotates per invocation, so no
+# env-proxy is set here. Path.home() must be /home/hatch for the
+# ~/.kalshi keys and kill switch. The watcher is read-only: it never
+# places orders, so it needs the keys only for authenticated reads.
+ExecStart=/home/hatch/workspace/kalshi/.venv/bin/python price_watch.py --loop
+Restart=always
+RestartSec=10
+StandardOutput=journal
+StandardError=journal
+# The watcher respects the kill switch file by hibernating (reads
+# skipped, loop alive) -- it does not exit, so removing the switch
+# resumes watching without a restart.
+
+[Install]
+WantedBy=multi-user.target
