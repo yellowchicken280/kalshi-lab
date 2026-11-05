@@ -84,6 +84,13 @@ per AGENTS.md: orderbook_fp yes_dollars/no_dollars are YES/NO BIDS
 sorted ascending; best bid is the LAST element; YES ask = 1 - best
 NO bid; mid = (best YES bid + YES ask) / 2.
 
+DIRECT MODE (GCP deployment): when KALSHI_EGRESS_OFF=1, the
+watcher runs on the GCP kalshi-egress-1 VM itself (Los Angeles,
+static IP 34.102.110.135), so the host IP IS the CA egress and no
+SOCKS tunnel is needed: ensure_egress() returns True immediately
+and the Kalshi client goes direct. The tunnel path is unchanged
+when the var is unset. See price_watch.md for the GCP deployment.
+
 Usage:
   price_watch.py --selftest          # pure-function tests, no network
   price_watch.py --once [--config ...]  # one poll + force-evaluate all
@@ -93,6 +100,7 @@ Usage:
 import argparse
 import json
 import math
+import os
 import re
 import subprocess
 import sys
@@ -228,7 +236,18 @@ def get_orderbook(ticker):
 def ensure_egress(timeout=60):
     """CA-egress route up before any prod read. Runs the watch's
     egress_ensure.sh; False on nonzero exit, timeout, or spawn
-    failure -- the poll aborts, it never reads down a dead tunnel."""
+    failure -- the poll aborts, it never reads down a dead tunnel.
+
+    DIRECT MODE: KALSHI_EGRESS_OFF=1 means the watcher runs on
+    the GCP kalshi-egress-1 VM itself (Los Angeles, static IP
+    34.102.110.135), so the host IP IS the CA egress -- there is
+    no SOCKS tunnel on that host and none is needed. Returns True
+    immediately without running egress_ensure.sh (which does not
+    exist there). The same var makes the Kalshi client go direct,
+    so the two cannot split-brain. The fail-closed tunnel
+    behavior is unchanged when the var is unset."""
+    if os.environ.get("KALSHI_EGRESS_OFF") == "1":
+        return True
     if not EGRESS_ENSURE.exists():
         return False
     try:

@@ -1,30 +1,34 @@
 # price_watch_loop.service -- systemd unit for the hibernation-mode
 # price-move watcher (price_watch.py --loop). READ-ONLY: it never
-# places, modifies, or cancels an order. Install/start/stop and
-# the watchdog pattern are documented in scanner/price_watch.md
-# (do NOT install from the builder; the parent wires it).
+# places, modifies, or cancels an order.
+#
+# DEPLOYMENT (2026-11-05, Vinny-approved move): runs on the GCP
+# kalshi-egress-1 VM (Los Angeles, static IP 34.102.110.135), NOT
+# on the ephemeral lab VM. The GCP host IP IS the CA egress, so
+# there is no SOCKS tunnel: KALSHI_EGRESS_OFF=1 makes
+# ensure_egress() return True immediately AND makes the Kalshi
+# client go direct (one var, no split-brain). The lab VM's local
+# price_watch_loop service and price-watch-watchdog cron are
+# retired (the GCP VM is persistent; it is not replaced). Install/
+# start/stop and the log locations are documented in
+# scanner/price_watch.md.
 [Unit]
 Description=Hibernation-mode price-move watcher for H-069/H-070/H-071 (read-only)
-After=network-online.target kalshi-egress-tunnel.service
+After=network-online.target
 Wants=network-online.target
 
-# User=root is REQUIRED, not a shortcut: there is no `hatch` user
-# on this VM (`id hatch` -> no such user; everything on the VM,
-# including the lab crons and the pair_watch service, runs as
-# root, and results/ is root-owned). Running as any other user
-# would fail to start. All lab processes run as root, so no
-# hatch-owned process exists to be broken by root-owned files.
 [Service]
 Type=simple
-User=root
-WorkingDirectory=/home/hatch/workspace/kalshi/scanner
+User=hatch
+WorkingDirectory=/home/hatch/kalshi/scanner
 Environment=HOME=/home/hatch
-# Kalshi reads go via KalshiClient (CA SOCKS tunnel), not the
-# platform proxy -- the proxy credential rotates per invocation, so no
-# env-proxy is set here. Path.home() must be /home/hatch for the
-# ~/.kalshi keys and kill switch. The watcher is read-only: it never
-# places orders, so it needs the keys only for authenticated reads.
-ExecStart=/home/hatch/workspace/kalshi/.venv/bin/python price_watch.py --loop
+Environment=KALSHI_EGRESS_OFF=1
+# Kalshi reads go DIRECT from the LA host IP (the CA egress) --
+# no SOCKS tunnel, no platform proxy. Path.home() must be
+# /home/hatch for the ~/.kalshi keys and kill switch. The watcher
+# is read-only: it never places orders, so it needs the keys only
+# for authenticated reads.
+ExecStart=/home/hatch/kalshi/.venv/bin/python price_watch.py --loop
 Restart=always
 RestartSec=10
 StandardOutput=journal
