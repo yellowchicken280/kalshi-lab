@@ -1,6 +1,6 @@
 # price_watch.md — Hibernation-mode price-move watcher
 
-Status: BUILT 2026-11-05, NOT YET STARTED (parent decision).
+Status: LIVE on GCP since 2026-11-05 23:32 UTC (kalshi-egress-1, direct CA egress, no tunnel). The lab-VM copy is RETIRED (service stopped, watchdog cron deleted 2026-11-05); the lab-VM results/price_watch.jsonl is frozen at 2026-11-05 23:24 UTC — the live log is /home/hatch/kalshi/scanner/results/price_watch.jsonl on the GCP VM. Do NOT alert on the lab-VM log being stale; check the GCP service instead.
 Read-only: the watcher NEVER places, modifies, or cancels an order.
 It evaluates and logs. Any trade goes through the existing
 `live_trade.py` harness if a thesis is armed.
