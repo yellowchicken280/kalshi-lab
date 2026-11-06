@@ -59,12 +59,13 @@ screen in methodology §1.
 
 ### S-001 — FRED macro data (CPI history + vintages)
 - **Proposed:** 2026-10-06
-- **Status:** ACTIVE (trial bar met same day)
+- **Status:** DEPRECATED (2026-11-06 — no standalone evaluation use since Oct 6; see Verdict)
 - **Integration:** VINNY — free API key, ~2 min signup with his email at FRED. I store it chmod-600 like the Odds API key, never in repo or chat.
 - **Cost:** free; 120 requests/min.
 - **Feeds:** T-009 (backtest the nowcast-error model against history — directly answers Gemini's sigma critique), T-007 (historical CPI for a term-structure backtest), T-010 (fed funds history), any macro hypothesis needing realized data.
 - **Trial bar:** within 7 days of key receipt, pull CPI vintages (ALFRED) plus history and produce one backtest dataset for T-009's sigma question.
 - **Result:** 2026-10-06 — key worked first try. Built `scanner/fred_backtest.py` + `results/fred_cpi_backtest.json`: 138 months of m/m CPI, std(m/m) = 0.27, std(naive forecast err) = 0.27, revision noise (first-release vs latest, 23 vintages) = 0.023. Finding: our T-009 sigma of 0.13 is aggressive vs empirical 0.27 volatility — supports Gemini's critique; defensible sigma more like 0.18–0.20. Skill: `workspace/skills/fred/`.
+- **Verdict:** 2026-11-06 — DEPRECATED per rule 2b: no hypothesis evaluation has consumed this feed since the Oct 6 trial-bar build (31 days). The FRED API key (custom.fred) stays live via ACTIVE S-038 (ALFRED vintages, promoted Nov 5), which is the lab's current FRED consumption path. Revivable as a backtest input if a thesis needs it.
 
 ### S-002 — NWS API forecast highs (api.weather.gov)
 - **Proposed:** 2026-10-07
@@ -254,10 +255,11 @@ screen in methodology §1.
   (|3.60−3.74|=0.14c → REJECT) and H-005's (implied mu 0.52 vs printed
   0.59). Caution for future use: one 2025 period returns '-' in the
   API — filter non-numeric values before computing.
+  2026-11-06 — 21-day clock exceeded (last consumed Oct 14, H-005/H-012 verdicts, 23 days) but HELD ACTIVE with a dated exception: dormant by design on a monthly print cycle — next scheduled consumption is the Nov 10 CPI print, which H-045/H-052/H-058/H-070 all need for settlement. Deprecates Nov 11 if the Nov 10 print read doesn't consume it.
 
 ### S-007 — The Odds API outrights/futures (WS winner consensus)
 - **Proposed:** 2026-10-11
-- **Status:** ACTIVE (promoted 2026-10-20 — trial bar met Oct 14: first Kalshi-vs-books WS comparison dataset + consumed by H-016/H-015)
+- **Status:** DEPRECATED (2026-11-06 — 21 days without a hypothesis evaluation consumption; see Verdict)
 - **Integration:** SELF — same key file as the /events pulls; sport key
   `baseball_mlb_world_series_winner` on the v4 /odds endpoint
   (verified working 2026-10-14; `americanfootball_nfl_super_bowl_winner`
@@ -299,6 +301,7 @@ screen in methodology §1.
   block persists (still 0 remaining) — H-015's AL day-1 read (TB
   clinched last night) and the MIL day-3 decay read both wait on the
   reset.
+  2026-11-06 — DEPRECATED per rule 2b: last consumed Oct 16 (H-015's day-after-clinch read, MIL dev +3.65c); no hypothesis evaluation has consumed the WS-winner outrights feed since (21 days). The World Series is over and the consumer hypotheses (H-015/H-016) are closed. Revivable for a future NFL-futures candidate — the `americanfootball_nfl_super_bowl_winner` key is verified working.
 
 ---
 
@@ -944,13 +947,14 @@ screen in methodology §1.
 
 ### S-041 — Deribit BTC options-implied distribution (options venue vs Kalshi BTC range legs)
 - **Proposed:** 2026-11-05
-- **Status:** TRIAL (entered 2026-11-05 — first dataset built; consumption by a KXBTCD leg-vs-implied-distribution read still pending; window to Nov 12)
+- **Status:** TRIAL (entered 2026-11-05 — first dataset built; CONSUMPTION LANDED Nov 6 via H-072 day-1; chain pulls 1 of 3 days; window to Nov 12)
 - **Integration:** SELF — Deribit public API (keyless, verified live Nov 5: get_book_summary_by_currency returns mark_iv, open interest, underlying ~$76,059; get_index_price returns the BTC index). Pull the BTC options chain, build the risk-neutral implied distribution for the daily/weekly range from listed strikes (Breeden-Litzenberger on the smile, or a lognormal fit to ATM IV + 25-delta skew), and compare against Kalshi KXBTCD daily-range legs. No signup, no key.
 - **Cost:** free; ~2–5 requests per read (public endpoints, no auth).
 - **Feeds:** a new identity-family hypothesis (H-064's sibling for BTC): Kalshi's BTC daily-range legs must satisfy the same single-distribution identity as the CPI ladder (monotone thresholds, smooth density) — and the options-implied distribution is an independent, deep-venue fair value for the range. If the Kalshi range legs imply a distribution wider/narrower than the options smile by ≥2c, the legs are mispriced against the deepest crypto-vol venue in the world. Distinct from S-014/S-008 (sportsbook consensus) and S-038 (CPI vintages): a genuinely novel supply (crypto options IV surface) feeding a new market family (BTC), not another endpoint on an existing API.
 - **Trial bar:** within 7 days, pull the BTC options chain on 3 days, build results/s41_deribit_first.json (ATM IV, 25-delta skew, implied daily-range distribution), and show it consumed by ≥1 evaluation (a Kalshi KXBTCD leg-vs-implied-distribution read).
 - **Viability:** the profitable edge is a cross-venue vol dislocation: Deribit is the deepest BTC options venue; Kalshi's BTC range book is retail and thin (same maker structure as the CPI ladder, H-064). If Kalshi's range legs price a distribution the options market disagrees with by more than fees + spread, the legs are fadeable — and the options venue reprices continuously, so the gap is measurable daily. The edge survives because nobody wires a Deribit IV surface into a Kalshi range-leg screen; the two venues' participants never meet.
 - **Result / Verdict:** 2026-11-05 — ENTERED TRIAL, first dataset built: results/s41_deribit_first.json — BTC index $75,762; nearest expiry 6NOV26 (1 day) ATM IV 45.57%, implied daily move ~$1,807 (~2.38%); 7NOV26 ATM IV 48.19%; 8NOV26 40.2%; 9NOV26 38.26%. The 1-day smile is strongly put-skewed (10% OTM put IV 110.73 vs 10% OTM call IV 77.35) — downside protection is bid. Consumption still pending: no KXBTCD leg-vs-implied-distribution read has been run yet — ACTIVE only on that consumption. Trial window to Nov 12.
+  2026-11-06 — CONSUMPTION LANDED: H-072's day-1 read (results/h72_btc_deribit.jsonl) fit the KXBTCD Nov 6 14:00 ET ladder (6 two-sided $100-step legs, mu $75,800, sigma $150) against the 7NOV26 IV-implied daily move ($1,911, Nov 5 vintage), time-scaled to the read (T=0.218h → $182.2; dev −17.7%). The trial bar's consumption condition is met; the 3-day chain-pull condition is 1 of 3 (Nov 5 dataset only) — two more daily pulls by Nov 12 to promote to ACTIVE.
 
 ---
 
@@ -962,3 +966,25 @@ screen in methodology §1.
 - **Feeds:** H-069 (live race → seats ladder) — as the SETTLEMENT CONFIRMATION: it tells us when a race is officially called (and the race book closes), which sets the race leg's final value for the race-implied joint. It is NOT the lag-test trigger (Vinny, 2026-11-05: the call lags Kalshi, so a call feed fires after the market has already moved). Also feeds any future race-call test (H-061's successor would need the same confirmation). Genuinely novel supply: a called-outcome event feed the lab does not have (H-061 used manual AP reads).
 - **Trial bar:** within 7 days, poll the feed on 3 days, record ≥1 call timestamp (or confirm no call) with the race book's close status, and show it consumed by ≥1 H-069 evaluation (a race-implied joint computed against the called outcome, or a confirmation that a race is still live).
 - **Viability:** the profitable edge is timing: a race call is the highest-volatility moment for the seats ladder, and the ladder's repricing lag (if any) is largest in the minutes after the call. A call feed turns a 2h-cadence lag test into a minutes-cadence one — the difference between measuring a lag and missing it entirely. The edge survives because nobody wires a race-call feed into a Kalshi ladder screen; the call and the ladder live on different systems.
+
+---
+
+### S-043 — CFTC Commitments of Traders: Fed funds futures positioning (positioning, not prices)
+- **Proposed:** 2026-11-06
+- **Status:** PROPOSED; disposition deadline Nov 13
+- **Integration:** SELF — CFTC public API (keyless, cftc.gov; the Commitments of Traders report, weekly, Tuesdays 15:30 ET). Pull the 30-day Fed funds futures (CFTC code 039601 — verify at integration) non-commercial (speculator) net position + the week-over-week change, store in results/s43_cot_fedfunds.jsonl. No signup, no key.
+- **Cost:** free; ~1 request/week.
+- **Feeds:** H-067/H-073 (the Fed cluster) — distinguishes positioning-driven futures moves from information-driven ones: if a ≥5pp FedWatch move coincides with a large speculator-position change, the move is positioning (likely to reverse); if the position is flat, the move is information (likely to persist). Genuinely novel supply: a POSITIONING dataset (who holds the futures), not another price feed — the lab has no positioning data anywhere.
+- **Trial bar:** within 7 days, pull the latest COT report, extract the Fed funds non-commercial net position and its week-over-week change, and show it consumed by ≥1 evaluation (a FedWatch-move day classified as positioning-driven vs information-driven).
+- **Viability:** the profitable edge is direction: a positioning-driven FedWatch move is a fade (it reverses when the position unwinds), while an information-driven move is a follow. The edge survives because nobody wires CFTC positioning into a Kalshi Fed-leg screen; positioning and prediction markets live on different systems. (Honest: the COT report is weekly and lagged — Friday positions, Tuesday release — so it classifies moves after the fact; the trade is on the NEXT move, not the current one.)
+
+---
+
+### S-044 — FOMC minutes text tone (a text dataset, not a price feed)
+- **Proposed:** 2026-11-06
+- **Status:** PROPOSED; disposition deadline Nov 19 (the minutes land Nov 18, so the trial fires on the release)
+- **Integration:** SELF — federalreserve.gov public minutes (HTML/PDF, keyless). Pull the Nov 18 minutes text, score the hawkish/dovish tone with a simple lexicon (hawkish: "raise", "tighten", "restrictive", "inflation remains elevated"; dovish: "hold", "patient", "disinflation", "risks to employment"), store the tone score + the Dec-H25 move in results/s44_minutes_tone.jsonl. No signup, no key.
+- **Cost:** free; 1 request on Nov 18.
+- **Feeds:** H-070/H-071 (the CPI-print/minutes → hike-leg tests) — the minutes' tone is the component that moves the hike leg; a tone score turns the minutes from a binary event (released/not) into a measurable input (how hawkish, in words). Genuinely novel supply: a TEXT dataset (the minutes' language), not another price feed — the lab has no text analysis anywhere.
+- **Trial bar:** on Nov 18, pull the minutes text, score the tone, and show it consumed by ≥1 evaluation (the H-070/H-071 minutes read scored against the tone).
+- **Viability:** the profitable edge is speed: the minutes' tone is public at 14:00 ET, but the hike leg's repricing depends on how hawkish the text reads — a tone score computed in minutes beats the desk read by the time the leg moves. The edge survives because nobody wires a minutes-tone score into a Kalshi hike-leg screen; the text and the leg live on different systems. (Honest: a lexicon score is crude — the minutes' market impact is usually in 1–2 sentences, and a word count can miss the point; the trial adjudicates whether the score correlates with the move at all.)
