@@ -78,6 +78,9 @@ TEAMS = {
     "TEN": "Tennessee Titans", "WSH": "Washington Commanders",
 }
 
+# Kalshi leg-code variants that differ from the Odds API / TEAMS keys.
+KALSHI_CODE_ALIASES = {"JAC": "JAX", "WAS": "WSH"}
+
 # College codes (subset, extended as needed)
 CFB_TEAMS = {
     "MIA": "Miami Hurricanes", "CLEM": "Clemson Tigers",
@@ -150,6 +153,12 @@ def kalshi_legs(series="KXNFLGAME", teams=TEAMS):
     """All legs of a game series -> {game_key: {team_code: ticker}}.
 
     game_key = '26OCT01PITCLE' (date+away+home as Kalshi codes it).
+    Kalshi codes Jacksonville JAC / Washington WAS; the Odds API (and
+    TEAMS) use JAX / WSH, so leg codes are normalized to the TEAMS keys
+    on intake (2026-11-05 lesson: JAX@BAL and LAR@WSH were silently
+    dropped from snapshots because JAC/WAS missed the TEAMS lookup).
+    The ticker value stays the real Kalshi ticker; only the dict key
+    is normalized.
     """
     out = {}
     cursor = None
@@ -163,6 +172,7 @@ def kalshi_legs(series="KXNFLGAME", teams=TEAMS):
             if len(parts) != 3 or m.get("status") not in ("active", "open"):
                 continue
             game_key, leg = parts[1], parts[2]
+            leg = KALSHI_CODE_ALIASES.get(leg, leg)
             if leg not in teams:
                 continue
             out.setdefault(game_key, {})[leg] = m["ticker"]
