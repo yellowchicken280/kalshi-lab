@@ -357,7 +357,7 @@ screen in methodology §1.
 
 ### S-009 — Polymarket US World Series winner book (public gateway, keyless)
 - **Proposed:** 2026-10-13
-- **Status:** ACTIVE (trial bar met 2026-10-16 — first comparison dataset built + consumed)
+- **Status:** DEPRECATED (2026-11-07 — 22 days without a hypothesis evaluation consumption; World Series over, consumers closed; see Verdict)
 - **Integration:** SELF — PMUS public gateway REST (same enumeration
   pattern as scanner/pmus_markets.py); resolve the WS winner market
   slug at integration (verify the market exists — if PMUS doesn't list
@@ -391,6 +391,7 @@ screen in methodology §1.
   15.5 / 19.0, Σ = 100.0c; leg devs ≤1.5c), consumed by H-016's day-3
   evaluation and H-015's day-1 cross-venue check today. Promoted
   ACTIVE.
+  2026-11-07 — DEPRECATED: 22 days without a hypothesis evaluation consumption (last: Oct 16, H-015 day-1 + H-016 day-3). Both consumers are closed — H-015 INCONCLUSIVE Oct 29 (n=1 panel point), H-016 REJECTED Oct 28 (Σ inside 98–102c on all 15 reads) — and the World Series is over (Brewers beat Rays 4-1, Oct 28), so no future consumer exists in the current window. The T-003 registry extension ("MLB futures if rule-equivalent") was conditional and never realized. Revivable for the next MLB postseason if a futures hypothesis names it.
 
 ---
 
