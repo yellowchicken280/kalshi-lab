@@ -2093,6 +2093,101 @@ T-003 guard) — an arming bullet must not use that word.
   or a lower trigger would need a parameter change, not a unilateral
   call tonight.
 
+## T-017 — BTC daily close ladder: Deribit-implied tails vs Kalshi's compressed sigma (trade-track)
+- **Status:** DRAFT (2026-11-08; NOT in LIVE-ARMED — do not trade.
+  Graduation package built 2026-11-08: H-072 passed its bar on 2
+  observations (Nov 7, Nov 8) with a daily catalyst. Graduation
+  requires ALL of: §2b probationary gates pass (mechanical bayes_arm
+  run 2026-11-08: PASS — posterior mean +7.31c, P(θ>0) = 1.00, MC
+  P(loss > 5%) = 0.0, PROBATIONARY_ARM true; see bayes plan below),
+  fresh Argon red-team clean, a factors.json entry for T-017 (the
+  live harness FAILS CLOSED without one), and a digest line. Final
+  arming is a separate decision. Tracking hypothesis: H-072.
+  Hard window: the H-072 test closes Nov 14, 2026; if the thesis is
+  not armed by then it stays DRAFT and closes not armed, it does not
+  linger as an open-ended hold.)
+- **Red-team (2026-11-08, Argon, transcript gemini_logs/
+  2026-11-08_171209_redteam-T-017.md): VERDICT: EXIT — not clean,
+  so this draft is NOT armed and must not trade. Transcript-verified:
+  the EXIT is driven by a known second_opinion.py truncation artifact
+  (the same one documented on T-014): Argon was fed only the first
+  lines of each thesis bullet plus 'CURRENT STATE: no ledger rows',
+  so 3 of its 4 reasons are artifacts — (1) it read the DRAFT status
+  line as a mandate not to trade, (2) it saw no panel numbers at all
+  ('no ledger rows'), (4) it saw the N(0,3c) prior but not the two
+  observations that update it. Reason (3) has real substance under
+  the artifact: the Deribit 08:00 UTC expiry vs the Kalshi 17:00 ET
+  close is a genuine basis risk, and binary payoff capping can
+  justify a lower apparent sigma on Kalshi — that point stands and
+  must be answered in writing before any arming. A full-text re-run
+  is a parent decision, not an arming step (T-014 precedent).
+- **Hypothesis:** The daily BTC close ladder's fitted sigma runs
+  persistently BELOW the Deribit time-scaled daily move (Nov 7:
+  -35.6%, Nov 8: -39.5%), so the ladder's tail legs are mispriced vs
+  the Deribit-implied distribution: the far-below-ATM leg's Kalshi
+  implied probability exceeds its Deribit-implied probability by
+  >=5c. Trade the tail leg whose implied probability deviates >=5c
+  from its Deribit-implied probability, side per the dev direction.
+- **Mechanism / evidence:** panel (daily morning reads, H-072):
+  day-1 Nov 7: 5 two-sided $100-step legs, fit mu $75,800, sigma
+  $150 vs Deribit time-scaled move $619 -> sigma dev -35.6%; max
+  tail dev +7.69c at T75599.99. Day-2 Nov 8: Deribit pull #3 (S-041):
+  index $75,673.73; 9NOV26 ATM 75500, IV 34.15%; daily move $1,352.7,
+  time-scaled to T=5.03h -> $619.3; fit mu $75,673.73, sigma $375,
+  SSE 0.0029; sigma dev -39.5%; max tail dev +12.19c at T75249.99
+  (Kalshi 87.5% vs Deribit 75.3%). BOTH confirm-bar parts met on
+  both scored days (2 of 7 toward >=3).
+- **Counterparty:** the BTC ladder's retail/maker flow, which quotes
+  the close distribution off the spot price with a compressed sigma
+  — pricing the ladder as a coin-flip around the current price
+  rather than from the options-implied vol.
+  **Why-it-survives:** nobody wires Deribit's IV surface to
+  Kalshi's daily close ladder; the ladder's makers quote off spot
+  and recent range, not the options vol; the edge is a cross-asset
+  vol-compression gap, not a price-level disagreement, so it does
+  not get arbed by level traders.
+- **Trade shape — READ THIS BEFORE THE TRIGGER:** today's
+  executable leg (Nov 8 read ~09:00 PT — KXBTCD-26NOV0817 closes
+  17:00 ET / 14:00 PT today): BUY NO on KXBTCD-26NOV0817-T75249.99.
+  YES bid 87 / ask 88 (mid 87.5); NO ask = 100 - 87 = 13c, NO bid
+  12c. Deribit-implied P(BTC >= 75249.99 at close) = 75.3%, so fair
+  NO = 24.7c; buying NO at 13c -> gross edge +11.7c, taker fee
+  ceil(0.07*1*0.13*0.87) = 1c -> net +10.7c/contract. Max loss per
+  contract = 13c + 1c = 14c. Probationary cap max(2.5% of $269.66 =
+  $6.74, $2.50) = $6.74 -> 48 contracts (48 x 14c = $6.72).
+  Expected dollar EV at full probationary size ~48 x $0.107 =
+  $5.14. Execution route: marketable (buy NO at the 13c ask; the NO
+  side is the cheap side — the YES ask 88c is the expensive side; do
+  NOT buy YES). Sizing note: a same-day expiry — it settles at
+  17:00 ET today; there is no exit before the close except selling
+  the NO back into the book.
+- **Settlement / model risk — STANDING CAVEAT, NOT BURIED:** the leg
+  resolves on Kalshi's BTC index at 17:00 ET; Deribit's 9NOV26
+  expiry is 08:00 UTC Nov 9 — the IV window (12h) is longer than
+  the Kalshi window (5.03h), and the time-scaling assumes the
+  annualized IV applies uniformly. The observations are MODEL devs
+  (Kalshi implied P minus Deribit-implied P), not realized P&L —
+  the bayes posterior is over the model edge, and the Deribit model
+  itself is the thing being tested. A discrete-jump compression of
+  binary tails (Flash's H-074 red-team point) would produce exactly
+  this signature without a tradeable edge — the Argon red-team must
+  weigh it. The fit is on 5 legs with a $25 sigma grid; the Nov 7
+  sigma ($100) was read on a different event with T=0.975h.
+- **Invalidation:** if a later read's sigma dev falls inside ±20%
+  AND the max tail dev < 5c, the gap is gone and the thesis closes;
+  if the event settles with the NO leg losing (BTC >= 75249.99),
+  that is a realized loss of up to $6.72, not an invalidation — the
+  thesis is a frequency bet, not a single outcome.
+- **Bayes plan (results/h72_bayes_plan.json):** prior N(0,3c);
+  observations net of the 1c taker fee: day-1 +6.69c, day-2 +11.19c
+  (sigma_i 2.0c each, declared up front); portfolio 26,966c
+  ($269.66, live read 2026-11-08); position BUY NO
+  KXBTCD-26NOV0817-T75249.99 x48 @ 13c + 1c fee = $6.72 max loss;
+  factor btc-daily-ladder (NEW — no factors.json entry yet, an
+  arming prerequisite). Mechanical run 2026-11-08: posterior mean
+  +7.31c, P(θ>0) = 1.00, MC P(loss > 5% of portfolio) = 0.0,
+  factor gate true, PROBATIONARY_ARM true.
+
 ## SPR-001 — FOMC minutes repricing sprint (measure-only)
 - **Status:** armed (measure-only; places NO orders on any book)
 - **Hypothesis (H-009):** Kalshi's October FOMC legs lag CME FedWatch after the FOMC minutes release (Sept 15-16 meeting), and the lag is measurable at 60s polling.
