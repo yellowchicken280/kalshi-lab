@@ -120,6 +120,24 @@ def scored_rows(panel_key, start_date=None):
     return rows
 
 
+def _parse_ts(ts_raw):
+    """Parse an ISO timestamp to an aware datetime, or None.
+
+    A non-string, missing, or unparseable ts is None (fails closed).
+    A naive ISO ts is the writer's UTC by convention — attach UTC
+    rather than crashing on naive-minus-aware subtraction. Shared by
+    the two 24h freshness checks (pmus_pairs good rows, snapshot)."""
+    if not isinstance(ts_raw, str):
+        return None
+    try:
+        ts = datetime.fromisoformat(ts_raw.replace("Z", "+00:00"))
+    except ValueError:
+        return None
+    if ts.tzinfo is None:
+        ts = ts.replace(tzinfo=timezone.utc)
+    return ts
+
+
 def dedupe_by_date(rows, key=None):
     """Last row per key (a later same-date row supersedes an earlier
     one). Panel tallies must not double-count a date the writer
@@ -131,10 +149,14 @@ def dedupe_by_date(rows, key=None):
     by_key = {}
     for i, r in enumerate(rows):
         k = key(r) if key else _chrono_key(r)
+        # a list key is unhashable — normalize it to a tuple so
+        # by_key.pop(k, None) below cannot TypeError
+        if isinstance(k, list):
+            k = tuple(k)
         # a key with no identity (None, "", or a composite key with ANY
         # element None/"" — e.g. h79's (date, city) with one missing)
         # never dedupes: collapsing on it would shrink the panel
-        if k is None or k == "" or (isinstance(k, (tuple, list))
+        if k is None or k == "" or (isinstance(k, tuple)
                                     and any(v is None or v == ""
                                             for v in k)):
             k = ("__noidx__", i)
@@ -224,20 +246,7 @@ def check_cross_venue():
     fresh_pairs = {}
     n_stale = 0
     for pair, row in by_pair.items():
-        try:
-            # a non-string ts (a number, null) has no .replace — guard
-            # it the way _chrono_key does, else AttributeError (not
-            # caught by except ValueError) crashes the screen
-            ts_raw = row.get("ts")
-            ts = datetime.fromisoformat(
-                (ts_raw if isinstance(ts_raw, str) else "").replace(
-                    "Z", "+00:00"))
-        except ValueError:
-            ts = None
-        if ts is not None and ts.tzinfo is None:
-            # a naive ISO ts is the writer's UTC by convention — attach
-            # it rather than crashing on naive-minus-aware subtraction
-            ts = ts.replace(tzinfo=timezone.utc)
+        ts = _parse_ts(row.get("ts"))
         if ts is not None and (now - ts).total_seconds() <= 24 * 3600:
             fresh_pairs[pair] = row
         else:
@@ -634,7 +643,9 @@ def check_btc_sigma():
                       f"{len(weekday_devs)} weekday read(s) — panel too "
                       "thin to flag")
         else:
-            status, sev = "info", round(wd_mean / 10.0, 2)
+            # "between the bars" is a note everywhere else in this file
+            # (watch; draft if it moves) — H-078 is not special
+            status, sev = "note", round(wd_mean / 10.0, 2)
             detail = ("panel between the bars"
                       if len(weekday_devs) >= 4 else
                       "panel between the bars (weekday panel still filling)")
@@ -674,16 +685,7 @@ def check_fed_term():
     # ts older than 24h means 12+ consecutive failed runs — its legs
     # are not today's. A missing/unparseable ts fails closed (stale).
     # (Same 24h rule as the pmus_pairs good rows in check_cross_venue.)
-    snap_ts = None
-    try:
-        raw_ts = snap.get("finished_ts_utc")
-        if isinstance(raw_ts, str):
-            snap_ts = datetime.fromisoformat(
-                raw_ts.replace("Z", "+00:00"))
-            if snap_ts.tzinfo is None:
-                snap_ts = snap_ts.replace(tzinfo=timezone.utc)
-    except ValueError:
-        snap_ts = None
+    snap_ts = _parse_ts(snap.get("finished_ts_utc"))
     snap_stale = (snap_ts is None or
                   (datetime.now(timezone.utc) - snap_ts).total_seconds()
                   > 24 * 3600)
@@ -825,22 +827,21 @@ def check_btc_tails():
     """
     out = []
     # the tail score needs a well-formed tail dev, which is NOT in
-    # PANELS["h72"] (the sigma check only needs sigma_dev_pct) — scan
-    # backwards for the latest row that actually carries one; a row
-    # with the field but only malformed entries does not count (an
-    # earlier valid row still does)
-    row, leg, dev = None, None, None
-    for r in reversed(dedupe_by_date(scored_rows("h72"))):
-        leg, dev = tail_max_dev(r)
-        if dev is not None:
-            row = r
-            break
+    # PANELS["h72"] (the sigma check only needs sigma_dev_pct) — filter
+    # for rows that actually carry one BEFORE deduping (same as
+    # check_h74 and the 5-day tail), so a later same-date row with a
+    # null tail field cannot overwrite an earlier row that carried one;
+    # then take the latest remaining row
+    scored = dedupe_by_date([
+        r for r in scored_rows("h72") if tail_max_dev(r)[1] is not None])
+    row = scored[-1] if scored else None
     if row is None:
         out.append(nodata(
             "e_btc_tail_daily", "H-072", "BTC daily tail richness", "c", 5,
             "anomaly threshold: a tail leg >= 5c from Deribit-implied",
             "h72_btc_deribit.jsonl"))
     else:
+        leg, dev = tail_max_dev(row)
         # tail_devs_c is a list of [leg, dev] pairs — malformed entries
         # are skipped by tail_max_dev, not crashed on
         maxdev = abs(dev)
@@ -1124,7 +1125,8 @@ def check_h79():
         "h_weather_modelavg", "H-079", "weather model-average diff",
         round(panel_mean, 3), "F", 1.0,
         "confirm: |mean diff| >= 1.0F; reject <= 0.3F",
-        status, sev, row.get("date"), "h79_weather_modelavg.jsonl",
+        status, sev, row.get("ts") or _chrono_key(row),
+        "h79_weather_modelavg.jsonl",
         f"panel mean {panel_mean:+.3f}F over {len(scored)} city-days; "
         f"latest {row.get('city')} {diff:+.2f}F (ladder sigma "
         f"{row.get('ladder_sigma_f')}F vs model-average "
@@ -1168,7 +1170,7 @@ def check_h82():
     and fails closed to nodata until the panel writer lands a ratio
     row — it does not guess the field name.
     """
-    scored = scored_rows("h82")
+    scored = dedupe_by_date(scored_rows("h82"))
     if not scored:
         rows = read_jsonl(PANELS["h82"][0])
         baseline = rows[-1] if rows else None
