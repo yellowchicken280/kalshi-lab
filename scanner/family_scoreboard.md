@@ -10,11 +10,11 @@ Per-family notes are hand-written commentary in the script's NOTES dict, current
 |-----:|--------|---:|-----:|----:|----:|------:|--------:|-------:|--------:|-------:|-------------:|--------|
 | 1 | sums | 9 | 3 | 5 | 1 | 0 | 0 | 0 | 0 | 1 | 33% | dead |
 | 2 | cross-venue | 17 | 3 | 4 | 7 | 1 | 1 | 1 | 0 | 1 | 21% | live |
-| 3 | btc-vol | 6 | 0 | 1 | 1 | 0 | 4 | 0 | 0 | 1 | 0% | live |
+| 3 | btc-vol | 8 | 0 | 1 | 1 | 0 | 6 | 0 | 0 | 1 | 0% | live |
 | 4 | fed-term-structure | 4 | 0 | 1 | 2 | 0 | 1 | 0 | 0 | 1 | 0% | live |
 | 5 | weather | 5 | 2 | 2 | 0 | 0 | 1 | 0 | 0 | 0 | 50% | live |
 | 6 | print-response | 4 | 0 | 0 | 0 | 1 | 2 | 1 | 0 | 0 | — | live |
-| 7 | component-to-aggregate | 3 | 0 | 0 | 2 | 0 | 1 | 0 | 0 | 0 | 0% | live |
+| 7 | component-to-aggregate | 3 | 0 | 0 | 3 | 0 | 0 | 0 | 0 | 0 | 0% | live |
 | 8 | awards | 1 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0% | live |
 | 9 | fundamentals | 1 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0% | live |
 | 10 | flow | 2 | 0 | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0% | live |
@@ -39,7 +39,7 @@ Liquid books agree to the cent (H-030/H-032/H-034: mean |dev| 0.25-0.44c). Gaps 
 
 Graduated theses: T-015.
 
-### btc-vol (6 entries; members: H-010, H-011, H-072, H-074, H-076, H-078)
+### btc-vol (8 entries; members: H-010, H-011, H-072, H-074, H-076, H-078, H-084, H-085)
 
 Mixed, live. Weekend compression is a calendar artifact (H-072/H-078: weekday mean |dev| 3.7% vs weekend 37.6%); the ladder over-responds to IV crushes (H-074, ~140%); the 5-day tail richness (H-076, +11-14c) is the open question, with S-051 / S-052 adjudicating whether the smile or the tape explains it.
 

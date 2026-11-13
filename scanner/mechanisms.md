@@ -125,9 +125,10 @@ red-team re-run is Vinny's decision. Verdict window: Nov 14.
   5-day level gap, not the weekend split).
 - Other crypto ladders (ETH, etc.): **untested** (no Deribit
   benchmark wired for them; S-041 is BTC-only).
-- Deribit weekend IV vs weekday IV (benchmark side): **untested**
-  (the split is measured on the Kalshi side; the benchmark's own
-  weekend behavior is not yet in the panel).
+- Deribit weekend IV vs weekday IV (benchmark side): **testing**
+  (H-086, Nov 13 — retrospective panel: weekend 1 mean IV −12.59pp
+  vs adjacent weekdays; the live Nov 14–15 weekend tracks a fixed
+  expiry to remove the roll).
 
 **Falsification.** Weekday mean |dev| widening to weekend levels
 (>20%) on 2+ reads, or the weekend dev narrowing to <20% — either
@@ -343,7 +344,9 @@ days are the ones WITHOUT a big index move. Verdict window: Nov 14.
 
 **Generalization slots.**
 - Daily ladder IV-response: **testing** (H-074).
-- 5-day ladder IV-response: **untested**.
+- 5-day ladder IV-response: **testing** (H-087, Nov 13 — the
+  benchmark is time-scaled to the REMAINING horizon, fixing H-076's
+  horizon contamination; the next 5-day ladder lists ~Nov 14).
 - IV-crush days (IV falling): **tested** (the ladder over-responds
   to crushes, ~140% — H-074's early reads).
 - IV-rise days without an index move: **untested** (the clean test).

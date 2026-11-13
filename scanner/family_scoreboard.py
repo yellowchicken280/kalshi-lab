@@ -79,6 +79,8 @@ OVERRIDES = {
     "H-083": "level-gap",     # "cross-venue level gap" vs the ZQ bucket:
                               # the comparison is Kalshi vs futures, not
                               # Kalshi vs another venue
+    "H-084": "btc-vol",       # title/hypothesis text has no "btc" keyword;
+                              # its Market line is the KXBTCD daily ladder
 }
 
 # Families closed by Vinny's direction regardless of their mechanical
