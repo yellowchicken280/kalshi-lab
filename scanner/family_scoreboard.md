@@ -9,10 +9,10 @@ Per-family notes are hand-written commentary in the script's NOTES dict, current
 | Rank | Family | n | Conf | Rej | Inc | Stale | Testing | Queued | Blocked | Theses | Confirm rate | Status |
 |-----:|--------|---:|-----:|----:|----:|------:|--------:|-------:|--------:|-------:|-------------:|--------|
 | 1 | sums | 9 | 3 | 5 | 1 | 0 | 0 | 0 | 0 | 1 | 33% | dead |
-| 2 | cross-venue | 17 | 3 | 4 | 7 | 1 | 1 | 1 | 0 | 1 | 21% | live |
-| 3 | btc-vol | 8 | 0 | 1 | 1 | 0 | 6 | 0 | 0 | 1 | 0% | live |
+| 2 | cross-venue | 17 | 3 | 5 | 7 | 1 | 0 | 1 | 0 | 1 | 20% | live |
+| 3 | btc-vol | 10 | 1 | 1 | 4 | 0 | 4 | 0 | 0 | 1 | 17% | live |
 | 4 | fed-term-structure | 4 | 0 | 1 | 2 | 0 | 1 | 0 | 0 | 1 | 0% | live |
-| 5 | weather | 5 | 2 | 2 | 0 | 0 | 1 | 0 | 0 | 0 | 50% | live |
+| 5 | weather | 5 | 2 | 3 | 0 | 0 | 0 | 0 | 0 | 0 | 40% | live |
 | 6 | print-response | 4 | 0 | 0 | 0 | 1 | 2 | 1 | 0 | 0 | — | live |
 | 7 | component-to-aggregate | 3 | 0 | 0 | 3 | 0 | 0 | 0 | 0 | 0 | 0% | live |
 | 8 | awards | 1 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0% | live |
@@ -23,7 +23,7 @@ Per-family notes are hand-written commentary in the script's NOTES dict, current
 | 13 | attention | 3 | 0 | 3 | 0 | 0 | 0 | 0 | 0 | 0 | 0% | dead |
 | 14 | level-gap | 4 | 0 | 3 | 0 | 0 | 1 | 0 | 0 | 0 | 0% | live |
 | 15 | sports | 9 | 0 | 3 | 5 | 1 | 0 | 0 | 0 | 0 | 0% | live |
-| 16 | cpi-ladder | 8 | 0 | 4 | 2 | 0 | 2 | 0 | 0 | 0 | 0% | live |
+| 16 | cpi-ladder | 9 | 0 | 4 | 2 | 0 | 2 | 1 | 0 | 0 | 0% | live |
 
 ## Per-family notes
 
@@ -35,13 +35,13 @@ Graduated theses: T-014.
 
 ### cross-venue (17 entries; members: H-025, H-028, H-030, H-031, H-032, H-034, H-035, H-037, H-038, H-039, H-040, H-047, H-049, H-054, H-057, H-075, H-081)
 
-Liquid books agree to the cent (H-030/H-032/H-034: mean |dev| 0.25-0.44c). Gaps need an illiquidity, timing, or settlement reason; devs between non-equivalent contracts are rules spreads (H-054), not mispricings. Cross-venue gaps appear on drift days, not print days (H-075).
+Liquid books agree to the cent (H-030/H-032/H-034: mean |dev| 0.25-0.44c; H-075 Dec decision legs 0.86c, agreeing exactly on 4 of 7 days including the print). Gaps need an illiquidity, timing, or settlement reason; devs between non-equivalent contracts are rules spreads (H-054), not mispricings. The drift-gap idea is closed (H-075 REJECTED Nov 14).
 
 Graduated theses: T-015.
 
-### btc-vol (8 entries; members: H-010, H-011, H-072, H-074, H-076, H-078, H-084, H-085)
+### btc-vol (10 entries; members: H-010, H-011, H-072, H-074, H-076, H-078, H-084, H-085, H-086, H-087)
 
-Mixed, live. Weekend compression is a calendar artifact (H-072/H-078: weekday mean |dev| 3.7% vs weekend 37.6%); the ladder over-responds to IV crushes (H-074, ~140%); the 5-day tail richness (H-076, +11-14c) is the open question, with S-051 / S-052 adjudicating whether the smile or the tape explains it.
+Mixed, live. H-072 CONFIRMED on the literal bar but sign-split (2 weekend compressions + 1 crash-day expansion); H-078 INCONCLUSIVE (weekday mean |dev| 10.42% vs weekend 37.6%, bar missed by 0.42pp); the ladder over-responds to IV moves (H-074, ~140%, INCONCLUSIVE); the 5-day gap was horizon-contaminated (H-076, INCONCLUSIVE) and H-087 is the corrected test. T-017 stays DRAFT on the Argon EXIT.
 
 Graduated theses: T-017.
 
@@ -95,9 +95,15 @@ Dead as a level trade. Gaps whipsaw (H-067: -16.2c to +10.1c to +0.2c) and the v
 
 Kalshi tracks the sportsbook consensus within ~1c on average (H-062: mean 1.02c, no leg >=3.5c in 90 legs; H-056: injury gap 0.40c). Headlines are already in the consensus by read time. A sports edge needs a trigger the books do not price (in-game injury) or a sample the consensus misses.
 
-### cpi-ladder (8 entries; members: H-005, H-012, H-013, H-045, H-052, H-058, H-068, H-077)
+### cpi-ladder (9 entries; members: H-005, H-012, H-013, H-045, H-052, H-058, H-068, H-077, H-088)
 
 The ladder tracks the nowcast within noise (H-045/H-052: between bars, and the print beat both anchors); the Nov ladder's mu is anchored near -0.02% while the nowcast is volatile (H-068/H-077). No lottery premium on CPI tails (H-005). Early-month nowcasts are unanchored: never use a day-2 nowcast as ground truth.
+
+## Unclassified entries
+
+These entries matched no keyword rule and no override — add an override in `family_scoreboard.py` OVERRIDES:
+
+H-089
 
 ## Method
 

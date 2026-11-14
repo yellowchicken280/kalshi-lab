@@ -81,6 +81,10 @@ OVERRIDES = {
                               # Kalshi vs another venue
     "H-084": "btc-vol",       # title/hypothesis text has no "btc" keyword;
                               # its Market line is the KXBTCD daily ladder
+    "H-086": "btc-vol",       # Deribit weekend IV benchmark-side test; the
+                              # title/hypothesis text has no "btc" keyword
+    "H-087": "btc-vol",       # 5-day ladder IV-response; title/hypothesis
+                              # text has no "btc" keyword
 }
 
 # Families closed by Vinny's direction regardless of their mechanical
@@ -117,17 +121,20 @@ NOTES = {
         "by 1.05F MAE); width tracks the ensemble (H-044/H-079). Any "
         "weather trade needs a skill read against actuals first."),
     "btc-vol": (
-        "Mixed, live. Weekend compression is a calendar artifact "
-        "(H-072/H-078: weekday mean |dev| 3.7% vs weekend 37.6%); the "
-        "ladder over-responds to IV crushes (H-074, ~140%); the 5-day "
-        "tail richness (H-076, +11-14c) is the open question, with S-051 "
-        "/ S-052 adjudicating whether the smile or the tape explains it."),
+        "Mixed, live. H-072 CONFIRMED on the literal bar but sign-split "
+        "(2 weekend compressions + 1 crash-day expansion); H-078 "
+        "INCONCLUSIVE (weekday mean |dev| 10.42% vs weekend 37.6%, bar "
+        "missed by 0.42pp); the ladder over-responds to IV moves (H-074, "
+        "~140%, INCONCLUSIVE); the 5-day gap was horizon-contaminated "
+        "(H-076, INCONCLUSIVE) and H-087 is the corrected test. T-017 "
+        "stays DRAFT on the Argon EXIT."),
     "cross-venue": (
         "Liquid books agree to the cent (H-030/H-032/H-034: mean |dev| "
-        "0.25-0.44c). Gaps need an illiquidity, timing, or settlement "
-        "reason; devs between non-equivalent contracts are rules spreads "
-        "(H-054), not mispricings. Cross-venue gaps appear on drift days, "
-        "not print days (H-075)."),
+        "0.25-0.44c; H-075 Dec decision legs 0.86c, agreeing exactly on "
+        "4 of 7 days including the print). Gaps need an illiquidity, "
+        "timing, or settlement reason; devs between non-equivalent "
+        "contracts are rules spreads (H-054), not mispricings. The "
+        "drift-gap idea is closed (H-075 REJECTED Nov 14)."),
     "flow": (
         "Triggers that never fire are tests of the trigger, not the signal "
         "(H-063: the >=70% trigger fired once in 7 days, base rate 1/7). "

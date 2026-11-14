@@ -35,7 +35,12 @@ were anchored to the Nov 5 baseline, not the pre-print level, and are
 superseded — deltas must anchor to the pre-print level (learnings
 2026-11-10). Score moves against the survey surprise (S-049: Reuters
 consensus 0.3%/0.2% vs actuals 0.4%/0.3%, +0.1pp on both legs), not
-the raw print. H-082 (PPI, Nov 13) is the generalization test.
+the raw print. H-082 (PPI, Nov 13) is the generalization test:
+Nov 14 scoring — Dec H25 +2.0c vs ZQ +3.0pp, ratio 0.67, but
+|ΔFedWatch| 3.0pp < 5pp, so UNSCORED per the design note (a small
+futures move is unscored, not a confirm); the leg tracked futures at
+67% on a small move, in the same direction as futures. Second window:
+FOMC minutes Nov 18.
 Verdict window: Nov 20.
 
 **Generalization slots.**
@@ -117,7 +122,17 @@ whose one substantive reason stands: Deribit's 08:00 UTC expiry vs
 the Kalshi 17:00 ET close is a genuine basis risk, and binary payoff
 capping can justify a lower apparent sigma on Kalshi. That basis
 question must be answered in writing before any arming; a full-text
-red-team re-run is Vinny's decision. Verdict window: Nov 14.
+red-team re-run is Vinny's decision. H-072 VERDICTED Nov 14:
+CONFIRMED on the literal bar (3 of 7 days ≥20% with tail legs ≥5c)
+but sign-split — the three days are the two weekend compressions
+plus a Friday crash-day EXPANSION (+39.3%), so the confirm is of a
+vol gap, not a persistent compression; T-017 stays DRAFT. H-078
+VERDICTED Nov 14: INCONCLUSIVE — weekday mean |dev| 10.42% vs the
+≤10% bar (missed by 0.42pp on the Friday expansion); the split
+survives in magnitude (10.42% vs 37.6%) but is not confirmed, and a
+third regime (crash-day) is now named. H-086 (Deribit-side weekend
+IV) adjudicates the benchmark side to Nov 17. Verdict window: closed
+Nov 14.
 
 **Generalization slots.**
 - Daily ladder, weekend vs weekday: **tested** (H-072/H-078).
@@ -156,8 +171,12 @@ Deribit mark_iv is already in percent (36.17 = 36.17%, not 0.3617 —
 dividing by 100 fabricates a compression signal; three bad rows were
 deleted Nov 9), and the event's actual close_time from the market
 object must be used before time-scaling the benchmark (H-072's wrong
-14:00 ET close overstated the sigma dev by ~19pp). Verdict window:
-Nov 14.
+14:00 ET close overstated the sigma dev by ~19pp). H-076 VERDICTED
+Nov 14: INCONCLUSIVE — the literal confirm bar was met (3 of 5 reads
+≥20%) but the benchmark was the full 5-day move while the remaining
+horizon shrank to 4.9h; horizon-corrected the day-5 dev is +30.0%
+(wide, not compressed). The corrected test is H-087 (TESTING,
+Nov 14–19). Verdict window: closed Nov 14.
 
 **Generalization slots.**
 - 5-day ladder tails vs Deribit: **testing** (H-076).
@@ -246,83 +265,6 @@ and the print lands near the converged level, the mechanism is a
 convergence trade, not a level trade, and the entry is the
 convergence, not the dev.
 
-## M-07 — Weather model-average (the ladder's width tracks the model-average sigma, not one model)
-
-**Mechanism.** The weather ladder's implied width tracks the
-ensemble-average sigma across models — a width verdict against one
-model is provisional until the model average agrees.
-
-**Origin:** H-079 (weather ladder width vs model-average sigma).
-
-**Evidence.** Day-3 read NULL (thin books); panel 4 city-days, mean
-diff +0.375°F, between the bars. Background: H-044 REJECTED on the
-ICON model alone (width tracks ICON to +0.22°F, n=9); H-060
-CONFIRMED on the literal bar (Nov 6 LAX metric 1.17°F ≥ 1.0°F) but
-the metric collapses to |ICON − GFS| — the ladder cancels out —
-so what confirmed is model disagreement, not ladder sensitivity,
-and the panel was LAX-only (n=2 of 6 city-days; NYC/CHI never
-fittable). The H-004 warmth gap (+1.66°F vs NWS) is mostly NWS
-underforecasting, not a market mispricing: H-046 REJECTED Nov 11
-(the ladder beats NWS against ASOS actuals by 1.05°F MAE, wins
-13/16) — a vs-forecast gap is not an edge without a skill read
-against actuals. S-050 (ECMWF IFS via Open-Meteo) is BLOCKED
-(fix-or-kill Nov 14). Verdict window: Nov 14.
-
-**Generalization slots.**
-- Ladder width vs model-average sigma (GFS + ICON): **testing**
-  (H-079).
-- Ladder width vs ICON alone: **tested** (H-044, rejected).
-- Ladder width vs GFS alone: **tested** (H-060, confirmed on a
-  flawed metric — the ladder cancels).
-- ECMWF as a third model: **untested** (S-050 BLOCKED; ECMWF S3
-  route is the last path, due Nov 14).
-- NYC/CHI ladders: **untested** (never produced a fittable sigma;
-  thin-book selection effect — only the thickest book enters the
-  panel).
-
-**Falsification.** Mean |diff| ≤0.3°F (reject bar) on the verdict
-panel, or a second model agreeing with the first — either way the
-width is priced and the model-average version closes with H-044.
-A metric in which the ladder's own quantity cancels (H-060's
-difference-of-differences) is a design flaw, not evidence — expand
-the metric algebraically before any read lands.
-
-## M-08 — Cross-venue drift gaps (same-outcome gaps appear on drift days, not print days)
-
-**Mechanism.** On a shared macro catalyst both venues reprice
-together; the cross-venue gap, if any, opens in the slow drift
-between prints, not on the print itself.
-
-**Origin:** H-075 (Kalshi Dec-H25 vs PMUS Dec decision).
-
-**Evidence.** Day-4 gaps 0.0c on both legs on the hot CPI print
-(PMUS hike25 +8.0c, Kalshi H25 +6.0c); panel mean |gap| 1.25c over
-4 days, inside the ≤2c reject bar. The same-outcome pair is a drift
-test, not a release test. Background: liquid books agree to the cent
-on hold legs (H-030: mean |dev| 0.44c, n=9) and series legs (H-032:
-0.25c, n=4) — a gap claim needs an illiquidity, timing, or
-settlement reason. And settlement equivalence is NOT established as
-a class (S-039, REJECTED Nov 11: 5 pairs, 0 EQUIVALENT, 5 DIVERGENT
-on actual contract text) — any future FLAG must pass the rules
-screen pair-by-pair (T-012's exit is the precedent). Verdict
-window: Nov 14.
-
-**Generalization slots.**
-- Dec H25/H0, Kalshi vs PMUS, drift days: **testing** (H-075).
-- Dec H25/H0 on a print day: **tested** (H-075 day-4 — gaps 0.0c,
-  both venues reprice together).
-- Nov CPI ladder pair, Kalshi vs PMUS: **untested** (H-081 QUEUED;
-  PMUS Nov CPI market not yet listed, confirmation deadline Nov 25).
-- Other same-outcome pairs: **untested** (each needs its own
-  settlement-equivalence screen first).
-
-**Falsification.** Panel mean |gap| ≤2c at verdict (reject bar) —
-the drift gap does not exist either. A gap that appears only on a
-single morning is a snapshot of two repricing clocks, not a
-dislocation (H-067's −16.2c → +10.1c → +0.2c whipsaw is the
-template); a gap test needs a persistence bar (3+ reads) AND a
-sign-agreement check.
-
 ## M-09 — BTC IV-sensitivity (the ladder's sigma over-responds to IV moves)
 
 **Mechanism.** The Kalshi BTC ladder's fitted sigma responds to
@@ -340,7 +282,14 @@ on the index crash (BTC −$2,045 overnight) and realized vol, not
 just IV. Sigmas must be time-scaled by sqrt(T) before comparing
 across events with different T (Nov 7 T=0.975h vs Nov 8 T=5.03h;
 the literal ratio 363.4% vs T-corrected 86.0%). The clean IV-move
-days are the ones WITHOUT a big index move. Verdict window: Nov 14.
+days are the ones WITHOUT a big index move. H-074 VERDICTED Nov 14:
+INCONCLUSIVE — the three IV-move days responded at +149.7%,
++138.2%, and −32.7% (Nov 13: the ladder's sigma rose while the
+IV-implied move fell); 0 of 3 in the <50% confirm band, 0 of 3 in
+the 80–120% band. The durable finding is over-response (~1.4x on
+crush days) driven by realized vol, and a sensitivity test needs a
+clean-day gate (score only days where the index move is small).
+Verdict window: closed Nov 14.
 
 **Generalization slots.**
 - Daily ladder IV-response: **testing** (H-074).
@@ -458,3 +407,7 @@ verdict that closed it.
   snapshot vs election-attribution rules spread). A dev between
   non-equivalent contracts is a rules spread, not a mispricing —
   read both contracts' rules on day 1.
+
+- **Weather ladder width vs model-average (M-07, closed 2026-11-14).** H-079 REJECTED — the ladder's width tracks the model-average sigma (panel mean diff +0.286°F over 5 city-days, inside the ≤0.3°F bar by 0.014°F, LAX-heavy). The width is priced; the model-sensitivity flag (which model is the outlier) stays open only because S-050 (third model) is DEPRECATED as unworkable. Full evidence was in the M-07 entry, removed on closure.
+
+- **Cross-venue drift gaps (M-08, closed 2026-11-14).** H-075 REJECTED — Kalshi vs PMUS Dec decision legs agree to the cent (panel mean |gap| 0.86c both legs, 4 of 7 days exactly 0.0c, including the hot CPI print). The drift gap does not exist either; the drift-vs-print distinction collapses for this pair. Liquid same-outcome books agree on drift days AND print days. Full evidence was in the M-08 entry, removed on closure.
