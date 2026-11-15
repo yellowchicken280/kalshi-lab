@@ -85,6 +85,8 @@ OVERRIDES = {
                               # title/hypothesis text has no "btc" keyword
     "H-087": "btc-vol",       # 5-day ladder IV-response; title/hypothesis
                               # text has no "btc" keyword
+    "H-089": "btc-vol",       # Clean-day IV-response; title/hypothesis text
+                              # has no "btc" keyword (KXBTCD daily ladder)
 }
 
 # Families closed by Vinny's direction regardless of their mechanical

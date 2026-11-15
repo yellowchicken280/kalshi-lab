@@ -234,10 +234,13 @@ failure to converge) into the print is the trade.
 **Origin:** H-068 (Nov ladder opening mu vs Nov nowcast), H-077
 (Nov T0.3 long on nowcast convergence).
 
-**Evidence.** Nov ladder mu −0.03% (day-4) vs nowcast 0.1351%, dev
-−0.165pp — narrowed only because the nowcast fell toward the sticky
-ladder. H-077 day-4: T0.3 mid 1.5c (was 3.5c); dev vs
-nowcast-implied 3.5c (σ0.10) / 16.5c (σ0.18). Caution from the
+**Evidence.** Nov ladder mu −0.05% (day-8) vs nowcast 0.1351%, dev
+−0.185pp — frozen for a second straight day while the nowcast sits
+unchanged. H-077 VERDICTED Nov 15: REJECTED — the mu never converged
+(the gap stayed 0.185pp) and the T0.3 mid never rose (1.5c); the dev
+narrowed only because the nowcast fell toward the ladder, and the
+nowcast-implied T0.3 dev (+3.5c at σ0.10 to +16.5c at σ0.18) is a
+sigma-assumption artifact, not an edge. Caution from the
 October precedent (H-045/H-052, INCONCLUSIVE Nov 10): the Oct
 ladder's persistent sub-nowcast dev was in the WRONG direction at
 the print — Oct CPI +0.4%/+0.3% vs ladder mus 0.21%/0.18–0.19% and
@@ -251,7 +254,8 @@ Nov 15.
 
 **Generalization slots.**
 - Nov ladder mu vs nowcast: **testing** (H-068).
-- Nov T0.3 vs nowcast-implied: **testing** (H-077).
+- Nov T0.3 vs nowcast-implied: **tested** (H-077, REJECTED Nov 15 —
+  no convergence; the dev is a sigma-assumption artifact).
 - Oct ladder mu vs nowcast: **tested** (H-045/H-052 — wrong
   direction at the print; the nowcast won).
 - Dec ladder mu when listed: **untested** (ladder not yet listed
