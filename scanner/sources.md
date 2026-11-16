@@ -468,7 +468,7 @@ screen in methodology §1.
 
 ### S-011 — Official FOMC calendar feed (meetings, decisions, minutes, blackouts)
 - **Proposed:** 2026-10-15
-- **Status:** ACTIVE (promoted 2026-10-17 — trial bar met on entry Oct 15; consumed by H-018's window definitions and H-020's blackout anchor)
+- **Status:** DEPRECATED (2026-11-16 — 21-day rule: last hypothesis-evaluation use Oct 21, H-018's blackout anchor; consumers H-018/H-020 both closed and T-010 closed; no live TESTING hypothesis or LIVE-ARMED thesis consumes the calendar feed — the Dec 9 meeting / Nov 18 minutes anchors are carried in catalysts.md and the H-070/H-082/H-090 entries. Revivable if a future hypothesis names it as its date anchor.)
 - **Integration:** SELF — seeded from the Fed's published meeting
   calendar (federalreserve.gov/monetarypolicy/fomccalendars.htm,
   verified 2026-10-15) + calendar trackers for 2027 dates; blackout
@@ -1184,3 +1184,25 @@ screen in methodology §1.
 - **Trial bar:** within 7 days, pull the PAYEMS ALFRED vintage by Dec 1 and show it consumed by the H-090 Dec 4 evaluation (the payrolls surprise scored against the vintage); if the FRED key is dead, the source is BLOCKED with a Dec 3 fix-or-kill deadline.
 - **Viability:** the profitable edge is a cleaner surprise measure: S-049's consensus is a survey median that drifts after the print; the ALFRED vintage is the frozen pre-release expectation, so the surprise (and therefore the leg's under-reaction ratio) is scored without lookahead. The edge survives because nobody wires FRED vintages into a Kalshi Fed-leg screen — the official series and the prediction market live on different systems. (Honest: the vintage and the survey consensus usually agree within noise — the trial adjudicates whether the vintage changes any verdict.)
 - **Result:** 2026-11-15 — TRIAL DAY-1: FRED key alive — PAYEMS ALFRED vintage as known Nov 13 landed (Sep 159,128k, Oct 159,293k; results/s60_fred_vintages.jsonl). METHOD FIX: the first vintage call used --vintage-dates 2026-11-30 (a FUTURE date) and FRED returned HTTP 500 — use a past vintage date only. Also found: fred.py's sys.path points at /opt/muse/skills/custom-connector-setup/templates/skill/bin (does not exist on this VM); the helper lives at /opt/muse/skills/custom-connector-setup/bin — run with PYTHONPATH set to that path. Trial bar: PAYEMS vintage pulled by Dec 1 + consumption by the H-090 Dec 4 evaluation.
+
+---
+
+### S-061 — Truflation daily US CPI index (second nowcast to triangulate the Cleveland Fed nowcast)
+- **Proposed:** 2026-11-16
+- **Status:** PROPOSED (supporting source for H-068 — bypasses the PROPOSED cap per the 2026-11-02 rule; disposition deadline Nov 23)
+- **Integration:** SELF — Truflation publishes a daily US CPI index (TruCPI-US, rebuilt daily from 13M+ live prices across 30+ sources) plus a BLS-predictor call for the next print; read the free public daily value (dashboard / daily X post) into results/s61_truflation_daily.jsonl alongside the ladder mu and the Cleveland nowcast. No signup, no key for the public value. Verified 2026-11-16: API access is paid (Pro tier and above; Starter $9/mo, dashboard-only free tier), so the API route is NOT self-serve — if the public value is not scrapable, this becomes VINNY (paid API, price to confirm before signup) or REJECTED.
+- **Cost:** free (public value); ~1 request per day. Paid API would be a Vinny money decision, not assumed.
+- **Feeds:** H-068 (Nov CPI ladder mu vs November nowcast, verdict Nov 25) + H-090 (Dec ladder, QUEUED Dec 1–10) — the H-045/H-052 verdicts left open whether the ladder-vs-nowcast dev was nowcast error or market error; a second, independent, market-price-based daily index adjudicates it. Genuinely novel supply: an independent daily inflation index built from live prices, not a model of BLS components (S-015) and not a survey (S-049).
+- **Trial bar:** within 7 days, pull the public TruCPI-US value on 3 days and show it consumed by ≥1 H-068 evaluation (a three-way read: ladder mu vs Cleveland nowcast vs Truflation, with the dev attributed to one leg).
+- **Viability:** the profitable edge is nowcast triangulation for the CPI-ladder fade: if Truflation agrees with the ladder and Cleveland is the outlier, the H-045 dev was nowcast error and the Dec-ladder fade is real; if Truflation agrees with Cleveland, the ladder is the outlier and the fade has a named counterparty (the nowcast-tracking flow). The edge survives because nobody wires a private daily inflation index into a Kalshi CPI-ladder screen — the index and the ladder live on different systems. (Honest: Truflation's headline is YoY, not m/m — the m/m adjudication needs their BLS-predictor call; if only YoY is publicly readable, the trial scores direction only and the source is REJECTED as unusable for the dev test.)
+
+---
+
+### S-062 — Crypto Fear & Greed Index (alternative.me) as the sentiment gate for the BTC crush fade
+- **Proposed:** 2026-11-16
+- **Status:** PROPOSED (supporting source for H-085/H-089 — bypasses the PROPOSED cap per the 2026-11-02 rule; disposition deadline Nov 23)
+- **Integration:** SELF — alternative.me free keyless API (`api.alternative.me/fng/?limit=…`), daily 0–100 Fear & Greed value + classification; pull daily at the morning read into results/s62_fear_greed.jsonl. No signup, no key.
+- **Cost:** free; ~1 request per day.
+- **Feeds:** H-085 (IV-crush fade, trade-track, window to Nov 27) + H-089 (clean-day gate, validation-track, window to Nov 29) — H-085 needs to separate panic crushes (fade) from fundamental repricings (don't fade), and H-089's clean-day definition has no sentiment leg. Genuinely novel supply: a sentiment composite — the lab has prices (Kalshi), options (S-041/S-051), funding (S-057), and spot flow (S-058), but no sentiment input anywhere.
+- **Trial bar:** within 7 days, pull the index on 7 days and show it consumed by ≥1 H-085/H-089 evaluation (a crush-day read scored against the fear level, or a clean-day gate that excludes extreme-fear days).
+- **Viability:** the profitable edge is entry timing for the crush fade: if extreme-fear (≤20) crush days mean-revert (ladder sigma overshoots Deribit then compresses) while neutral crush days don't, the fade is entered on the sentiment trigger, not the crash itself, and the counterparty is panic sellers paying up for protection. The edge survives because nobody wires a crypto sentiment index into a Kalshi BTC ladder screen — sentiment and the binary ladder live on different systems. (Honest: the index is a lagging composite of volatility, volume, and social signals — the trial adjudicates whether it separates fade-profitable crush days from noise at all.)

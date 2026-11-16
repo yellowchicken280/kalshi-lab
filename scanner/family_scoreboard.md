@@ -10,11 +10,11 @@ Per-family notes are hand-written commentary in the script's NOTES dict, current
 |-----:|--------|---:|-----:|----:|----:|------:|--------:|-------:|--------:|-------:|-------------:|--------|
 | 1 | sums | 9 | 3 | 5 | 1 | 0 | 0 | 0 | 0 | 1 | 33% | dead |
 | 2 | cross-venue | 17 | 3 | 5 | 7 | 1 | 0 | 1 | 0 | 1 | 20% | live |
-| 3 | btc-vol | 11 | 1 | 1 | 4 | 0 | 5 | 0 | 0 | 1 | 17% | live |
+| 3 | btc-vol | 12 | 1 | 1 | 4 | 0 | 5 | 1 | 0 | 1 | 17% | live |
 | 4 | fed-term-structure | 4 | 0 | 1 | 2 | 0 | 1 | 0 | 0 | 1 | 0% | live |
 | 5 | weather | 5 | 2 | 3 | 0 | 0 | 0 | 0 | 0 | 0 | 40% | live |
-| 6 | print-response | 4 | 0 | 0 | 0 | 1 | 2 | 1 | 0 | 0 | — | live |
-| 7 | component-to-aggregate | 3 | 0 | 0 | 3 | 0 | 0 | 0 | 0 | 0 | 0% | live |
+| 6 | print-response | 5 | 0 | 0 | 0 | 1 | 2 | 2 | 0 | 0 | — | live |
+| 7 | component-to-aggregate | 4 | 0 | 0 | 3 | 0 | 1 | 0 | 0 | 0 | 0% | live |
 | 8 | awards | 1 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0% | live |
 | 9 | fundamentals | 1 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0% | live |
 | 10 | flow | 2 | 0 | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0% | live |
@@ -23,7 +23,7 @@ Per-family notes are hand-written commentary in the script's NOTES dict, current
 | 13 | attention | 3 | 0 | 3 | 0 | 0 | 0 | 0 | 0 | 0 | 0% | dead |
 | 14 | level-gap | 4 | 0 | 3 | 0 | 0 | 1 | 0 | 0 | 0 | 0% | live |
 | 15 | sports | 9 | 0 | 3 | 5 | 1 | 0 | 0 | 0 | 0 | 0% | live |
-| 16 | cpi-ladder | 9 | 0 | 5 | 2 | 0 | 1 | 1 | 0 | 0 | 0% | live |
+| 16 | cpi-ladder | 10 | 0 | 5 | 2 | 0 | 2 | 1 | 0 | 0 | 0% | live |
 
 ## Per-family notes
 
@@ -39,7 +39,7 @@ Liquid books agree to the cent (H-030/H-032/H-034: mean |dev| 0.25-0.44c; H-075 
 
 Graduated theses: T-015.
 
-### btc-vol (11 entries; members: H-010, H-011, H-072, H-074, H-076, H-078, H-084, H-085, H-086, H-087, H-089)
+### btc-vol (12 entries; members: H-010, H-011, H-072, H-074, H-076, H-078, H-084, H-085, H-086, H-087, H-089, H-093)
 
 Mixed, live. H-072 CONFIRMED on the literal bar but sign-split (2 weekend compressions + 1 crash-day expansion); H-078 INCONCLUSIVE (weekday mean |dev| 10.42% vs weekend 37.6%, bar missed by 0.42pp); the ladder over-responds to IV moves (H-074, ~140%, INCONCLUSIVE); the 5-day gap was horizon-contaminated (H-076, INCONCLUSIVE) and H-087 is the corrected test. T-017 stays DRAFT on the Argon EXIT.
 
@@ -55,11 +55,11 @@ Graduated theses: T-013.
 
 Model-sensitive, not tradeable as a bias. H-004's +1.66F warmth gap is mostly NWS underforecasting (H-046: the ladder beats NWS by 1.05F MAE); width tracks the ensemble (H-044/H-079). Any weather trade needs a skill read against actuals first.
 
-### print-response (4 entries; members: H-009, H-041, H-070, H-082)
+### print-response (5 entries; members: H-009, H-041, H-070, H-082, H-090)
 
 Live family. CPI moved the Dec leg 81% of the futures move (H-070 print window); PPI (H-082) tests whether it generalizes. Score moves against the survey surprise (S-049), not the raw print, and anchor deltas to the pre-print level, not the test baseline. No closed entries yet, so the mechanical rank understates it — its next read is the Nov 13 PPI print.
 
-### component-to-aggregate (3 entries; members: H-059, H-061, H-069)
+### component-to-aggregate (4 entries; members: H-059, H-061, H-069, H-091)
 
 The T-016 mechanism: a component outcome causally determines part of an aggregate, priced by different flows, joint consistency unenforced. H-069 tracks within ~0.5c so far; the win was T-016's +8c net pairs. Do not generalize to definitional identities (H-064/65/66) or sums.
 
@@ -95,7 +95,7 @@ Dead as a level trade. Gaps whipsaw (H-067: -16.2c to +10.1c to +0.2c) and the v
 
 Kalshi tracks the sportsbook consensus within ~1c on average (H-062: mean 1.02c, no leg >=3.5c in 90 legs; H-056: injury gap 0.40c). Headlines are already in the consensus by read time. A sports edge needs a trigger the books do not price (in-game injury) or a sample the consensus misses.
 
-### cpi-ladder (9 entries; members: H-005, H-012, H-013, H-045, H-052, H-058, H-068, H-077, H-088)
+### cpi-ladder (10 entries; members: H-005, H-012, H-013, H-045, H-052, H-058, H-068, H-077, H-088, H-092)
 
 The ladder tracks the nowcast within noise (H-045/H-052: between bars, and the print beat both anchors); the Nov ladder's mu is anchored near -0.02% while the nowcast is volatile (H-068/H-077). No lottery premium on CPI tails (H-005). Early-month nowcasts are unanchored: never use a day-2 nowcast as ground truth.
 

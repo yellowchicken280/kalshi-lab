@@ -87,6 +87,11 @@ OVERRIDES = {
                               # text has no "btc" keyword
     "H-089": "btc-vol",       # Clean-day IV-response; title/hypothesis text
                               # has no "btc" keyword (KXBTCD daily ladder)
+    "H-091": "component-to-aggregate",  # AK RCV → B45 convergence; the
+                              # race-implied joint vs the seats ladder (M-02),
+                              # same family as H-069
+    "H-093": "btc-vol",       # 5-day ladder weekend split; title/hypothesis
+                              # text has no "btc" keyword (KXBTCD 5-day ladder)
 }
 
 # Families closed by Vinny's direction regardless of their mechanical
