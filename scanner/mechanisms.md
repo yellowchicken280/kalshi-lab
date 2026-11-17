@@ -52,7 +52,7 @@ Verdict window: Nov 20.
   needs a named read owner before the window, per H-009/H-047).
 - CPI print → Jan/Mar legs: **tested** (H-071 betas — see M-05; the
   Jan leg over-moved, so the lag direction failed on this slot).
-- PPI print → Jan leg: **untested**.
+- PPI print → Jan leg: **testing** (H-096, entered Nov 17, Carbon proposal #1 — the archive gate in weakened form: Nov 10 CPI pass-through 0.27, below the 0.50 confirm bar, and the ZQ-implied gap persists at 13.7pp on Nov 16; the T+2m/T+120m gate as specified is unscoreable — no intraday ZQ held — so the forward trade leg is gated on a print-time read protocol).
 - Jobs report / other data prints → Dec leg: **untested**.
 
 **Falsification.** Ratio <50% on the print window (confirm bar) on
@@ -81,7 +81,10 @@ is false. H-069 tracks the race-implied joint vs the ladder within
 ~0.5c so far (tightest read B45 dev −0.56c, E45 −0.38c, Nov 8).
 Trigger is the race-leg price move ≥5c, not the call — the market
 moves on vote counts/news before AP/DDHQ calls it (Vinny, Nov 5).
-Verdict window: Nov 13.
+Verdict window: Nov 13. H-091 (AK RCV tabulation Nov 18 → B45
+convergence, TESTING to Nov 19) is the last live instance: day-2
+read Nov 17 has the AK race book resolved (R 0/0, D bid 100) with
+the race-implied B45 ≈ 100 vs the ladder 95.5 (dev −4.5c).
 
 **Generalization slots.**
 - Senate race leg → seats ladder (MS/AK): **tested** (T-016 win;
@@ -138,12 +141,18 @@ Nov 14.
 - Daily ladder, weekend vs weekday: **tested** (H-072/H-078).
 - 5-day ladder, weekend vs weekday: **untested** (H-076 tests the
   5-day level gap, not the weekend split).
-- Other crypto ladders (ETH, etc.): **untested** (no Deribit
-  benchmark wired for them; S-041 is BTC-only).
-- Deribit weekend IV vs weekday IV (benchmark side): **testing**
-  (H-086, Nov 13 — retrospective panel: weekend 1 mean IV −12.59pp
-  vs adjacent weekdays; the live Nov 14–15 weekend tracks a fixed
-  expiry to remove the roll).
+- Other crypto ladders (ETH, etc.): **testing** (H-094, entered Nov 17,
+  Flash winner #1 — the weekend split, not the level: S-055 day-1
+  landed Nov 17: ETH index $1,774.04, 18NOV26 ATM IV 64.87%, ladder
+  sigma $30 vs time-scaled Deribit $27.5, dev +9.3% — tracks on a
+  weekday; window Nov 17–24, verdict Nov 25).
+- Deribit weekend IV vs weekday IV (benchmark side): **tested**
+  (H-086, VERDICTED INCONCLUSIVE Nov 17 — 1 of 3 weekends counted;
+  weekend 1 is a Sat-only crush (−16.66pp vs Mon, Sun −1.94pp) while
+  the ladder compressed on BOTH weekend days, and the live Nov 14–15
+  weekend ran the other way (IV spiked 57–63% on the crash), so a
+  weekend IV crush is not a stable calendar effect and T-017's basis
+  risk is NOT answered).
 
 **Falsification.** Weekday mean |dev| widening to weekend levels
 (>20%) on 2+ reads, or the weekend dev narrowing to <20% — either
@@ -234,13 +243,17 @@ failure to converge) into the print is the trade.
 **Origin:** H-068 (Nov ladder opening mu vs Nov nowcast), H-077
 (Nov T0.3 long on nowcast convergence).
 
-**Evidence.** Nov ladder mu −0.05% (day-8) vs nowcast 0.1351%, dev
-−0.185pp — frozen for a second straight day while the nowcast sits
-unchanged. H-077 VERDICTED Nov 15: REJECTED — the mu never converged
+**Evidence.** Nov ladder mu −0.11% (day-10) vs nowcast 0.0653%, dev
+−0.1753pp — the dev narrowed because the NOWCAST fell 7bp toward the
+ladder (0.1351% → 0.0653%), not because the ladder converged (its mu
+also fell 3bp). H-077 VERDICTED Nov 15: REJECTED — the mu never converged
 (the gap stayed 0.185pp) and the T0.3 mid never rose (1.5c); the dev
 narrowed only because the nowcast fell toward the ladder, and the
 nowcast-implied T0.3 dev (+3.5c at σ0.10 to +16.5c at σ0.18) is a
-sigma-assumption artifact, not an edge. Caution from the
+sigma-assumption artifact, not an edge. H-092 (center-leg fade,
+TESTING to Dec 10) is the live successor: day-1 read Nov 17 has T0.1
+2.5c / T0.0 10.5c vs nowcast-implied 36% / 74% — the gap persists in
+direction while the nowcast keeps falling toward the ladder. Caution from the
 October precedent (H-045/H-052, INCONCLUSIVE Nov 10): the Oct
 ladder's persistent sub-nowcast dev was in the WRONG direction at
 the print — Oct CPI +0.4%/+0.3% vs ladder mus 0.21%/0.18–0.19% and
@@ -293,13 +306,21 @@ IV-implied move fell); 0 of 3 in the <50% confirm band, 0 of 3 in
 the 80–120% band. The durable finding is over-response (~1.4x on
 crush days) driven by realized vol, and a sensitivity test needs a
 clean-day gate (score only days where the index move is small).
+H-085 VERDICTED Nov 17: REJECTED — the crush-day fade built on the
+over-response loses on both crash shapes (Nov 13 −2.0c/leg, Nov 16
+−3.0c/leg); the over-response does not reverse intraday into the
+tails. H-089 (clean-day IV-response) has its first clean day Nov 16
+(ratio +12.6%, UNDER-response in the <50% confirm band, 1 of 2).
 Verdict window: closed Nov 14.
 
 **Generalization slots.**
 - Daily ladder IV-response: **testing** (H-074).
-- 5-day ladder IV-response: **testing** (H-087, Nov 13 — the
-  benchmark is time-scaled to the REMAINING horizon, fixing H-076's
-  horizon contamination; the next 5-day ladder lists ~Nov 14).
+- 5-day ladder IV-response: **testing** (H-097, entered Nov 17,
+  Carbon proposal #2 — the RESPONSE, not the level: H-087 tests the
+  5-day level (dev +7.3% Nov 17, tracks); H-097 scores the
+  same-expiry intra-week beta over 16 transitions from Nov 18, with a
+  maker-only fade on |Δσ_D,5d| ≥ 4.5pp event crushes; window Nov 17–
+  Dec 11, verdict Dec 11).
 - IV-crush days (IV falling): **tested** (the ladder over-responds
   to crushes, ~140% — H-074's early reads).
 - IV-rise days without an index move: **untested** (the clean test).
