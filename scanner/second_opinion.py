@@ -35,6 +35,11 @@ LOG = BASE / "results" / "second_opinion.jsonl"
 GEMINI_ASK = Path.home() / "workspace" / "skills" / "gemini" / "bin" / "gemini_ask.py"
 GEMINI_LOGS = BASE.parent / "gemini_logs"  # full prompt/response transcripts
 
+# Reviewer model (Vinny, 2026-11-16): gemini-4-carbon while it is price-matched
+# to Argon ($2/M in, $10/M out through Nov 30, 2026; doubles after). Revert to
+# gemini-4-argon Nov 30, 2026 16:00 PT (one-time job carbon-review-switchback).
+DEFAULT_MODEL = "gemini-4-carbon"
+
 # Single source of truth for the armed set: parse the ## LIVE-ARMED section of
 # theses.md via the same function live_trade.check_thesis() uses to gate
 # orders. Never hardcode this list again — doc and code must not drift.
@@ -78,7 +83,7 @@ def save_transcript(label, model, thinking_level, prompt, response):
     return path
 
 
-def gemini(prompt, model="gemini-4-argon", thinking_level=None, label="adhoc"):
+def gemini(prompt, model=DEFAULT_MODEL, thinking_level=None, label="adhoc"):
     cmd = [sys.executable, str(GEMINI_ASK), "--model", model]
     if thinking_level:
         cmd += ["--thinking-level", thinking_level]
@@ -163,7 +168,7 @@ def cmd_fair(a):
             "--ticker", a.ticker,
             "--event", (ev or {}).get("event", f"{a.thesis} (gemini second opinion)"),
             "--fair", str(fp), "--market", str(a.market),
-            "--fair-source", f"gemini-4-argon independent estimate: {data.get('reasoning', '')}"[:300],
+            "--fair-source", f"{DEFAULT_MODEL} independent estimate: {data.get('reasoning', '')}"[:300],
         ]
         if ev and ev.get("event_date"):
             cmd += ["--event-date", ev["event_date"]]

@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""review_code.py — Gemini (argon) code review on uncommitted or range diffs.
+"""review_code.py — Gemini code review on uncommitted or range diffs.
 
-Vinny's rule (2026-10-14): every new code addition gets an argon review
-before it ships. Run this before `git commit`; address BLOCKERs, use
+Vinny's rule (2026-10-14): every new code addition gets a review
+before it ships — Carbon through Nov 30, 2026 (price-matched to Argon), Argon
+again from Dec 1. Run this before `git commit`; address BLOCKERs, use
 judgment on MINORs. Full transcript lands in ~/workspace/kalshi/gemini_logs/
 per the standing transcript rule.
 
@@ -21,7 +22,10 @@ BASE = Path(__file__).resolve().parent
 REPO = BASE.parent
 GEMINI_ASK = Path.home() / "workspace" / "skills" / "gemini" / "bin" / "gemini_ask.py"
 LOGDIR = REPO / "gemini_logs"
-MODEL = "gemini-4-argon"
+# Reviewer model (Vinny, 2026-11-16): gemini-4-carbon while price-matched to
+# Argon ($2/M in, $10/M out through Nov 30, 2026; doubles after). Revert to
+# gemini-4-argon Nov 30, 2026 16:00 PT (one-time job carbon-review-switchback).
+MODEL = "gemini-4-carbon"
 
 PROMPT = """You are reviewing a code diff for a small quantitative-trading lab
 (Kalshi/Polymarket US prediction markets, Python). Real money is on the line,
