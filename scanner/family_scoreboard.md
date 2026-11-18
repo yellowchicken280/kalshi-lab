@@ -10,10 +10,10 @@ Per-family notes are hand-written commentary in the script's NOTES dict, current
 |-----:|--------|---:|-----:|----:|----:|------:|--------:|-------:|--------:|-------:|-------------:|--------|
 | 1 | sums | 9 | 3 | 5 | 1 | 0 | 0 | 0 | 0 | 1 | 33% | dead |
 | 2 | cross-venue | 17 | 3 | 5 | 7 | 1 | 0 | 1 | 0 | 1 | 20% | live |
-| 3 | btc-vol | 12 | 1 | 1 | 4 | 0 | 5 | 1 | 0 | 1 | 17% | live |
+| 3 | btc-vol | 15 | 1 | 2 | 5 | 0 | 6 | 1 | 0 | 1 | 12% | live |
 | 4 | fed-term-structure | 4 | 0 | 1 | 2 | 0 | 1 | 0 | 0 | 1 | 0% | live |
 | 5 | weather | 5 | 2 | 3 | 0 | 0 | 0 | 0 | 0 | 0 | 40% | live |
-| 6 | print-response | 5 | 0 | 0 | 0 | 1 | 2 | 2 | 0 | 0 | — | live |
+| 6 | print-response | 6 | 0 | 0 | 0 | 2 | 3 | 1 | 0 | 0 | — | live |
 | 7 | component-to-aggregate | 4 | 0 | 0 | 3 | 0 | 1 | 0 | 0 | 0 | 0% | live |
 | 8 | awards | 1 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0% | live |
 | 9 | fundamentals | 1 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0% | live |
@@ -39,7 +39,7 @@ Liquid books agree to the cent (H-030/H-032/H-034: mean |dev| 0.25-0.44c; H-075 
 
 Graduated theses: T-015.
 
-### btc-vol (12 entries; members: H-010, H-011, H-072, H-074, H-076, H-078, H-084, H-085, H-086, H-087, H-089, H-093)
+### btc-vol (15 entries; members: H-010, H-011, H-072, H-074, H-076, H-078, H-084, H-085, H-086, H-087, H-089, H-093, H-094, H-095, H-097)
 
 Mixed, live. H-072 CONFIRMED on the literal bar but sign-split (2 weekend compressions + 1 crash-day expansion); H-078 INCONCLUSIVE (weekday mean |dev| 10.42% vs weekend 37.6%, bar missed by 0.42pp); the ladder over-responds to IV moves (H-074, ~140%, INCONCLUSIVE); the 5-day gap was horizon-contaminated (H-076, INCONCLUSIVE) and H-087 is the corrected test. T-017 stays DRAFT on the Argon EXIT.
 
@@ -55,7 +55,7 @@ Graduated theses: T-013.
 
 Model-sensitive, not tradeable as a bias. H-004's +1.66F warmth gap is mostly NWS underforecasting (H-046: the ladder beats NWS by 1.05F MAE); width tracks the ensemble (H-044/H-079). Any weather trade needs a skill read against actuals first.
 
-### print-response (5 entries; members: H-009, H-041, H-070, H-082, H-090)
+### print-response (6 entries; members: H-009, H-041, H-070, H-082, H-090, H-096)
 
 Live family. CPI moved the Dec leg 81% of the futures move (H-070 print window); PPI (H-082) tests whether it generalizes. Score moves against the survey surprise (S-049), not the raw print, and anchor deltas to the pre-print level, not the test baseline. No closed entries yet, so the mechanical rank understates it — its next read is the Nov 13 PPI print.
 
