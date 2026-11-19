@@ -92,6 +92,8 @@ OVERRIDES = {
                               # same family as H-069
     "H-093": "btc-vol",       # 5-day ladder weekend split; title/hypothesis
                               # text has no "btc" keyword (KXBTCD 5-day ladder)
+    "H-100": "weather",       # NWS revision-lag test; title/hypothesis text
+                              # has no "weather" keyword (KXHIGHNY temp ladder)
 }
 
 # Families closed by Vinny's direction regardless of their mechanical

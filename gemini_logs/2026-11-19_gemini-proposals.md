@@ -1,0 +1,28 @@
+# Carbon proposals (role-swap) — 2026-11-19 (kalshi-hypothesis-daily)
+
+Model: gemini-4-carbon, thinking-level high. Call started ~17:32 PT, completed after ~14 min (833s), exit 0.
+
+## Result: EMPTY RESPONSE — no proposals received
+
+The call exited 0 but produced no output (stdout was a single newline; /tmp/carbon_response_20261119.txt is 1 byte). A diagnostic ping of the same wrapper with gemini-3.8-flash returned PING-OK in 2s, so the wrapper works — the Carbon high-thinking call returned an empty response model-side. Per the step-3c rule, the miss is noted and the run moves on; the step-3a winners (H-101, H-102) stand. No Carbon proposals entered TESTING, none killed — none arrived to red-team.
+
+## Prompt (as sent)
+
+```
+You are proposing new prediction-market hypotheses for the Kalshi lab (demo account, ~$260 book; this is the role-swap experiment — you propose, the worker red-teams). Propose TWO new hypotheses in the step-3 pitch format: mechanism (who misprices and why), Counterparty (who is on the other side paying us, and why they persistently accept the losing side), Why-it-survives (structural angle vs an efficient market — "nobody noticed" is not an answer on a listed market), Economics (expected edge vs round-trip fees + spread in cents, rough capacity, expected dollars at a realistic position size; if the honest edge is inside the fee floor say so), catalyst within roughly 1-4 weeks, exact leg and side it would trade (trade-track) or the exact panel it scores (validation-track), hard window end date, verdict bar, and sample size. A trade-track pitch must also name the current spread, taker fee at that price, size at the probationary cap (max loss max(2.5% of venue book, $2.50)), and execution route (marketable, or a quoting plan if maker-only). Taker fee = ceil(0.07*C*P*(1-P)) per contract, minimum 1c. Presume the market is right and any apparent dislocation is our model error until the design can separate the two.
+
+Build from THIS run's context (Thu 2026-11-19):
+- Top LIVE families by confirm rate: weather 40% (highest), btc-vol, print-response, fed-term-structure, component-to-aggregate. DEAD families (never propose): sums / adding-up, attention.
+- Untested mechanism slots to draw from: M-01 jobs/other prints -> Dec hike leg (payrolls Dec 4 is the next print; H-098 covers payrolls->Mar H25, H-090 covers payrolls->Dec); M-05 Dec->Jan/Mar on the Nov 18 FOMC minutes (the minutes beta turned out UNSCORABLE — no Jan/Mar read exists in the window, snapshots carry Dec legs only); M-06 Dec CPI ladder mu when listed (H-081 QUEUED, confirm Nov 25); M-09 IV-rise days without an index move (the clean IV-response test — H-089 has 1 of 2 clean days, and IV-rise clean days have never arrived); M-10 Jan/Mar tail legs vs ZQ buckets (H-083 covers Dec H26 only; Jan/Mar tails untested).
+- Anomaly screen today: 2 FLAGs — c_btc_5day (H-076, -73.7%, closed/horizon-contaminated, record-only) and d_fed_beta (H-071 Jan-on-Dec beta 0.67 drift — already covered by live H-071, do not duplicate); quiet note: pmus_pairs stale — 13 pairs, no fresh rows >24h, so T-003 pair FLAG detection is blind. 4 NOTEs, all stale Nov 11-13 panels.
+- Today's fresh numbers: Nov CPI ladder mu -0.12% vs nowcast 0.0653% (dev -0.1853pp); T0.1 mid 1.5c vs corrected fair 19.8c, T0.0 14.5c vs 56.1c (threshold rule — the T0.1/T0.0 fade was KILLED twice by Carbon red-team, do NOT re-propose it); Dec H25 91.5c, Jan H25 61.5c, Mar H25 61.0c; ZQ fresh Nov 18 close: Dec hike 93.5%, Jan hike 75.2% (gap 13.7pp vs Jan H25), Dec >25bp bucket 6.5% (H26 gap 0.0c); Nov 18 FOMC minutes: Kalshi Dec H25 -1.0c in 13 min, -2.0c by +2h; Deribit IV did NOT move on the minutes (-0.33pp, null transition); BTC 5-day sigma dev +10.8% (just outside the +/-10% band, 2 of 3 reads in band, verdict Nov 20); ETH daily sigma dev +11.2%; NYC temp: NWS forecast unchanged 61F, no revision event, ladder mu 63.7F.
+- Already TESTING (do not duplicate): H-068/H-092 Nov CPI ladder, H-070/H-071/H-082 Fed print-response + term structure, H-083 Dec H26, H-087 5-day BTC sigma, H-089 clean-day IV response, H-094 ETH daily weekend split, H-095 crash-day fade, H-096 Jan H25 gap, H-097 5-day IV response, H-100 NWS revision lag. Just entered today from Flash triage: H-101 back-month drift independence (validation, verdict Dec 3), H-102 ETH weekend IV crush (validation, verdict Nov 30). QUEUED: H-093, H-099 (weekend splits, confirm Nov 20), H-098 (payrolls->Mar, confirm Dec 1), H-081 (Dec CPI ladder, confirm Nov 25).
+- Dead (learnings.md — do not re-propose without new evidence the regime changed): sums/definitional identities; level gaps as level trades; lottery tails/longshot bias; cross-venue drift gaps (Kalshi vs PMUS agree to the cent); IV-crush fade (H-085 REJECTED Nov 17); weather warmth bias as a trade (ladder beats NWS vs actuals); CPI headline-core wedge; quoting/liquidity pools; flow triggers with unpowered bars; in-play sports arb.
+- Last 3 days' triage losers (do not recycle): retail-sales->Dec hike; 5-day tail fade; Jan beta forward-only; H26-vs-PMUS tail pair; 5-day ATM vs Deribit smile; Dec H0 vs ZQ hold (tick-floor artifact); ETH IV-spike-day sigma response; Core PCE->Dec H25; Jan H26 tail vs ZQ bucket; Fear & Greed -> Kalshi sigma dev (Flash rank 4 today — lagging retail sentiment, N=10 worthless); ATP Finals CLV successor (Flash rank 5 today — N<=5, fees dwarf the dev); Jan H25 lag trade (Flash rank 3 today — duplicate of live H-096, basis risk on ZQ settlement vs meeting outcome).
+
+Return exactly TWO pitches, numbered, each self-contained in the format above. Do not propose anything on the dead list, do not duplicate a live entry, and do not recycle a listed loser.
+```
+
+## Response
+
+(empty — 1 byte, a single newline)
