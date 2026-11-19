@@ -1,0 +1,37 @@
+{
+  "thesis": "T-018",
+  "catalyst": "Nov CPI print Dec 10, 2026 08:30 ET",
+  "portfolio_cents": 26480.0,
+  "n_observations": 2,
+  "posterior": {
+    "posterior_mean_c": 1.77,
+    "posterior_sd_c": 2.9,
+    "p_positive": 0.73,
+    "mean_gate": true,
+    "confidence_gate": true,
+    "arm": true
+  },
+  "monte_carlo": {
+    "p05": -6.6,
+    "p25": -6.6,
+    "p50": -6.6,
+    "p75": -6.6,
+    "p95": 158.4,
+    "mean": 3.06,
+    "loss_limit_dollars": 13.24,
+    "p_loss_gt_limit": 0.0,
+    "mc_gate": true
+  },
+  "factors": {
+    "per_factor": {
+      "cpi-2026-11-print": 6.6
+    },
+    "factor_cap_dollars": 13.24,
+    "factor_gate": true
+  },
+  "sizing": {
+    "half_size_gate": true,
+    "note": "probationary per-position cap: max(2.5% of portfolio, $2.50) = $6.62"
+  },
+  "PROBATIONARY_ARM": true
+}
