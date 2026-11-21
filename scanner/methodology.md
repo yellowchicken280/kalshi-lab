@@ -26,6 +26,35 @@ with dollars at risk. Adopted 2026-10-12.
    earns the evidence-gathering effort. Deadlines and iteration over
    churn: work ships against dated deliverables (sprints), not open-ended
    accumulation.
+8. **Fix first (2026-11-21, Vinny).** When something fails, the first
+   instinct is to fix it — diagnose + one bounded repair attempt — not
+   just record the miss. Record only after a fix attempt fails, with the
+   diagnosis and what was tried.
+   - *Scope: infrastructure failures only* — call failures, script
+     crashes, stale feeds, broken scrapes, missing data, timeouts. A
+     `second_opinion.py` run that returns NO VERDICT because the call
+     itself failed (crash, timeout, unparseable reply) is an
+     infrastructure failure; a returned verdict is not.
+   - *Bounds, per failure, in-run:* one bounded repair attempt —
+     diagnose the cause, apply the smallest fix addressing that cause,
+     verify the fix worked. Transient failures (rate limit, timeout,
+     empty response) get one retry with backoff before the repair
+     attempt counts as spent. Do not loop retries; do not escalate a
+     repair into a redesign mid-run.
+   - *If the fix needs Vinny:* ask him that same run with the exact
+     action and time estimate (same rule as §1 fix-or-kill).
+   - *If unfixable in the run:* record the diagnosis + the attempted
+     fix + a fix-or-kill deadline (≤3 days; benchmark fallbacks 48h) —
+     the §1 "No limbo" rule. The entry goes BLOCKED, never silently
+     TESTING.
+   - *Never retried until green:* red-team verdicts (KILL / REVISE /
+     PASS) and harness gate refusals are RESULTS, not failures. A
+     verdict is never re-run to shop for a better one (the §2
+     one-revision rule and the arming journal enforce this;
+     `--allow-fresh` is only for a genuinely revised thesis or a fresh
+     check, recorded in the journal). The T-018 full-text re-runs were
+     Vinny-approved exceptions, not the norm. A gate refusal is
+     reported with its reason, never worked around.
 
 ## 1. Hypothesis lifecycle (research — no money)
 
