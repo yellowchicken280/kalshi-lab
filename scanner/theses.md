@@ -323,6 +323,7 @@ T-003 guard) — an arming bullet must not use that word.
 ## T-003 — Kalshi↔Polymarket politics pairs
 - **Status:** research (auto-arm on FLAG, Vinny 2026-10-29: arming is autonomous, not Vinny-only; never leg alone, paired harness only)
 - **Note 2026-10-29 (judged, not armed):** evaluated Oct 29-30 against its own bar (executable edge >=5c full-size, >=3c probationary net at execution with the conditions in Entry trigger, both sides quotable, resolution equivalent). Latest pair rows Oct 29 22:15 PT show edges -7c to -2c, no FLAG and no NOTE, consistent with weeks of no FLAG and with the literature note that retail cross-venue arb is fee-negative (fee floor 2-3.5c > natural spreads). So T-003 is NOT armed because it fails its own bar, not because permission is missing. Screen continues, and on a future FLAG >=5c with settlement equivalence confirmed and the paired harness, it arms autonomously under the normal gates, without asking Vinny. If no FLAG appears, it stays research, it is not killed for being quiet.
+- **Note 2026-11-20 (fee regime + registry exhausted):** (1) PMUS taker fee regime changed: Polymarket US rebates 70% of the taker fee on API trades on straights, Nov 21–Dec 31 2026 (email Nov 20; intends to extend) — net PMUS taker coefficient 0.02085 vs Kalshi 0.07, so PMUS taker is now ~70% cheaper than Kalshi's, reversing the Oct 11 finding. `pmus_pairs.py` picks net vs gross from the date (ET), never a manual flag; rows carry `pmus_fee_coef`. The FLAG bar is UNCHANGED at >=5c net and the probationary bar at >=3c net — but both now recompute with net fees, so the fee floor drops roughly a third (Kalshi leg still pays 0.07). The Oct 29-30 edges (-7c to -2c gross) would have been roughly -5c to 0c net: still no FLAG. (2) The registry is EXHAUSTED, not broken: all 13 pairs' Kalshi legs settled (Nov 3 election settled 11 politics legs Nov 4, AK last Nov 18; Oct FOMC legs Oct 28), so the screen prints CLOSED, not "kalshi book one-sided" (writer fix Nov 20 — status check before the orderbook read; the 24h freshness guard still only counts rows carrying edges). The screen cannot FLAG again until S-067 refreshes the registry with live, settlement-equivalent pairs. H-050 stays REJECTED — its verdict was on maker quoting economics, not this taker-fee regime.
 - **Hypothesis:** the same political event priced on Kalshi and Polymarket can
   diverge beyond resolution-language differences; Polymarket is the deeper
   book, Kalshi the thinner one.
@@ -336,7 +337,9 @@ T-003 guard) — an arming bullet must not use that word.
   dir A = buy X on Kalshi @ yes_ask + buy not-X on PMUS @ comp ask;
   dir B = buy X on PMUS @ ask + buy not-X on Kalshi @ (100 − yes_bid);
   edge = 100 − legs − fees. Fees: Kalshi ceil(0.07·p·(1−p)), PMUS
-  ceil(0.0695·p·(1−p)) per contract/share — near-identical; PMUS maker
+  ceil(coef·p·(1−p)) with coef 0.02085 net inside the Nov 21–Dec 31
+  2026 70%-rebate window, 0.0695 gross outside it (date-decided in
+  pmus_pairs.py; S-069) — PMUS maker
   rebate is −0.0125·p·(1−p) (paid to rest). Paper log:
   results/pmus_pairs.jsonl; FLAG ≥ 5¢, NOTE ≥ 2¢. Runs inside the 2h watch.
 - **Entry trigger:** executable edge ≥ 5¢ on a verified pair, both sides
