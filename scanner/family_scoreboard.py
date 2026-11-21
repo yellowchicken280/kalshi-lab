@@ -95,6 +95,8 @@ OVERRIDES = {
                               # text has no "btc" keyword (KXBTCD 5-day ladder)
     "H-100": "weather",       # NWS revision-lag test; title/hypothesis text
                               # has no "weather" keyword (KXHIGHNY temp ladder)
+    "H-105": "weather",       # Overnight NWS whiplash sigma test; title has
+                              # no "weather" keyword (KXHIGH* temp ladders)
 }
 
 # Families closed by Vinny's direction regardless of their mechanical

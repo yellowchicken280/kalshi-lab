@@ -19,7 +19,7 @@ Definitions, all from this same parse: TESTING = entries that entered TESTING (c
 | 3 | btc-vol | 18 | 1 | 2 | 7 | 0 | 6 | 0 | 2 | 1 | 10% | live |
 | 4 | fed-term-structure | 5 | 0 | 1 | 3 | 0 | 1 | 0 | 0 | 1 | 0% | live |
 | 5 | cpi-ladder | 10 | 0 | 5 | 2 | 0 | 2 | 1 | 0 | 1 | 0% | live |
-| 6 | weather | 7 | 2 | 3 | 0 | 0 | 1 | 1 | 0 | 0 | 40% | live |
+| 6 | weather | 8 | 2 | 3 | 0 | 0 | 2 | 1 | 0 | 0 | 40% | live |
 | 7 | print-response | 7 | 0 | 0 | 2 | 2 | 1 | 2 | 0 | 0 | 0% | live |
 | 8 | component-to-aggregate | 4 | 0 | 0 | 4 | 0 | 0 | 0 | 0 | 0 | 0% | live |
 | 9 | awards | 1 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0% | live |
@@ -63,7 +63,7 @@ The ladder tracks the nowcast within noise (H-045/H-052: between bars, and the p
 
 Graduated theses: T-018.
 
-### weather (7 entries; members: H-004, H-044, H-046, H-060, H-079, H-100, H-103)
+### weather (8 entries; members: H-004, H-044, H-046, H-060, H-079, H-100, H-103, H-105)
 
 Model-sensitive, not tradeable as a bias. H-004's +1.66F warmth gap is mostly NWS underforecasting (H-046: the ladder beats NWS by 1.05F MAE); width tracks the ensemble (H-044/H-079). Any weather trade needs a skill read against actuals first.
 
@@ -106,12 +106,6 @@ Kalshi tracks the sportsbook consensus within ~1c on average (H-062: mean 1.02c,
 ### level-gap (4 entries; members: H-053, H-067, H-073, H-083)
 
 Dead as a level trade. Gaps whipsaw (H-067: -16.2c to +10.1c to +0.2c) and the venues move in opposite directions (H-073 sign agreement 1/4); the futures moves were positioning unwinds (S-043 COT), not information. A gap needs a persistence bar AND a sign-agreement check, and must never be scored against a stale benchmark (H-053).
-
-## Unclassified entries
-
-These entries matched no keyword rule and no override — add an override in `family_scoreboard.py` OVERRIDES:
-
-H-105
 
 ## Method
 
