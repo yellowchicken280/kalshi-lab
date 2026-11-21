@@ -123,9 +123,11 @@ No new entries in sums, sports level gaps, or cpi-ladder as currently framed —
 | a | Mechanical gate check (revamp item 12a) | scanner/gate_check.py | Sat Dec 5, 2026 | Running (subagent) |
 | b | T-003 paired harness, fail-closed, DEMO/paper smoke test | scanner/pair_trade.py | Sat Dec 5, 2026 | Running (subagent) |
 | c | Post-Dec-9 ZQ strip re-derivation | scanner/zq_strip_post_dec9.py + results | Wed Dec 9, 2026 | Running (subagent) |
-| d | H-105 early-morning read + drafted 05:45 PT cron (draft only, do not apply) | scanner/h105_morning_read.py | Sat Dec 5, 2026 | Running (subagent) |
+| d | H-105 early-morning read + drafted 05:45 PT cron (draft only) | scanner/h105_morning_read.py | Sat Dec 5, 2026 | FINISHED Nov 21 — commit 03ce150, Carbon MINOR (transcript-verified), dry-run verified firsthand; cron creation pending (sibling + hypothesis run still in flight) |
 
 Each workstream gets a Gemini review (Carbon through Nov 30) BEFORE commit, commits only its own files, and reports STARTED/BLOCKED/FINISHED with commit hashes. The coordinator owns sequencing and final verification.
+
+**Workstream d verified Nov 21 by the coordinator:** commit 03ce150 (2 files only, pushed); dry-run re-run firsthand — DRY-RUN OK, day-0 replay matches (NYC +9, CHI +5, MIA +3 qualifying; LAX −1 not); v3 transcript line 900 VERDICT: MINOR (the MINOR suggesting `--dry-run` be deleted was correctly rejected — the task requires it). MIA grid resolved: Kalshi settles KXHIGHMIA on The Weather Company's CLIMIA reading (rules read Nov 21 from KXHIGHMIA-26NOV21-B84.5); the NWS cell (MFL/106,51) is a forecast proxy only — the 1°F cell difference is a known caveat, and the settlement rows will let the panel check the proxy. First scored read Nov 22; live 05:45 PT book depth untested.
 
 ## 8. What does NOT change
 
