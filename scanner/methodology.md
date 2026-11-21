@@ -132,13 +132,47 @@ dated catalyst in the next 14 days (catalysts.md) must be covered by
 from panels is a secondary source; the catalyst calendar is the
 primary one.
 
+**Pitch slots serve the catalyst calendar first (SPR-004, 2026-11-21).**
+At least 1 of the 2 daily entries must be trade-track with a recurring
+trigger or a dated catalyst within 14 days. The other slot may be
+validation-track, but only if it names the trade-track entry it
+adjudicates (H-089/H-101/H-102 style). Validation-track work that
+cannot produce a trade within 28 days is time-boxed to 1 entry/day
+and never displaces a trade-track slot.
+
+**Pause new entries in dead families (SPR-004, 2026-11-21).** No new
+entries in sums, sports level gaps, or cpi-ladder as currently framed
+— unless new evidence revives them. The daily job's triage already
+enforces the dead list from learnings.md / the scoreboard (DEAD:
+sums, attention); a pitch in a dead family must name the reviving
+evidence at drafting — what changed in the regime or the design since
+the family died — or it dies at triage.
+
 **Graduation ownership (2026-10-28).** A passing panel with no thesis
 draft is a process defect, not a quiet ledger note. Any TESTING
 hypothesis with >=2 observations above its bar and a catalyst within
-14 days gets, that same day, a thesis draft + bayes_arm plan + Argon
-red-team queued, checked by the hypothesis cron. The Oct 28 miss is
-the standing example: H-042 passed the probationary numeric gates on
-2 observations and no draft, plan, or red-team was ever run.
+14 days, or whose stated pre-arm bar is met (below), gets, that same
+day, a thesis draft + bayes_arm plan + Argon red-team queued, checked
+by the hypothesis cron. The Oct 28 miss is the standing example:
+H-042 passed the probationary numeric gates on 2 observations and no
+draft, plan, or red-team was ever run.
+
+**Pre-arm bars and contingent theses (SPR-004, 2026-11-21).** Every
+trade-track entry must name a **pre-arm bar**: the evidence threshold
+that, if met before the catalyst, triggers a same-day thesis draft +
+bayes_arm plan + red-team — the graduation check above is extended
+from "2+ observations above its bar" to "the entry's stated pre-arm
+bar". **Contingent theses** (pre-registered trigger + design
+red-team, reviewed before the catalyst) are the mechanism for
+single-event catalysts (prints, FOMC) where the trade window IS the
+event. The bayes gates and the red-team PASS still apply at arming;
+the change is WHEN the thesis can be drafted, not the bar it must
+clear. This is the structural fix for the §2.2 finding in
+`scanner/sprints/spr004-alignment-2026-11-21.md`: every trade-track
+hypothesis's trade window preceded its verdict, so by the time a
+thesis armed, the catalyst had passed. Pre-arm bars written
+2026-11-21: H-088 (Dec 1), H-090/H-098 (Dec 4), H-096 (Nov 25 /
+Dec 4).
 
 **Graduation fresh-executable-read rule (2026-11-20, Vinny-approved
 revamp).** When a hypothesis CONFIRMS, the thesis draft re-derives
@@ -334,6 +368,20 @@ matchers are hardcoded to 2026 (SENATE-26, CONTROLS-2026, KXGOV-26)
 while Kalshi's 2028 races live under KXSENATE*/CONTROLS-2028-* — the
 fuzzy fallback is the only 2028 path until the matchers are generalized
 (follow-up code change, Gemini-reviewed before commit).
+
+**Verification standard (SPR-004, 2026-11-21).** A strategy is
+VERIFIABLY profitable only if all five hold: (a) the thesis was
+pre-registered with a bar before the trade; (b) the trade executed at
+a recorded price/size with fees; (c) realized P&L is journaled in
+`live_trades.jsonl`; (d) the outcome is scored against the
+pre-registered fair (calibration); (e) the edge is reproducible — the
+same mechanism produces repeated trades, not a one-off. Every trade's
+verification status (which of (a)–(e) is satisfied) is recorded in the
+daily report's sprint scoreboard (kalshi-hypothesis-daily step 5).
+The sprint's 95% deadline is Sat Feb 27, 2027: P(at least one live
+trade executes under the gates) >= 0.95 by then; full reasoning, path
+audit, and milestones in
+`scanner/sprints/spr004-alignment-2026-11-21.md`.
 
 ## 2. Thesis lifecycle (strategies — money)
 
