@@ -137,11 +137,11 @@ Each workstream gets a Gemini review (Carbon through Nov 30) BEFORE commit, comm
 - No manual in-app placement. No live-touching by agents. Every new code addition gets a Gemini review before commit; verdicts read from the transcript, never stdout.
 - The 2/day floor stays (Vinny, Nov 20) — catalyst coverage is added alongside it, not instead of it.
 
-## 9. Fix-first rule (Vinny, Nov 21, 2026) — DRAFTED, pending application
+## 9. Fix-first rule (Vinny, Nov 21, 2026) — APPLIED
 
 Vinny directed Nov 21: make FIX-FIRST a standing lab rule. When something fails, the first instinct is to fix it (diagnose + bounded repair attempt), not just record the miss. Record only after a fix attempt fails, with the diagnosis and what was tried. (Already recorded in MEMORY.md as a standing preference; this section makes it real in methodology.md and the job bodies.)
 
-**Application status (Nov 21, ~09:55 PT): NOT YET APPLIED.** The methodology.md edit and all three cron-body edits are drafted below, exact text, ready to apply. Blocked on sequencing, not on drafting: the pair-discovery sibling is still running (it owns methodology.md edits and is wiring hypothesis-daily step 2d), and the proposer-fix agent (Carbon→Neon switch, spawned Nov 21 ~09:47 PT) is editing the hypothesis-daily step 3c call site. Applying a full-body `cron.update` while either holds a stale copy of a body would revert their change. Apply when both finish (their completions arrive as handoffs): re-read each body fresh, apply the replacements below, verify with `cron.view`, commit only the changed files (`git commit --only` — never a bare `git commit` while other agents have staged files).
+**Application status (Nov 21, ~10:45 PT): APPLIED.** methodology.md §0 principle 8 committed as `d6d5be4` (pushed). All three cron bodies updated via `cron.update` with the complete revised body and re-verified with `cron.view`: kalshi-hypothesis-daily (steps 0c, 2c, 3a, 3c + second_opinion handling), kalshi-thesis-watch (steps 0, 0c, 4), kalshi-daily-scan (steps 0, 0a, 0b). Next runs: watch Sat Nov 21 11:12 PT; scan + hypothesis-daily Sun Nov 22 08:00 / 08:46 PT. Note: the step 3c rewrite as applied preserved the proposer-fix agent's Neon call (Neon/high/32768/retry) and truncation language, which differ slightly from the draft in §9.2 below — the applied bodies are the source of truth; the draft text below is the record of intent.
 
 ### 9.1 Methodology.md — new §0 principle 8 (insert after principle 7)
 
