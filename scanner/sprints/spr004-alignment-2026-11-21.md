@@ -1,0 +1,136 @@
+# SPR-004 — Lab alignment sprint: verifiably profitable strategies
+
+- **Date:** Nov 21, 2026
+- **Owner:** this lab (kalshi-lab)
+- **Directed by:** Vinny, Nov 21, 2026 — align the entire project with the single goal of creating and executing verifiably profitable trading strategies; set hard deadlines we can be ~95% sure of hitting.
+- **Verdict date (95% deadline):** Saturday, Feb 27, 2027
+- **Status:** STARTED Nov 21, 2026 (analysis + plan written; alignment changes to methodology.md / daily job pending the sibling pair-discovery agent finishing; workstreams fanned out)
+
+## 1. Goal and verification standard
+
+A strategy is VERIFIABLY profitable only if all five hold:
+
+(a) the thesis was pre-registered with a bar before the trade;
+(b) the trade executed at a recorded price/size with fees;
+(c) realized P&L is journaled in `live_trades.jsonl`;
+(d) the outcome is scored against the pre-registered fair (calibration);
+(e) the edge is reproducible — the same mechanism produces repeated trades, not a one-off.
+
+A 95% deadline is a date by which P(at least one live trade executes under the gates) >= 0.95, built from actual pipeline state, the dated catalyst calendar, and base rates — not optimism.
+
+## 2. The structural finding (why 95% is not reachable soon)
+
+The funnel is 102 entries → 9 CONFIRMED → 5 theses → **0 armed → 0 live trades via the pipeline**. All 4 live-traded theses ever (T-007, T-009, T-012, T-016) bypassed the pipeline. Two independent blockers, not one:
+
+1. **The arming gate is the narrowest point (0/5).** Four of five graduated theses died on red-team EXIT; three of those were the `second_opinion.py` truncation artifact (fixed Nov 21). The one substantive re-check (T-018, second full-text Carbon EXIT) killed the trade on the merits. The constructive red-team + truncation fix (revamp, Nov 21) addresses the instrument, but the gate has not yet passed a thesis — P(arm | CONFIRM) is unproven, estimated 0.45–0.5.
+2. **Every trade-track hypothesis's trade window precedes its verdict.** H-094's weekend, H-095's crash days, H-096's prints, H-090/H-098's payrolls print: the trade fires AT the catalyst, but the thesis can only graduate AFTER the evidence lands. By the time a thesis arms, the catalyst has passed. The pipeline tests at catalysts and verdicts after them; it does not pre-arm for them. T-009 is the counterexample that worked: the thesis armed BEFORE the Oct CPI print on the nowcast-vs-ladder gap, and the trade fired at the print.
+
+Consequence: no single existing path has P(trade) above ~0.16, and the joint probability of ANY trade by Dec 31 is only ~0.40. A 95% deadline in December is not honest. The sprint fixes the structure (pre-arm bars + contingent theses, §6) and stacks enough independent paths that the joint probability crosses 0.95 by Feb 27, 2027 (§4).
+
+## 3. Path audit — every live path to a trade, with dated probabilities
+
+p = P(a live trade executes under the gates via this path, by the stated date). Estimates are judgment calls from the stated base rates; the joint math in §4 uses them as given.
+
+| Path | Trigger / window | Trade date | p | Blocker |
+|---|---|---|---|---|
+| P1 H-088 Dec CPI ladder | Dec 1 opening read: mu ≥0.03pp from the Dec nowcast; persists Dec 2; thesis arms Dec 3–4; buy center legs, hold to Dec 10 print | Dec 3–9 | 0.14 | Arming gate (0.45). Components: P(gap)=0.5 (Nov ladder opened 0.158pp off), P(persists)=0.7 (Nov ladder frozen 9 days), P(arm)=0.45, P(executes\|armed)=0.9 |
+| P2 H-105 weather whiplash | Panel Nov 21–Dec 17; verdict Dec 18; thesis arms Dec 19–20; trade on the next qualifying day (fronts every 3–5 days across 4 stations) | Dec 19–24 | 0.16 | Needs 20 qualifying days (P=0.85), CONFIRM (P=0.4; H-079 counter-evidence), arm (P=0.5), plus the early-read owner — the 08:30–09:30 ET entry window is before the daily job's ~11:00 ET read (workstream d) |
+| P3 T-003 pair FLAG | Daily discovery from Nov 22 (S-067); FLAG ≥5c net on a live, settlement-equivalent pair; PMUS rebate window Nov 21–Dec 31 (net taker coeff 0.02085) | by Dec 31: 0.15; by Jan 30: 0.22 | 0.15 / 0.22 | Registry is 13/13 CLOSED (empty); settlement equivalence was 0/5 as a class (S-039); paired harness unbuilt (workstream b). FLAG base rate is 0 ever — the rebate (~1.2c/contract saving) does not create FLAGs on its own |
+| P4 H-095 crash-day fade | Crash day (BTC ≤−3% overnight) + tail leg ≥5c rich; window to Nov 30, verdict Dec 1 | by Dec 15 | 0.03 | Needs 2 of 3 crash days to CONFIRM; Nov 20 crash day was NULL (max tail +4.6c, 0.4c short). Then a post-arming crash day with a rich leg |
+| P5 H-096 print-response | Forward prints Nov 25 (Core PCE) and Dec 4 (payrolls) scorable; Dec 10/11 UNSCORABLE on the current ZQ strip (Dec 9 sunset) | by Dec 11 | 0.01 | The Nov 21 build reframed the lag: same-window pass-through ~1.13 (archive 0.27 overstated lag). Needs 2 lagged prints + arming + the post-Dec-9 strip (workstream c) for a Dec 10/11 trade |
+| P6 Standing armed theses T-005 / T-008 | T-005: DHENRY YES bid ≥30c vs 8c trigger. T-008: odds-compare flag ≥6c | by Dec 31: 0.15; by Jan 30: 0.30 | 0.15 / 0.30 | Base rate ~0 in 6+ weeks of watching (T-005: 0 fires in ~500 watch cycles; T-008: 0 flags). T-005's market resolves at NFL season end (Jan 3) |
+| P7 H-088 Jan CPI ladder (repeat) | Jan ladder opens ~Dec 10–15; Jan nowcast live ~Jan 1; same opening-gap mechanism as P1 | Jan 3–11 | 0.14 | Same arming-gate blocker as P1 |
+| P8 Daily maker-quote path (NEW) | Thesis quoting the daily BTC ladder tails every trading day; fires on any day a tail leg is ≥5c rich vs Deribit-implied (per-day ~0.25 from the H-087/H-094 panels) | by Jan 30, if armed by Dec 10 | 0.30 | Thesis does not exist yet and the evidence is thin (H-085 daily fade REJECTED; H-094 unproven). P(arm by Dec 10)=0.3 is the whole probability — if armed, P(≥1 trade in ~35 days)≈1 |
+| P9 New trade-track entries | 2/day pipeline; recurring-trigger entries only. ~3 genuine paths by Jan 30 at ~0.15 each | by Jan 30 | 0.40 | Speculative: depends on the pitch-slot redirection (§6.3) actually producing recurring-trigger entries rather than validation/single-event ones |
+
+**Highest-probability single path: P2 H-105 (p=0.16, trade Dec 19–24). Second-best: P1 H-088 (p=0.14, trade Dec 3–9) — also the earliest.** No single path is above 0.16. The deadline is built on the stack, not on any one path.
+
+**Not a pipeline path (separate): the B45 exit.** The +7 B45 position (avg 79c; 96/97 on Nov 20) is Vinny's hold-vs-exit call. If he says exit, a live trade executes with P≈1 within a day. It is a position exit, not a new verifiably-profitable strategy, and it depends on his decision — it is NOT counted in the pipeline 95% (§4).
+
+**Dead / gated-out (do not count):** T-001/T-002 (post-election, 0/35 coverage, CONTROLS settled; model stale until rebuilt for 2028), T-007/T-009 (hold-only / settled; NO ADD), T-012 (EXITED), T-018 (KILLED twice by Carbon — do not re-propose the same trade without new evidence answering the two substantive points: nowcasts are cumulative state, and makers leading a lagging nowcast is adverse selection).
+
+## 4. Deadlines
+
+### 95% deadline: Saturday, Feb 27, 2027
+
+P(at least one live trade executes under the gates) ≥ 0.95 by this date.
+
+**Reasoning (joint probability, paths assumed independent — generous, since several share the Fed/CPI factor; the independence assumption is a stated caveat, not a hidden one):**
+
+- By Dec 31: P1 (0.14), P3 (0.15), P4 (0.03), P5 (0.01), P6 (0.15). P(none) = 0.86×0.85×0.97×0.99×0.85 ≈ 0.60. **P(≥1 by Dec 31) ≈ 0.40.**
+- By Jan 30: add P2 (0.16), P3 grows to 0.22, P6 grows to 0.30, P7 (0.14), P8 (0.30), P9 (0.40). P(none) ≈ 0.86×0.84×0.78×0.97×0.99×0.70×0.86×0.70×0.60 ≈ 0.14. **P(≥1 by Jan 30) ≈ 0.86.**
+- By Feb 27: add the Feb CPI-ladder repeat (0.14), T-003 grows to 0.30, P9 grows to ~0.56 (5 genuine recurring-trigger paths at 0.15), Feb FOMC (0.10). P(none) ≈ 0.14 × 0.86 × (0.70/0.78) × (0.44/0.60) × 0.90 ≈ 0.07. **P(≥1 by Feb 27) ≈ 0.93** on the stated estimates — the 0.95 claim requires the pitch-slot redirection (§6.3) to actually deliver ~8 genuine recurring-trigger paths by then (P9 = 1−0.85^8 = 0.73), which brings P(none) to ≈0.05. **The 95% is therefore conditional on the sprint's structural changes landing, and the Jan 30 milestone is the checkpoint that tests that condition.**
+
+**What would move it earlier:**
+1. Vinny deciding the B45 exit (immediate trade, P=1 conditional on his yes) — not counted in the pipeline number, but it is the fastest certain trade available.
+2. The Dec 1 H-088 gap printing ≥0.05pp (raises P1 to ~0.20, pulls the first trade into Dec 3–9).
+3. A T-003 FLAG in the first week of daily discovery (rebate-friendly fee math + the Dec 5 harness = a trade in December).
+4. H-105 CONFIRMing on a strong panel (Dec 18 verdict → trade by Dec 24).
+
+**What would move it later:** the arming gate staying closed (red-team EXITs on the new theses — the gate is 0/5 and unproven post-fix); the Dec 1 gap not printing; the T-003 registry staying empty of settlement-equivalent pairs; the maker thesis failing to arm; the pitch-slot redirection not producing recurring-trigger paths (tested at the Jan 30 milestone — if P9 is tracking below plan, the deadline slips and the slip is disclosed then, not silently).
+
+**Hard constraints (never violated to hit a date):** do not lower the evidence bar, weaken a red-team gate, or widen any hard risk limit (methodology §6, T3). The Nov 18 precedent stands: the Friday Nov 20 deadline was missed on the evidence, and the bar was not lowered. Do not propose manual in-app trade placement (Vinny, 2026-10-21, permanent). Do not touch live trading directly.
+
+## 5. Milestones (dated, with verdicts)
+
+| Date | Milestone | Owner | Verdict |
+|---|---|---|---|
+| Wed Nov 25, 2026 | Core PCE print — H-096 first forward print; print-time protocol executes cleanly on a real print | lab | Protocol read recorded same day |
+| Tue Dec 1, 2026 | Dec nowcast live; H-088 opening-gap read; H-090/H-098 confirmation deadline; Dec ladder window opens | lab | Gap ≥0.03pp → contingent thesis drafted same day; else H-088 path closed |
+| Fri Dec 4, 2026 | Payrolls — H-090/H-098/H-096 second print scored same day | lab | Print-response panel scored; H-096 2nd observation recorded |
+| Sat Dec 5, 2026 | T-003 paired harness built + Gemini-reviewed + DEMO/paper smoke-tested; mechanical gate check built + reviewed; H-105 early-read owner drafted | workstreams b/a/d | Harness ready (or BLOCKED with reason); first FLAG check on the refreshed registry |
+| Wed Dec 9, 2026 | Post-Dec-9 ZQ strip live; Dec FOMC decision | workstream c | Dec 10/11 prints scorable (or BLOCKED with reason) |
+| Thu Dec 10, 2026 | Nov CPI print — H-092 verdict; H-088 trade window closes (hold-to-print) | lab | H-092 verdict; any H-088 position marked |
+| Fri Dec 11, 2026 | Nov PPI; H-097 verdict | lab | Print-response family verdict |
+| Fri Dec 18, 2026 | H-105 verdict | lab | CONFIRM → thesis drafted same day + early-read owner live; else path closed |
+| Thu Dec 31, 2026 | **Interim check: P(≥1 trade) ≈ 0.40.** If no trade yet, the sprint reviews which paths failed and re-plans; the 95% deadline is NOT moved silently | lab | Written review in this file |
+| Sat Jan 30, 2027 | **Milestone: P(≥1 trade) ≈ 0.86.** Tests whether the structural changes (pitch redirection, pre-arm bars, harness, early read) are producing paths. If tracking below plan, the Feb 27 deadline is re-estimated in writing here | lab | Written re-estimate in this file |
+| Sat Feb 27, 2027 | **95% DEADLINE: P(≥1 live trade) ≥ 0.95** | lab | Trade executed (with verification status per §1) or a written miss with the cause |
+
+## 6. Alignment changes
+
+To implement in methodology.md and the daily job bodies (kalshi-hypothesis-daily, kalshi-daily-scan) once the sibling pair-discovery agent finishes and the 08:46 hypothesis run ends. Do NOT edit a cron body while its job is running.
+
+### 6.1 Verification standard (methodology.md)
+Add the §1 five-part definition verbatim as the lab's verification standard. Every trade's verification status (which of (a)–(e) is satisfied) is recorded in the daily report's sprint scoreboard.
+
+### 6.2 Sprint scoreboard (daily report)
+Add to the daily report: trades executed (count + list with price/size/fees), realized P&L (from `live_trades.jsonl`), verification status per trade, the funnel line (already present), and the sprint deadline status (days to Jan 30 / Feb 27, current P(≥1) estimate, which paths are live).
+
+### 6.3 Pitch slots serve the catalyst calendar first
+- At least 1 of the 2 daily entries must be trade-track with a recurring trigger or a dated catalyst within 14 days.
+- The other slot may be validation-track, but only if it names the trade-track entry it adjudicates (H-089/H-101/H-102 style).
+- Validation-track work that cannot produce a trade within 28 days is time-boxed to 1 entry/day and never displaces a trade-track slot.
+
+### 6.4 Pause new entries in dead families
+No new entries in sums, sports level gaps, or cpi-ladder as currently framed — unless new evidence revives them (the daily job's triage already enforces the dead list from learnings.md; add the explicit methodology line + a triage check that names the reviving evidence).
+
+### 6.5 Pre-arm bars and contingent theses (the structural fix for §2.2)
+- Every trade-track entry must name a **pre-arm bar**: the evidence threshold that, if met before the catalyst, triggers a same-day thesis draft + bayes_arm + red-team (the graduation check, extended from "2+ observations above its bar" to "the entry's stated pre-arm bar").
+- **Contingent theses** (pre-registered trigger + design red-team, reviewed before the catalyst) are the mechanism for single-event catalysts (prints, FOMC) where the trade window IS the event. The bayes gates and the red-team PASS still apply at arming; the change is WHEN the thesis can be drafted, not the bar it must clear.
+- H-088 (Dec 1), H-090/H-098 (Dec 4), H-096 (Nov 25 / Dec 4) get pre-arm bars written before their catalysts.
+
+### 6.6 Wire the workstreams in when they land
+- Mechanical gate check (workstream a) → daily job step 5 (thesis drafting): every thesis draft runs `gate_check.py` before Gemini.
+- T-003 harness (workstream b) → daily scan step 0a/2d: a FLAG routes to `pair_trade.py verify + quote` before any execution is considered.
+- H-105 early-read owner (workstream d) → apply the drafted 05:45 PT cron once reviewed.
+- Post-Dec-9 ZQ strip (workstream c) → print-time protocol: Dec 10/11 prints become scorable.
+
+## 7. Workstreams (fanned out Nov 21, 2026)
+
+| # | Work | File | Deadline | Status |
+|---|---|---|---|---|
+| a | Mechanical gate check (revamp item 12a) | scanner/gate_check.py | Sat Dec 5, 2026 | Running (subagent) |
+| b | T-003 paired harness, fail-closed, DEMO/paper smoke test | scanner/pair_trade.py | Sat Dec 5, 2026 | Running (subagent) |
+| c | Post-Dec-9 ZQ strip re-derivation | scanner/zq_strip_post_dec9.py + results | Wed Dec 9, 2026 | Running (subagent) |
+| d | H-105 early-morning read + drafted 05:45 PT cron (draft only, do not apply) | scanner/h105_morning_read.py | Sat Dec 5, 2026 | Running (subagent) |
+
+Each workstream gets a Gemini review (Carbon through Nov 30) BEFORE commit, commits only its own files, and reports STARTED/BLOCKED/FINISHED with commit hashes. The coordinator owns sequencing and final verification.
+
+## 8. What does NOT change
+
+- The evidence bar (§2 six bars + bayes gates + fresh Gemini red-team PASS) is unchanged. The constructive red-team (KILL/REVISE/PASS, one revision round) is unchanged.
+- Hard risk limits (methodology §6, T3): per-position max loss max(5% of venue portfolio, $5); probationary cap max(2.5%, $2.50); daily realized-loss kill max($10, 10% of venue portfolio). Unchanged.
+- Marketable-only default; resting orders only under a written quoting plan. T-003 never legged alone. Trade +EV at execution, not screen prints.
+- No manual in-app placement. No live-touching by agents. Every new code addition gets a Gemini review before commit; verdicts read from the transcript, never stdout.
+- The 2/day floor stays (Vinny, Nov 20) — catalyst coverage is added alongside it, not instead of it.
