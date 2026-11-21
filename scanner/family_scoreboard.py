@@ -255,10 +255,14 @@ def parse_graduations(path):
         # the last T-NNN, which must not be attributed to it.
         body = re.split(r"\n## ", body, maxsplit=1)[0]
         # Tolerate bold formatting: "Tracking hypothesis:** H-NNN" as
-        # well as "Tracking hypothesis: H-NNN". The match must stay on
-        # the same line ([ \t]*, not \s*). A line may credit more than
-        # one hypothesis, so capture all H-NNN on it.
-        m = re.search(r"Tracking hypothesis:\*{0,2}[ \t]*([^\n]*)", body)
+        # well as "Tracking hypothesis: H-NNN". The words must be
+        # separated by spaces on one line — except that a line break may
+        # split "Tracking" from "hypothesis:" (T-018: "Tracking" ends
+        # one line, "hypothesis: H-092" starts the next), so allow
+        # exactly one newline there (not bare concatenation, so
+        # "Trackinghypothesis:" does not match). A line may credit
+        # more than one hypothesis, so capture all H-NNN on it.
+        m = re.search(r"Tracking(?:[ \t]+|[ \t]*\n[ \t]*)hypothesis:\*{0,2}[ \t]*([^\n]*)", body)
         if m:
             hids = list(dict.fromkeys(re.findall(r"H-\d{3,}", m.group(1))))
             if hids:

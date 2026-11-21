@@ -127,7 +127,11 @@ def cmd_settle(a):
                 print(f"{r['ticker']}: lookup failed ({e})")
                 continue
             result = (m.get("result") or "").lower()
-            if m.get("status") == "settled" and result in ("yes", "no"):
+            # Kalshi markets land in "finalized" with the result populated
+            # (Oct CPI legs verified 2026-11-20: status "finalized",
+            # result "yes"/"no"); accept both terminal states, mirroring
+            # clv_tracker.kalshi_result.
+            if m.get("status") in ("settled", "finalized") and result in ("yes", "no"):
                 r["outcome"] = 1 if result == "yes" else 0
                 r["settled_at"] = datetime.now(timezone.utc).astimezone().isoformat(
                     timespec="seconds"

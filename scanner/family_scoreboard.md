@@ -10,20 +10,20 @@ Per-family notes are hand-written commentary in the script's NOTES dict, current
 |-----:|--------|---:|-----:|----:|----:|------:|--------:|-------:|--------:|-------:|-------------:|--------|
 | 1 | sums | 9 | 3 | 5 | 1 | 0 | 0 | 0 | 0 | 1 | 33% | dead |
 | 2 | cross-venue | 17 | 3 | 5 | 7 | 1 | 0 | 1 | 0 | 1 | 20% | live |
-| 3 | btc-vol | 17 | 1 | 2 | 5 | 0 | 7 | 2 | 0 | 1 | 12% | live |
-| 4 | fed-term-structure | 5 | 0 | 1 | 2 | 0 | 2 | 0 | 0 | 1 | 0% | live |
-| 5 | weather | 6 | 2 | 3 | 0 | 0 | 1 | 0 | 0 | 0 | 40% | live |
-| 6 | print-response | 7 | 0 | 0 | 0 | 2 | 3 | 2 | 0 | 0 | — | live |
-| 7 | component-to-aggregate | 4 | 0 | 0 | 4 | 0 | 0 | 0 | 0 | 0 | 0% | live |
-| 8 | awards | 1 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0% | live |
-| 9 | fundamentals | 1 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0% | live |
-| 10 | flow | 2 | 0 | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0% | live |
-| 11 | tails | 2 | 0 | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0% | live |
-| 12 | quoting | 2 | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0% | live |
-| 13 | attention | 3 | 0 | 3 | 0 | 0 | 0 | 0 | 0 | 0 | 0% | dead |
-| 14 | level-gap | 4 | 0 | 3 | 0 | 0 | 1 | 0 | 0 | 0 | 0% | live |
+| 3 | btc-vol | 18 | 1 | 2 | 7 | 0 | 6 | 0 | 2 | 1 | 10% | live |
+| 4 | fed-term-structure | 5 | 0 | 1 | 3 | 0 | 1 | 0 | 0 | 1 | 0% | live |
+| 5 | cpi-ladder | 10 | 0 | 5 | 2 | 0 | 2 | 1 | 0 | 1 | 0% | live |
+| 6 | weather | 7 | 2 | 3 | 0 | 0 | 1 | 1 | 0 | 0 | 40% | live |
+| 7 | print-response | 7 | 0 | 0 | 2 | 2 | 1 | 2 | 0 | 0 | 0% | live |
+| 8 | component-to-aggregate | 4 | 0 | 0 | 4 | 0 | 0 | 0 | 0 | 0 | 0% | live |
+| 9 | awards | 1 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0% | live |
+| 10 | fundamentals | 1 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0% | live |
+| 11 | flow | 2 | 0 | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0% | live |
+| 12 | tails | 2 | 0 | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0% | live |
+| 13 | quoting | 2 | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0% | live |
+| 14 | attention | 3 | 0 | 3 | 0 | 0 | 0 | 0 | 0 | 0 | 0% | dead |
 | 15 | sports | 9 | 0 | 3 | 5 | 1 | 0 | 0 | 0 | 0 | 0% | live |
-| 16 | cpi-ladder | 10 | 0 | 5 | 2 | 0 | 2 | 1 | 0 | 0 | 0% | live |
+| 16 | level-gap | 4 | 0 | 4 | 0 | 0 | 0 | 0 | 0 | 0 | 0% | live |
 
 ## Per-family notes
 
@@ -39,7 +39,7 @@ Liquid books agree to the cent (H-030/H-032/H-034: mean |dev| 0.25-0.44c; H-075 
 
 Graduated theses: T-015.
 
-### btc-vol (17 entries; members: H-010, H-011, H-072, H-074, H-076, H-078, H-084, H-085, H-086, H-087, H-089, H-093, H-094, H-095, H-097, H-099, H-102)
+### btc-vol (18 entries; members: H-010, H-011, H-072, H-074, H-076, H-078, H-084, H-085, H-086, H-087, H-089, H-093, H-094, H-095, H-097, H-099, H-102, H-104)
 
 Mixed, live. H-072 CONFIRMED on the literal bar but sign-split (2 weekend compressions + 1 crash-day expansion); H-078 INCONCLUSIVE (weekday mean |dev| 10.42% vs weekend 37.6%, bar missed by 0.42pp); the ladder over-responds to IV moves (H-074, ~140%, INCONCLUSIVE); the 5-day gap was horizon-contaminated (H-076, INCONCLUSIVE) and H-087 is the corrected test. T-017 stays DRAFT on the Argon EXIT.
 
@@ -51,7 +51,13 @@ Jan over-moved on the print (H-071 beta 2.38, reject direction); the H0 tail leg
 
 Graduated theses: T-013.
 
-### weather (6 entries; members: H-004, H-044, H-046, H-060, H-079, H-100)
+### cpi-ladder (10 entries; members: H-005, H-012, H-013, H-045, H-052, H-058, H-068, H-077, H-088, H-092)
+
+The ladder tracks the nowcast within noise (H-045/H-052: between bars, and the print beat both anchors); the Nov ladder's mu is anchored near -0.02% while the nowcast is volatile (H-068/H-077). No lottery premium on CPI tails (H-005). Early-month nowcasts are unanchored: never use a day-2 nowcast as ground truth.
+
+Graduated theses: T-018.
+
+### weather (7 entries; members: H-004, H-044, H-046, H-060, H-079, H-100, H-103)
 
 Model-sensitive, not tradeable as a bias. H-004's +1.66F warmth gap is mostly NWS underforecasting (H-046: the ladder beats NWS by 1.05F MAE); width tracks the ensemble (H-044/H-079). Any weather trade needs a skill read against actuals first.
 
@@ -87,18 +93,20 @@ Not an edge on liquid books (H-050: resting orders earn -0.39c/fill; H-051: no R
 
 0-3 record (H-007/H-008/H-018). 'More eyeballs -> tighter prices' has failed on primetime, CPI week, and blackout spreads. Any attention candidate needs a sharper mechanism than watching.
 
-### level-gap (4 entries; members: H-053, H-067, H-073, H-083)
-
-Dead as a level trade. Gaps whipsaw (H-067: -16.2c to +10.1c to +0.2c) and the venues move in opposite directions (H-073 sign agreement 1/4); the futures moves were positioning unwinds (S-043 COT), not information. A gap needs a persistence bar AND a sign-agreement check, and must never be scored against a stale benchmark (H-053).
-
 ### sports (9 entries; members: H-001, H-002, H-006, H-014, H-015, H-019, H-024, H-056, H-062)
 
 Kalshi tracks the sportsbook consensus within ~1c on average (H-062: mean 1.02c, no leg >=3.5c in 90 legs; H-056: injury gap 0.40c). Headlines are already in the consensus by read time. A sports edge needs a trigger the books do not price (in-game injury) or a sample the consensus misses.
 
-### cpi-ladder (10 entries; members: H-005, H-012, H-013, H-045, H-052, H-058, H-068, H-077, H-088, H-092)
+### level-gap (4 entries; members: H-053, H-067, H-073, H-083)
 
-The ladder tracks the nowcast within noise (H-045/H-052: between bars, and the print beat both anchors); the Nov ladder's mu is anchored near -0.02% while the nowcast is volatile (H-068/H-077). No lottery premium on CPI tails (H-005). Early-month nowcasts are unanchored: never use a day-2 nowcast as ground truth.
+Dead as a level trade. Gaps whipsaw (H-067: -16.2c to +10.1c to +0.2c) and the venues move in opposite directions (H-073 sign agreement 1/4); the futures moves were positioning unwinds (S-043 COT), not information. A gap needs a persistence bar AND a sign-agreement check, and must never be scored against a stale benchmark (H-053).
+
+## Unclassified entries
+
+These entries matched no keyword rule and no override — add an override in `family_scoreboard.py` OVERRIDES:
+
+H-105
 
 ## Method
 
-Classification: keyword rules in `family_scoreboard.py` RULES (checked in order against the entry title plus its Hypothesis line), OVERRIDES for entries the rules miss. A thesis counts as graduated only on an explicit 'Tracking hypothesis' or 'Graduation package' line in `scanner/theses.md` — T-016 does not count for H-069 (the thesis came first; H-069 is its standing test). Graduated theses: H-033→T-013, H-039→T-015, H-042→T-014, H-072→T-017. Graduation measures the pipeline reaching a draft, not a trade — arm status lives in theses.md, not here.
+Classification: keyword rules in `family_scoreboard.py` RULES (checked in order against the entry title plus its Hypothesis line), OVERRIDES for entries the rules miss. A thesis counts as graduated only on an explicit 'Tracking hypothesis' or 'Graduation package' line in `scanner/theses.md` — T-016 does not count for H-069 (the thesis came first; H-069 is its standing test). Graduated theses: H-033→T-013, H-039→T-015, H-042→T-014, H-072→T-017, H-092→T-018. Graduation measures the pipeline reaching a draft, not a trade — arm status lives in theses.md, not here.
