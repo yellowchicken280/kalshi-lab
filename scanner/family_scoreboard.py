@@ -27,6 +27,7 @@ from pathlib import Path
 BASE = Path(__file__).resolve().parent
 HYPOTHESES = BASE / "hypotheses.md"
 THESES = BASE / "theses.md"
+LIVE_TRADES = BASE / "results" / "live_trades.jsonl"
 MD_OUT = BASE / "family_scoreboard.md"
 JSON_OUT = BASE / "results" / "family_scoreboard.json"
 
@@ -203,7 +204,7 @@ NOTES = {
 
 def parse_hypotheses(path):
     """Return {hid: {title, status, verdict, outcome, text}} from the ledger."""
-    text = path.read_text()
+    text = path.read_text(encoding="utf-8")
     parts = re.split(r"(?:^|\n)#{2,3} (H-\d{3,}) — ", text)
     entries = {}
     for i in range(1, len(parts), 2):
@@ -238,22 +239,61 @@ def parse_hypotheses(path):
     return entries
 
 
-def parse_graduations(path):
-    """Return {hid: [thesis_id, ...]} from explicit origin lines.
+def _ever_armed(status):
+    """True if a theses.md Status line shows the thesis reached LIVE-ARMED.
 
-    A thesis counts as graduated only on an explicit "Tracking
-    hypothesis" line (or the "Graduation package" fallback). A list per
-    hid because one hypothesis can graduate more than one thesis.
+    Positive matching only, on the canonical phrasings: Status starts
+    with "armed" / "LIVE-ARMED" (unless immediately followed by
+    "gate"), or "was [briefly|once] LIVE-ARMED" / "previously" /
+    "formerly" (bare "ARMED" too). Negated and bare mentions do not
+    count. Markdown markers are stripped first; whitespace is
+    collapsed, so hard-wrapped negations cannot bypass the guards.
+    (A canonical "- **Ever armed:** yes" field in theses.md,
+    including T-012, would delete this function — a theses.md edit
+    for the coordinator, not this script.)
     """
-    text = path.read_text()
+    s = re.sub(r"[*`]", "", status)
+    s = re.sub(r"\s+", " ", s).strip().lower()
+    return bool(re.search(
+        r"(?:^|(?<!\bnot )(?<!\bnever )\b(?:was(?:\s+(?:briefly|once))?|previously|formerly)\s+)"
+        r"(?:live-)?armed\b(?!\s+gate\b)", s))
+
+
+def parse_theses(path):
+    """Return (grads, armed, all_ids).
+
+    grads is {hid: [thesis_id, ...]}: a thesis counts as graduated
+    only on an explicit "Tracking hypothesis" line (or the
+    "Graduation package" fallback). A list per hid because one
+    hypothesis can graduate more than one thesis. armed is
+    {thesis_id ever LIVE-ARMED}, read in the same pass over
+    theses.md, so the two parses can never drift apart. all_ids is
+    every T-NNN section header, for validating thesis ids found
+    elsewhere (trade rows).
+    """
+    text = path.read_text(encoding="utf-8")
     sections = re.split(r"(?:^|\n)## (T-\d{3,}) — ", text)
-    grads = {}
+    grads, armed, all_ids = {}, set(), set()
     for i in range(1, len(sections), 2):
         tid, body = sections[i], sections[i + 1]
+        all_ids.add(tid)
         # Cut at the next section header: theses.md has trailing
         # non-thesis sections ("## SPR-001", "## Closed / dead") after
         # the last T-NNN, which must not be attributed to it.
         body = re.split(r"\n## ", body, maxsplit=1)[0]
+        # Status bullet, including hard-wrapped continuation lines:
+        # theses.md wraps bullets, so "was LIVE-ARMED" may sit on a
+        # later indented line. A continuation line is indented and
+        # starts with a non-space char that is not a list marker
+        # ("- "/"* ") or a header ("#") — so a wrapped "**LIVE-ARMED**"
+        # or "-$12.50" line is kept, while a tab-indented sub-bullet
+        # is not absorbed. Tolerate "- **Status**: ..." (colon
+        # outside the bold) as well as "- **Status:** ...".
+        sm = re.search(
+            r"(?m)^[ \t]*-\s+\*\*Status:?\*\*:?[ \t]*([^\n]*(?:\n[ \t]+(?![-*][ \t]|#)\S[^\n]*)*)",
+            body)
+        if sm and _ever_armed(sm.group(1)):
+            armed.add(tid)
         # Tolerate bold formatting: "Tracking hypothesis:** H-NNN" as
         # well as "Tracking hypothesis: H-NNN". The words must be
         # separated by spaces on one line — except that a line break may
@@ -278,7 +318,65 @@ def parse_graduations(path):
             # double-count the thesis.
             for hid in dict.fromkeys(re.findall(r"H-\d{3,}", m.group(1))):
                 grads.setdefault(hid, []).append(tid)
-    return grads
+    return grads, armed, all_ids
+
+
+def _fmt_ids(ids):
+    """Sorted, comma-joined thesis ids, or "none" for an empty set."""
+    return ", ".join(sorted(ids)) or "none"
+
+
+def count_traded_theses(path):
+    """Return (thesis ids with live trades or None, skipped-or-reason).
+
+    Only kind == "order" rows with env == "prod" count:
+    live_trades.jsonl also logs "note" rows (watch summaries) and
+    "close_pnl" rows, which mention theses without being trades, and a
+    demo/paper order row must never count as a live trade. Splits
+    combined labels ("T-009/T-007", "T-009; T-007") into their
+    component theses; ids are uppercased, so lowercase "t-012" in a
+    trade row still counts. None means the traded count is unknown
+    (missing / unreadable / no valid rows), with the reason string as
+    the second value; otherwise the second value is the malformed-line
+    count. Never an invented number, and never a 0 that looks measured.
+    """
+    try:
+        lines = path.read_text(encoding="utf-8").splitlines()
+    except FileNotFoundError:
+        return None, f"{path.name} not found — traded unknown"
+    except (OSError, UnicodeDecodeError):
+        # No raw exception text in the note: it lands in committed
+        # markdown, and an OS error string carries a filesystem path.
+        return None, f"{path.name} unreadable — traded unknown"
+    traded, skipped, valid_dicts = set(), 0, 0
+    for line in lines:
+        line = line.strip()
+        if not line:
+            continue
+        try:
+            row = json.loads(line)
+        except json.JSONDecodeError:
+            skipped += 1
+            continue
+        # A parsed non-dict row (e.g. `123`, `null`) is malformed,
+        # not a trade.
+        if not isinstance(row, dict):
+            skipped += 1
+            continue
+        valid_dicts += 1
+        if row.get("kind") == "order" and row.get("env") == "prod":
+            # \b blocks "TEST-001" / "MKT-001" (S/K are word chars)
+            # and "FOO_T-001" (_ is a word char), while still
+            # splitting "T-009/T-007", "T-009; T-007", "T-009-T-007".
+            traded.update(re.findall(
+                r"\bT-\d{3,}\b",
+                str(row.get("thesis") or "").upper()))
+    if valid_dicts == 0:
+        # All-corrupt (or empty): a 0 here would look measured.
+        # Empty (readable, nothing to parse) is not "corrupt".
+        reason = "empty" if skipped == 0 else "no valid rows"
+        return None, f"{path.name} {reason} — traded unknown"
+    return traded, skipped
 
 
 def _kw_hit(text, kw):
@@ -307,7 +405,7 @@ def classify(hid, entry):
 
 def main():
     entries = parse_hypotheses(HYPOTHESES)
-    grads = parse_graduations(THESES)
+    grads, armed_theses, all_thesis_ids = parse_theses(THESES)
     if not entries:
         sys.exit("no hypothesis entries parsed from hypotheses.md")
     # Fail loudly on bad OVERRIDES: a mistyped or retired H-id, or a
@@ -402,6 +500,94 @@ def main():
         f["family"],
     ))
 
+    # --- Funnel (revamp §F): entries -> TESTING -> closed -> CONFIRMED
+    # -> theses -> armed -> traded, from this same parse. Two
+    # non-obvious exceptions: T-013 graduated from INCONCLUSIVE H-033,
+    # so no CONFIRMED filter; and T-012's armed status comes only from
+    # the trade log (its Status line never says armed), so a thesis
+    # with a live order row counts as ever-armed. If live_trades.jsonl
+    # is missing/unreadable, traded is unknown ("? traded", JSON null)
+    # and the armed -> traded conversion is skipped, so a missing file
+    # cannot fabricate a bottleneck. entries is non-empty (main exits
+    # above otherwise), so the entries -> TESTING transition always
+    # exists.
+    # entry["outcome"] is UPPERCASE ("CONFIRMED", "QUEUED", ...); the
+    # per-family loop lowercases it, so normalize here.
+    outcomes = Counter(e["outcome"].upper() for e in entries.values())
+    closed = sum(outcomes[k] for k in ("CONFIRMED", "REJECTED",
+                                       "INCONCLUSIVE", "STALE"))
+    testing = closed + outcomes["TESTING"] + outcomes["BLOCKED"]
+    grad_theses = {tid for tids in grads.values() for tid in tids}
+    traded_result, traded_info = count_traded_theses(LIVE_TRADES)
+    traded_ok = traded_result is not None
+    traded_theses = traded_result if traded_ok else set()
+    if traded_ok:
+        unknown_traded = traded_theses - all_thesis_ids
+        if unknown_traded:
+            # A typo'd thesis id in a trade row must not inflate traded
+            # or armed: warn and drop it, like the Status/Verdict
+            # mismatch warning above.
+            print(f"WARNING: live_trades.jsonl names unknown theses "
+                  f"{sorted(unknown_traded)} — not counted as traded")
+            traded_theses -= unknown_traded
+        # The note is built AFTER the filter, so its count always
+        # matches the id list printed alongside it.
+        traded_note = (f"{len(traded_theses)} distinct theses in "
+                       f"{LIVE_TRADES.name}"
+                       + (f" ({traded_info} malformed "
+                          f"{'line' if traded_info == 1 else 'lines'} skipped)"
+                          if traded_info else ""))
+        if traded_info:
+            # A malformed line may hide a thesis whose only prod order
+            # was on it: say so on stdout, like the unknown-thesis
+            # warning above, instead of silently reporting a smaller
+            # measured count.
+            print(f"WARNING: live_trades.jsonl has {traded_info} malformed "
+                  f"{'line' if traded_info == 1 else 'lines'} — any thesis "
+                  f"whose only prod order was on one is missing from traded")
+    else:
+        traded_note = traded_info
+    armed_theses |= traded_theses
+    traded_pipeline = traded_theses & grad_theses
+    traded_pipeline_str = _fmt_ids(traded_pipeline) if traded_ok else "unknown"
+    armed_note = ("" if traded_ok else " (trade-log backfill unavailable — "
+                  "theses armed only via the trade log, e.g. T-012, "
+                  "are not counted)")
+    funnel_stages = [
+        ("entries", len(entries)),
+        ("TESTING", testing),
+        ("closed", closed),
+        ("CONFIRMED", outcomes["CONFIRMED"]),
+        ("theses", len(grad_theses)),
+        ("armed", len(grad_theses & armed_theses)),
+        # Unknown, not zero, when the trade log is unreadable.
+        ("traded", len(traded_pipeline) if traded_ok else None),
+    ]
+    transitions = [(r / l, f"{ln} → {rn}")
+                   for (ln, l), (rn, r) in zip(funnel_stages, funnel_stages[1:])
+                   if l > 0 and r is not None]
+    bottleneck = min(transitions, key=lambda x: x[0])[1]
+    funnel_line = ("Funnel: " + " → ".join(
+        f"{v if v is not None else '?'} {n}" for n, v in funnel_stages)
+        + f". Bottleneck: {bottleneck}.")
+    funnel = {
+        **{n.lower(): v for n, v in funnel_stages},
+        "armed_overall": len(armed_theses),
+        "traded_overall": len(traded_theses) if traded_ok else None,
+        "traded_note": traded_note,
+        "bottleneck": bottleneck,
+        "line": funnel_line,
+    }
+    if traded_ok:
+        traded_tail = (f"{traded_note} overall ({_fmt_ids(traded_theses)}), "
+                       "of which the non-pipeline ones are "
+                       f"{_fmt_ids(traded_theses - grad_theses)} — so "
+                       f"the pipeline's own traded count is {len(traded_pipeline)}.")
+    else:
+        traded_tail = (f"{traded_note}, so the traded count is unknown "
+                       "(not a measurement) and the armed → "
+                       "traded conversion is skipped.")
+
     # --- JSON (gitignored, for the daily job) ---
     # No wall-clock timestamp: outputs are deterministic, so re-running
     # with unchanged inputs leaves the working tree clean.
@@ -410,6 +596,7 @@ def main():
         "families": families,
         "unclassified": unclassified,
         "graduations": grads,
+        "funnel": funnel,
     }, indent=1) + "\n")
 
     # --- Markdown (committed) ---
@@ -435,6 +622,22 @@ def main():
         "NOTES dict, current as of the last script edit — the table is "
         "always current; if a note contradicts the table, the table wins "
         "and the note needs an update.",
+        "",
+        "## Funnel",
+        "",
+        funnel_line,
+        "",
+        "Definitions, all from this same parse: TESTING = entries that "
+        "entered TESTING (closed + TESTING + BLOCKED); closed "
+        "= CONFIRMED + REJECTED + INCONCLUSIVE + STALE; theses = "
+        "distinct theses graduated on an explicit 'Tracking hypothesis' "
+        "/ 'Graduation package' line; armed = graduated theses that "
+        "reached LIVE-ARMED (a thesis with a live order row counts as "
+        "ever-armed even if its Status line no longer says so); traded "
+        "= graduated theses with live order rows in live_trades.jsonl "
+        f"({traded_pipeline_str}). {len(armed_theses)} "
+        "theses overall ever reached LIVE-ARMED (including pre-pipeline "
+        f"theses){armed_note}; {traded_tail}",
         "",
         "| Rank | Family | n | Conf | Rej | Inc | Stale | Testing | Queued | Blocked | Theses | Confirm rate | Status |",
         "|-----:|--------|---:|-----:|----:|----:|------:|--------:|-------:|--------:|-------:|-------------:|--------|",
@@ -494,6 +697,7 @@ def main():
     total_grads = sum(len(v) for hid, v in grads.items()
                       if hid in classified_hids)
     print(f"parsed {len(entries)} hypotheses, {total_grads} graduations")
+    print(funnel_line)
     print(f"unclassified: {unclassified if unclassified else 'none'}")
     print("ranked families:")
     for rank, f in enumerate(families, 1):

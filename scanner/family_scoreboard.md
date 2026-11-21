@@ -6,6 +6,12 @@ How the daily job should use this: allocate the five daily pitch slots by yield.
 
 Per-family notes are hand-written commentary in the script's NOTES dict, current as of the last script edit — the table is always current; if a note contradicts the table, the table wins and the note needs an update.
 
+## Funnel
+
+Funnel: 102 entries → 97 TESTING → 83 closed → 9 CONFIRMED → 5 theses → 0 armed → 0 traded. Bottleneck: theses → armed.
+
+Definitions, all from this same parse: TESTING = entries that entered TESTING (closed + TESTING + BLOCKED); closed = CONFIRMED + REJECTED + INCONCLUSIVE + STALE; theses = distinct theses graduated on an explicit 'Tracking hypothesis' / 'Graduation package' line; armed = graduated theses that reached LIVE-ARMED (a thesis with a live order row counts as ever-armed even if its Status line no longer says so); traded = graduated theses with live order rows in live_trades.jsonl (none). 8 theses overall ever reached LIVE-ARMED (including pre-pipeline theses); 4 distinct theses in live_trades.jsonl overall (T-007, T-009, T-012, T-016), of which the non-pipeline ones are T-007, T-009, T-012, T-016 — so the pipeline's own traded count is 0.
+
 | Rank | Family | n | Conf | Rej | Inc | Stale | Testing | Queued | Blocked | Theses | Confirm rate | Status |
 |-----:|--------|---:|-----:|----:|----:|------:|--------:|-------:|--------:|-------:|-------------:|--------|
 | 1 | sums | 9 | 3 | 5 | 1 | 0 | 0 | 0 | 0 | 1 | 33% | dead |

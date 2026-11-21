@@ -83,6 +83,26 @@ dies at the viability screen. Epistemic / validation candidates are
 welcome on a separate validation track, but they do not count toward
 sprint trade slots and do not delay a trade-track graduation.
 
+**Executability-first triage gates (2026-11-20, Vinny-approved revamp).**
+A trade-track pitch must carry, at entry, as numbers, not prose: leg
+ticker, side, live ask/bid, spread, fee, size at the probationary
+cap, net edge in cents, and execution route. A pitch missing any of
+these is validation-track only, or dies at triage — the drafting bar
+above is enforced as numbers, not as a prose claim that the numbers
+exist. Net edge floor: trade-track requires net edge ≥5c at execution
+(the FLAG bar). A 2–3c edge is inside the fee+spread floor and dies at
+triage, not after a week of collection. Infrastructure check at
+triage: if the trade needs a harness, protocol, or feed that does not
+exist yet, the entry is QUEUED behind the build — with a named owner
+and a date — not TESTING on a hope; the build becomes the deliverable.
+
+**Catalyst coverage (2026-11-20, Vinny-approved revamp).** The 2/day
+floor stays: five pitches, top two enter TESTING. Alongside it, every
+dated catalyst in the next 14 days (catalysts.md) must be covered by
+≥1 entry, and an uncovered catalyst gets a pitch slot. Pattern-mining
+from panels is a secondary source; the catalyst calendar is the
+primary one.
+
 **Graduation ownership (2026-10-28).** A passing panel with no thesis
 draft is a process defect, not a quiet ledger note. Any TESTING
 hypothesis with >=2 observations above its bar and a catalyst within
@@ -90,6 +110,13 @@ hypothesis with >=2 observations above its bar and a catalyst within
 red-team queued, checked by the hypothesis cron. The Oct 28 miss is
 the standing example: H-042 passed the probationary numeric gates on
 2 observations and no draft, plan, or red-team was ever run.
+
+**Graduation fresh-executable-read rule (2026-11-20, Vinny-approved
+revamp).** When a hypothesis CONFIRMS, the thesis draft re-derives
+the trade economics from that morning's books — ask, size, fee, net
+edge — before anything is armed. Entry-time numbers do not carry
+forward: a CONFIRMED panel says the effect is real, not that the edge
+is still harvestable at size after fees.
 
 **Benchmark fallback trigger (2026-10-28).** Any benchmark source
 failing 3 consecutive days automatically becomes a fallback-build
