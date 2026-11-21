@@ -4,7 +4,7 @@
 - **Owner:** this lab (kalshi-lab)
 - **Directed by:** Vinny, Nov 21, 2026 — align the entire project with the single goal of creating and executing verifiably profitable trading strategies; set hard deadlines we can be ~95% sure of hitting.
 - **Verdict date (95% deadline):** Saturday, Feb 27, 2027
-- **Status:** STARTED Nov 21, 2026 (analysis + plan written; alignment changes to methodology.md / daily job pending the sibling pair-discovery agent finishing; workstreams fanned out)
+- **Status:** §6 alignment changes IMPLEMENTED Nov 21, 2026 (commit aba1fe6; §6.6 workstream wiring pending — a/b/c blocked on the Gemini 402). Workstreams fanned out; analysis + plan written.
 
 ## 1. Goal and verification standard
 
@@ -90,6 +90,8 @@ P(at least one live trade executes under the gates) ≥ 0.95 by this date.
 ## 6. Alignment changes
 
 To implement in methodology.md and the daily job bodies (kalshi-hypothesis-daily, kalshi-daily-scan) once the sibling pair-discovery agent finishes and the 08:46 hypothesis run ends. Do NOT edit a cron body while its job is running.
+
+**Implemented Nov 21, 2026 (commit aba1fe6):** §6.1–§6.5 in methodology.md + kalshi-hypothesis-daily body (verified via cron.view; next run Sun Nov 22 08:46 PT) and pre-arm bars in hypotheses.md (H-088/H-090/H-096/H-098). §6.6 wiring NOT done: workstreams a/b/c blocked on the Gemini 402 billing stop (code-complete, uncommitted); workstream d (H-105 05:45 PT read) already live as kalshi-h105-morning-read + Dec 18 disable job.
 
 ### 6.1 Verification standard (methodology.md)
 Add the §1 five-part definition verbatim as the lab's verification standard. Every trade's verification status (which of (a)–(e) is satisfied) is recorded in the daily report's sprint scoreboard.
