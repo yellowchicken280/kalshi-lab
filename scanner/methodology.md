@@ -286,6 +286,26 @@ no verdict-shopping, no moving the goalposts mid-stream.
   ~1 false CONFIRMED by luck. A lone marginal CONFIRMED needs a big
   effect or an out-of-sample repeat before it becomes a thesis.
 
+**Daily pair discovery (2026-11-21, Vinny):** the Kalshi↔PMUS pair
+registry is a feed, not a fixed list — it exhausts as events resolve
+(the 13-pair registry built Oct 18–22 was entirely CLOSED by Nov 21).
+Discovery runs daily: kalshi-daily-scan step 0a runs pair_discover.py
+--refresh every morning after the market-index refresh; new candidates
+append to results/pair_candidates.jsonl with a timestamp and status
+PROPOSED, both resolution wordings attached. Discovery never writes
+pmus_pairs.json. Promotion happens only in kalshi-hypothesis-daily
+step 2d, via pair_review.py, and only after actually reading both the
+Kalshi rules_primary and the PMUS description and judging them the same
+resolvable event — overlap is not equivalence (S-039: 0 of 5 equivalent
+on the first screen). The equivalence reasoning is recorded in
+--resolution as the audit trail; divergent pairs are rejected with the
+reason recorded. A day with 0 new candidates is a null result, a
+finding, not a failure. Known limitation: pair_discover.py's structured
+matchers are hardcoded to 2026 (SENATE-26, CONTROLS-2026, KXGOV-26)
+while Kalshi's 2028 races live under KXSENATE*/CONTROLS-2028-* — the
+fuzzy fallback is the only 2028 path until the matchers are generalized
+(follow-up code change, Gemini-reviewed before commit).
+
 ## 2. Thesis lifecycle (strategies — money)
 
 IDEA → PAPER → ARMED → SCALED
