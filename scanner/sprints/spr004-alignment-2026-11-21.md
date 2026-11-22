@@ -4,7 +4,7 @@
 - **Owner:** this lab (kalshi-lab)
 - **Directed by:** Vinny, Nov 21, 2026 — align the entire project with the single goal of creating and executing verifiably profitable trading strategies; set hard deadlines we can be ~95% sure of hitting.
 - **Verdict date (95% deadline):** Saturday, Feb 27, 2027
-- **Status:** §6 alignment changes IMPLEMENTED Nov 21, 2026 (commit aba1fe6; §6.6 workstream wiring pending — a/b/c blocked on the Gemini 402). Workstreams fanned out; analysis + plan written.
+- **Status:** §6 alignment changes IMPLEMENTED Nov 21, 2026 (commit aba1fe6); §6.6 workstream wiring DONE Nov 22, 2026 (print_time_read switch commit 0256c82; cron bodies verified via cron.view). Workstreams fanned out; analysis + plan written.
 
 ## 1. Goal and verification standard
 
@@ -91,7 +91,7 @@ P(at least one live trade executes under the gates) ≥ 0.95 by this date.
 
 To implement in methodology.md and the daily job bodies (kalshi-hypothesis-daily, kalshi-daily-scan) once the sibling pair-discovery agent finishes and the 08:46 hypothesis run ends. Do NOT edit a cron body while its job is running.
 
-**Implemented Nov 21, 2026 (commit aba1fe6):** §6.1–§6.5 in methodology.md + kalshi-hypothesis-daily body (verified via cron.view; next run Sun Nov 22 08:46 PT) and pre-arm bars in hypotheses.md (H-088/H-090/H-096/H-098). §6.6 wiring NOT done: workstreams a/b/c blocked on the Gemini 402 billing stop (code-complete, uncommitted); workstream d (H-105 05:45 PT read) already live as kalshi-h105-morning-read + Dec 18 disable job.
+**Implemented Nov 21, 2026 (commit aba1fe6):** §6.1–§6.5 in methodology.md + kalshi-hypothesis-daily body (verified via cron.view; next run Sun Nov 22 08:46 PT) and pre-arm bars in hypotheses.md (H-088/H-090/H-096/H-098). **§6.6 wiring DONE Nov 22, 2026 (commit 0256c82):** workstreams a/b/c wired into the daily jobs (see §6.6); workstream d (H-105 05:45 PT read) already live as kalshi-h105-morning-read + Dec 18 disable job.
 
 ### 6.1 Verification standard (methodology.md)
 Add the §1 five-part definition verbatim as the lab's verification standard. Every trade's verification status (which of (a)–(e) is satisfied) is recorded in the daily report's sprint scoreboard.
@@ -113,18 +113,19 @@ No new entries in sums, sports level gaps, or cpi-ladder as currently framed —
 - H-088 (Dec 1), H-090/H-098 (Dec 4), H-096 (Nov 25 / Dec 4) get pre-arm bars written before their catalysts.
 
 ### 6.6 Wire the workstreams in when they land
-- Mechanical gate check (workstream a) → daily job step 5 (thesis drafting): every thesis draft runs `gate_check.py` before Gemini.
-- T-003 harness (workstream b) → daily scan step 0a/2d: a FLAG routes to `pair_trade.py verify + quote` before any execution is considered.
-- H-105 early-read owner (workstream d) → apply the drafted 05:45 PT cron once reviewed.
-- Post-Dec-9 ZQ strip (workstream c) → print-time protocol: Dec 10/11 prints become scorable.
+**WIRED Nov 22, 2026 (commit 0256c82; cron bodies verified via cron.view; next runs scan + hypothesis-daily Sun Nov 22 08:00 / 08:46 PT).**
+- Mechanical gate check (workstream a) → hypothesis-daily step 2 (graduation check), NOT step 5 as drafted here: step 5 in the live job body is the report step, so the gate went to the actual draft/arm points — `gate_check.py --thesis T-NNN --pre-redteam` after the draft + bayes_arm plan and BEFORE the red-team (FAIL: revise once, second FAIL = no graduation this run, do not spend the red-team call), and the full `gate_check.py --thesis T-NNN` before arming.
+- T-003 harness (workstream b) → scan step 0a and hypothesis-daily step 2d: after `pair_discover.py --refresh` (scan 0a) or after promoting a pair (hypothesis 2d), run the `pmus_pairs.py` screen and route any FLAG to `pair_trade.py verify` + `pair_trade.py pair --dry-run --flag-file /tmp/<pair>-flag.json` (flag JSON: pair, count 1, flagged direction A/B, min_edge 5.0; outcome reported in the hypothesis job's step 5). A verified FLAG quoting ≥5c net edge is a scan report trigger; a refusal is a one-line note. T-003 still NOT LIVE-ARMED; `pair --dry-run` never places orders.
+- Post-Dec-9 ZQ strip (workstream c) → print-time protocol + hypothesis-daily step 0c: `print_time_read.py` benchmark switches to `zq_strip_post_dec9.intraday_probs` for windows whose read instant is at/after Dec 10 00:00 ET (commit 0256c82, selftest ALL OK, 6 scoped Carbon-LOW review rounds: r1–r4 BLOCKER, r5–r6 MINOR); the daily job runs `zq_strip_post_dec9.py` from Dec 10 (idempotent; `--date` backfills one missed session inside Dec 10 2026–Jan 26 2027). Dec 10/11 prints are scorable on the new strip; Dec 9 post-decision windows stay pending by design.
+- H-105 early-read owner (workstream d) → live since Nov 21 as kalshi-h105-morning-read (05:45 PT) + Dec 18 disable job.
 
 ## 7. Workstreams (fanned out Nov 21, 2026)
 
 | # | Work | File | Deadline | Status |
 |---|---|---|---|---|
-| a | Mechanical gate check (revamp item 12a) | scanner/gate_check.py | Sat Dec 5, 2026 | Running (subagent) |
-| b | T-003 paired harness, fail-closed, DEMO/paper smoke test | scanner/pair_trade.py | Sat Dec 5, 2026 | Running (subagent) |
-| c | Post-Dec-9 ZQ strip re-derivation | scanner/zq_strip_post_dec9.py + results | Wed Dec 9, 2026 | Running (subagent) |
+| a | Mechanical gate check (revamp item 12a) | scanner/gate_check.py | Sat Dec 5, 2026 | FINISHED Nov 22 — wired commit 0256c82 (gate_check.py itself landed 5440acf) |
+| b | T-003 paired harness, fail-closed, DEMO/paper smoke test | scanner/pair_trade.py | Sat Dec 5, 2026 | FINISHED Nov 22 — wired commit 0256c82 (pair_trade.py itself landed 7d6fdbd) |
+| c | Post-Dec-9 ZQ strip re-derivation | scanner/zq_strip_post_dec9.py + results | Wed Dec 9, 2026 | FINISHED Nov 22 — switch commit 0256c82 (zq_strip_post_dec9.py itself landed 47578e6) |
 | d | H-105 early-morning read + drafted 05:45 PT cron (draft only) | scanner/h105_morning_read.py | Sat Dec 5, 2026 | FINISHED Nov 21 — commit 03ce150, Carbon MINOR (transcript-verified), dry-run verified firsthand; cron creation pending (sibling + hypothesis run still in flight) |
 
 Each workstream gets a Gemini review (Carbon through Nov 30) BEFORE commit, commits only its own files, and reports STARTED/BLOCKED/FINISHED with commit hashes. The coordinator owns sequencing and final verification.
