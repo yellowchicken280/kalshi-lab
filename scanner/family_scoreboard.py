@@ -93,6 +93,9 @@ OVERRIDES = {
                               # same family as H-069
     "H-093": "btc-vol",       # 5-day ladder weekend split; title/hypothesis
                               # text has no "btc" keyword (KXBTCD 5-day ladder)
+    "H-106": "btc-vol",       # T-017 basis-risk test: close-scaled vs
+                              # expiry-scaled sigma on the KXBTCD daily
+                              # ladder; title has no "btc" keyword
     "H-100": "weather",       # NWS revision-lag test; title/hypothesis text
                               # has no "weather" keyword (KXHIGHNY temp ladder)
     "H-105": "weather",       # Overnight NWS whiplash sigma test; title has

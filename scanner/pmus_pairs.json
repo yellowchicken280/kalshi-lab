@@ -141,5 +141,16 @@
     "status": "VERIFIED",
     "verified": "2026-10-12",
     "resolution": "Kalshi: Xavier Becerra elected CA governor in 2026 -> Yes. PMUS: Xavier Becerra wins the 2026 California Governor Election -> Yes. Equivalent. (Added via manual review; queue matcher missed it on a flaky KXGOVCA probe.)"
+  },
+  {
+    "kalshi_ticker": "KXFEDDECISION-26DEC-H25",
+    "name": "FOMC Dec 2026 hike 25bp",
+    "pmus_yes_slug": "rdc-usfed-fomc-2026-12-09-hike25",
+    "pmus_no_slug": null,
+    "same_slug_no": true,
+    "category": "macro",
+    "status": "VERIFIED",
+    "verified": "2026-11-22",
+    "resolution": "Kalshi: Fed hikes 25bps on Dec 09 2026 -> Yes. PMUS: Fed raises upper bound of target range by 25bp at Dec 8-9 FOMC -> Yes. Same meeting, same 25bp move on the upper bound; a smaller hike, hold, or cut makes both No. Equivalent."
   }
 ]
