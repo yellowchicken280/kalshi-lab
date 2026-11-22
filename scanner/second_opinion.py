@@ -232,13 +232,29 @@ def gemini(prompt, model=DEFAULT_MODEL, thinking_level=None, label="adhoc"):
     cmd.append(prompt)
     r = subprocess.run(
         cmd,
-        capture_output=True, text=True, timeout=300,
+        capture_output=True, text=True, timeout=600,
     )
     if r.returncode != 0:
         raise RuntimeError(f"gemini_ask failed: {r.stderr.strip()}")
     out = r.stdout.strip()
+    # gemini_ask.py's stderr is forwarded verbatim: it carries the
+    # FALLBACK_MODEL marker (with reason/usage/finish), truncation
+    # warnings, and ledger warnings. That stderr is the live signal a
+    # fallback response was a non-independent Muse self-review, not a
+    # Gemini response — the return value itself is bare text, by design
+    # (callers parse it), so the transcript and stderr carry the tag
+    # (re-review 2026-11-22).
+    if r.stderr:
+        sys.stderr.write(r.stderr)
+    m = re.search(r"FALLBACK_MODEL=(\S+)", r.stderr)
+    if m:
+        effective_model = f"{m.group(1)} (meta-model-api fallback)"
+        thinking = "n/a (fallback model ignores thinking_level)"
+    else:
+        effective_model = model
+        thinking = thinking_level
     try:
-        save_transcript(label, model, thinking_level, prompt, out)
+        save_transcript(label, effective_model, thinking, prompt, out)
     except Exception as e:
         print(f"warning: transcript save failed: {e}", file=sys.stderr)
     return out

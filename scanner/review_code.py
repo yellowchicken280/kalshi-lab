@@ -13,6 +13,7 @@ Default reviews the unstaged+staged working-tree diff (i.e. what a commit
 would include). --staged reviews only staged changes.
 """
 import argparse
+import re
 import subprocess
 import sys
 from datetime import datetime, timezone
@@ -102,13 +103,28 @@ def main():
     if r.returncode != 0:
         sys.exit(f"gemini_ask failed: {r.stderr.strip()[:500]}")
     review = r.stdout.strip()
+    # gemini_ask.py's stderr is forwarded verbatim: it carries the
+    # FALLBACK_MODEL marker (with reason/usage/finish), truncation
+    # warnings, and ledger warnings. That stderr is the live signal the
+    # review was a non-independent Muse self-review — the review text
+    # printed to stdout is bare, by design, so the transcript and
+    # stderr carry the tag (re-review 2026-11-22).
+    if r.stderr:
+        sys.stderr.write(r.stderr)
+    m = re.search(r"FALLBACK_MODEL=(\S+)", r.stderr)
+    if m:
+        effective_model = f"{m.group(1)} (meta-model-api fallback)"
+        thinking = "n/a (fallback model ignores thinking_level)"
+    else:
+        effective_model = MODEL
+        thinking = a.thinking_level
 
     LOGDIR.mkdir(exist_ok=True)
     ts = datetime.now(timezone.utc).strftime("%Y-%m-%d")
     log = LOGDIR / f"{ts}_{a.label}-codereview.md"
     log.write_text(
-        f"# Code review — {a.label} ({ts})\n\n- model: {MODEL}\n"
-        f"- thinking: {a.thinking_level}\n\n## Prompt (diff reviewed)\n\n{prompt}\n\n"
+        f"# Code review — {a.label} ({ts})\n\n- model: {effective_model}\n"
+        f"- thinking: {thinking}\n\n## Prompt (diff reviewed)\n\n{prompt}\n\n"
         f"## Review\n\n{review}\n"
     )
     print(review)
