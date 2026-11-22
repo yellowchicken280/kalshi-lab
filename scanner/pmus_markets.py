@@ -24,8 +24,10 @@ Commands:
 """
 import json
 import random
+import subprocess
 import sys
 import time
+import urllib.error
 import urllib.parse
 import urllib.request
 from datetime import datetime, timezone
@@ -52,7 +54,41 @@ def _get(params, retries=5):
                 return json.loads(r.read().decode())
         except Exception as e:
             last = e
-            time.sleep(min(10.0, 1.0 * 2 ** i) + random.uniform(0, 0.5))
+            if i < retries - 1:
+                time.sleep(min(10.0, 1.0 * 2 ** i) + random.uniform(0, 0.5))
+    if last is None:  # retries <= 0: no urllib attempt ran
+        raise RuntimeError("pmus_markets._get called with retries<=0")
+    # 2026-11-22: pair_discover --refresh failed twice with IncompleteRead
+    # on this endpoint — urllib truncations can persist across all 5 retries
+    # on this VM (same quirk as the Odds API, Oct 4-6, and this gateway at
+    # ~9MB on 2026-10-22). curl fetches the same payload fine, so fall back
+    # to one curl attempt before giving up (no curl-side retries: urllib
+    # already retried 5x, and one attempt keeps the worst case at the
+    # 60s --max-time, inside the 70s subprocess timeout). HTTP errors
+    # (4xx/5xx) are NOT retried via curl — a status error is a server
+    # answer, not a truncated read. The URL carries no credentials (public
+    # endpoint; limit/offset/orderBy only), so passing it to curl is safe.
+    # Design matches the lab's two existing curl fallbacks
+    # (clv_tracker.get_json, market_index.fetch_json_curl); there is no
+    # shared HTTP helper to reuse (a dozen modules each own a fetcher).
+    # stdout is captured as bytes and parsed by json.loads (UTF-8
+    # natively): text=True would decode with the cron locale and break on
+    # non-ASCII descriptions.
+    if isinstance(last, urllib.error.HTTPError):
+        raise last
+    try:
+        p = subprocess.run(
+            ["curl", "-sSfL", "-g", "--max-time", "60",
+             "-H", "Accept: application/json",
+             "-H", "User-Agent: kalshi-lab-pmus/1 (research)", "--", url],
+            capture_output=True, timeout=70)
+        if p.returncode == 0 and p.stdout.strip():
+            return json.loads(p.stdout)
+        err = p.stderr.decode("utf-8", "replace")[:200]
+        last = RuntimeError(f"curl exit {p.returncode}: {err} "
+                            f"(urllib failed first: {last!r})")
+    except Exception as e:
+        raise e from last
     raise last
 
 
