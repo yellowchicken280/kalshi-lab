@@ -100,6 +100,17 @@ OVERRIDES = {
                               # has no "weather" keyword (KXHIGHNY temp ladder)
     "H-105": "weather",       # Overnight NWS whiplash sigma test; title has
                               # no "weather" keyword (KXHIGH* temp ladders)
+    "H-108": "btc-vol",       # 5-day ladder basis-risk control (H-106's
+                              # control); title has no "btc" keyword
+    "H-111": "weather",       # Large-revision NWS beta; title/hypothesis
+                              # text has no "weather" keyword (temp ladders)
+    "H-112": "fed-term-structure",  # Jan-Mar spread vs ZQ-implied spread;
+                              # keyword rule would catch "zq" -> level-gap,
+                              # but it is a term-structure slope test (H-101)
+    "H-113": "weather",       # ASOS 1xxxx boundary lag; title/hypothesis
+                              # text has no "weather" keyword (temp ladders)
+    "H-114": "fed-term-structure",  # M-05 cross-tenor transmission lag;
+                              # keyword rule would catch "zq" -> level-gap
 }
 
 # Families closed by Vinny's direction regardless of their mechanical
