@@ -118,9 +118,13 @@ ticker, side, live ask/bid, spread, fee, size at the probationary
 cap, net edge in cents, and execution route. A pitch missing any of
 these is validation-track only, or dies at triage — the drafting bar
 above is enforced as numbers, not as a prose claim that the numbers
-exist. Net edge floor: trade-track requires net edge ≥5c at execution
-(the FLAG bar). A 2–3c edge is inside the fee+spread floor and dies at
-triage, not after a week of collection. Infrastructure check at
+exist. Net edge floor (revised 2026-11-23, Vinny): trade-track requires
+net edge >0c at execution — +EV after fees, the same bar as live
+entries (2026-10-21). The 5c floor is retired: it killed a +4.7c +EV
+candidate (the Nov 22 Sunday wings fade) at triage. Thin edges are
+screened by the arming gates instead (bayes posterior mean >0,
+P(θ>0) ≥ 0.70, fresh executable read at graduation, clean red-team),
+not by a triage floor. Infrastructure check at
 triage: if the trade needs a harness, protocol, or feed that does not
 exist yet, the entry is QUEUED behind the build — with a named owner
 and a date — not TESTING on a hope; the build becomes the deliverable.
