@@ -78,7 +78,7 @@ screen in methodology §1.
 
 ### S-003 — cme-fedwatch PyPI package (CME FedWatch probabilities, programmatic)
 - **Proposed:** 2026-10-08
-- **Status:** ACTIVE (trial bar met 2026-10-16 — daily series + H-009 retrospective complete)
+- **Status:** DEPRECATED (2026-11-24 — Vinny's call: fade it; CME Akamai-blocked, 8 consecutive failures, no fix path — the block hits every lab egress incl. the GCP tunnel; the Yahoo ZQ fallback S-047 is the benchmark and delivers fresh closes, so nothing is lost)
 - **Integration:** SELF — `pip install cme-fedwatch` (validated working 2026-10-08 in the kalshi venv; no key, no signup). Pulls CME settlement prices + FRED EFFR + Fed meeting schedule; reproduces the FedWatch tool's own numbers.
 - **Cost:** free; one call per meeting date per day is plenty.
 - **Feeds:** T-010 (FOMC vs FedWatch — the standing thesis needs the FedWatch side every day into the Oct 28 meeting); H-009 retrospective (Kalshi H25 mid vs FedWatch hike prob at t0/nextday came out −1.2c/−2.5c); any future Fed-decision hypothesis.
@@ -125,6 +125,7 @@ screen in methodology §1.
   the print-day inversion and snap-back are in the ledger). Continues
   feeding T-010 into the Oct 28 decision. Promoted ACTIVE.
   2026-11-01 — PACKAGE STILL BROKEN, FALLBACK BUILT (scanner/fedwatch_fallback.py, Argon v4 CLEAN): CME's Akamai edge 403s every lab egress with "suspected web scraping" — the VM proxy pool AND the GCP kalshi-egress-1 SOCKS tunnel (exit 34.102.110.135). The fallback routes Yahoo Finance ZQ daily closes (query1.finance.yahoo.com, keyless) through the package's own calc.calculate and reproduces the Oct 29 CME numbers EXACTLY (hold 20.1 / hike 79.9). Fresh read: trade_date Oct 30 (newest possible on a Sunday) — Dec 9 hold 29.3 / hike 70.7, a 9.2pp move toward hold since Oct 29; Jan 27 hold 21.9 / +25bp 60.3 / +50bp 17.9. Row in results/fedwatch_fallback.jsonl; fedwatch_status.json last_good_* advanced to Oct 30 (consecutive_failures left at 2 — only a package success clears it). The fallback is now the benchmark source while the package fails. CONSUMPTION: H-053's verdict — the fresh benchmark collapsed its panel from ~10c to 1.0c mean |dev|, REJECTED 2026-11-01. Caveats: strip valid while the Nov 2026 contract is listed (last trades Nov 30 — a December re-strip needs re-derivation, the script fails loudly rather than walking back); fails loudly the day after a US market holiday by design. FRED is reached via curl_cffi (stdlib/urllib3 TLS stalls on this VM).
+  2026-11-24 — DEPRECATED on Vinny's call ("fade it"): 8 consecutive CME failures (last failure Nov 24, curl 92 HTTP/2 reset; last package success Nov 12). No API key exists for the CME FedWatch page and none is needed — the fallback S-047 (fedwatch_fallback.py, Yahoo ZQ closes, keyless) is the benchmark and delivered the Nov 23 close (Dec hike 96.3%, Jan 65.6%). fedwatch_pull.py is retired; the morning scan now runs shared_snapshot.py --no-fedwatch and the hypothesis/watch jobs never call the pull.
 
 ### S-004 — Energy pulse: FRED daily oil + EIA weekly gasoline (nowcast front-run)
 - **Proposed:** 2026-10-08
