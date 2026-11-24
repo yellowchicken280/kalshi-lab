@@ -53,7 +53,7 @@ Verdict window: Nov 20.
 - CPI print → Jan/Mar legs: **tested** (H-071 betas — see M-05; the
   Jan leg over-moved, so the lag direction failed on this slot).
 - PPI print → Jan leg: **testing** (H-096, entered Nov 17, Carbon proposal #1 — the archive gate in weakened form: Nov 10 CPI pass-through 0.27, below the 0.50 confirm bar, and the ZQ-implied gap persists at 13.7pp on Nov 16; the T+2m/T+120m gate as specified is unscoreable — no intraday ZQ held — so the forward trade leg is gated on a print-time read protocol).
-- Jobs report / other data prints → Dec leg: **untested**.
+- Jobs report / other data prints → Dec leg: **testing** (H-109, entered Nov 22 — the Oct Core PCE print Nov 25 and payrolls Dec 4 score the Dec leg's print response; first scored print Nov 25).
 
 **Falsification.** Ratio <50% on the print window (confirm bar) on
 two independent prints, or the leg moving ≥80% of the futures move
@@ -139,20 +139,33 @@ Nov 14.
 
 **Generalization slots.**
 - Daily ladder, weekend vs weekday: **tested** (H-072/H-078).
-- 5-day ladder, weekend vs weekday: **untested** (H-076 tests the
-  5-day level gap, not the weekend split).
-- Other crypto ladders (ETH, etc.): **testing** (H-094, entered Nov 17,
-  Flash winner #1 — the weekend split, not the level: S-055 day-1
-  landed Nov 17: ETH index $1,774.04, 18NOV26 ATM IV 64.87%, ladder
-  sigma $30 vs time-scaled Deribit $27.5, dev +9.3% — tracks on a
-  weekday; window Nov 17–24, verdict Nov 25).
+- 5-day ladder, weekend vs weekday: **tested** (H-093, VERDICTED
+  REJECTED Nov 24 — weekend mean +2.05% vs Mon +3.9%, diff −1.80pp;
+  no weekend compression at the 5-day horizon; H-099 the same on
+  ETH, REJECTED Nov 24).
+- Other crypto ladders (ETH, etc.): **tested** (H-094, VERDICTED
+  REJECTED Nov 24 — weekend mean −8.75% vs weekday +11.3%; the BTC
+  daily weekend compression does NOT generalize to ETH).
 - Deribit weekend IV vs weekday IV (benchmark side): **tested**
   (H-086, VERDICTED INCONCLUSIVE Nov 17 — 1 of 3 weekends counted;
   weekend 1 is a Sat-only crush (−16.66pp vs Mon, Sun −1.94pp) while
   the ladder compressed on BOTH weekend days, and the live Nov 14–15
   weekend ran the other way (IV spiked 57–63% on the crash), so a
   weekend IV crush is not a stable calendar effect and T-017's basis
-  risk is NOT answered).
+  risk is NOT answered). H-093 VERDICTED Nov 24: REJECTED — the 5-day
+  BTC ladder tracks Deribit through the weekend (weekend mean +2.05%
+  vs Mon +3.9%, diff −1.80pp, inside the ±10pp bar); the weekend
+  compression does not survive the 5-day horizon. H-094 VERDICTED
+  Nov 24: REJECTED — the ETH daily ladder tracks Deribit on weekdays
+  (weekday mean +11.3%) and compresses only mildly on the weekend
+  (weekend mean −8.75%, inside the ≤10% bar); the BTC daily weekend
+  compression does NOT generalize to ETH. H-099 VERDICTED Nov 24:
+  REJECTED — the 5-day ETH ladder tracks Deribit through the weekend
+  (weekend mean −1.55% vs Mon +0.2%, diff −1.80pp). H-107 VERDICTED
+  Nov 24: INCONCLUSIVE — the crash-weekend diff is −19.8pp, 0.2pp
+  inside the −20pp CONFIRM bar and outside the ±10pp REJECT band;
+  neither bar met, and the margin is below Deribit re-pull noise with
+  the expiries gone from the chain.
 
 **Falsification.** Weekday mean |dev| widening to weekend levels
 (>20%) on 2+ reads, or the weekend dev narrowing to <20% — either
@@ -271,8 +284,10 @@ Nov 15.
   no convergence; the dev is a sigma-assumption artifact).
 - Oct ladder mu vs nowcast: **tested** (H-045/H-052 — wrong
   direction at the print; the nowcast won).
-- Dec ladder mu when listed: **untested** (ladder not yet listed
-  as of Nov 11; H-081 is the PMUS Nov CPI pair, QUEUED to Nov 25).
+- Dec ladder mu when listed: **testing** (H-088, QUEUED to Dec 1 —
+  the Dec ladder IS already listed (baseline Nov 16: mu 0.11%, sigma
+  0.22, poor fit); the Dec nowcast goes live ~Dec 1, window Dec 1–10,
+  verdict Dec 11).
 
 **Falsification.** If the ladder mu stays ≥0.15pp below the nowcast
 into the print and the print lands near the nowcast, anchoring is a

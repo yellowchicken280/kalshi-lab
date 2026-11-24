@@ -152,5 +152,16 @@
     "status": "VERIFIED",
     "verified": "2026-11-22",
     "resolution": "Kalshi: Fed hikes 25bps on Dec 09 2026 -> Yes. PMUS: Fed raises upper bound of target range by 25bp at Dec 8-9 FOMC -> Yes. Same meeting, same 25bp move on the upper bound; a smaller hike, hold, or cut makes both No. Equivalent."
+  },
+  {
+    "kalshi_ticker": "KXFEDDECISION-26DEC-H0",
+    "name": "FOMC Dec 2026 no change",
+    "pmus_yes_slug": "rdc-usfed-fomc-2026-12-09-nochng",
+    "pmus_no_slug": null,
+    "same_slug_no": true,
+    "category": "macro",
+    "status": "VERIFIED",
+    "verified": "2026-11-24",
+    "resolution": "Kalshi: Fed hikes 0bps on Dec 09 2026 -> Yes. PMUS: Fed does not change the upper bound of the target federal funds rate at the Dec 8-9 FOMC meeting -> Yes. Both YES iff the Fed leaves rates unchanged at the December meeting; both NO on any hike or any cut (a cut changes the upper bound and is not a 0bp hike). Same structure as the VERIFIED Oct H0<->nochng pair. The PMUS rounding clause only maps non-25bp-multiple changes, which the Fed does not make. Equivalent."
   }
 ]
