@@ -134,7 +134,9 @@ VERDICTED Nov 14: INCONCLUSIVE — weekday mean |dev| 10.42% vs the
 ≤10% bar (missed by 0.42pp on the Friday expansion); the split
 survives in magnitude (10.42% vs 37.6%) but is not confirmed, and a
 third regime (crash-day) is now named. H-086 (Deribit-side weekend
-IV) adjudicates the benchmark side to Nov 17. Verdict window: closed
+IV) adjudicates the benchmark side to Nov 17. H-106 VERDICTED Nov 25:
+CONFIRMED — the benchmark choice dominates the measurement (mean gap
+42.5pp over 5 closes); T-017 stays DRAFT on the basis risk. Verdict window: closed
 Nov 14.
 
 **Generalization slots.**
@@ -275,11 +277,11 @@ legs, and both anchors were far below the print. A frozen mu is real
 as a level but not a mispricing against the nowcast. And never use a
 day-2-of-month nowcast as ground truth (Nov 2 nowcast 0.5415% had
 almost no November data behind it; the ladder ~0.19% was pricing
-the run rate, not a stale vintage). Verdicts: H-068 Nov 25, H-077
+the run rate, not a stale vintage). Verdicts: H-068 REJECTED Nov 25, H-077
 Nov 15.
 
 **Generalization slots.**
-- Nov ladder mu vs nowcast: **testing** (H-068).
+- Nov ladder mu vs nowcast: **tested** (H-068, VERDICTED REJECTED Nov 25 — opening mu 0.03% was 0.19pp BELOW the Oct frozen mu, not anchored on it; the literal ≥0.03pp-from-nowcast bar was met on the wrong side for the mechanism).
 - Nov T0.3 vs nowcast-implied: **tested** (H-077, REJECTED Nov 15 —
   no convergence; the dev is a sigma-assumption artifact).
 - Oct ladder mu vs nowcast: **tested** (H-045/H-052 — wrong
