@@ -8,7 +8,7 @@ Per-family notes are hand-written commentary in the script's NOTES dict, current
 
 ## Funnel
 
-Funnel: 118 entries → 111 TESTING → 89 closed → 10 CONFIRMED → 5 theses → 0 armed → 0 traded. Bottleneck: theses → armed.
+Funnel: 121 entries → 113 TESTING → 89 closed → 10 CONFIRMED → 5 theses → 0 armed → 0 traded. Bottleneck: theses → armed.
 
 Definitions, all from this same parse: TESTING = entries that entered TESTING (closed + TESTING + BLOCKED); closed = CONFIRMED + REJECTED + INCONCLUSIVE + STALE; theses = distinct theses graduated on an explicit 'Tracking hypothesis' / 'Graduation package' line; armed = graduated theses that reached LIVE-ARMED (a thesis with a live order row counts as ever-armed even if its Status line no longer says so); traded = graduated theses with live order rows in live_trades.jsonl (none). 8 theses overall ever reached LIVE-ARMED (including pre-pipeline theses); 4 distinct theses in live_trades.jsonl overall (T-007, T-009, T-012, T-016), of which the non-pipeline ones are T-007, T-009, T-012, T-016 — so the pipeline's own traded count is 0.
 
@@ -111,7 +111,7 @@ Dead as a level trade. Gaps whipsaw (H-067: -16.2c to +10.1c to +0.2c) and the v
 
 These entries matched no keyword rule and no override — add an override in `family_scoreboard.py` OVERRIDES:
 
-H-116, H-117, H-119
+H-116, H-117, H-119, H-122, H-123, H-124
 
 ## Method
 
