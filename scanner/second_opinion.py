@@ -44,10 +44,17 @@ LOG = BASE / "results" / "second_opinion.jsonl"
 GEMINI_ASK = Path.home() / "workspace" / "skills" / "gemini" / "bin" / "gemini_ask.py"
 GEMINI_LOGS = BASE.parent / "gemini_logs"  # full prompt/response transcripts
 
-# Reviewer model (Vinny, 2026-11-16): gemini-4-carbon while it is price-matched
-# to Argon ($2/M in, $10/M out through Nov 30, 2026; doubles after). Revert to
-# gemini-4-argon Nov 30, 2026 16:00 PT (one-time job carbon-review-switchback).
+# Reviewer/red-team model (Vinny, 2026-11-16): gemini-4-carbon while it is
+# price-matched to Argon ($2/M in, $10/M out through Nov 30, 2026; doubles
+# after). Switch to gemini-4-neon Nov 30, 2026 16:00 PT (one-time job
+# carbon-review-switchback; Neon scores 61, $3/$15 flat).
 DEFAULT_MODEL = "gemini-4-carbon"
+
+# Fair-value model (model routing, 2026-11-25): fair checks are a
+# single-number judgment with the full context in the prompt, so they run
+# on gemini-4-hydrogen (AA index 51, $1.50/$7.50) instead of the top model.
+# Fairs never block a trade, and the calibration ledger labels the source.
+FAIR_MODEL = "gemini-4-hydrogen"
 
 # Single source of truth for the armed set: parse the ## LIVE-ARMED section of
 # theses.md via the same function live_trade.check_thesis() uses to gate
@@ -226,13 +233,21 @@ def save_transcript(label, model, thinking_level, prompt, response):
 
 
 def gemini(prompt, model=DEFAULT_MODEL, thinking_level=None, label="adhoc"):
-    cmd = [sys.executable, str(GEMINI_ASK), "--model", model]
+    cmd = [sys.executable, str(GEMINI_ASK), "--model", model,
+           # Output cap + retry (Nov 21 proposer fix, extended here Nov 25):
+           # without the cap a high-thinking call can burn the whole output
+           # budget on thinking and return empty (MAX_TOKENS). --retry
+           # re-attempts once on an empty response or transient failure.
+           "--max-output-tokens", "32768", "--retry"]
     if thinking_level:
         cmd += ["--thinking-level", thinking_level]
     cmd.append(prompt)
+    # Timeout must cover a full retry cycle: gemini_ask --timeout 600 is
+    # PER ATTEMPT, and --retry waits 60s then re-attempts (600s). 1320s =
+    # 600 + 60 + 600 + 60s margin (same arithmetic as scoped_review.py).
     r = subprocess.run(
         cmd,
-        capture_output=True, text=True, timeout=600,
+        capture_output=True, text=True, timeout=1320,
     )
     if r.returncode != 0:
         raise RuntimeError(f"gemini_ask failed: {r.stderr.strip()}")
@@ -305,7 +320,8 @@ def cmd_fair(a):
         "information only.\n"
         'Reply ONLY with JSON: {"fair_prob": 0.xx, "reasoning": "one or two sentences"}'
     )
-    out = gemini(prompt, thinking_level=getattr(a, "thinking_level", None),
+    out = gemini(prompt, model=FAIR_MODEL,
+                 thinking_level=getattr(a, "thinking_level", None),
                  label=f"fair-{a.thesis}-{a.ticker}")
     log_call({"mode": "fair", "thesis": a.thesis, "ticker": a.ticker,
               "prompt_ctx": a.context, "response": out})
@@ -336,7 +352,7 @@ def cmd_fair(a):
             "--ticker", a.ticker,
             "--event", (ev or {}).get("event", f"{a.thesis} (gemini second opinion)"),
             "--fair", str(fp), "--market", str(a.market),
-            "--fair-source", f"{DEFAULT_MODEL} independent estimate: {data.get('reasoning', '')}"[:300],
+            "--fair-source", f"{FAIR_MODEL} independent estimate: {data.get('reasoning', '')}"[:300],
         ]
         if ev and ev.get("event_date"):
             cmd += ["--event-date", ev["event_date"]]

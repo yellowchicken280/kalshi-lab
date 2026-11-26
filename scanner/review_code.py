@@ -2,10 +2,11 @@
 """review_code.py — Gemini code review on uncommitted or range diffs.
 
 Vinny's rule (2026-10-14): every new code addition gets a review
-before it ships — Carbon through Nov 30, 2026 (price-matched to Argon), Argon
-again from Dec 1. Run this before `git commit`; address BLOCKERs, use
-judgment on MINORs. Full transcript lands in ~/workspace/kalshi/gemini_logs/
-per the standing transcript rule.
+before it ships — Hydrogen from Nov 25, 2026 (model routing: Hydrogen
+scores 51 on the AA index vs Argon's 50, $1.50/$7.50 flat — Argon-class
+judgment at half the Dec Carbon/Argon price). Run this before `git commit`;
+address BLOCKERs, use judgment on MINORs. Full transcript lands in
+~/workspace/kalshi/gemini_logs/ per the standing transcript rule.
 
 Usage:
   review_code.py [--staged] [--range HEAD~1..HEAD] [--label short-name]
@@ -23,10 +24,12 @@ BASE = Path(__file__).resolve().parent
 REPO = BASE.parent
 GEMINI_ASK = Path.home() / "workspace" / "skills" / "gemini" / "bin" / "gemini_ask.py"
 LOGDIR = REPO / "gemini_logs"
-# Reviewer model (Vinny, 2026-11-16): gemini-4-carbon while price-matched to
-# Argon ($2/M in, $10/M out through Nov 30, 2026; doubles after). Revert to
-# gemini-4-argon Nov 30, 2026 16:00 PT (one-time job carbon-review-switchback).
-MODEL = "gemini-4-carbon"
+# Reviewer model (model routing, 2026-11-25): gemini-4-hydrogen — AA index
+# 51 vs Argon 50, $1.50/$7.50 flat, half the Dec 1 Carbon/Argon price.
+# Argon was the lab's reviewer for months and caught real bugs; Hydrogen
+# is Argon-class. Reviews run at LOW thinking (complete verdicts; high
+# thinking truncates at MAX_TOKENS and burns output tokens).
+MODEL = "gemini-4-hydrogen"
 
 PROMPT = """You are reviewing a code diff for a small quantitative-trading lab
 (Kalshi/Polymarket US prediction markets, Python). Real money is on the line,
@@ -84,7 +87,7 @@ def main():
     ap.add_argument("--staged", action="store_true")
     ap.add_argument("--range", dest="rev_range", default=None)
     ap.add_argument("--label", default="wip")
-    ap.add_argument("--thinking-level", default="high",
+    ap.add_argument("--thinking-level", default="low",
                     choices=["minimal", "low", "medium", "high"])
     a = ap.parse_args()
 
@@ -98,8 +101,13 @@ def main():
 
     prompt = PROMPT.format(diff=diff)
     cmd = [sys.executable, str(GEMINI_ASK), "--model", MODEL,
-           "--thinking-level", a.thinking_level, "--timeout", "600", prompt]
-    r = subprocess.run(cmd, capture_output=True, text=True, timeout=660)
+           "--thinking-level", a.thinking_level,
+           # Output cap + retry (SPR-004 flag, applied here Nov 25): without
+           # the cap a high-thinking call can burn the output budget on
+           # thinking and return empty; --retry re-attempts once.
+           "--max-output-tokens", "32768", "--retry",
+           "--timeout", "600", prompt]
+    r = subprocess.run(cmd, capture_output=True, text=True, timeout=1320)
     if r.returncode != 0:
         sys.exit(f"gemini_ask failed: {r.stderr.strip()[:500]}")
     review = r.stdout.strip()
