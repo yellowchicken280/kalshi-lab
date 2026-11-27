@@ -17,9 +17,9 @@ Definitions, all from this same parse: TESTING = entries that entered TESTING (c
 | 1 | sums | 10 | 3 | 5 | 1 | 0 | 1 | 0 | 0 | 1 | 33% | dead |
 | 2 | cross-venue | 17 | 3 | 5 | 7 | 1 | 1 | 0 | 0 | 1 | 20% | live |
 | 3 | btc-vol | 24 | 2 | 5 | 8 | 0 | 7 | 2 | 0 | 1 | 13% | live |
-| 4 | fed-term-structure | 7 | 0 | 1 | 3 | 0 | 3 | 0 | 0 | 1 | 0% | live |
+| 4 | fed-term-structure | 9 | 0 | 1 | 3 | 0 | 5 | 0 | 0 | 1 | 0% | live |
 | 5 | cpi-ladder | 10 | 0 | 6 | 2 | 0 | 1 | 1 | 0 | 1 | 0% | live |
-| 6 | weather | 11 | 2 | 3 | 0 | 0 | 5 | 1 | 0 | 0 | 40% | live |
+| 6 | weather | 15 | 2 | 3 | 0 | 0 | 7 | 3 | 0 | 0 | 40% | live |
 | 7 | print-response | 8 | 0 | 0 | 2 | 2 | 2 | 2 | 0 | 0 | 0% | live |
 | 8 | component-to-aggregate | 4 | 0 | 0 | 4 | 0 | 0 | 0 | 0 | 0 | 0% | live |
 | 9 | awards | 1 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0% | live |
@@ -51,7 +51,7 @@ Mixed, live. H-072 CONFIRMED on the literal bar but sign-split (2 weekend compre
 
 Graduated theses: T-017.
 
-### fed-term-structure (7 entries; members: H-020, H-033, H-071, H-080, H-101, H-112, H-114)
+### fed-term-structure (9 entries; members: H-020, H-033, H-071, H-080, H-101, H-112, H-114, H-116, H-123)
 
 Jan over-moved on the print (H-071 beta 2.38, reject direction); the H0 tail leg was fairly priced once the fresh ZQ close landed (H-080 gate). The Dec legs' tail (H26) absorbs the missing 10c. Term-structure tests need fresh ZQ closes, not stale FedWatch rows.
 
@@ -63,7 +63,7 @@ The ladder tracks the nowcast within noise (H-045/H-052: between bars, and the p
 
 Graduated theses: T-018.
 
-### weather (11 entries; members: H-004, H-044, H-046, H-060, H-079, H-100, H-103, H-105, H-111, H-113, H-121)
+### weather (15 entries; members: H-004, H-044, H-046, H-060, H-079, H-100, H-103, H-105, H-111, H-113, H-117, H-119, H-121, H-122, H-124)
 
 Model-sensitive, not tradeable as a bias. H-004's +1.66F warmth gap is mostly NWS underforecasting (H-046: the ladder beats NWS by 1.05F MAE); width tracks the ensemble (H-044/H-079). Any weather trade needs a skill read against actuals first.
 
@@ -106,12 +106,6 @@ Kalshi tracks the sportsbook consensus within ~1c on average (H-062: mean 1.02c,
 ### level-gap (4 entries; members: H-053, H-067, H-073, H-083)
 
 Dead as a level trade. Gaps whipsaw (H-067: -16.2c to +10.1c to +0.2c) and the venues move in opposite directions (H-073 sign agreement 1/4); the futures moves were positioning unwinds (S-043 COT), not information. A gap needs a persistence bar AND a sign-agreement check, and must never be scored against a stale benchmark (H-053).
-
-## Unclassified entries
-
-These entries matched no keyword rule and no override — add an override in `family_scoreboard.py` OVERRIDES:
-
-H-116, H-117, H-119, H-122, H-123, H-124
 
 ## Method
 

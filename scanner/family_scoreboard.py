@@ -111,6 +111,18 @@ OVERRIDES = {
                               # text has no "weather" keyword (temp ladders)
     "H-114": "fed-term-structure",  # M-05 cross-tenor transmission lag;
                               # keyword rule would catch "zq" -> level-gap
+    "H-116": "fed-term-structure",  # Jan H25 crash-day beta; title has no
+                              # term-structure keyword (Jan vs Dec legs)
+    "H-117": "weather",       # ASOS-vs-NWS residual lead; title/hypothesis
+                              # text has no "weather" keyword (temp ladders)
+    "H-119": "weather",       # Modal-bracket fade on H-117 cold-trigger
+                              # days; temp-ladder trade, no "weather" keyword
+    "H-122": "weather",       # LAX ASOS residual lead; temp-ladder trade,
+                              # no "weather" keyword in title/hypothesis
+    "H-123": "fed-term-structure",  # FOMC decision-day Jan-leg lag;
+                              # term-structure lag on the decision itself
+    "H-124": "weather",       # T-1 nocturnal-max / 24h CLI wedge;
+                              # temp-ladder trade, no "weather" keyword
 }
 
 # Families closed by Vinny's direction regardless of their mechanical
