@@ -123,6 +123,10 @@ OVERRIDES = {
                               # term-structure lag on the decision itself
     "H-124": "weather",       # T-1 nocturnal-max / 24h CLI wedge;
                               # temp-ladder trade, no "weather" keyword
+    "H-125": "weather",       # Cold-trigger below-bracket YES; temp-ladder
+                              # trade, no "weather" keyword (added 2026-11-28)
+    "H-129": "weather",       # Warm-trigger above-bracket YES; temp-ladder
+                              # trade, no "weather" keyword (added 2026-11-28)
 }
 
 # Families closed by Vinny's direction regardless of their mechanical
