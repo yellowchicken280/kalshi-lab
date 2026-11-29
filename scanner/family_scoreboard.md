@@ -8,7 +8,7 @@ Per-family notes are hand-written commentary in the script's NOTES dict, current
 
 ## Funnel
 
-Funnel: 127 entries → 122 TESTING → 90 closed → 10 CONFIRMED → 5 theses → 0 armed → 0 traded. Bottleneck: theses → armed.
+Funnel: 129 entries → 124 TESTING → 92 closed → 10 CONFIRMED → 5 theses → 0 armed → 0 traded. Bottleneck: theses → armed.
 
 Definitions, all from this same parse: TESTING = entries that entered TESTING (closed + TESTING + BLOCKED); closed = CONFIRMED + REJECTED + INCONCLUSIVE + STALE; theses = distinct theses graduated on an explicit 'Tracking hypothesis' / 'Graduation package' line; armed = graduated theses that reached LIVE-ARMED (a thesis with a live order row counts as ever-armed even if its Status line no longer says so); traded = graduated theses with live order rows in live_trades.jsonl (none). 8 theses overall ever reached LIVE-ARMED (including pre-pipeline theses); 4 distinct theses in live_trades.jsonl overall (T-007, T-009, T-012, T-016), of which the non-pipeline ones are T-007, T-009, T-012, T-016 — so the pipeline's own traded count is 0.
 
@@ -16,7 +16,7 @@ Definitions, all from this same parse: TESTING = entries that entered TESTING (c
 |-----:|--------|---:|-----:|----:|----:|------:|--------:|-------:|--------:|-------:|-------------:|--------|
 | 1 | sums | 10 | 3 | 5 | 1 | 0 | 1 | 0 | 0 | 1 | 33% | dead |
 | 2 | cross-venue | 17 | 3 | 5 | 7 | 1 | 1 | 0 | 0 | 1 | 20% | live |
-| 3 | btc-vol | 27 | 2 | 5 | 9 | 0 | 10 | 1 | 0 | 1 | 12% | live |
+| 3 | btc-vol | 27 | 2 | 5 | 10 | 0 | 9 | 1 | 0 | 1 | 12% | live |
 | 4 | fed-term-structure | 9 | 0 | 1 | 3 | 0 | 5 | 0 | 0 | 1 | 0% | live |
 | 5 | cpi-ladder | 10 | 0 | 6 | 2 | 0 | 1 | 1 | 0 | 1 | 0% | live |
 | 6 | weather | 17 | 2 | 3 | 0 | 0 | 10 | 1 | 1 | 0 | 40% | live |
@@ -29,7 +29,7 @@ Definitions, all from this same parse: TESTING = entries that entered TESTING (c
 | 13 | quoting | 2 | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0% | live |
 | 14 | attention | 3 | 0 | 3 | 0 | 0 | 0 | 0 | 0 | 0 | 0% | dead |
 | 15 | sports | 9 | 0 | 3 | 5 | 1 | 0 | 0 | 0 | 0 | 0% | live |
-| 16 | level-gap | 5 | 0 | 4 | 0 | 0 | 1 | 0 | 0 | 0 | 0% | live |
+| 16 | level-gap | 5 | 0 | 5 | 0 | 0 | 0 | 0 | 0 | 0 | 0% | live |
 
 ## Per-family notes
 
@@ -106,6 +106,12 @@ Kalshi tracks the sportsbook consensus within ~1c on average (H-062: mean 1.02c,
 ### level-gap (5 entries; members: H-053, H-067, H-073, H-083, H-127)
 
 Dead as a level trade. Gaps whipsaw (H-067: -16.2c to +10.1c to +0.2c) and the venues move in opposite directions (H-073 sign agreement 1/4); the futures moves were positioning unwinds (S-043 COT), not information. A gap needs a persistence bar AND a sign-agreement check, and must never be scored against a stale benchmark (H-053).
+
+## Unclassified entries
+
+These entries matched no keyword rule and no override — add an override in `family_scoreboard.py` OVERRIDES:
+
+H-131, H-132
 
 ## Method
 
