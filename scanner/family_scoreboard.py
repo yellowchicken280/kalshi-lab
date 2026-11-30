@@ -127,6 +127,12 @@ OVERRIDES = {
                               # trade, no "weather" keyword (added 2026-11-28)
     "H-129": "weather",       # Warm-trigger above-bracket YES; temp-ladder
                               # trade, no "weather" keyword (added 2026-11-28)
+    "H-131": "weather",       # Modal-bracket YES on warm-trigger days;
+                              # temp-ladder trade, no "weather" keyword
+                              # (added 2026-11-30)
+    "H-132": "btc-vol",       # Daily-ladder wing trade on clean IV-rise
+                              # days; title/hypothesis text has no "btc"
+                              # keyword (added 2026-11-30)
 }
 
 # Families closed by Vinny's direction regardless of their mechanical
