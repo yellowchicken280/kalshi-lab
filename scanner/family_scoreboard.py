@@ -98,6 +98,12 @@ OVERRIDES = {
                               # ladder; title has no "btc" keyword
     "H-100": "weather",       # NWS revision-lag test; title/hypothesis text
                               # has no "weather" keyword (KXHIGHNY temp ladder)
+    "H-134": "btc-vol",       # fixed-expiry 5-day IV-response validation;
+                              # title/hypothesis text has no "btc" keyword
+                              # (KXBTCD 5-day ladder, Deribit 11DEC26 IV)
+    "H-137": "btc-vol",       # weekend 8-hour shoulder strangle; title/
+                              # hypothesis text has no "btc" keyword
+                              # (KXBTCD daily ladder, S-082 fixed-expiry IV)
     "H-105": "weather",       # Overnight NWS whiplash sigma test; title has
                               # no "weather" keyword (KXHIGH* temp ladders)
     "H-108": "btc-vol",       # 5-day ladder basis-risk control (H-106's
