@@ -44,11 +44,10 @@ LOG = BASE / "results" / "second_opinion.jsonl"
 GEMINI_ASK = Path.home() / "workspace" / "skills" / "gemini" / "bin" / "gemini_ask.py"
 GEMINI_LOGS = BASE.parent / "gemini_logs"  # full prompt/response transcripts
 
-# Reviewer/red-team model (Vinny, 2026-11-16): gemini-4-carbon while it is
-# price-matched to Argon ($2/M in, $10/M out through Nov 30, 2026; doubles
-# after). Switch to gemini-4-neon Nov 30, 2026 16:00 PT (one-time job
-# carbon-review-switchback; Neon scores 61, $3/$15 flat).
-DEFAULT_MODEL = "gemini-4-carbon"
+# Reviewer/red-team model (switched to gemini-4-neon Dec 1, 2026 — one-time
+# job carbon-review-switchback; Neon scores 61 vs Argon 50 on the AA index,
+# $3/M in, $15/M out, 25% cheaper per token than Argon's $4/$20 from Dec 1).
+DEFAULT_MODEL = "gemini-4-neon"
 
 # Fair-value model (model routing, 2026-11-25): fair checks are a
 # single-number judgment with the full context in the prompt, so they run
