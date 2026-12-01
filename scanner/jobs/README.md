@@ -1,10 +1,12 @@
 # scanner/jobs — the daily harness, portable
 
-The five scheduled jobs that run the lab, as verbatim copies of the Muse
-cron bodies (synced 2026-11-30). Any AI coding agent can run a job by
-reading its file and following it step by step. `run_job.sh` (same
-directory) runs the deterministic script steps for a job and then points
-the agent at the job file for the judgment calls.
+The five scheduled jobs that run the lab. Since 2026-11-30 (Vinny's
+call) these files are the single source of truth for the job
+procedures: the Muse crons carry only a pointer to the matching file
+and read it fresh every run, so instruction updates landed here via
+reviewed merges to main take effect on the next run. `run_job.sh`
+(same directory) runs the deterministic script steps for a job and
+then points the agent at the job file for the judgment calls.
 
 | Job file | Schedule (Muse cron) | What it does |
 | --- | --- | --- |
@@ -29,9 +31,10 @@ exactly as the job file describes.
 
 ## What changes outside Muse
 
-The job bodies were written for Muse's runtime. When another agent runs
-them, translate these four things; the bodies themselves are kept
-verbatim so the two copies never drift silently:
+The job files are the single source of truth (see above) — the only
+Muse-specific parts of a run are the schedule itself, the chat
+delivery, and the memory log, which translate as follows when another
+agent runs them:
 
 1. **Paths.** `~/workspace/kalshi` is this repo's checkout. On another
    machine it is wherever the repo is cloned. `~/.kalshi/`,

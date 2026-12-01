@@ -173,10 +173,14 @@ unused. Red-team default switched Carbon → Neon Dec 1, 2026.
 
 ## 5. The five jobs, outside Muse
 
-Job bodies (verbatim) live in `scanner/jobs/`; the runner is
-`scanner/run_job.sh`. Read `scanner/jobs/README.md` first — it covers
-the four translations (paths, chat reports → run log, memory log →
-repo-local run log, absence file) and the rules that do not change.
+Job procedures live in `scanner/jobs/` and are the single source of
+truth since Nov 30, 2026 (Vinny's call): the Muse crons carry only a
+pointer to the matching file and read it fresh every run, so
+instruction updates landed in the repo take effect on the next run.
+The runner is `scanner/run_job.sh`. Read `scanner/jobs/README.md`
+first — it covers the translations for running a job outside Muse
+(paths, chat reports → run log, memory log → repo-local run log,
+absence file) and the rules that do not change.
 
 | Job | Schedule | Runner does | Agent still does |
 | --- | --- | --- | --- |

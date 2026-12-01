@@ -19,6 +19,8 @@ One line per state change, newest first:
 States: STARTED (scope in one line), BLOCKED (what blocks, what
 unblocks), FINISHED (what changed, what was verified), NOTE.
 
+- 2026-11-30 16:20 PT | Muse | FINISHED | Hybrid CLI decision (Vinny): all five crons flipped to read their procedure from scanner/jobs/*.md fresh every run (cron.view verified before + after; schedules/delivery unchanged). HISTORY.md added (seeded from the full git log, Sep 29–Nov 30). Job-file headers + jobs/README + CLI_HANDOFF §5 updated to name the repo files the single source of truth. scanner/run_job.sh still uncommitted, pending its Dec 1 Gemini review.
+
 Any agent working in this repo: read this before starting, append on
 every state change. Summaries must match the actual diff.
 

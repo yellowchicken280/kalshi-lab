@@ -1,7 +1,6 @@
-# Job: kalshi-thesis-watch (portable copy)
+# Job: kalshi-thesis-watch
 
-> Source: Muse cron `kalshi-thesis-watch` (every 2h at :12 PT). This is a verbatim copy of the job body, kept in the repo so any AI coding agent can run the job. The cron frontmatter (schedule, chat delivery, metadata) is intentionally omitted — see `scanner/jobs/README.md` and `CLI_HANDOFF.md` for how this job is scheduled and reported outside Muse.
-> Last synced from the cron definition: 2026-11-30. While Muse still runs the cron, the cron is the source of truth — re-sync this file if the cron body changes. Do not edit the body here to change the job; change the cron (or, after migration, this file) and keep the two in sync.
+> Source of truth for this job (since 2026-11-30, Vinny's call): this file. The Muse cron `kalshi-thesis-watch` (every 2h at :12 PT) carries only a pointer to it and reads it fresh every run, so instruction updates landed here via reviewed merges to main take effect on the next run. The cron's schedule, chat delivery, and metadata live in the cron definition, not here. This file was copied verbatim from the cron body on 2026-11-30; earlier versions are in git history.
 
 Kalshi intraday thesis watch. LIVE AUTO-TRADING ARMED — Vinny approved real-money auto-trading on 2026-10-02.
 
