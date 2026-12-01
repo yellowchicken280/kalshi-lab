@@ -6,6 +6,26 @@ thesis before every trade, and let the harness enforce the guardrails.
 Live auto-trading is ARMED (approved 2026-10-02): the 2h thesis watch may
 place real-money orders on LIVE-ARMED theses, inside coded limits.
 
+## Working in an AI coding CLI
+
+This repo is set up to work under a coding CLI (Claude Code,
+Antigravity, or similar), two ways — see `CLI_HANDOFF.md` for the full
+handoff, feasibility notes, and the secrets inventory:
+
+- **Hybrid (default):** the CLI does code work on a branch; Muse keeps
+  running the five scheduled jobs. Branch rules: `git fetch` before
+  branching, push to a branch never main, Muse + Gemini review the
+  diff on the VM before merge.
+- **Full migration:** the five jobs live verbatim in `scanner/jobs/`
+  with a runner at `scanner/run_job.sh` — a CLI agent can run the
+  daily harness independently once its machine has the keys (Kalshi,
+  Odds API, Gemini, Polymarket US, GCP) and the CA egress tunnel. Move
+  the read-only jobs first; the live 2h watch moves last, only on
+  Vinny's call, after a week of shadow runs.
+
+A CLI agent starts at `CLAUDE.md` (repo root), which points at the
+vault, the rulebook, and the job files.
+
 ## Agent context vault
 
 `vault/` holds portable agent context (profile, working norms, project

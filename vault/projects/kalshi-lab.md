@@ -26,8 +26,13 @@ live trading with scored calibration.
 
 ## Safety (non-negotiable)
 
-- Hard guardrails: $5 max notional per order, 10 contracts per order,
-  15 per ticker, $10/day realized-loss kill, kill switch.
+- Hard guardrails (2026-10-21 sizing reset — the old $5/order, 10
+  contracts/order, 15/ticker static caps are retired): a position's max
+  loss ≤ max(5% of the venue's portfolio, $5); positions sharing a
+  factor (settlement driver + direction, `scanner/factors.json`)
+  aggregate into ONE bucket at the same cap; probationary cap max(2.5%,
+  $2.50). Daily realized-loss kill at max($10, 10% of the venue's
+  portfolio). Kill switch at `~/.kalshi/kill_switch` halts both books.
 - Live trading only on theses listed LIVE-ARMED in `scanner/theses.md`.
 - Never widen risk limits or touch the kill switch without Vincent.
 - API keys live in the primary agent's secure storage. They are not in
@@ -68,3 +73,27 @@ live trading with scored calibration.
   Polymarket uses as-elected attribution; the assumed-identical
   contracts diverged in a plausible tail, and the "structural" price
   gap was a 2-day spike (45d mean −0.7c).
+
+## Current state (digest, 2026-11-30)
+
+- Funnel: 129 hypotheses → 124 TESTING → 95 closed → 10 CONFIRMED → 5
+  theses → 0 armed → 0 traded. Bottleneck is the arming gate. SPR-004:
+  95% chance of ≥1 live trade by Sat Feb 27, 2027.
+- LIVE-ARMED: T-001, T-002, T-005, T-007, T-008, T-009. Live realized
+  P&L all-time +$4.40. Open live positions: B45 +7 @ 79c (HOLD, Vinny
+  Nov 21), 29FEB01-T1.5 +5 @ 68.6c. T-003 (Kalshi↔PMUS pairs) NOT armed.
+- Polymarket US: 70% taker rebate on API straights Nov 21–Dec 31,
+  2026. Do NOT rotate PMUS keys again.
+- Gemini: ~$10/month budget, estimate-tracked; routing is Neon
+  (proposer + red-team, red-team default since Dec 1) and Hydrogen
+  (code review, fair-value, triage). Meta Model API fallback is
+  egress-blocked from the VM (platform issue, not a key problem) and
+  is NOT an independent second opinion.
+- H-105 (weather whiplash) verdict Dec 18, 2026; morning-read cron
+  auto-disables then. H-088 Dec CPI ladder trade window Dec 3–9;
+  Dec 4 payrolls print is the next scored catalyst.
+- CLI handoff: `CLI_HANDOFF.md` (repo root) + `scanner/jobs/` (the five
+  scheduled jobs, verbatim) + `scanner/run_job.sh`. Hybrid is the
+  default: a coding CLI works on a branch, Muse keeps running the
+  jobs. Full migration moves read-only jobs first; the live 2h watch
+  moves last, only on Vinny's call.
