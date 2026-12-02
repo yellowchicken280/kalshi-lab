@@ -33,21 +33,21 @@ p = P(a live trade executes under the gates via this path, by the stated date). 
 
 | Path | Trigger / window | Trade date | p | Blocker |
 |---|---|---|---|---|
-| P1 H-088 Dec CPI ladder | Dec 1 opening read: mu ≥0.03pp from the Dec nowcast; persists Dec 2; thesis arms Dec 3–4; buy center legs, hold to Dec 10 print | Dec 3–9 | 0.14 | Arming gate (0.45). Components: P(gap)=0.5 (Nov ladder opened 0.158pp off), P(persists)=0.7 (Nov ladder frozen 9 days), P(arm)=0.45, P(executes\|armed)=0.9 |
+| P1 H-088 Dec CPI ladder | CLOSED Dec 2 — the gap printed (Dec 1 −0.3745pp, Dec 2 −0.3282pp, pre-arm bar MET) and T-019 was drafted Dec 2, then KILLED by Neon red-team round 2 (EIA gasoline contradicts the nowcast's +17bp wedge; honest-sigma Bayes P=0.564 fails the confidence gate). The arming gate, not the gap, killed it. | — | 0.00 | Arming gate (demonstrated, not hypothetical): the wedge verification failed on the Dec vintage |
 | P2 H-105 weather whiplash | Panel Nov 21–Dec 17; verdict Dec 18; thesis arms Dec 19–20; trade on the next qualifying day (fronts every 3–5 days across 4 stations) | Dec 19–24 | 0.16 | Needs 20 qualifying days (P=0.85), CONFIRM (P=0.4; H-079 counter-evidence), arm (P=0.5), plus the early-read owner — the 08:30–09:30 ET entry window is before the daily job's ~11:00 ET read (workstream d) |
 | P3 T-003 pair FLAG | Daily discovery from Nov 22 (S-067); FLAG ≥5c net on a live, settlement-equivalent pair; PMUS rebate window Nov 21–Dec 31 (net taker coeff 0.02085) | by Dec 31: 0.15; by Jan 30: 0.22 | 0.15 / 0.22 | Registry is 13/13 CLOSED (empty); settlement equivalence was 0/5 as a class (S-039); paired harness unbuilt (workstream b). FLAG base rate is 0 ever — the rebate (~1.2c/contract saving) does not create FLAGs on its own |
 | P4 H-095 crash-day fade | Crash day (BTC ≤−3% overnight) + tail leg ≥5c rich; window to Nov 30, verdict Dec 1 | by Dec 15 | 0.03 | Needs 2 of 3 crash days to CONFIRM; Nov 20 crash day was NULL (max tail +4.6c, 0.4c short). Then a post-arming crash day with a rich leg |
 | P5 H-096 print-response | Forward prints Nov 25 (Core PCE) and Dec 4 (payrolls) scorable; Dec 10/11 UNSCORABLE on the current ZQ strip (Dec 9 sunset) | by Dec 11 | 0.01 | The Nov 21 build reframed the lag: same-window pass-through ~1.13 (archive 0.27 overstated lag). Needs 2 lagged prints + arming + the post-Dec-9 strip (workstream c) for a Dec 10/11 trade |
 | P6 Standing armed theses T-005 / T-008 | T-005: DHENRY YES bid ≥30c vs 8c trigger. T-008: odds-compare flag ≥6c | by Dec 31: 0.15; by Jan 30: 0.30 | 0.15 / 0.30 | Base rate ~0 in 6+ weeks of watching (T-005: 0 fires in ~500 watch cycles; T-008: 0 flags). T-005's market resolves at NFL season end (Jan 3) |
-| P7 H-088 Jan CPI ladder (repeat) | Jan ladder opens ~Dec 10–15; Jan nowcast live ~Jan 1; same opening-gap mechanism as P1 | Jan 3–11 | 0.14 | Same arming-gate blocker as P1 |
+| P7 H-088 Jan CPI ladder (repeat) | Jan ladder opens ~Dec 10–15; Jan nowcast live ~Jan 1; same opening-gap mechanism as P1 | Jan 3–11 | 0.07 | Same arming-gate blocker as P1, now DEMONSTRATED on the Dec vintage (T-019 killed on wedge verification + Bayes) — downgraded 0.14 → 0.07; the Jan repeat arms only if the wedge verifies (fresh Truflation + energy-services checks) |
 | P8 Daily maker-quote path (NEW) | Thesis quoting the daily BTC ladder tails every trading day; fires on any day a tail leg is ≥5c rich vs Deribit-implied (per-day ~0.25 from the H-087/H-094 panels) | by Jan 30, if armed by Dec 10 | 0.30 | Thesis does not exist yet and the evidence is thin (H-085 daily fade REJECTED; H-094 unproven). P(arm by Dec 10)=0.3 is the whole probability — if armed, P(≥1 trade in ~35 days)≈1 |
 | P9 New trade-track entries | 2/day pipeline; recurring-trigger entries only. ~3 genuine paths by Jan 30 at ~0.15 each | by Jan 30 | 0.40 | Speculative: depends on the pitch-slot redirection (§6.3) actually producing recurring-trigger entries rather than validation/single-event ones |
 
-**Highest-probability single path: P2 H-105 (p=0.16, trade Dec 19–24). Second-best: P1 H-088 (p=0.14, trade Dec 3–9) — also the earliest.** No single path is above 0.16. The deadline is built on the stack, not on any one path.
+**Highest-probability single path: P2 H-105 (p=0.16, trade Dec 19–24).** P1 (Dec CPI ladder, p=0.14) CLOSED Dec 2 at the arming gate (T-019 killed) — the earliest path is gone; the next earliest is the Dec 4 payrolls print-response (H-141/H-139, via P9's new entries). No single path is above 0.16. The deadline is built on the stack, not on any one path.
 
 **Not a pipeline path (separate): the B45 exit.** The +7 B45 position (avg 79c; 96/97 on Nov 20) is Vinny's hold-vs-exit call. If he says exit, a live trade executes with P≈1 within a day. It is a position exit, not a new verifiably-profitable strategy, and it depends on his decision — it is NOT counted in the pipeline 95% (§4).
 
-**Dead / gated-out (do not count):** T-001/T-002 (post-election, 0/35 coverage, CONTROLS settled; model stale until rebuilt for 2028), T-007/T-009 (hold-only / settled; NO ADD), T-012 (EXITED), T-018 (KILLED twice by Carbon — do not re-propose the same trade without new evidence answering the two substantive points: nowcasts are cumulative state, and makers leading a lagging nowcast is adverse selection).
+**Dead / gated-out (do not count):** T-001/T-002 (post-election, 0/35 coverage, CONTROLS settled; model stale until rebuilt for 2028), T-007/T-009 (hold-only / settled; NO ADD), T-012 (EXITED), T-018 (KILLED twice by Carbon — do not re-propose the same trade without new evidence answering the two substantive points: nowcasts are cumulative state, and makers leading a lagging nowcast is adverse selection), T-019 (KILLED Dec 2 by Neon — do not re-propose the Dec CPI center-leg fade without post-Dec-10 data + a fresh Truflation pull + seasonal/energy-services checks confirming headline ≥ 0.30% while T0.2 stays mispriced).
 
 ## 4. Deadlines
 
@@ -57,13 +57,13 @@ P(at least one live trade executes under the gates) ≥ 0.95 by this date.
 
 **Reasoning (joint probability, paths assumed independent — generous, since several share the Fed/CPI factor; the independence assumption is a stated caveat, not a hidden one):**
 
-- By Dec 31: P1 (0.14), P3 (0.15), P4 (0.03), P5 (0.01), P6 (0.15). P(none) = 0.86×0.85×0.97×0.99×0.85 ≈ 0.60. **P(≥1 by Dec 31) ≈ 0.40.**
-- By Jan 30: add P2 (0.16), P3 grows to 0.22, P6 grows to 0.30, P7 (0.14), P8 (0.30), P9 (0.40). P(none) ≈ 0.86×0.84×0.78×0.97×0.99×0.70×0.86×0.70×0.60 ≈ 0.14. **P(≥1 by Jan 30) ≈ 0.86.**
-- By Feb 27: add the Feb CPI-ladder repeat (0.14), T-003 grows to 0.30, P9 grows to ~0.56 (5 genuine recurring-trigger paths at 0.15), Feb FOMC (0.10). P(none) ≈ 0.14 × 0.86 × (0.70/0.78) × (0.44/0.60) × 0.90 ≈ 0.07. **P(≥1 by Feb 27) ≈ 0.93** on the stated estimates — the 0.95 claim requires the pitch-slot redirection (§6.3) to actually deliver ~8 genuine recurring-trigger paths by then (P9 = 1−0.85^8 = 0.73), which brings P(none) to ≈0.05. **The 95% is therefore conditional on the sprint's structural changes landing, and the Jan 30 milestone is the checkpoint that tests that condition.**
+- By Dec 31: P1 CLOSED (0.00), P3 (0.15), P4 (0.03), P5 (0.01), P6 (0.15). P(none) = 0.85×0.97×0.99×0.85 ≈ 0.69. **P(≥1 by Dec 31) ≈ 0.31** (was 0.40 — the P1 closure cost 9 points).
+- By Jan 30: add P2 (0.16), P3 grows to 0.22, P6 grows to 0.30, P7 (0.07, downgraded), P8 (0.30), P9 (0.40). P(none) ≈ 1.00×0.84×0.78×0.97×0.99×0.70×0.93×0.70×0.60 ≈ 0.17. **P(≥1 by Jan 30) ≈ 0.83** (was 0.86).
+- By Feb 27: add the Feb CPI-ladder repeat (0.14 — held, but flagged: same arming-gate blocker as P1, now demonstrated; it arms only if the wedge verifies), T-003 grows to 0.30, P9 grows to ~0.56 (5 genuine recurring-trigger paths at 0.15), Feb FOMC (0.10). P(none) ≈ 0.17 × 0.86 × (0.70/0.78) × (0.44/0.60) × 0.90 ≈ 0.09. **P(≥1 by Feb 27) ≈ 0.91** (was 0.93) on the stated estimates — the 0.95 claim requires the pitch-slot redirection (§6.3) to actually deliver ~8 genuine recurring-trigger paths by then (P9 = 1−0.85^8 = 0.73), which brings P(none) to ≈0.05. **The 95% is therefore conditional on the sprint's structural changes landing, and the Jan 30 milestone is the checkpoint that tests that condition.**
 
 **What would move it earlier:**
 1. Vinny deciding the B45 exit (immediate trade, P=1 conditional on his yes) — not counted in the pipeline number, but it is the fastest certain trade available.
-2. The Dec 1 H-088 gap printing ≥0.05pp (raises P1 to ~0.20, pulls the first trade into Dec 3–9).
+2. ~~The Dec 1 H-088 gap printing ≥0.05pp (raises P1 to ~0.20, pulls the first trade into Dec 3–9)~~ — MOOT Dec 2: the gap DID print (−0.3745pp Dec 1, −0.3282pp Dec 2) and T-019 was drafted, then KILLED at the arming gate (Neon red-team + honest-sigma Bayes). The gap printing was never the binding constraint; the wedge verification was.
 3. A T-003 FLAG in the first week of daily discovery (rebate-friendly fee math + the Dec 5 harness = a trade in December).
 4. H-105 CONFIRMing on a strong panel (Dec 18 verdict → trade by Dec 24).
 
@@ -76,15 +76,15 @@ P(at least one live trade executes under the gates) ≥ 0.95 by this date.
 | Date | Milestone | Owner | Verdict |
 |---|---|---|---|
 | Wed Nov 25, 2026 | Core PCE print — H-096 first forward print; print-time protocol executes cleanly on a real print | lab | Protocol read recorded same day |
-| Tue Dec 1, 2026 | Dec nowcast live; H-088 opening-gap read; H-090/H-098 confirmation deadline; Dec ladder window opens | lab | Gap ≥0.03pp → contingent thesis drafted same day; else H-088 path closed |
+| Tue Dec 1, 2026 | Dec nowcast live; H-088 opening-gap read; H-090/H-098 confirmation deadline; Dec ladder window opens | lab | Gap ≥0.03pp → contingent thesis drafted same day; else H-088 path closed — OUTCOME Dec 2: gap printed (−0.3745pp), T-019 drafted Dec 2, KILLED same day at the arming gate (Neon red-team round 2 + honest-sigma Bayes fail). P1 CLOSED. |
 | Fri Dec 4, 2026 | Payrolls — H-090/H-098/H-096 second print scored same day | lab | Print-response panel scored; H-096 2nd observation recorded |
 | Sat Dec 5, 2026 | T-003 paired harness built + Gemini-reviewed + DEMO/paper smoke-tested; mechanical gate check built + reviewed; H-105 early-read owner drafted | workstreams b/a/d | Harness ready (or BLOCKED with reason); first FLAG check on the refreshed registry |
 | Wed Dec 9, 2026 | Post-Dec-9 ZQ strip live; Dec FOMC decision | workstream c | Dec 10/11 prints scorable (or BLOCKED with reason) |
-| Thu Dec 10, 2026 | Nov CPI print — H-092 verdict; H-088 trade window closes (hold-to-print) | lab | H-092 verdict; any H-088 position marked |
+| Thu Dec 10, 2026 | Nov CPI print — H-092 verdict; H-088 trade window closes (hold-to-print) | lab | H-092 verdict; H-088/H-135 gap-pattern verdicts Dec 11 (the Dec ladder settles Jan 13, 2027, not Dec 10 — the 'hold to Dec 10' framing is corrected in theses.md/H-135) |
 | Fri Dec 11, 2026 | Nov PPI; H-097 verdict | lab | Print-response family verdict |
 | Fri Dec 18, 2026 | H-105 verdict | lab | CONFIRM → thesis drafted same day + early-read owner live; else path closed |
-| Thu Dec 31, 2026 | **Interim check: P(≥1 trade) ≈ 0.40.** If no trade yet, the sprint reviews which paths failed and re-plans; the 95% deadline is NOT moved silently | lab | Written review in this file |
-| Sat Jan 30, 2027 | **Milestone: P(≥1 trade) ≈ 0.86.** Tests whether the structural changes (pitch redirection, pre-arm bars, harness, early read) are producing paths. If tracking below plan, the Feb 27 deadline is re-estimated in writing here | lab | Written re-estimate in this file |
+| Thu Dec 31, 2026 | **Interim check: P(≥1 trade) ≈ 0.31 (re-estimated Dec 2 after P1 closed).** If no trade yet, the sprint reviews which paths failed and re-plans; the 95% deadline is NOT moved silently | lab | Written review in this file |
+| Sat Jan 30, 2027 | **Milestone: P(≥1 trade) ≈ 0.83 (re-estimated Dec 2).** Tests whether the structural changes (pitch redirection, pre-arm bars, harness, early read) are producing paths. If tracking below plan, the Feb 27 deadline is re-estimated in writing here | lab | Written re-estimate in this file |
 | Sat Feb 27, 2027 | **95% DEADLINE: P(≥1 live trade) ≥ 0.95** | lab | Trade executed (with verification status per §1) or a written miss with the cause |
 
 ## 6. Alignment changes

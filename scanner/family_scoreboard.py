@@ -77,6 +77,7 @@ OVERRIDES = {
     # Entries whose Hypothesis line mentions another family's keywords:
     "H-050": "quoting",       # title mentions PMUS, but it is a quoting test
     "H-080": "fed-term-structure",  # mentions Polymarket/FedWatch/ZQ
+    "H-140": "btc-vol",         # ETH daily-ladder IV-spike wing (crypto vol; title has no BTC keyword)
     "H-083": "level-gap",     # "cross-venue level gap" vs the ZQ bucket:
                               # the comparison is Kalshi vs futures, not
                               # Kalshi vs another venue

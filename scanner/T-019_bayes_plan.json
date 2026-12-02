@@ -1,0 +1,30 @@
+{
+ "catalyst": "2027-01-13 CPI",
+ "note": "REVISED Dec 2 (red-team repair 2): honest sigma 32c - the fair moves ~2c per bp of nowcast, so the 16bp Oct systematic error moves the fair ~32c. One live edge only (cumulative state - Dec 1's 73.0c edge superseded). Sigma-16c posterior (mean +1.86c, P=0.736) retained only as a sensitivity in theses.md, NOT the arming basis.",
+ "observations": [
+  [
+   54.9,
+   32.0
+  ]
+ ],
+ "positions": [
+  {
+   "contracts": 23,
+   "entry_c": 27,
+   "factors": [
+    "cpi-2026-12-print"
+   ],
+   "fee_c": 2,
+   "name": "KXCPI-26DEC-T0.2 YES",
+   "post_mu_c": 0.48,
+   "post_sd_c": 2.99
+  }
+ ],
+ "prior": {
+  "mu": 0,
+  "note": "skeptical pre-registered prior, methodology SS2b",
+  "sigma": 3
+ },
+ "thesis": "T-019",
+ "portfolio_cents": 26910
+}

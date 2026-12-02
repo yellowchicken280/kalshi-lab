@@ -8,7 +8,7 @@ Per-family notes are hand-written commentary in the script's NOTES dict, current
 
 ## Funnel
 
-Funnel: 134 entries → 131 TESTING → 99 closed → 10 CONFIRMED → 5 theses → 0 armed → 0 traded. Bottleneck: theses → armed.
+Funnel: 138 entries → 135 TESTING → 99 closed → 10 CONFIRMED → 5 theses → 0 armed → 0 traded. Bottleneck: theses → armed.
 
 Definitions, all from this same parse: TESTING = entries that entered TESTING (closed + TESTING + BLOCKED); closed = CONFIRMED + REJECTED + INCONCLUSIVE + STALE; theses = distinct theses graduated on an explicit 'Tracking hypothesis' / 'Graduation package' line; armed = graduated theses that reached LIVE-ARMED (a thesis with a live order row counts as ever-armed even if its Status line no longer says so); traded = graduated theses with live order rows in live_trades.jsonl (none). 8 theses overall ever reached LIVE-ARMED (including pre-pipeline theses); 4 distinct theses in live_trades.jsonl overall (T-007, T-009, T-012, T-016), of which the non-pipeline ones are T-007, T-009, T-012, T-016 — so the pipeline's own traded count is 0.
 
@@ -16,8 +16,8 @@ Definitions, all from this same parse: TESTING = entries that entered TESTING (c
 |-----:|--------|---:|-----:|----:|----:|------:|--------:|-------:|--------:|-------:|-------------:|--------|
 | 1 | sums | 10 | 3 | 5 | 1 | 0 | 1 | 0 | 0 | 1 | 33% | dead |
 | 2 | cross-venue | 18 | 3 | 5 | 7 | 1 | 2 | 0 | 0 | 1 | 20% | live |
-| 3 | btc-vol | 30 | 2 | 8 | 13 | 0 | 6 | 1 | 0 | 1 | 9% | live |
-| 4 | fed-term-structure | 9 | 0 | 1 | 3 | 0 | 5 | 0 | 0 | 1 | 0% | live |
+| 3 | btc-vol | 31 | 2 | 8 | 13 | 0 | 7 | 1 | 0 | 1 | 9% | live |
+| 4 | fed-term-structure | 10 | 0 | 1 | 3 | 0 | 6 | 0 | 0 | 1 | 0% | live |
 | 5 | cpi-ladder | 11 | 0 | 6 | 2 | 0 | 3 | 0 | 0 | 1 | 0% | live |
 | 6 | weather | 18 | 2 | 3 | 1 | 0 | 11 | 1 | 0 | 0 | 33% | live |
 | 7 | print-response | 8 | 0 | 0 | 2 | 2 | 4 | 0 | 0 | 0 | 0% | live |
@@ -29,7 +29,7 @@ Definitions, all from this same parse: TESTING = entries that entered TESTING (c
 | 13 | quoting | 2 | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0% | live |
 | 14 | attention | 3 | 0 | 3 | 0 | 0 | 0 | 0 | 0 | 0 | 0% | dead |
 | 15 | sports | 9 | 0 | 3 | 5 | 1 | 0 | 0 | 0 | 0 | 0% | live |
-| 16 | level-gap | 6 | 0 | 5 | 0 | 0 | 0 | 1 | 0 | 0 | 0% | live |
+| 16 | level-gap | 8 | 0 | 5 | 0 | 0 | 2 | 1 | 0 | 0 | 0% | live |
 
 ## Per-family notes
 
@@ -45,13 +45,13 @@ Liquid books agree to the cent (H-030/H-032/H-034: mean |dev| 0.25-0.44c; H-075 
 
 Graduated theses: T-015.
 
-### btc-vol (30 entries; members: H-010, H-011, H-072, H-074, H-076, H-078, H-084, H-085, H-086, H-087, H-089, H-093, H-094, H-095, H-097, H-099, H-102, H-104, H-106, H-107, H-108, H-110, H-115, H-120, H-126, H-128, H-130, H-132, H-134, H-137)
+### btc-vol (31 entries; members: H-010, H-011, H-072, H-074, H-076, H-078, H-084, H-085, H-086, H-087, H-089, H-093, H-094, H-095, H-097, H-099, H-102, H-104, H-106, H-107, H-108, H-110, H-115, H-120, H-126, H-128, H-130, H-132, H-134, H-137, H-140)
 
 Mixed, live. H-072 CONFIRMED on the literal bar but sign-split (2 weekend compressions + 1 crash-day expansion); H-078 INCONCLUSIVE (weekday mean |dev| 10.42% vs weekend 37.6%, bar missed by 0.42pp); the ladder over-responds to IV moves (H-074, ~140%, INCONCLUSIVE); the 5-day gap was horizon-contaminated (H-076, INCONCLUSIVE) and H-087 is the corrected test. T-017 stays DRAFT on the Argon EXIT.
 
 Graduated theses: T-017.
 
-### fed-term-structure (9 entries; members: H-020, H-033, H-071, H-080, H-101, H-112, H-114, H-116, H-123)
+### fed-term-structure (10 entries; members: H-020, H-033, H-071, H-080, H-101, H-112, H-114, H-116, H-123, H-138)
 
 Jan over-moved on the print (H-071 beta 2.38, reject direction); the H0 tail leg was fairly priced once the fresh ZQ close landed (H-080 gate). The Dec legs' tail (H26) absorbs the missing 10c. Term-structure tests need fresh ZQ closes, not stale FedWatch rows.
 
@@ -103,7 +103,7 @@ Not an edge on liquid books (H-050: resting orders earn -0.39c/fill; H-051: no R
 
 Kalshi tracks the sportsbook consensus within ~1c on average (H-062: mean 1.02c, no leg >=3.5c in 90 legs; H-056: injury gap 0.40c). Headlines are already in the consensus by read time. A sports edge needs a trigger the books do not price (in-game injury) or a sample the consensus misses.
 
-### level-gap (6 entries; members: H-053, H-067, H-073, H-083, H-127, H-133)
+### level-gap (8 entries; members: H-053, H-067, H-073, H-083, H-127, H-133, H-139, H-141)
 
 Dead as a level trade. Gaps whipsaw (H-067: -16.2c to +10.1c to +0.2c) and the venues move in opposite directions (H-073 sign agreement 1/4); the futures moves were positioning unwinds (S-043 COT), not information. A gap needs a persistence bar AND a sign-agreement check, and must never be scored against a stale benchmark (H-053).
 

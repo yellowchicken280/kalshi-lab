@@ -6,7 +6,10 @@
     construction); (b) on a cold trigger (R <= -2F) reads the modal bracket's
     NO ask from the Kalshi prod client at T+10m (NO ask = 100 - YES bid; the
     modal bracket is the bracket containing the NWS 16:00Z hourly temp,
-    e.g. NWS 76F -> B75.5); (c) appends to results/h119_modal_fade.jsonl.
+    e.g. NWS 76F -> B75.5); (c) on a warm trigger (R >= +2F) reads the modal
+    bracket's YES ask (YES ask = 100 - best NO bid) and the above-bracket's
+    YES ask — the H-131 modal-YES and H-129 above-bracket constructions;
+    (d) appends to results/h119_modal_fade.jsonl.
 
 Shared helpers (fetch_asos_day, nws_hourly_temp_f, r_mid, modal_bracket,
 morning_max_f, parse_1xxxx_f) are the H-117/H-100/H-113/H-121 code path —
@@ -48,6 +51,7 @@ STATIONS = {
 # H-119 trades NYC / MIA / CHI only (LAX is validation-only in H-117).
 H119_STATIONS = ("NYC", "CHI", "MIA")
 TRIGGER_F = -2.0
+WARM_TRIGGER_F = 2.0
 PACE_S = 2.0
 
 
@@ -135,6 +139,11 @@ def modal_bracket(nws_temp_f):
 
 def below_bracket(modal):
     n = float(modal[1:]) - 1.0
+    return f"B{n:.1f}"
+
+
+def above_bracket(modal):
+    n = float(modal[1:]) + 1.0
     return f"B{n:.1f}"
 
 
@@ -240,6 +249,88 @@ def append_jsonl(path, row):
         f.write(json.dumps(row) + "\n")
 
 
+class _HardStop(Exception):
+    """Kalshi 429 hard stop — abort remaining Kalshi calls immediately."""
+
+
+def _list_brackets(c, event):
+    try:
+        mkts = c.list_markets(event_ticker=event).get("markets", [])
+    except RuntimeError as e:
+        if "429" in str(e):
+            raise _HardStop from e
+        raise
+    return [m["ticker"] for m in mkts]
+
+
+def _yes_quote(c, event, bracket):
+    """YES-side quote for one bracket: yes_bid / yes_ask / no_bid / spread.
+
+    YES ask = 100 - best NO bid (the binary complement)."""
+    ticker = f"{event}-{bracket}"
+    try:
+        yb, _na, nb = yes_bid_no_ask(c, ticker)
+    except RuntimeError as e:
+        if "429" in str(e):
+            raise _HardStop from e
+        raise
+    time.sleep(PACE_S)
+    ya = round(100.0 - nb, 2) if nb is not None else None
+    spread = round(ya - yb, 2) if (yb is not None and ya is not None) else None
+    return {"ticker": ticker, "bracket": bracket, "listed": True,
+            "yes_bid_c": yb, "yes_ask_c": ya, "no_bid_c": nb, "spread_c": spread}
+
+
+def _nearest_rung(rungs, bracket, prefer_above=False):
+    """Nearest listed rung to a requested (possibly unlisted) bracket.
+
+    For the above-bracket, prefer the next rung UP: the rung spacing is
+    2F, so an unlisted above-bracket sits 1F from the modal below and 1F
+    from the next rung above — an absolute-nearest tie-break would return
+    the modal bracket itself as 'nearest', logging the wrong context
+    quote (Hydrogen review 2026-12-02, BLOCKER). For the modal, the
+    absolute nearest is correct (an unlisted modal cannot be in rungs)."""
+    if not rungs:
+        return None
+    target = float(bracket[1:])
+    if prefer_above:
+        higher = [b for b in rungs if float(b[1:]) > target]
+        if higher:
+            return min(higher, key=lambda b: float(b[1:]))
+    return min(rungs, key=lambda b: abs(float(b[1:]) - target))
+
+
+def warm_read(c, name, today, nws_f):
+    """Warm-trigger T+10m read: modal YES ask + above-bracket YES ask.
+
+    Mirrors the cold modal-NO read: the modal bracket is the bracket
+    containing the NWS 16:00Z hourly temp; an unlisted bracket is a finding,
+    not a failed read, and the nearest listed rung is quoted for context.
+    The modal YES ask feeds H-131 (warm-trigger modal YES); the above-bracket
+    YES ask feeds H-129 (warm above-bracket)."""
+    series = {"NYC": "KXHIGHNY", "CHI": "KXHIGHCHI", "MIA": "KXHIGHMIA"}[name]
+    event = f"{series}-{today.strftime('%y%b%d').upper()}"
+    modal = modal_bracket(nws_f)
+    above = above_bracket(modal)
+    tickers = _list_brackets(c, event)
+    time.sleep(PACE_S)
+    rungs = sorted(t.rsplit("-", 1)[1] for t in tickers
+                   if t.rsplit("-", 1)[1].startswith("B"))
+    out = {"event": event}
+    for key, bracket in (("modal", modal), ("above", above)):
+        ticker = f"{event}-{bracket}"
+        if ticker not in tickers:
+            nearest = _nearest_rung(rungs, bracket, prefer_above=(key == "above"))
+            entry = {"ticker": ticker, "bracket": bracket, "listed": False,
+                     "rungs": rungs, "nearest_listed_rung": nearest}
+            if nearest:
+                entry["nearest_rung_context"] = _yes_quote(c, event, nearest)
+            out[key] = entry
+            continue
+        out[key] = _yes_quote(c, event, bracket)
+    return out
+
+
 def main():
     today = datetime.now(ET).date()
     date_iso = str(today)
@@ -262,8 +353,17 @@ def main():
         nws_f = nws_hourly_temp_f(grid, date_iso, 16)
         r = r_mid(asos_f, nws_f)
         st = {"asos_1653z_f": asos_f, "nws_hourly_1600z_f": nws_f,
-              "r_mid_f": r, "trigger": bool(r is not None and r <= TRIGGER_F)}
+              "r_mid_f": r, "trigger": bool(r is not None and r <= TRIGGER_F),
+              "warm_trigger": bool(r is not None and r >= WARM_TRIGGER_F)}
         out["stations"][name] = st
+        if st["warm_trigger"]:
+            out.setdefault("warm_triggers", []).append(name)
+            try:
+                st["warm"] = warm_read(c, name, today, nws_f)
+            except _HardStop:
+                st["warm"] = {"error": "Kalshi 429 hard stop"}
+                print(json.dumps(out, indent=1))
+                return 1
         if not st["trigger"]:
             continue
         out["triggers"].append(name)
