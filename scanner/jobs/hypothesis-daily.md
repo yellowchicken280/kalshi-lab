@@ -4,6 +4,13 @@
 
 Daily hypothesis engine for the Kalshi prediction-market experiments.
 
+> **GEMINI CREDIT OUTAGE — Dec 3–21, 2026 (Vinny's call, Dec 3): the Gemini billing balance is nearly exhausted and no credit is expected until Dec 21. SKIP ALL Gemini calls in this job until Dec 21: do not attempt them, do not retry, do not fire the Muse fallback (api.meta.ai is still egress-blocked, retested Dec 3). Record each skipped Gemini step as `SKIPPED — Gemini credit outage` in the run log. All non-Gemini work continues as normal.**
+> - Step 3a triage: skip the Hydrogen call; run the self-triage fallback directly (propose your own top two, record the skip).
+> - Step 3c proposer: skip entirely; no Neon proposals, no retry.
+> - Graduation check: thesis drafts + mechanical gate_check proceed, but the red-team queue is skipped and arming is BLOCKED until a clean red-team PASS is available (Dec 21 at the earliest). T-020 stays DRAFT through the Dec 4 payrolls print.
+> - Step 5 report: note the skipped Gemini steps in one line.
+> On Dec 21 the `gemini-credit-check-dec21` one-time cron probes credit; resume Gemini steps only after it confirms credit is back. Remove this banner then.
+
 0. Refresh ~/workspace/kalshi/scanner/catalysts.md FIRST: run
    `../.venv/bin/python catalysts.py` in ~/workspace/kalshi/scanner for the
    sports section (Odds API /events is free). For curated entries (FOMC, CPI,

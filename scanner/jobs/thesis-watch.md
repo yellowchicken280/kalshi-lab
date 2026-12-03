@@ -4,6 +4,8 @@
 
 Kalshi intraday thesis watch. LIVE AUTO-TRADING ARMED — Vinny approved real-money auto-trading on 2026-10-02.
 
+> **GEMINI CREDIT OUTAGE — Dec 3–21, 2026 (Vinny's call, Dec 3): the Gemini billing balance is nearly exhausted and no credit is expected until Dec 21. SKIP ALL Gemini calls in this job until Dec 21: do not attempt them. Step 4: skip the fair-value second-opinion call outright, log `SKIPPED — Gemini credit outage`, and proceed per existing rules (a skipped second opinion never blocks trading). Step 10: skip the event-driven red-team; no thesis can newly arm during the outage (arming requires a clean red-team PASS). All non-Gemini watch work continues as normal. On Dec 21 the `gemini-credit-check-dec21` one-time cron probes credit; resume Gemini steps only after it confirms credit is back. Remove this banner then.**
+
 Two books, never mixed:
 - DEMO: `scanner/paper_trade.py` — demo-only by construction, the lab notebook. Journal: scanner/results/paper_trades.jsonl.
 - LIVE: `scanner/live_trade.py` — PROD, real dollars on Vinny's funded account. Journal: scanner/results/live_trades.jsonl. Dry-run default; --live submits.
