@@ -1,10 +1,10 @@
 {
   "month": "2026-12",
-  "estimated_spend_usd": 1.599055,
-  "gemini_calls": 13,
+  "estimated_spend_usd": 1.625146,
+  "gemini_calls": 14,
   "fallback_calls": 0,
   "fallback_calls_402": 0,
   "fallback_calls_budget": 0,
   "note": "Estimated from token counts x model rates; not a billing read.",
-  "updated_at": "2026-12-02T18:07:34+00:00"
+  "updated_at": "2026-12-03T17:21:03+00:00"
 }
