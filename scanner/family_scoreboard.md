@@ -8,19 +8,19 @@ Per-family notes are hand-written commentary in the script's NOTES dict, current
 
 ## Funnel
 
-Funnel: 143 entries → 141 TESTING → 104 closed → 11 CONFIRMED → 5 theses → 0 armed → 0 traded. Bottleneck: theses → armed.
+Funnel: 145 entries → 143 TESTING → 107 closed → 11 CONFIRMED → 5 theses → 0 armed → 0 traded. Bottleneck: theses → armed.
 
 Definitions, all from this same parse: TESTING = entries that entered TESTING (closed + TESTING + BLOCKED); closed = CONFIRMED + REJECTED + INCONCLUSIVE + STALE; theses = distinct theses graduated on an explicit 'Tracking hypothesis' / 'Graduation package' line; armed = graduated theses that reached LIVE-ARMED (a thesis with a live order row counts as ever-armed even if its Status line no longer says so); traded = graduated theses with live order rows in live_trades.jsonl (none). 8 theses overall ever reached LIVE-ARMED (including pre-pipeline theses); 4 distinct theses in live_trades.jsonl overall (T-007, T-009, T-012, T-016), of which the non-pipeline ones are T-007, T-009, T-012, T-016 — so the pipeline's own traded count is 0.
 
 | Rank | Family | n | Conf | Rej | Inc | Stale | Testing | Queued | Blocked | Theses | Confirm rate | Status |
 |-----:|--------|---:|-----:|----:|----:|------:|--------:|-------:|--------:|-------:|-------------:|--------|
 | 1 | sums | 10 | 3 | 5 | 1 | 0 | 1 | 0 | 0 | 1 | 33% | dead |
-| 2 | cross-venue | 18 | 3 | 5 | 7 | 1 | 2 | 0 | 0 | 1 | 20% | live |
-| 3 | btc-vol | 31 | 2 | 8 | 13 | 0 | 7 | 1 | 0 | 1 | 9% | live |
-| 4 | fed-term-structure | 10 | 0 | 4 | 4 | 0 | 2 | 0 | 0 | 1 | 0% | live |
+| 2 | cross-venue | 19 | 3 | 5 | 7 | 1 | 3 | 0 | 0 | 1 | 20% | live |
+| 3 | btc-vol | 32 | 2 | 8 | 14 | 0 | 7 | 1 | 0 | 1 | 8% | live |
+| 4 | fed-term-structure | 11 | 0 | 4 | 4 | 0 | 3 | 0 | 0 | 1 | 0% | live |
 | 5 | cpi-ladder | 12 | 0 | 6 | 2 | 0 | 3 | 1 | 0 | 1 | 0% | live |
-| 6 | print-response | 8 | 1 | 0 | 2 | 2 | 3 | 0 | 0 | 0 | 33% | live |
-| 7 | weather | 18 | 2 | 3 | 1 | 0 | 12 | 0 | 0 | 0 | 33% | live |
+| 6 | weather | 18 | 2 | 3 | 1 | 0 | 12 | 0 | 0 | 0 | 33% | live |
+| 7 | print-response | 8 | 1 | 0 | 4 | 2 | 1 | 0 | 0 | 0 | 20% | live |
 | 8 | component-to-aggregate | 4 | 0 | 0 | 4 | 0 | 0 | 0 | 0 | 0 | 0% | live |
 | 9 | awards | 1 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0% | live |
 | 10 | fundamentals | 1 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0% | live |
@@ -39,19 +39,19 @@ Closed by Vinny's direction (2026-10-25, 2026-11-05). Adding-up deviations are s
 
 Graduated theses: T-014.
 
-### cross-venue (18 entries; members: H-025, H-028, H-030, H-031, H-032, H-034, H-035, H-037, H-038, H-039, H-040, H-047, H-049, H-054, H-057, H-075, H-081, H-136)
+### cross-venue (19 entries; members: H-025, H-028, H-030, H-031, H-032, H-034, H-035, H-037, H-038, H-039, H-040, H-047, H-049, H-054, H-057, H-075, H-081, H-136, H-148)
 
 Liquid books agree to the cent (H-030/H-032/H-034: mean |dev| 0.25-0.44c; H-075 Dec decision legs 0.86c, agreeing exactly on 4 of 7 days including the print). Gaps need an illiquidity, timing, or settlement reason; devs between non-equivalent contracts are rules spreads (H-054), not mispricings. The drift-gap idea is closed (H-075 REJECTED Nov 14).
 
 Graduated theses: T-015.
 
-### btc-vol (31 entries; members: H-010, H-011, H-072, H-074, H-076, H-078, H-084, H-085, H-086, H-087, H-089, H-093, H-094, H-095, H-097, H-099, H-102, H-104, H-106, H-107, H-108, H-110, H-115, H-120, H-126, H-128, H-130, H-132, H-134, H-137, H-140)
+### btc-vol (32 entries; members: H-010, H-011, H-072, H-074, H-076, H-078, H-084, H-085, H-086, H-087, H-089, H-093, H-094, H-095, H-097, H-099, H-102, H-104, H-106, H-107, H-108, H-110, H-115, H-120, H-126, H-128, H-130, H-132, H-134, H-137, H-140, H-147)
 
 Mixed, live. H-072 CONFIRMED on the literal bar but sign-split (2 weekend compressions + 1 crash-day expansion); H-078 INCONCLUSIVE (weekday mean |dev| 10.42% vs weekend 37.6%, bar missed by 0.42pp); the ladder over-responds to IV moves (H-074, ~140%, INCONCLUSIVE); the 5-day gap was horizon-contaminated (H-076, INCONCLUSIVE) and H-087 is the corrected test. T-017 stays DRAFT on the Argon EXIT.
 
 Graduated theses: T-017.
 
-### fed-term-structure (10 entries; members: H-020, H-033, H-071, H-080, H-101, H-112, H-114, H-116, H-123, H-138)
+### fed-term-structure (11 entries; members: H-020, H-033, H-071, H-080, H-101, H-112, H-114, H-116, H-123, H-138, H-146)
 
 Jan over-moved on the print (H-071 beta 2.38, reject direction); the H0 tail leg was fairly priced once the fresh ZQ close landed (H-080 gate). The Dec legs' tail (H26) absorbs the missing 10c. Term-structure tests need fresh ZQ closes, not stale FedWatch rows.
 
@@ -63,13 +63,13 @@ The ladder tracks the nowcast within noise (H-045/H-052: between bars, and the p
 
 Graduated theses: T-018.
 
-### print-response (8 entries; members: H-009, H-041, H-070, H-082, H-090, H-096, H-098, H-109)
-
-Live family. CPI moved the Dec leg 81% of the futures move (H-070 print window); PPI (H-082) tests whether it generalizes. Score moves against the survey surprise (S-049), not the raw print, and anchor deltas to the pre-print level, not the test baseline. No closed entries yet, so the mechanical rank understates it — its next read is the Nov 13 PPI print.
-
 ### weather (18 entries; members: H-004, H-044, H-046, H-060, H-079, H-100, H-103, H-105, H-111, H-113, H-117, H-119, H-121, H-122, H-124, H-125, H-129, H-131)
 
 Model-sensitive, not tradeable as a bias. H-004's +1.66F warmth gap is mostly NWS underforecasting (H-046: the ladder beats NWS by 1.05F MAE); width tracks the ensemble (H-044/H-079). Any weather trade needs a skill read against actuals first.
+
+### print-response (8 entries; members: H-009, H-041, H-070, H-082, H-090, H-096, H-098, H-109)
+
+Live family. CPI moved the Dec leg 81% of the futures move (H-070 print window); PPI (H-082) tests whether it generalizes. Score moves against the survey surprise (S-049), not the raw print, and anchor deltas to the pre-print level, not the test baseline. No closed entries yet, so the mechanical rank understates it — its next read is the Nov 13 PPI print.
 
 ### component-to-aggregate (4 entries; members: H-059, H-061, H-069, H-091)
 
@@ -106,12 +106,6 @@ Kalshi tracks the sportsbook consensus within ~1c on average (H-062: mean 1.02c,
 ### level-gap (11 entries; members: H-053, H-067, H-073, H-083, H-127, H-133, H-139, H-141, H-143, H-144, H-145)
 
 Dead as a level trade. Gaps whipsaw (H-067: -16.2c to +10.1c to +0.2c) and the venues move in opposite directions (H-073 sign agreement 1/4); the futures moves were positioning unwinds (S-043 COT), not information. A gap needs a persistence bar AND a sign-agreement check, and must never be scored against a stale benchmark (H-053).
-
-## Unclassified entries
-
-These entries matched no keyword rule and no override — add an override in `family_scoreboard.py` OVERRIDES:
-
-H-146
 
 ## Method
 
