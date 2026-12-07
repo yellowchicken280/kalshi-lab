@@ -1489,7 +1489,7 @@ screen in methodology §1.
 
 ### S-084 — Polymarket.com (global) Fed decision markets (the third venue for the decision-day legs)
 - **Proposed:** 2026-11-30
-- **Status:** TRIAL (entered 2026-12-05 — route resolved; trial day-1 landed; see Result; disposition deadline Dec 7)
+- **Status:** TRIAL (entered 2026-12-05 — route resolved; trial day-1 landed; see Result; disposition deadline Dec 10 — extended Dec 7, the Dec 9 decision-window read is the trial's last shot)
 - **Integration:** SELF — Polymarket.com Gamma API (gamma-api.polymarket.com, keyless, public): pull the Dec FOMC decision market's YES/NO prices for the hike/hold outcomes in the Dec 9 decision window (14:00–16:00 ET) and store alongside the Kalshi Mar/Jan leg reads in results/s84_poly_global_fed.jsonl. No signup, no key. NOTE: this is polymarket.com (global, crypto-settled), NOT Polymarket US (S-039's venue) — a different participant pool and a different book; the lab has no polymarket.com integration anywhere.
 - **Cost:** free; ~2 pulls (pre-decision baseline + decision-window read).
 - **Feeds:** H-133 (decision-day Mar-leg lag: does the global book move first, and does the Kalshi Mar leg catch up to it or to ZQ?), H-123 (decision-day Jan-leg lag, same question on the Jan leg). Genuinely novel supply: a THIRD venue's Fed pricing — the lab has Kalshi + PMUS; polymarket.com's global book is a different liquidity pool with different participants, and the decision-day repricing speed across three venues is untested anywhere in the ledger.
@@ -1498,10 +1498,11 @@ screen in methodology §1.
 
 ---
 - **Result:** 2026-12-05 — ROUTE RESOLVED, TRIAL DAY-1 (results/s84_poly_global_fed.jsonl): the bounded fix landed — the right tag is tag_slug=fed (federal-reserve returns Fed-personnel markets) and the 2026 event slug carries a numeric suffix (fed-decision-in-december was taken by the 2025 event). Event fed-decision-in-december-20260729232808632, 'Fed Decision in December?', end 2026-12-10T04:59:00Z, $107.7M vol, OPEN: hike 25bps+ YES 96.55c, no-change 1.85c, cut 25bps 0.15c. Cross-venue vs Kalshi Dec H25 96.5c: gap +0.05c — the books agree to the cent. Also resolved: the Jan derivative 'Hike 25 bps or No change favored for January Fed on December 10?' (75% hike / 25% no-change FAVORED — not a Jan-hike probability). Trial bar: 1 of 2 reads pulled (Dec 4 dry run failed on the route, Dec 5 resolved); needs the Dec 9 decision-window read + consumption by ≥1 H-133/H-123 evaluation. Deadline Dec 7.
+- **Result:** 2026-12-07 — TRIAL DAY-3, DEADLINE EXTENDED (results/s84_poly_global_fed.jsonl): no new read today (no print, no decision window); the trial bar still needs the Dec 9 decision-window read + consumption by ≥1 H-133/H-123 evaluation. Disposition deadline extended Dec 7 → Dec 10 (the Dec 9 decision-window read is the trial's last shot; if the window read does not land Dec 9, the source is rejected as unusable).
 - **Result:** 2026-12-04 — DRY RUN NOT SCORED (no result file): the payrolls-print dry run did not resolve the global Dec FOMC market — Gamma API slug guesses (fed-decision-in-december, will-the-fed-cut-rates-in-december, fed-rate-decision-december-2026) all 404; tag_slug=federal-reserve returns unrelated markets; /markets and /events search returns politics. The Dec 9 decision-window read is the remaining trial shot; if the route does not resolve by Dec 7, the source is rejected as unusable (route failure, not a data failure). H-136's dry-run evaluation is unscored on the same basis.
 ### S-085 — Deribit ETH fixed-expiry IV (S-082's ETH sibling for the IV-response generalization)
 - **Proposed:** 2026-11-30
-- **Status:** PROPOSED (supporting source — feeds a future ETH IV-response entry (the triage loser #3 today, the H-110 ETH generalization); bypasses the PROPOSED cap, added immediately; disposition deadline Dec 7)
+- **Status:** TRIAL (entered 2026-12-07 — day-1 audit read landed; see Result; disposition deadline Dec 14)
 - **Integration:** SELF — Deribit public API (keyless, same route as S-041/S-082): for each ETH clean IV-rise session, compute the ATM IV on a FIXED expiry (the 11DEC26 ETH weekly) and recompute R_rise on it; store in results/s85_eth_fixed_expiry_iv.jsonl alongside the h102 rows. No signup, no key.
 - **Cost:** free; ~2 Deribit calls per session (the chain pull already happens for BTC).
 - **Feeds:** the future ETH daily-ladder IV-response entry (M-03's untested slot: other crypto ladders). Genuinely novel supply: a FIXED-TENOR ETH IV series — the lab has the expiry-after-close ETH IV (S-041, which rolls every day; H-102's weekend test used it) and the BTC fixed-expiry strip (S-082), but no fixed-tenor ETH IV, and H-102's one scored weekend is roll-confounded the same way H-110's sessions were.
@@ -1509,6 +1510,7 @@ screen in methodology §1.
 - **Viability:** the profitable edge is the ETH wing trade (H-132's ETH mirror) — if the fixed-expiry ETH R_rise stays <0.50, the under-response generalizes to ETH and the ETH wing is a second tradeable leg; if it jumps ≥0.80, the ETH generalization dies before risking a cent. The edge survives because nobody publishes a fixed-tenor Deribit ETH IV against the Kalshi ETH daily ladder. (Honest: H-094 REJECTED the ETH daily weekend split and H-102 was INCONCLUSIVE on the ETH crush — ETH's makers track Deribit closely, so the prior for an ETH under-response is weak; the trial adjudicates whether the fixed-expiry construction even has sessions to score, and a base-rate drought (no ETH IV-rise sessions in 7 days) is itself a trial outcome.)
 
 - **Result:** 2026-12-02 — H-140 ENTERED today (Neon proposal 2): the ETH daily-ladder IV-spike wing entry consumes S-085 — its pre-arm bar (2) is the 3-day ETH fixed-expiry audit. The 'future ETH entry' is now live; disposition deadline Dec 7.
+- **Result:** 2026-12-07 — TRIAL DAY-1 (results/s85_eth_fixed_expiry_iv.jsonl, new file): day-1 audit read landed — 11DEC26 ETH fixed-expiry ATM IV ~97.6% (interpolated 1440: 98.24%, 1450: 96.99%; index 1,444.95, −0.3%); 8DEC26 ATM IV ~101.9% (1420 strike). No IV-rise session yet — trial bar still needs an IV-rise session + the recomputed R_rise consumed by ≥1 evaluation. Disposition deadline Dec 14.
 ---
 
 ### S-086 — Kalshi CPI-ladder orderbook depth feed (ask-side depth at the traded leg)
@@ -1541,7 +1543,7 @@ screen in methodology §1.
 
 ### S-088 — Kalshi Fed-leg orderbook depth feed (ask-side depth at the traded Fed leg)
 - **Proposed:** 2026-12-03
-- **Status:** TRIAL (entered 2026-12-04 — trial day-1 landed; see Result; disposition deadline Dec 10)
+- **Status:** ACTIVE (promoted 2026-12-07 — trial complete: 3 of 3 days pulled + consumed by H-141's pre-arm re-score; convention resolved)
 - **Integration:** SELF — Kalshi prod client (same orderbook_fp parse as S-086: yes_dollars/no_dollars are YES/NO BIDS ascending; YES ask = 1 − best NO bid): pull the Dec/Jan/Mar H25 legs' top-of-book + ask-side depth within 2c of the best ask daily, alongside the panel's Fed reads; store in results/s88_fed_depth.jsonl. No signup, no key.
 - **Cost:** free; ~3 orderbook calls per day (same cadence as the panel).
 - **Feeds:** H-141 (its pre-arm item 2 FAILED today on ask depth — Jan H25 ask depth 23.2 < 25 — and the panel's depth read came from a one-off script, not a standing feed; without a standing feed the item cannot be re-scored daily), H-138 (the pair trigger's depth condition), H-112 (spread trades need depth at size on both legs). Genuinely novel supply: the lab has BBOs on every Fed leg and depth on the CPI ladder (S-086) but no depth series on any Fed leg — depth is the missing half of executability on the term-structure family, and today's H-141 item-2 fail proves the gap is live.
@@ -1550,6 +1552,7 @@ screen in methodology §1.
 
 ---
 - **Result:** 2026-12-05 — TRIAL DAY-2 (results/s88_fed_depth.jsonl): Jan H25 YES 56/57 (spread 1.0c), ask-side top-of-book (best NO bid) 7,555.88 contracts, 9,563.71 within 2c. CONVENTION FLAG: the Dec 4 row's 'top-of-book 34.78' is NOT reproduced by orderbook_fp (no level reads 34.78; today's lowest NO-bid size is 26.32 — the same magnitude as the Dec 3/4 numbers, suggesting the Dec 3/4 pulls read a different level or endpoint). The H-141 item-2 depth question is ANSWERED at this level on the orderbook_fp reading (>> 25). Trial bar: 2 of 3 days pulled; needs 1 more day + consumption by >=1 H-141 pre-arm re-score. The trial must pin the convention (which endpoint/level the 34.78 came from) before the metric is trusted. Deadline Dec 10.
+- **Result:** 2026-12-07 — TRIAL DAY-3, TRIAL COMPLETE (results/s88_fed_depth.jsonl): Jan H25 ask depth top 1,170.87, within 2c 5,913.22. CONVENTION RESOLVED: Dec 4's '34.78' top-of-book was a first-pull parse artifact, never reproduced by orderbook_fp (Dec 5: 7,555.88; Dec 6: 4,940.78); within-2c series consistent (4,216.9 / 9,563.71 / 7,909.19 / 5,913.22); canonical convention is orderbook_fp best-NO-bid size. Trial bar: 3 of 3 days pulled + consumed by H-141's pre-arm re-score today → PROMOTED TO ACTIVE.
 - **Result:** 2026-12-04 — TRIAL DAY-1 (results/s88_fed_depth.jsonl, new file): Jan H25 YES 57/58 (spread 1.0c), ask-side top-of-book depth 34.78 contracts, 4,216.9 within 2c. The H-141 item-2 depth question is ANSWERED at this level (34.78 >= 25 - the Dec 3 fail at 23.2 was a thin-book moment, not the rule; the Viability line's 'depth is never the constraint on Fed legs' hypothesis is live). Trial bar: 1 of 3 days pulled; needs 2 more days + consumption by >=1 H-141 pre-arm re-score. Deadline Dec 10.
 ### S-089 — FRED SOFR–EFFR spread feed (the spread adjustment S-081's construction needs)
 - **Proposed:** 2026-12-03
@@ -1565,12 +1568,13 @@ screen in methodology §1.
 
 ### S-090 — Kalshi Jan H0 NO-side depth feed (ask-side depth at the H-144 fade leg)
 - **Proposed:** 2026-12-04
-- **Status:** TRIAL (entered 2026-12-05 — trial day-1 landed; see Result; disposition deadline Dec 11)
+- **Status:** ACTIVE (promoted 2026-12-07 — trial complete: 3 of 3 days pulled + consumed by H-141's pre-arm re-score)
 - **Integration:** SELF — Kalshi prod client (same orderbook_fp parse as S-086/S-088: yes_dollars/no_dollars are YES/NO BIDS ascending; the NO ask = 1 − best YES bid, and NO-side depth is the YES-bid side within 2c of the best YES bid): pull the Jan H0 leg's NO ask + NO-side depth within 2c daily, alongside the H-143/H-144 panel read; store in results/s90_h0_no_depth.jsonl. No signup, no key (Kalshi keys already in place).
 - **Cost:** free; ~1 orderbook call per day.
 - **Feeds:** H-144 (its pre-arm bar needs NO depth ≥25 at the fade leg — unmeasured on day 1; without a standing feed the bar cannot be re-scored daily). Genuinely novel supply: the lab has depth on the CPI ladder (S-086) and the Fed H25 legs (S-088) but no depth series on any H0/H26 tail leg — the tail legs are where the derived-probability mispricings live, and depth is the missing half of executability there.
 - **Trial bar:** within 7 days, pull NO-side depth on 3 days and show it consumed by ≥1 H-144 pre-arm re-score.
 - **Result:** 2026-12-05 — TRIAL DAY-1 (results/s90_h0_no_depth.jsonl, new file): Jan H0 YES 40/41; NO ask 60c (100 - YES bid); NO-side depth within 2c of the best YES bid (YES bids 38-40: 792.00+463.59+182.00) = 1,437.59 contracts >> 25. The H-144 pre-arm depth bar is ANSWERED at this level. Trial bar: 1 of 3 days pulled; needs 2 more days + consumption by >=1 H-144 pre-arm re-score (consumed today). Deadline Dec 11.
+- **Result:** 2026-12-07 — TRIAL DAY-3, TRIAL COMPLETE (results/s90_h0_no_depth.jsonl): Jan H0 NO-side depth within 2c = 9,745.63 contracts (YES bids 38–40) >> 25. Trial bar: 3 of 3 days pulled + consumed by H-141's pre-arm re-score (item 2 PASS) → PROMOTED TO ACTIVE.
 - **Viability:** the profitable edge is H-144's Jan H0 fade itself — depth is what turns the quoted +5.9c net edge into a filled edge at the 4-contract probationary size; the edge survives because nobody wires tail-leg NO depth into a Fed-leg screen — the book and the conditional band live on different systems. (Honest: the H0 leg is thinner than the H25 legs by construction, so the feed may show the trade is unsizeable — that is a useful kill, not a failed trial.)
 
 ---
@@ -1578,6 +1582,7 @@ screen in methodology §1.
 ### S-091 — ZQ intraday bar-freshness feed (5m-bar staleness at print pre-windows)
 - **Proposed:** 2026-12-04
 - **Status:** PROPOSED (supporting source — feeds H-090/H-096/H-098/H-109/H-114/H-139/H-145, all TESTING; bypasses the PROPOSED cap)
+- **Result:** 2026-12-07 — NO NEW READ: no print today; first scored window is the Dec 9 FOMC pre-window (t0−5m). Disposition deadline Dec 11.
 - **Integration:** SELF — fedwatch_fallback.intraday_probs (S-047): at each print's pre window (t0−5m) and post window (t0+5m), record each ZQ contract's last-bar timestamp + age in minutes alongside the computed probabilities; store in results/s91_zq_bar_freshness.jsonl. No signup, no key (the strip already runs).
 - **Cost:** free; ~0 new calls (the intraday pull already happens per print).
 - **Feeds:** the whole print-response family — the Dec 4 payrolls ratios split by construction (H-096 88% intraday vs 32% close-based) because the pre bars sat ~6pp below the Dec 3 close with no news between, i.e. the 5m bars were stale in the pre-print window; no lab source currently records bar freshness, so no print read can be gated on it. Genuinely novel supply: a STALENESS series for the benchmark — the lab has the probabilities but no record of how old the bars behind them are, and the pre-print window is exactly when thin contracts go quiet.
@@ -1588,7 +1593,8 @@ screen in methodology §1.
 
 ### S-092 — Polymarket global Jan-favored market feed (the third venue's Jan stance, for H-144)
 - **Proposed:** 2026-12-05
-- **Status:** PROPOSED (supporting source — feeds H-144, a TESTING trade-track entry; bypasses the PROPOSED cap)
+- **Status:** TRIAL (entered 2026-12-07 — day-1 read landed; see Result; disposition deadline Dec 11)
+- **Result:** 2026-12-07 — TRIAL DAY-1 (results/s92_poly_global_jan_favored.jsonl, new file): the global Jan-favored market FLIPPED to 49.5% hike / 50.5% no-change (was 75% hike-favored Dec 5), bid 39/ask 60, vol $18.45k — cuts AGAINST H-144's fade. Trial bar: 1 of 5 reads pulled; needs 4 more + consumption by ≥1 H-144 evaluation. Deadline Dec 11.
 - **Integration:** SELF — Polymarket.com Gamma API (gamma-api.polymarket.com, keyless, public; same route as S-084, which resolved Dec 5): pull the 'Hike 25 bps or No change favored for January Fed on December 10?' event (slug hike-25-bps-or-no-change-favored-for-january-fed-on-december-10) daily through Dec 10, record the favored-outcome prices, and store in results/s92_poly_global_jan_favored.jsonl alongside the H-144 panel read. No signup, no key.
 - **Cost:** free; 1 Gamma call per day (Dec 5–10).
 - **Feeds:** H-144 (its Jan H0 fade adjudication — the global book's Jan stance is a second venue's read on the same meeting the Kalshi Jan H0 leg prices at 40.5c). Genuinely novel supply: the lab has the global Dec decision market (S-084) but no global read on the JANUARY meeting — and the Jan derivative is the only Polymarket market that speaks to the Jan path before the Dec decision.
@@ -1600,6 +1606,7 @@ screen in methodology §1.
 ### S-093 — NWS hourly-grid T-1 wedge feed (the H-124 build as a standing source)
 - **Proposed:** 2026-12-05
 - **Status:** PROPOSED (supporting source — feeds H-124, a TESTING trade-track entry; bypasses the PROPOSED cap)
+- **Result:** 2026-12-07 — TRIAL AT RISK: the Dec 6 nightly scan MISSED (no cron owner — no 20:00–22:00 local run landed; the H-124 row records it as NULL). Trial bar needs 3 nightly scans; 1 of 3 landed (Dec 5 dry run). Needs the Dec 7 scan TONIGHT + one more, or the trial fails on operations, not data. Disposition deadline extended to Dec 12 (the Dec 7 scan is tonight's shot).
 - **Integration:** SELF — h124_t1_wedge.py (built Dec 5, 2026; S-075 NWS hourly grid, api.weather.gov, keyless): nightly T-1 scan of 6 stations (NYC, CHI, DEN, AUS, MIA, LAX), computing MaxT_24h_LST − MaxT_daytime per station and flagging wedges ≥3.0°F; store in results/h124_t1_wedge.jsonl. No signup, no key. NOTE: the script is UNCOMMITTED pending Gemini review (blocked until Dec 21) — the feed runs from the working tree until then.
 - **Cost:** free; 6 NWS calls per nightly scan.
 - **Feeds:** H-124 (its T-1 trigger ledger — without a standing nightly scan the entry has no trigger source; the Dec 5 dry run proved the parse, but a one-off dry run is not a feed). Genuinely novel supply: a T-1 WEDGE series — the lab has morning ASOS residuals (H-117) and CLI settlement (S-074) but no T-1 evening forecast wedge, and the wedge is the entry's measurement.
@@ -1611,6 +1618,7 @@ screen in methodology §1.
 ### S-094 — BLS public API (release calendar + release values at print time, for the CPI/print-response family)
 - **Proposed:** 2026-12-06
 - **Status:** PROPOSED (supporting source — feeds H-088/H-092/H-135/H-139/H-145/H-146, all TESTING; bypasses the PROPOSED cap)
+- **Result:** 2026-12-07 — ROUTE VERIFIED (no result file yet): api.bls.gov returns CUUR0000SA0 latest Oct 2026 value 337.511 (keyless v1 works). Trial bar needs the Dec 10/11 print-time pulls + consumption by ≥1 CPI verdict evaluation. Disposition deadline Dec 11.
 - **Integration:** SELF — BLS public API v1 (api.bls.gov, keyless, no signup; series CUUR0000SA0 headline CPI m/m, CUSR0000SA0L1E core, WPUFD49207 PPI final demand). Pull the release calendar for the print dates (Nov CPI Dec 10, PPI Dec 11, Dec CPI Jan 13, 2027) and the release values at print time (08:30 ET) into results/s94_bls_releases.jsonl; verify each print date against the BLS schedule instead of web search. No signup, no key (v1 limits: 25 queries/day, 10 years per query — sufficient for release values; v2 with a free key only if the trial hits the limit).
 - **Cost:** free; ~1 call per print + 1 calendar pull per week.
 - **Feeds:** H-088/H-092/H-135 (the Nov/Dec CPI prints are their settlement truth — every CPI verdict scores the print vs the ladder mu and the nowcast, and today those prints are verified by web search, not a wired read); H-139/H-145/H-146 (the print-response family's Mar-leg scoring needs the actual release value at print time, not the consensus). Genuinely novel supply: the lab has the consensus (S-049) and the nowcast (S-006/S-015) but no wired BLS read — the release values themselves are fetched by hand each print, and the print DATES are verified by search.
@@ -1621,9 +1629,32 @@ screen in methodology §1.
 
 ### S-095 — Polymarket US (PMUS) Jan decision market feed (the US venue's Jan stance, for H-141/H-123)
 - **Proposed:** 2026-12-06
-- **Status:** PROPOSED (supporting source — feeds H-141/H-123, both TESTING; bypasses the PROPOSED cap)
+- **Status:** TRIAL (entered 2026-12-07 — day-1 read landed; see Result; disposition deadline Dec 10)
+- **Result:** 2026-12-07 — TRIAL DAY-1 (results/s95_pmus_jan_fed.jsonl, new file): PMUS Jan markets RESOLVED via gateway — hike25 rdc-usfed-fomc-2027-01-27-hike25 bid 56/ask 57 mid 56.5, last 57.0, OI 4,695.52; nochng rdc-usfed-fomc-2027-01-27-nochng bid 39/ask 40 mid 39.5, last 40.0, OI 2,485.15. Gaps vs Kalshi: +1.0c / −1.0c — venues agree, discount venue-wide. Trial bar: 1 of 3 reads pulled; needs 2 more + consumption by ≥1 H-141 evaluation. Deadline Dec 10.
 - **Integration:** SELF — PMUS gateway (pmus_client.py, already in the repo; same route as the S-067 pair routine and the H-081 PMUS CPI read): resolve the PMUS Jan 2027 Fed decision market (the Jan-meeting hike/hold outcomes), pull its BBO daily Dec 6–9, and store in results/s95_pmus_jan_fed.jsonl alongside the H-141 panel read. No signup, no key (PMUS keys already in place).
 - **Cost:** free; 1 PMUS gateway call per day (Dec 6–9).
 - **Feeds:** H-141 (its W_0 Jan discount — Pitch 2 today reads the polymarket.com global Jan market; the PMUS US book is the THIRD venue's read on the same Jan meeting, and the two venues have different participant pools: crypto-global vs US CFTC) and H-123 (the Jan-leg decision-day lag — a PMUS Jan read tells whether the lag is Kalshi-specific or venue-wide). Genuinely novel supply: the lab has the global Dec decision market (S-084) and the global Jan-favored meta-market (S-092) but no PMUS read on any JANUARY Fed outcome — and PMUS is the venue the T-003 pair harness already wires, so the read is one gateway call, not a new integration.
 - **Trial bar:** within 7 days, resolve the PMUS Jan decision market + pull 3 daily BBO reads (Dec 6–9) and show them consumed by ≥1 H-141 evaluation (a W_0 note citing the PMUS Jan price against the Kalshi Jan H25 leg and the ZQ fair).
 - **Viability:** the profitable edge is H-141's Jan-leg impulse-lag trade itself — if PMUS prices the Jan hike near the ZQ fair (66.6%) while Kalshi sits at 56.5c, the Kalshi discount is a venue lag worth trading; if PMUS agrees with Kalshi, the discount is a benchmark artifact and H-141's thesis dies before capital. The edge survives because nobody wires a US-venue Jan Fed book into a Kalshi Jan-leg screen — the pair harness wires Senate/Fed DEC pairs, not the Jan tenor. (Honest: the PMUS Jan market may not exist yet (the Dec market listed ~Nov 25; the Jan market may list after the Dec decision) — if it does not list by Dec 9, the trial fails on listing, not on the read, and the entry goes BLOCKED with a Dec 9 kill date; and a PMUS Jan price is a different contract (CFTC US) from the global book, so the three venues are not directly comparable without the S-039 settlement screen.)
+
+---
+
+### S-096 — Deribit ETH 25-delta skew feed (the wing-pricing input H-140 needs)
+- **Proposed:** 2026-12-07
+- **Status:** PROPOSED (supporting source — feeds H-140, a TESTING validation-track entry; bypasses the PROPOSED cap; disposition deadline Dec 14)
+- **Integration:** SELF — Deribit public API (keyless, same route as S-041/S-082/S-085): pull the 25-delta call and put IVs on the 11DEC26 ETH weekly daily (from the Deribit vol surface), compute the skew (25d call IV − 25d put IV), and store in results/s96_eth_25d_skew.jsonl alongside the H-140 daily read. No signup, no key.
+- **Cost:** free; ~1 Deribit call per day (the chain pull already happens for BTC/ETH IV).
+- **Feeds:** H-140 (its ATM wings are unquotable for a 5th straight day — a 25d skew series tells whether the wings are unquoted because makers skew the surface (a real pricing constraint) or because the ladder is empty for lack of takers (a quoting opportunity)) + H-132's ETH mirror (whose wing buy needs a skew read). Genuinely novel supply: the lab has ETH ATM IV (S-041/S-085) but no ETH SKEW series — and the wing price is the skew, not the ATM level.
+- **Trial bar:** within 7 days, pull the 25d skew on 3 days and show it consumed by ≥1 H-140 evaluation (a wing-quotability note citing the skew against the empty wing book).
+- **Viability:** the profitable edge is H-140's ETH wing trade itself — if the skew is wide, the wings are unquoted because makers will not quote them (a real constraint, and the wing trade is dead); if the skew is flat, the wings are empty for lack of takers and a resting wing order may fill. The edge survives because nobody wires a Deribit ETH skew into a Kalshi ETH-ladder screen. (Honest: Deribit's 25d surface is thin on ETH weeklies — the feed may show the skew is noise, and a 5-day unquotable streak already suggests the ladder, not the surface, is the constraint.)
+
+---
+
+### S-097 — FOMC SEP dots feed (the Dec 9 catalyst's second benchmark for H-123/H-133)
+- **Proposed:** 2026-12-07
+- **Status:** PROPOSED (supporting source — feeds H-123/H-133, both TESTING; bypasses the PROPOSED cap; disposition deadline Dec 11)
+- **Integration:** SELF — Fed SEP release (federalreserve.gov, public): at the Dec 9 14:00 ET release, pull the 2027 median dot + the dot distribution (count of dots at each 2027 level) and store in results/s97_sep_dots.jsonl alongside the H-123/H-133 decision-window read. No signup, no key.
+- **Cost:** free; 1 pull at the Dec 9 release.
+- **Feeds:** H-123 (decision-day Jan-leg lag) and H-133 (decision-day Mar-leg lag) — the SEP dots move the Jan/Mar legs independently of the decision itself; a dots-vs-ZQ read tells whether the leg moves track the dots or the decision. Genuinely novel supply: the lab has the decision outcome (ZQ + the three venue books) but no dots series — and the dots are the decision day's second shock, released at the same minute.
+- **Trial bar:** within 7 days, pull the Dec 9 dots + show them consumed by ≥1 H-123/H-133 decision-window evaluation (a lag note citing the dots move against the leg move).
+- **Viability:** the profitable edge is the decision-day lag itself — if the legs move with the dots, the lag is a dots lag, not a decision lag, and the trade's trigger is the SEP, not the rate announcement. The edge survives because nobody wires the SEP into a Kalshi Fed-leg screen at release time — the dots and the binary ladder live on different systems. (Honest: the SEP is one release — the trial is one shot; if the Dec 9 dots are unchanged, the feed has no signal to test and the trial is inconclusive by construction.)
