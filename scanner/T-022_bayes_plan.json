@@ -1,0 +1,42 @@
+{
+ "thesis": "T-022 (DRAFT) - H-133 FOMC Dec 9 -> Mar hike leg, contingent decision-day lag",
+ "catalyst": "2026-12-09 FOMC decision, 14:00 ET (window 14:00-16:00 ET)",
+ "prior": {
+  "mu": 0.0,
+  "sigma": 3.0,
+  "note": "skeptical default N(0,3c); market efficient until data"
+ },
+ "observations": [],
+ "portfolio_cents": 28306,
+ "positions": [
+  {
+   "name": "BUY YES KXFEDDECISION-27MAR-H25 x11, contingent on a HAWKISH decision (trigger + gap guard)",
+   "contracts": 11,
+   "entry_c": 58.0,
+   "fee_c": 2.0,
+   "factors": [
+    "fed-mar-2027"
+   ]
+  },
+  {
+   "name": "BUY YES KXFEDDECISION-27MAR-H0 x18, contingent on a DOVISH decision (trigger + gap guard)",
+   "contracts": 18,
+   "entry_c": 36.0,
+   "fee_c": 2.0,
+   "factors": [
+    "fed-mar-2027"
+   ]
+  }
+ ],
+ "notes": {
+  "arming": "Arming is decided AT THE DECISION on the single post-decision observation + MC loss check + factor bucket + a fresh red-team PASS. At draft time there are zero observations, so the posterior = the prior and PROBATIONARY_ARM = false. If the trigger does not fire, or the entry guards fail, the thesis closes not armed. NOTE: no red-team can run before the Dec 9 decision (Gemini credit outage to Dec 21), so this thesis CANNOT arm on its catalyst regardless of the gates.",
+  "trigger": "Pre-registered (H-133): the ZQ Mar bucket (E-based primary) moves >=4pp in the decision window AND the Mar leg has moved <50% of it by T+30m (print_time_read.py). If E-based and direct constructions disagree on direction or by >=4pp at the decision, the trigger is unscored (fail closed).",
+  "asymmetry": "The spread is the binding constraint: Mar H25 spread is 3c at baseline vs the <=2c entry guard, so the guard will likely FAIL unless the book tightens at the decision. The Mar leg sits between the two benchmarks (E-based 69.8% vs direct 49.7% vs leg 56.5) - the E-based primary is a choice, not a fact; H-145 adjudicates (verdict Dec 12), after this decision. Expected net edge is ~0c to +2c on either side (thin - stated, not hidden).",
+  "mutual_exclusivity": "The two listed positions are MUTUALLY EXCLUSIVE - one decision, one side fires (hot OR cool, never both). The brief's factor bucket double-counts both legs and is the conservative bound; the true at-decision bucket is the single fired leg's max loss ($6.60 hot / $6.84 cool). Re-run the brief at the decision with only the fired leg's position.",
+  "fee_assumption": "Taker fee ceil(0.07*C*P*(1-P)): hot side at 58c ask = ceil(0.07*1*0.58*0.42*100) = 2c; cool side at 36c ask = ceil(0.07*1*0.36*0.64*100) = 2c.",
+  "portfolio_source": "live Kalshi balance read Dec 8 via live_trade.portfolio_cents(live_trade.client()) = $283.06; probationary cap max(2.5% of portfolio, $2.50) = $7.08. Recompute from the live portfolio at the decision.",
+  "position_sizing": "Size = floor(cap_cents / (ask_cents + fee_cents)). Hot: floor(708/60) = 11 contracts H25 YES at 58c ask, max loss $6.60. Cool: floor(708/38) = 18 contracts H0 YES at 36c ask, max loss $6.84.",
+  "sigma_i": "3.0c for the single post-decision observation (declared up front): the T+30m read noise, including the ZQ strip's ~1-2pp decision-minute noise and the Kalshi spread noise at the decision.",
+  "factor_assumption": "No other open positions in fed-mar-2027 at plan time (T-022 is the first thesis on this factor; verify again at arming). factors.json entry 'T-022': {'factor': 'fed-mar-2027'} added with this draft - the live harness fails closed without one."
+ }
+}
