@@ -8,18 +8,18 @@ Per-family notes are hand-written commentary in the script's NOTES dict, current
 
 ## Funnel
 
-Funnel: 149 entries → 148 TESTING → 107 closed → 11 CONFIRMED → 5 theses → 0 armed → 0 traded. Bottleneck: theses → armed.
+Funnel: 153 entries → 152 TESTING → 113 closed → 11 CONFIRMED → 5 theses → 0 armed → 0 traded. Bottleneck: theses → armed.
 
 Definitions, all from this same parse: TESTING = entries that entered TESTING (closed + TESTING + BLOCKED); closed = CONFIRMED + REJECTED + INCONCLUSIVE + STALE; theses = distinct theses graduated on an explicit 'Tracking hypothesis' / 'Graduation package' line; armed = graduated theses that reached LIVE-ARMED (a thesis with a live order row counts as ever-armed even if its Status line no longer says so); traded = graduated theses with live order rows in live_trades.jsonl (none). 8 theses overall ever reached LIVE-ARMED (including pre-pipeline theses); 4 distinct theses in live_trades.jsonl overall (T-007, T-009, T-012, T-016), of which the non-pipeline ones are T-007, T-009, T-012, T-016 — so the pipeline's own traded count is 0.
 
 | Rank | Family | n | Conf | Rej | Inc | Stale | Testing | Queued | Blocked | Theses | Confirm rate | Status |
 |-----:|--------|---:|-----:|----:|----:|------:|--------:|-------:|--------:|-------:|-------------:|--------|
 | 1 | sums | 10 | 3 | 5 | 1 | 0 | 1 | 0 | 0 | 1 | 33% | dead |
-| 2 | cross-venue | 19 | 3 | 5 | 7 | 1 | 3 | 0 | 0 | 1 | 20% | live |
+| 2 | cross-venue | 19 | 3 | 6 | 8 | 1 | 1 | 0 | 0 | 1 | 18% | live |
 | 3 | btc-vol | 33 | 2 | 8 | 14 | 0 | 9 | 0 | 0 | 1 | 8% | live |
-| 4 | fed-term-structure | 11 | 0 | 4 | 4 | 0 | 3 | 0 | 0 | 1 | 0% | live |
-| 5 | cpi-ladder | 13 | 0 | 6 | 2 | 0 | 4 | 1 | 0 | 1 | 0% | live |
-| 6 | weather | 18 | 2 | 3 | 1 | 0 | 12 | 0 | 0 | 0 | 33% | live |
+| 4 | fed-term-structure | 11 | 0 | 4 | 5 | 0 | 2 | 0 | 0 | 1 | 0% | live |
+| 5 | cpi-ladder | 14 | 0 | 6 | 3 | 0 | 4 | 1 | 0 | 1 | 0% | live |
+| 6 | weather | 18 | 2 | 4 | 1 | 0 | 11 | 0 | 0 | 0 | 29% | live |
 | 7 | print-response | 8 | 1 | 0 | 4 | 2 | 1 | 0 | 0 | 0 | 20% | live |
 | 8 | component-to-aggregate | 4 | 0 | 0 | 4 | 0 | 0 | 0 | 0 | 0 | 0% | live |
 | 9 | awards | 1 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0% | live |
@@ -29,7 +29,7 @@ Definitions, all from this same parse: TESTING = entries that entered TESTING (c
 | 13 | quoting | 2 | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0% | live |
 | 14 | attention | 3 | 0 | 3 | 0 | 0 | 0 | 0 | 0 | 0 | 0% | dead |
 | 15 | sports | 9 | 0 | 3 | 5 | 1 | 0 | 0 | 0 | 0 | 0% | live |
-| 16 | level-gap | 13 | 0 | 5 | 0 | 0 | 8 | 0 | 0 | 0 | 0% | live |
+| 16 | level-gap | 16 | 0 | 5 | 1 | 0 | 10 | 0 | 0 | 0 | 0% | live |
 
 ## Per-family notes
 
@@ -57,7 +57,7 @@ Jan over-moved on the print (H-071 beta 2.38, reject direction); the H0 tail leg
 
 Graduated theses: T-013.
 
-### cpi-ladder (13 entries; members: H-005, H-012, H-013, H-045, H-052, H-058, H-068, H-077, H-088, H-092, H-135, H-142, H-152)
+### cpi-ladder (14 entries; members: H-005, H-012, H-013, H-045, H-052, H-058, H-068, H-077, H-088, H-092, H-135, H-142, H-152, H-156)
 
 The ladder tracks the nowcast within noise (H-045/H-052: between bars, and the print beat both anchors); the Nov ladder's mu is anchored near -0.02% while the nowcast is volatile (H-068/H-077). No lottery premium on CPI tails (H-005). Early-month nowcasts are unanchored: never use a day-2 nowcast as ground truth.
 
@@ -103,7 +103,7 @@ Not an edge on liquid books (H-050: resting orders earn -0.39c/fill; H-051: no R
 
 Kalshi tracks the sportsbook consensus within ~1c on average (H-062: mean 1.02c, no leg >=3.5c in 90 legs; H-056: injury gap 0.40c). Headlines are already in the consensus by read time. A sports edge needs a trigger the books do not price (in-game injury) or a sample the consensus misses.
 
-### level-gap (13 entries; members: H-053, H-067, H-073, H-083, H-127, H-133, H-139, H-141, H-143, H-144, H-145, H-149, H-151)
+### level-gap (16 entries; members: H-053, H-067, H-073, H-083, H-127, H-133, H-139, H-141, H-143, H-144, H-145, H-149, H-151, H-153, H-154, H-155)
 
 Dead as a level trade. Gaps whipsaw (H-067: -16.2c to +10.1c to +0.2c) and the venues move in opposite directions (H-073 sign agreement 1/4); the futures moves were positioning unwinds (S-043 COT), not information. A gap needs a persistence bar AND a sign-agreement check, and must never be scored against a stale benchmark (H-053).
 
