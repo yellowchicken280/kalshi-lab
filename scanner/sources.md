@@ -1667,7 +1667,7 @@ screen in methodology §1.
 
 ### S-097 — FOMC SEP dots feed (the Dec 9 catalyst's second benchmark for H-123/H-133)
 - **Proposed:** 2026-12-07
-- **Status:** TRIAL (entered 2026-12-10 — pull landed today; consumption pending H-123's Dec 11 verdict; disposition deadline Dec 11)
+- **Status:** ACTIVE (2026-12-12 — trial bar met: Dec 9 dots pulled Dec 10 and consumed by the H-123/H-133 Dec 11 verdict evaluations; next pull at the Mar 2027 SEP, feeds future decision-day entries)
 - **Result:** 2026-12-10 — TRIAL DAY-1 (results/s97_sep_dots.jsonl): Dec 9 SEP pulled — median 2027 rate 4.6% (was 4.1% Sep), implying two more hikes in 2027; distribution 9 dots at 4.625% (two hikes), 8 at 4.875% (three hikes), 1 at 3.625% (two cuts); 17/18 project ≥2 more increases; median 2028 4.1%, 2029 3.6%, longer-run 3.4% (was 3.2%). Decision 12-0 hike 25bp to 4.00–4.25%. HAWKISH for 2027 — consistent with the Jan leg's +9.0c move at the decision and the Mar leg's +4.5c by t120m. Consumption pending H-123's Dec 11 verdict (a lag note citing the dots move against the leg move).
 - **Integration:** SELF — Fed SEP release (federalreserve.gov, public): at the Dec 9 14:00 ET release, pull the 2027 median dot + the dot distribution (count of dots at each 2027 level) and store in results/s97_sep_dots.jsonl alongside the H-123/H-133 decision-window read. No signup, no key.
 - **Cost:** free; 1 pull at the Dec 9 release.
@@ -1769,3 +1769,22 @@ screen in methodology §1.
 - **Feeds:** H-130 (its Dec 4 + Dec 11 reads both degraded because no morning/close orderbook read was taken — the settlement value is recoverable from the BRTI noon average even when the book reads are missed, so the close leg of the test stays scoreable). Genuinely novel supply: the lab has Deribit index reads (S-041/S-085) but no CF BRTI series — and BRTI is the contract's own settlement index, not a proxy.
 - **Trial bar:** within 7 days, fetch the Dec 11 noon BRTI average and match it against the Kalshi expiration_value when it lands (or the Dec 18 noon fix if the Dec 11 value is unrecoverable). Disposition deadline Dec 14.
 - **Viability:** the profitable edge is H-130's Friday-noon compression itself — if the settlement leg is scoreable from the fix, the test survives a missed orderbook read; if not, the test needs both timed reads owned (the Dec 17 fix task). The edge survives because the fix is the settlement, not a proxy — nobody else wires it into a noon-ladder screen. (Honest: the CF public route may not serve the noon average without a key, and then the trial fails on access, not on the idea.)
+
+### S-106 — CME official ZQ settlement prices (the strip's settlement source, not a Yahoo proxy)
+- **Proposed:** 2026-12-12
+- **Status:** PROPOSED (supporting source — feeds the post-Dec-9 ZQ strip consumed by H-141/H-144/H-153/H-154/H-155/H-157/H-158/H-159; bypasses the PROPOSED cap; disposition deadline Dec 19)
+- **Integration:** SELF — CME Group public settlement files / delayed quotes for ZQ (30-day fed funds futures): pull official daily settlements for the front 6 contracts and diff against the Yahoo closes the strip uses; store in results/s106_cme_settlements.jsonl. No signup if the public file serves; VINNY fallback only if CME gates it (name the exact action then).
+- **Cost:** free if public; 1 pull/day.
+- **Feeds:** every ZQ-strip consumer — the strip's Jan/Mar fairs inherit Yahoo-close error (stale bars, unpublished settles: Nov 27 never published); official settlements remove the proxy layer. Genuinely novel supply: the lab has Yahoo closes (S-047) but no official settlement series.
+- **Trial bar:** within 7 days, pull official settlements on 3 days, diff vs Yahoo, show consumed by ≥1 strip evaluation (a fair recomputed on official settles).
+- **Viability:** the profitable edge is the print-response/band family's — a 1-2pp benchmark error is the size of the gaps being traded (H-144/H-155). The edge survives because the official file is public and nobody diffs it against the proxy. (Honest: CME may gate the file; then the trial fails on access.)
+
+### S-107 — Deribit DVOL BTC volatility index (a traded vol index vs the ATM point)
+- **Proposed:** 2026-12-12
+- **Status:** PROPOSED (supporting source — feeds H-147/H-160, both TESTING; bypasses the PROPOSED cap; disposition deadline Dec 19)
+- **Integration:** SELF — Deribit public API (keyless, S-041 route): pull DVOL (30d BTC implied vol index) daily alongside the ATM IV read; store in results/s107_dvol.jsonl.
+- **Cost:** free; 1 call/day.
+- **Feeds:** H-160 (weekend compression: does DVOL crush on weekends while the ladder tracks ATM, or vice versa?) + H-147 (crash-day tail richness vs index-level vol). Genuinely novel supply: the lab has point ATM IVs (S-041/S-082) but no vol-index series — DVOL integrates the smile the ATM point misses.
+- **Trial bar:** within 7 days, pull DVOL on 3 days (incl. one weekend day) and show consumed by ≥1 H-160/H-147 evaluation.
+- **Viability:** the profitable edge is the weekend/crash tail fade — if the ladder tracks DVOL better than ATM, the apparent compression is a smile artifact and the fade dies before capital; if it tracks neither, the gap is real. (Honest: DVOL is 30d tenor vs the daily ladder — tenor mismatch is the design caveat, same class as T-017's basis risk.)
+

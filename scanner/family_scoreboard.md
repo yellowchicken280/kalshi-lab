@@ -8,7 +8,7 @@ Per-family notes are hand-written commentary in the script's NOTES dict, current
 
 ## Funnel
 
-Funnel: 155 entries → 152 TESTING → 123 closed → 13 CONFIRMED → 5 theses → 0 armed → 0 traded. Bottleneck: theses → armed.
+Funnel: 157 entries → 154 TESTING → 126 closed → 13 CONFIRMED → 5 theses → 0 armed → 0 traded. Bottleneck: theses → armed.
 
 Definitions, all from this same parse: TESTING = entries that entered TESTING (closed + TESTING + BLOCKED); closed = CONFIRMED + REJECTED + INCONCLUSIVE + STALE; theses = distinct theses graduated on an explicit 'Tracking hypothesis' / 'Graduation package' line; armed = graduated theses that reached LIVE-ARMED (a thesis with a live order row counts as ever-armed even if its Status line no longer says so); traded = graduated theses with live order rows in live_trades.jsonl (none). 8 theses overall ever reached LIVE-ARMED (including pre-pipeline theses); 4 distinct theses in live_trades.jsonl overall (T-007, T-009, T-012, T-016), of which the non-pipeline ones are T-007, T-009, T-012, T-016 — so the pipeline's own traded count is 0.
 
@@ -17,11 +17,11 @@ Definitions, all from this same parse: TESTING = entries that entered TESTING (c
 | 1 | sums | 10 | 3 | 5 | 1 | 0 | 1 | 0 | 0 | 1 | 33% | dead |
 | 2 | cross-venue | 19 | 3 | 7 | 8 | 1 | 0 | 0 | 0 | 1 | 17% | live |
 | 3 | cpi-ladder | 14 | 1 | 6 | 5 | 0 | 1 | 1 | 0 | 1 | 8% | live |
-| 4 | btc-vol | 33 | 2 | 8 | 17 | 0 | 6 | 0 | 0 | 1 | 7% | live |
+| 4 | btc-vol | 34 | 2 | 8 | 18 | 0 | 6 | 0 | 0 | 1 | 7% | live |
 | 5 | fed-term-structure | 11 | 0 | 4 | 6 | 0 | 1 | 0 | 0 | 1 | 0% | live |
 | 6 | weather | 18 | 2 | 4 | 1 | 0 | 11 | 0 | 0 | 0 | 29% | live |
-| 7 | print-response | 8 | 1 | 0 | 4 | 2 | 1 | 0 | 0 | 0 | 20% | live |
-| 8 | level-gap | 18 | 1 | 5 | 2 | 0 | 8 | 2 | 0 | 0 | 12% | live |
+| 7 | print-response | 8 | 1 | 0 | 5 | 2 | 0 | 0 | 0 | 0 | 17% | live |
+| 8 | level-gap | 19 | 1 | 5 | 3 | 0 | 8 | 2 | 0 | 0 | 11% | live |
 | 9 | component-to-aggregate | 4 | 0 | 0 | 4 | 0 | 0 | 0 | 0 | 0 | 0% | live |
 | 10 | awards | 1 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0% | live |
 | 11 | fundamentals | 1 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0% | live |
@@ -51,7 +51,7 @@ The ladder tracks the nowcast within noise (H-045/H-052: between bars, and the p
 
 Graduated theses: T-018.
 
-### btc-vol (33 entries; members: H-010, H-011, H-072, H-074, H-076, H-078, H-084, H-085, H-086, H-087, H-089, H-093, H-094, H-095, H-097, H-099, H-102, H-104, H-106, H-107, H-108, H-110, H-115, H-120, H-126, H-128, H-130, H-132, H-134, H-137, H-140, H-147, H-150)
+### btc-vol (34 entries; members: H-010, H-011, H-072, H-074, H-076, H-078, H-084, H-085, H-086, H-087, H-089, H-093, H-094, H-095, H-097, H-099, H-102, H-104, H-106, H-107, H-108, H-110, H-115, H-120, H-126, H-128, H-130, H-132, H-134, H-137, H-140, H-147, H-150, H-160)
 
 Mixed, live. H-072 CONFIRMED on the literal bar but sign-split (2 weekend compressions + 1 crash-day expansion); H-078 INCONCLUSIVE (weekday mean |dev| 10.42% vs weekend 37.6%, bar missed by 0.42pp); the ladder over-responds to IV moves (H-074, ~140%, INCONCLUSIVE); the 5-day gap was horizon-contaminated (H-076, INCONCLUSIVE) and H-087 is the corrected test. T-017 stays DRAFT on the Argon EXIT.
 
@@ -71,7 +71,7 @@ Model-sensitive, not tradeable as a bias. H-004's +1.66F warmth gap is mostly NW
 
 Live family. CPI moved the Dec leg 81% of the futures move (H-070 print window); PPI (H-082) tests whether it generalizes. Score moves against the survey surprise (S-049), not the raw print, and anchor deltas to the pre-print level, not the test baseline. No closed entries yet, so the mechanical rank understates it — its next read is the Nov 13 PPI print.
 
-### level-gap (18 entries; members: H-053, H-067, H-073, H-083, H-127, H-133, H-139, H-141, H-143, H-144, H-145, H-149, H-151, H-153, H-154, H-155, H-157, H-158)
+### level-gap (19 entries; members: H-053, H-067, H-073, H-083, H-127, H-133, H-139, H-141, H-143, H-144, H-145, H-149, H-151, H-153, H-154, H-155, H-157, H-158, H-159)
 
 Dead as a level trade. Gaps whipsaw (H-067: -16.2c to +10.1c to +0.2c) and the venues move in opposite directions (H-073 sign agreement 1/4); the futures moves were positioning unwinds (S-043 COT), not information. A gap needs a persistence bar AND a sign-agreement check, and must never be scored against a stale benchmark (H-053).
 
