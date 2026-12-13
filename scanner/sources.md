@@ -1788,3 +1788,21 @@ screen in methodology §1.
 - **Trial bar:** within 7 days, pull DVOL on 3 days (incl. one weekend day) and show consumed by ≥1 H-160/H-147 evaluation.
 - **Viability:** the profitable edge is the weekend/crash tail fade — if the ladder tracks DVOL better than ATM, the apparent compression is a smile artifact and the fade dies before capital; if it tracks neither, the gap is real. (Honest: DVOL is 30d tenor vs the daily ladder — tenor mismatch is the design caveat, same class as T-017's basis risk.)
 
+
+### S-108 — BLS/Census/BEA release-time consensus archive (print surprise, timestamped)
+- **Proposed:** 2026-12-13
+- **Status:** PROPOSED (supporting source — feeds H-153/H-157/H-158 print-response entries; bypasses the PROPOSED cap; disposition deadline Dec 20)
+- **Integration:** SELF — archive the pre-print consensus + actual + surprise for PPI Dec 15 / retail Dec 16 / PCE Dec 23 from the publisher releases and the S-099 consensus route, timestamped before each print; store in results/s108_print_surprises.jsonl.
+- **Cost:** free; 3 prints.
+- **Feeds:** H-153/H-157/H-158 — print-response ratios are meaningless without the surprise sign/size recorded pre-print (H-090 lesson: big surprise, small futures move near the boundary). Novel supply: the lab records leg moves but no standing surprise archive.
+- **Trial bar:** within 7 days, archive ≥2 prints pre-release with surprise computed and consumed by ≥1 print-response evaluation.
+- **Viability:** the edge is the print-response family's; a surprise archive separates "leg lagged" from "print was priced" before capital. Honest: consensus source quality varies by print.
+
+### S-109 — Kalshi Fed-leg weekend quote tape (tenor drift panel)
+- **Proposed:** 2026-12-13
+- **Status:** PROPOSED (supporting source — feeds H-162/H-146/H-161, all TESTING; bypasses the PROPOSED cap; disposition deadline Dec 20)
+- **Integration:** SELF — Sat/Sun/Mon prod reads of Jan/Mar/Apr H25+H0 (existing client, CA egress), stored in results/s109_weekend_tenor_tape.jsonl with ZQ-close dates marked.
+- **Cost:** free; 3 reads/weekend.
+- **Feeds:** H-162 (weekend drift attribution) + H-146/H-161 — the drift panel currently depends on the daily job happening to read on weekends. Novel supply: no standing weekend tenor tape exists.
+- **Trial bar:** within 7 days, land 2 weekend windows (Sat→Sun, Sun→Mon) consumed by ≥1 H-162 evaluation.
+- **Viability:** if Mar weekend drift is systematic, the fade/level trades recur every weekend — a recurring trigger, the sprint's scarcest input. Honest: 6 windows is a small sample; basis risk stands.

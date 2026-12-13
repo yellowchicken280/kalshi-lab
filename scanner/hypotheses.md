@@ -4902,3 +4902,29 @@ Any market counts — sports, awards, weather, Fed, crypto, anything Kalshi list
 - **Result:** 2026-12-12 (Sat) entry read: ladder sigma $400, dev −6.4% vs horizon-scaled Deribit (13DEC26 ATM IV 36.52%, index ~$48,074) — tracks today, no compression, no trigger. Weekday control pending Dec 14.
 - **Verdict:** —
 - **Note:** Muse self-triage winner #2, 2026-12-12, ranked 2nd (24/35). Gemini triage SKIPPED — Gemini credit outage (to Dec 21); self-triage fallback per job banner.
+
+## H-161 — Mar H25 level gap vs ZQ direct bucket: buy YES on the weekend-cheapened back leg (Muse self-triage winner #1, 2026-12-13; trade-track)
+- **Status:** TESTING (trade-track, hard window: Dec 13–26, 2026, verdict Dec 27, 2026; owner hypothesis job)
+- **Market(s):** KXFEDDECISION-27MAR-H25; post-Dec-9 ZQ strip (mar27_hike direct bucket)
+- **Hypothesis:** Mar H25 at 55.5c mid sits 8.2c BELOW the ZQ direct Mar hike bucket (63.7%, Dec 11 close) after a −5.0c weekend drop with no benchmark move (Jan +1.0c, Apr −1.0c same window) — a tenor-specific level gap, not a curve repricing. The leg converges toward the direct bucket into the Dec 15 PPI / Dec 16 retail prints.
+- **Mechanism:** M-10 (tail legs vs ZQ buckets, Mar tenor) + H-145's adjudication that the direct bucket is the working Mar benchmark; distinct from H-139 (print impulse) and H-146 (drift recovery timing) — this is the level gap itself.
+- **Counterparty:** weekend retail/maker flow marking Mar off Jan headlines without the strip algebra. **Why-it-survives:** nobody wires the direct Mar bucket to the Kalshi Mar tab; 1c spread blocks sub-2c scalping but not an 8c gap. **Economics:** buy YES ask 56c, fee 2c, fair 63.7c → net +5.7c/contract at convergence; 8 contracts probationary ≈ +$0.46, 50 ≈ +$2.85. Honest: part of the gap may be settlement basis (ZQ monthly-average EFFR vs meeting outcome, H-096 flag).
+- **Trade shape:** leg KXFEDDECISION-27MAR-H25, BUY YES, ask ≤58c, spread 1c, fee 2c, size 8 probationary, marketable via CA egress. Pre-arm bar: gap ≥5c on 2 consecutive reads incl. one post-print (Dec 15/16) with spread ≤2c → thesis draft same day (red-team blocked to Dec 21, arming waits).
+- **Test:** daily read (leg + strip mar27_hike) Dec 13–26. Verdict bar: CONFIRM if gap halves (≤4.1c) by Dec 20 or leg ≥60c with benchmark flat; REJECT if gap ≥8c through Dec 20 with benchmark flat; INCONCLUSIVE if benchmark moves >5pp (gap closes from the benchmark side). Sample: ~10 reads. Free.
+- **Catalyst:** PPI Dec 15, retail sales Dec 16, PCE Dec 23, 2026.
+- **Source:** post-Dec-9 ZQ strip + prod leg reads. Results in results/h161_mar_level_gap.jsonl.
+- **Result:** 2026-12-13 entry read: Mar H25 55/56 (mid 55.5c, −5.0c vs Dec 12) vs direct 63.7% (Dec 11 close) → gap −8.2c. Jan 74/75 vs 80.4% (−5.9), Apr 18/20 vs 17.6% (+1.4 rich) — near tenors cheap, Apr rich.
+- **Verdict:** —
+- **Note:** Muse self-triage winner #1, 2026-12-13, ranked 1st (27/35). Gemini triage SKIPPED — Gemini credit outage (to Dec 21); self-triage fallback per job banner.
+
+## H-162 — Weekend tenor-drift attribution: is no-benchmark drift Mar-specific? (Muse self-triage winner #2, 2026-12-13; validation-track, adjudicates H-161 + H-146)
+- **Status:** TESTING (validation-track, hard window: Dec 13–27, 2026, verdict Dec 28, 2026; owner hypothesis job; adjudicates H-161/H-146; does not count toward trade-track WIP cap)
+- **Market(s):** KXFEDDECISION-27JAN/MAR/APR-H25 weekend moves vs ZQ closes
+- **Hypothesis:** No-benchmark weekend drift concentrates in the Mar leg (today Jan +1.0 / Mar −5.0 / Apr −1.0 with no ZQ close) because Mar makers reprice once daily off stale flow, while Jan (front, deep) and Apr (thin but anchored) barely move. If drift is Mar-specific, H-146's fade and H-161's level gap are the same artifact; if all tenors drift, it is curve-wide weekend illiquidity and neither trade is tenor-specific.
+- **Mechanism:** M-05 term-structure, weekend-drift slot. **Counterparty:** n/a (validation). **Why-it-survives:** weekend tenor panel is free from existing reads and nobody scores it. **Economics:** n/a; value is adjudicating H-161/H-146 before either arms.
+- **Test:** each Sat→Sun and Sun→Mon window Dec 13–27 (6 windows): Jan/Mar/Apr mid changes with no intervening ZQ close. Verdict bar: CONFIRM (Mar-specific) if |Mar move| ≥3c and ≥2x both other tenors on ≥3 windows; REJECT if moves are curve-wide (all same-sign within 2c) on ≥3; INCONCLUSIVE otherwise. Sample: 6 windows. Free.
+- **Catalyst:** weekend closes Dec 13–14, 19–21, 26–27, 2026 (recurring).
+- **Source:** prod leg reads + ZQ strip dates. Results in results/h162_tenor_drift_attribution.jsonl.
+- **Result:** 2026-12-13 entry read (Sat→Sun): Jan +1.0c, Mar −5.0c, Apr −1.0c, no ZQ close — Mar-specific direction, 1 window.
+- **Verdict:** —
+- **Note:** Muse self-triage winner #2, 2026-12-13, ranked 2nd (24/35). Gemini triage SKIPPED — Gemini credit outage (to Dec 21).
