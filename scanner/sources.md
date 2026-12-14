@@ -1513,7 +1513,7 @@ screen in methodology §1.
 - **Result:** 2026-12-04 — DRY RUN NOT SCORED (no result file): the payrolls-print dry run did not resolve the global Dec FOMC market — Gamma API slug guesses (fed-decision-in-december, will-the-fed-cut-rates-in-december, fed-rate-decision-december-2026) all 404; tag_slug=federal-reserve returns unrelated markets; /markets and /events search returns politics. The Dec 9 decision-window read is the remaining trial shot; if the route does not resolve by Dec 7, the source is rejected as unusable (route failure, not a data failure). H-136's dry-run evaluation is unscored on the same basis.
 ### S-085 — Deribit ETH fixed-expiry IV (S-082's ETH sibling for the IV-response generalization)
 - **Proposed:** 2026-11-30
-- **Status:** TRIAL (entered 2026-12-07 — day-1 audit read landed; see Result; disposition deadline Dec 14)
+- **Status:** REJECTED (2026-12-14 — trial bar unmet at Dec 14 deadline: 1 audit read Dec 7, no ETH IV-rise session, no R_rise consumed by any evaluation; H-140 carries its own fixed-expiry reads)
 - **Integration:** SELF — Deribit public API (keyless, same route as S-041/S-082): for each ETH clean IV-rise session, compute the ATM IV on a FIXED expiry (the 11DEC26 ETH weekly) and recompute R_rise on it; store in results/s85_eth_fixed_expiry_iv.jsonl alongside the h102 rows. No signup, no key.
 - **Cost:** free; ~2 Deribit calls per session (the chain pull already happens for BTC).
 - **Feeds:** the future ETH daily-ladder IV-response entry (M-03's untested slot: other crypto ladders). Genuinely novel supply: a FIXED-TENOR ETH IV series — the lab has the expiry-after-close ETH IV (S-041, which rolls every day; H-102's weekend test used it) and the BTC fixed-expiry strip (S-082), but no fixed-tenor ETH IV, and H-102's one scored weekend is roll-confounded the same way H-110's sessions were.
@@ -1594,7 +1594,7 @@ screen in methodology §1.
 
 ### S-091 — ZQ intraday bar-freshness feed (5m-bar staleness at print pre-windows)
 - **Proposed:** 2026-12-04
-- **Status:** PROPOSED (supporting source — feeds H-090/H-096/H-098/H-109/H-114/H-139/H-145, all TESTING; bypasses the PROPOSED cap)
+- **Status:** DEPRECATED (2026-12-14 — PROPOSED past Dec 11 disposition deadline, no trial, no result file; print-response scoring is close-to-close per H-109)
 - **Result:** 2026-12-07 — NO NEW READ: no print today; first scored window is the Dec 9 FOMC pre-window (t0−5m). Disposition deadline Dec 11.
 - **Integration:** SELF — fedwatch_fallback.intraday_probs (S-047): at each print's pre window (t0−5m) and post window (t0+5m), record each ZQ contract's last-bar timestamp + age in minutes alongside the computed probabilities; store in results/s91_zq_bar_freshness.jsonl. No signup, no key (the strip already runs).
 - **Cost:** free; ~0 new calls (the intraday pull already happens per print).
@@ -1619,7 +1619,7 @@ screen in methodology §1.
 
 ### S-093 — NWS hourly-grid T-1 wedge feed (the H-124 build as a standing source)
 - **Proposed:** 2026-12-05
-- **Status:** PROPOSED (supporting source — feeds H-124, a TESTING trade-track entry; bypasses the PROPOSED cap)
+- **Status:** TRIAL (2026-12-14 — feed functioning: Dec 9 evening scan both passes consumed by H-124 FIXED; original Dec 5–7 trial bar missed on operations, re-aimed: 3 nightly scans consumed by H-124 by Dec 21)
 - **Result:** 2026-12-07 — TRIAL AT RISK: the Dec 6 nightly scan MISSED (no cron owner — no 20:00–22:00 local run landed; the H-124 row records it as NULL). Trial bar needs 3 nightly scans; 1 of 3 landed (Dec 5 dry run). Needs the Dec 7 scan TONIGHT + one more, or the trial fails on operations, not data. Disposition deadline extended to Dec 12 (the Dec 7 scan is tonight's shot).
 - **Integration:** SELF — h124_t1_wedge.py (built Dec 5, 2026; S-075 NWS hourly grid, api.weather.gov, keyless): nightly T-1 scan of 6 stations (NYC, CHI, DEN, AUS, MIA, LAX), computing MaxT_24h_LST − MaxT_daytime per station and flagging wedges ≥3.0°F; store in results/h124_t1_wedge.jsonl. No signup, no key. NOTE: the script is UNCOMMITTED pending Gemini review (blocked until Dec 21) — the feed runs from the working tree until then.
 - **Cost:** free; 6 NWS calls per nightly scan.
@@ -1631,7 +1631,7 @@ screen in methodology §1.
 
 ### S-094 — BLS public API (release calendar + release values at print time, for the CPI/print-response family)
 - **Proposed:** 2026-12-06
-- **Status:** PROPOSED (supporting source — feeds H-088/H-092/H-135/H-139/H-145/H-146, all TESTING; bypasses the PROPOSED cap)
+- **Status:** DEPRECATED (2026-12-14 — PROPOSED past Dec 11 disposition deadline, route verified Dec 7 but no print-time pulls landed, no result file; S-104/S-108 cover calendar/surprise)
 - **Result:** 2026-12-07 — ROUTE VERIFIED (no result file yet): api.bls.gov returns CUUR0000SA0 latest Oct 2026 value 337.511 (keyless v1 works). Trial bar needs the Dec 10/11 print-time pulls + consumption by ≥1 CPI verdict evaluation. Disposition deadline Dec 11.
 - **Integration:** SELF — BLS public API v1 (api.bls.gov, keyless, no signup; series CUUR0000SA0 headline CPI m/m, CUSR0000SA0L1E core, WPUFD49207 PPI final demand). Pull the release calendar for the print dates (Nov CPI Dec 10, PPI Dec 11, Dec CPI Jan 13, 2027) and the release values at print time (08:30 ET) into results/s94_bls_releases.jsonl; verify each print date against the BLS schedule instead of web search. No signup, no key (v1 limits: 25 queries/day, 10 years per query — sufficient for release values; v2 with a free key only if the trial hits the limit).
 - **Cost:** free; ~1 call per print + 1 calendar pull per week.
@@ -1656,7 +1656,7 @@ screen in methodology §1.
 
 ### S-096 — Deribit ETH 25-delta skew feed (the wing-pricing input H-140 needs)
 - **Proposed:** 2026-12-07
-- **Status:** PROPOSED (supporting source — feeds H-140, a TESTING validation-track entry; bypasses the PROPOSED cap; disposition deadline Dec 14)
+- **Status:** DEPRECATED (2026-12-14 — PROPOSED past Dec 14 disposition deadline, no trial started, no result file; H-140 wing-quotability question stands without it)
 - **Integration:** SELF — Deribit public API (keyless, same route as S-041/S-082/S-085): pull the 25-delta call and put IVs on the 11DEC26 ETH weekly daily (from the Deribit vol surface), compute the skew (25d call IV − 25d put IV), and store in results/s96_eth_25d_skew.jsonl alongside the H-140 daily read. No signup, no key.
 - **Cost:** free; ~1 Deribit call per day (the chain pull already happens for BTC/ETH IV).
 - **Feeds:** H-140 (its ATM wings are unquotable for a 5th straight day — a 25d skew series tells whether the wings are unquoted because makers skew the surface (a real pricing constraint) or because the ladder is empty for lack of takers (a quoting opportunity)) + H-132's ETH mirror (whose wing buy needs a skew read). Genuinely novel supply: the lab has ETH ATM IV (S-041/S-085) but no ETH SKEW series — and the wing price is the skew, not the ATM level.
@@ -1762,7 +1762,7 @@ screen in methodology §1.
 
 ### S-105 — CF Benchmarks BRTI noon fix feed (the settlement value for the BTC noon ladders, H-130)
 - **Proposed:** 2026-12-11
-- **Status:** TRIAL (supporting source — feeds H-130, TESTING; bypasses the PROPOSED cap; disposition deadline Dec 14)
+- **Status:** DEPRECATED (2026-12-14 — CF Benchmarks API unreachable from VM Dec 11, no free route to noon BRTI found by deadline, no result file; H-130 fix task Dec 17 stands)
 - **Result:** 2026-12-11 — TRIAL DAY-1 ATTEMPT: the CF Benchmarks API endpoint (api.cfbenchmarks.com/v1/values?index=BRTI) is unreachable from this VM (HTTP 000 — DNS/egress, same class as the api.meta.ai block); the public index page loads (HTTP 200, ~1MB, JS-heavy) but the noon average is not extractable from it as fetched. Next step: find the CF public data endpoint or parse the page's embedded data by Dec 14; if no free route serves the noon average, DEPRECATED with reason.
 - **Integration:** SELF — CF Benchmarks public route for the Bitcoin Real-Time Index (BRTI) noon average: the 60-second average before 12:00 ET is the KXBTCD-****12 settlement value. Store the noon fix + the Kalshi expiration_value (once it publishes) in results/s105_brti_noon.jsonl. No signup, no key (if the public route serves it).
 - **Cost:** free; ~1 pull per Friday.
@@ -1806,3 +1806,21 @@ screen in methodology §1.
 - **Feeds:** H-162 (weekend drift attribution) + H-146/H-161 — the drift panel currently depends on the daily job happening to read on weekends. Novel supply: no standing weekend tenor tape exists.
 - **Trial bar:** within 7 days, land 2 weekend windows (Sat→Sun, Sun→Mon) consumed by ≥1 H-162 evaluation.
 - **Viability:** if Mar weekend drift is systematic, the fade/level trades recur every weekend — a recurring trigger, the sprint's scarcest input. Honest: 6 windows is a small sample; basis risk stands.
+
+### S-110 — FOMC minutes release text + calendar feed (Fed Board)
+- **Proposed:** 2026-12-14
+- **Status:** PROPOSED (supporting source — feeds H-164, TESTING; bypasses the PROPOSED cap; disposition deadline Dec 21)
+- **Integration:** SELF — federalreserve.gov FOMC calendar + minutes release page (keyless): archive release timestamp, full text, and participant-projection language diff vs statement; store in results/s110_fomc_minutes.jsonl.
+- **Cost:** free; 8 releases/yr.
+- **Feeds:** H-164 (Dec 30 minutes Mar lag) and the recurring M-01 minutes slot. Novel supply: lab has statement/SEP (S-097) but no minutes text archive.
+- **Trial bar:** within 7 days, archive the Dec 30 release schedule + Dec 9 statement baseline and show consumption by H-164's Dec 29 baseline.
+- **Viability:** minutes move the back leg in thin holiday books; a timestamped text archive separates parsing lag from no-news. Honest: most minutes are non-events (|ΔZQ| <4pp → INCONCLUSIVE).
+
+### S-111 — Kalshi Fed-leg Monday-reopening trade tape (flow, not quotes)
+- **Proposed:** 2026-12-14
+- **Status:** PROPOSED (supporting source — feeds H-163/H-162, TESTING; bypasses the PROPOSED cap; disposition deadline Dec 21)
+- **Integration:** SELF — Kalshi prod trade tape for Jan/Mar/Apr H25 Sun→Mon windows (existing client, CA egress): taker side, size, price; store in results/s111_monday_tape.jsonl.
+- **Cost:** free; 2 windows/weekend.
+- **Feeds:** H-163 (is Monday catch-up flow-driven or maker re-mark?) + H-162 attribution. Novel supply: S-109 is quotes; no Fed-leg trade-flow tape exists.
+- **Trial bar:** within 7 days, land the Dec 19–21 Sun→Mon tape consumed by ≥1 H-163 evaluation.
+- **Viability:** if catch-up is one maker re-mark with no flow, the Sunday buy fills against stale quotes — the tradeable version. Honest: tape may show flow already arbitraged it.

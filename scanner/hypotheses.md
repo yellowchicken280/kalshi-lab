@@ -4292,7 +4292,7 @@ Any market counts — sports, awards, weather, Fed, crypto, anything Kalshi list
 
 ## H-132 — Clean-IV-rise wing buy: the +1σ upside YES on IV-rise days (Muse self-triage winner #2, 2026-11-29; trade-track)
 - **Proposed:** 2026-11-29 (Muse self-triage winner #2, 2026-11-29 — Hydrogen triage blocked on the Gemini budget gate, $9.20 > ~$9; Muse ranked it 2nd)
-- **Status:** TESTING (trade-track, hard window: Nov 30–Dec 13, 2026, verdict Dec 14, 2026; owner hypothesis job)
+- **Status:** INCONCLUSIVE (2026-12-14 — window closed with 0 clean IV-rise sessions scored of 5 required; see Verdict)
 - **Market(s):** KXBTCD daily ladder; Deribit BTC options (S-041)
 - **Hypothesis:** On clean IV-rise days (Deribit IV +≥2pp, spot <2.5%) the daily ladder under-responds — R_rise (Δσ_Kalshi / Δσ_Deribit) was 0.433 on Nov 25 and 0.082 on Nov 29, both inside the <0.70 confirm band — so the +1σ upside wing YES is underpriced at the morning read and gains as the ladder catches up by the close.
 - **Mechanism:** M-09 IV-sensitivity, lag form. Distinct from H-110 (validation of the ratio) and H-097 (5-day IV-response, crush side) and H-085 (bought daily tails on crush days — this buys wings on RISE days).
@@ -4313,7 +4313,7 @@ Any market counts — sports, awards, weather, Fed, crypto, anything Kalshi list
   2026-12-02 (day-14, NO IV-RISE SESSION — results/h132_iv_rise_wing_buy.jsonl): no IV-rise session (IV fell -5.73pp to 45.53%, spot +1.06% vs Nov 30). R_rise unscorable — the <0.50 confirm leg is unmet. Wing +1σ leg T60249.99 YES 10/11 (mid 10.5c) at target $60,136.64. Verdict Dec 14.
   2026-11-30 (session 3 — results/h132_wing_trade.jsonl): R_rise 2.60 (fails the <0.50 confirm leg); wing T59749.99 YES 20/21 mid 20.5c. Pre-arm bar unmet. Verdict Dec 14.
   2026-11-29 (day-1, first read — results/h132_iv_rise_wing_buy.jsonl): clean IV-rise session 2 (IV +9.41pp, spot +0.94%, R_rise 0.082). Wing +1σ leg T60499.99 fit-implied ~15.6c at the morning read (the observed mid was not persisted by the morning driver — driver gap, noted). Convergence read MISSED (no midday read owner; the wing's book had collapsed to a 5/99 stub by 10:20 PT). Pre-arm bar 1 of 2 on the ratio, 0 of 1 on convergence. Verdict Dec 14.
-- **Verdict:** —
+- **Verdict:** INCONCLUSIVE (2026-12-14) — hard window Nov 30–Dec 13 closed with 0 clean IV-rise sessions scored since Nov 29 (sample bar 5): IV fell or spot broke the <2.5% gate every read Dec 2–9 (crash Dec 3–5, rebound Dec 6–9), and no Dec 10–13 clean session was recorded. Neither CONFIRM (wing +3c on 3 of 5, R_rise <0.50) nor REJECT is reachable; the two founding sessions were roll-confounded (Nov 29 fixed-expiry R_rise 4.73, not 0.082). Lesson in learnings.md.
 - **Note:** Muse self-triage winner #2, 2026-11-29 (Hydrogen triage blocked on the budget gate). Red-team flags carried as falsification pressure: the convergence leg is unproven and currently unmeasured (no midday read owner — the same process gap as H-110's wing-ask capture, 6 straight misses); the expiry roll confounds both clean sessions (Nov 25 25→26NOV26, Nov 29 29→30NOV26), so the fixed-expiry R_rise recomputation (a one-off analysis on H-110, not a separate entry) must land before any thesis draft; and the wing's book collapses within ~1h of the morning read, so the entry window is narrow and the exit is the settlement, not a midday quote.
 
 ## H-133 — FOMC decision-day Mar-leg lag: does the back leg under-move on the decision itself? (Muse self-triage winner #1, 2026-11-30; trade-track, contingent)
@@ -4928,3 +4928,37 @@ Any market counts — sports, awards, weather, Fed, crypto, anything Kalshi list
 - **Result:** 2026-12-13 entry read (Sat→Sun): Jan +1.0c, Mar −5.0c, Apr −1.0c, no ZQ close — Mar-specific direction, 1 window.
 - **Verdict:** —
 - **Note:** Muse self-triage winner #2, 2026-12-13, ranked 2nd (24/35). Gemini triage SKIPPED — Gemini credit outage (to Dec 21).
+
+---
+
+## H-163 — Monday-reopen Jan catch-up: buy the weekend-cheapened front leg Sunday, exit Monday (Muse self-triage winner #1, 2026-12-14; trade-track)
+- **Proposed:** 2026-12-14 (Muse self-triage — Hydrogen SKIPPED, Gemini credit outage to Dec 21)
+- **Status:** TESTING (trade-track, hard window: Dec 14–28, 2026, verdict Dec 29, 2026; owner hypothesis job)
+- **Market(s):** KXFEDDECISION-27JAN-H25; ZQ strip (Dec 11 close jan27_hike 80.4%)
+- **Hypothesis:** The Jan H25 leg cheapens over the weekend with no benchmark move and catches up Monday: Sun Dec 13 mid 74.5c (gap −5.9c vs ZQ 80.4%) → Mon Dec 14 79/80, mid 79.5c (+5.0c, gap −0.9c), while Mar moved only +1.0c and Apr −0.5c. Buying YES Sunday at a ≥3c weekend discount captures the Monday reopening convergence.
+- **Mechanism:** M-05 term-structure / weekend-illiquidity slot, front-leg form. Distinct from H-162 (validation: is drift Mar-specific — today's Sun→Mon window says the catch-up is Jan-specific) and H-161 (Mar level gap).
+- **Counterparty:** weekend takers/makers marking the front leg off stale Friday flow with no ZQ close to anchor to. **Why-it-survives:** the futures benchmark does not trade the weekend gap the same way; nobody wires the Friday ZQ close into a Sunday Kalshi screen.
+- **Economics:** entry ask ~75c Sunday, Monday exit bid ~79c = +4c gross, fee ~2c round trip at these prices, net ~+2c/contract; probationary size 3 contracts at 75c ($2.25 max loss) ≈ +$0.06/trigger honest-small, ~+$4 at 200 contracts if depth holds (Mon ask depth 27,486). Edge dies if weekend discount <3c.
+- **Trade shape:** leg KXFEDDECISION-27JAN-H25, BUY YES Sunday if mid ≥3c below Friday ZQ jan27_hike with spread ≤2c, ask ≤78c, fee 2c, size 3 probationary, marketable via CA egress; exit Monday morning bid. Pre-arm bar: 2 weekends with ≥3c Sunday discount AND ≥50% Monday recovery net of fees → thesis draft (red-team blocked to Dec 21).
+- **Test:** weekends Dec 19–21 and Dec 26–28 (2 windows; Dec 14 baseline post-move): Sunday mid vs Friday ZQ, Monday mid recovery. Verdict bar: CONFIRM if both windows show ≥3c discount and ≥50% recovery; REJECT if either discount <3c or recovery ≤0; INCONCLUSIVE if benchmark moves >5pp over a weekend (news weekend). Sample: 2 weekends. Free.
+- **Catalyst:** weekends Dec 19–21, Dec 26–28 (recurring); PPI Dec 15 / retail Dec 16 set the Friday benchmark.
+- **Source:** Kalshi prod via CA egress; post-Dec-9 ZQ strip. Results in results/h163_monday_reopen_jan.jsonl.
+- **Result:** 2026-12-14 entry read: Jan 79/80 mid 79.5 (+5.0c vs Sun 74.5), gap −0.9c vs ZQ 80.4% (Dec 11 close). Mar +1.0, Apr −0.5 same window.
+- **Verdict:** —
+
+---
+
+## H-164 — FOMC minutes Dec 30 → Mar H25 lag: does the back leg under-move the minutes? (Muse self-triage winner #2, 2026-12-14; trade-track, contingent)
+- **Proposed:** 2026-12-14 (Muse self-triage — Hydrogen SKIPPED, Gemini credit outage to Dec 21)
+- **Status:** TESTING (trade-track, contingent; hard window: Dec 29–31, 2026, verdict Jan 2, 2027; owner hypothesis job)
+- **Market(s):** KXFEDDECISION-27MAR-H25; ZQ strip mar27_hike
+- **Hypothesis:** On the Dec 8–9 FOMC minutes (Wed Dec 30, 14:00 ET, Fed calendar verified Dec 14), the Mar H25 leg moves <50% of the ZQ Mar direct-bucket move in the release window — M-01's untested minutes slot, back-leg form (H-041's Jan minutes test went STALE unowned; H-139 covers Tier-1 prints, not minutes).
+- **Mechanism:** M-01 print-response + M-05 term structure, minutes slot. Thin holiday-week books amplify the lag.
+- **Counterparty:** Mar makers anchoring to the Jan leg / stale holiday flow. **Why-it-survives:** minutes are a text release with no headline number; futures reprice on parsing, the binary back leg reprices last, and nobody wires the intraday ZQ Mar move into a Kalshi screen that week.
+- **Economics:** if ZQ Mar moves ≥4pp and leg <50%, catch-up ~2c; buy YES ask ~57c today, fee 2c, size 4 probationary ($2.28 max loss), net ~0–2c/contract — honest-small single event; value is the recurring minutes slot (8/yr).
+- **Trade shape:** leg KXFEDDECISION-27MAR-H25, BUY YES (or NO if shock down) at ask ≤62c, spread ≤2c, fee 2c, size 4 probationary, marketable via CA egress, only if |ΔZQ Mar| ≥4pp and leg pass-through <50% at T+30m. Pre-arm bar: trigger fires + ≥50% catch-up by Dec 31 close → thesis draft for the next minutes.
+- **Test:** baseline Dec 29 close + Dec 30 pre-release read; T+30m and Dec 31 close reads; ZQ scored on Dec 30 close strip. Verdict bar: CONFIRM if pass-through <50% on |ΔZQ Mar| ≥4pp with ≥50% catch-up by Dec 31; REJECT if pass-through ≥80%; INCONCLUSIVE if |ΔZQ Mar| <4pp (non-event minutes). Sample: 1 release. Free.
+- **Catalyst:** FOMC minutes Wed Dec 30, 2026, 14:00 ET (verified Dec 14 via Fed calendar reporting).
+- **Source:** Kalshi prod via CA egress; ZQ strip. Results in results/h164_minutes_mar_lag.jsonl.
+- **Result:** 2026-12-14 entry baseline: Mar 56/57 mid 56.5 vs direct 63.7% (Dec 11 close), gap −7.2c. Re-baseline Dec 29.
+- **Verdict:** —
