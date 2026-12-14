@@ -342,7 +342,7 @@ RELEASES = {
     "payrolls-nov": ("Nov Payrolls", date(2026, 12, 4), time(8, 30)),
     "fomc-dec": ("Dec FOMC decision", date(2026, 12, 9), time(14, 0)),
     "cpi-nov": ("Nov CPI", date(2026, 12, 10), time(8, 30)),
-    "ppi-nov": ("Nov PPI", date(2026, 12, 11), time(8, 30)),
+    "ppi-nov": ("Nov PPI", date(2026, 12, 15), time(8, 30)),  # date corrected Dec 14: BLS has Nov PPI Tue Dec 15, not Dec 11 (verified Dec 11)
     # NOTE (v-fallback BLOCKER, round 6): the ZQ strip SUNSETS at the
     # Dec 9 14:00 ET decision — fomc-dec t2m/t120m (post-decision) and
     # ALL cpi-nov / ppi-nov windows have no benchmark until the
