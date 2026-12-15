@@ -1,0 +1,40 @@
+{
+ "thesis": "T-023 (DRAFT) - H-161 Mar H25 level gap vs ZQ direct bucket",
+ "catalyst": "2026-12-16 retail sales / 2026-12-23 PCE / 2026-12-30 minutes (repricing forcing events); hold to Dec 26",
+ "prior": {
+  "mu": 0.0,
+  "sigma": 3.0,
+  "note": "skeptical default N(0,3c); market efficient until data"
+ },
+ "observations": [
+  [
+   5.2,
+   4.0
+  ],
+  [
+   4.2,
+   4.0
+  ],
+  [
+   7.4,
+   4.0
+  ]
+ ],
+ "portfolio_cents": 28306,
+ "positions": [
+  {
+   "name": "BUY YES KXFEDDECISION-27MAR-H25 x11 at 58c ask",
+   "contracts": 11,
+   "entry_c": 58.0,
+   "fee_c": 2.0,
+   "factors": [
+    "fed-mar-2027"
+   ]
+  }
+ ],
+ "notes": {
+  "arming": "BLOCKED until Dec 21: no red-team PASS available (Gemini credit outage). Re-read gap/book/portfolio at arming; arm only if gap >=5c fresh, gate_check PASS, red-team clean.",
+  "sigma_i": "4c declared: gap may be structural binary discount (H-148 venue-wide precedent), not convergence.",
+  "portfolio_source": "Dec 8 live read $283.06; recompute at arming."
+ }
+}

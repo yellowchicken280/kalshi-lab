@@ -8,7 +8,7 @@ Per-family notes are hand-written commentary in the script's NOTES dict, current
 
 ## Funnel
 
-Funnel: 159 entries → 156 TESTING → 126 closed → 13 CONFIRMED → 5 theses → 0 armed → 0 traded. Bottleneck: theses → armed.
+Funnel: 161 entries → 158 TESTING → 127 closed → 13 CONFIRMED → 5 theses → 0 armed → 0 traded. Bottleneck: theses → armed.
 
 Definitions, all from this same parse: TESTING = entries that entered TESTING (closed + TESTING + BLOCKED); closed = CONFIRMED + REJECTED + INCONCLUSIVE + STALE; theses = distinct theses graduated on an explicit 'Tracking hypothesis' / 'Graduation package' line; armed = graduated theses that reached LIVE-ARMED (a thesis with a live order row counts as ever-armed even if its Status line no longer says so); traded = graduated theses with live order rows in live_trades.jsonl (none). 8 theses overall ever reached LIVE-ARMED (including pre-pipeline theses); 4 distinct theses in live_trades.jsonl overall (T-007, T-009, T-012, T-016), of which the non-pipeline ones are T-007, T-009, T-012, T-016 — so the pipeline's own traded count is 0.
 
@@ -17,11 +17,11 @@ Definitions, all from this same parse: TESTING = entries that entered TESTING (c
 | 1 | sums | 10 | 3 | 5 | 1 | 0 | 1 | 0 | 0 | 1 | 33% | dead |
 | 2 | cross-venue | 19 | 3 | 7 | 8 | 1 | 0 | 0 | 0 | 1 | 17% | live |
 | 3 | cpi-ladder | 14 | 1 | 6 | 5 | 0 | 1 | 1 | 0 | 1 | 8% | live |
-| 4 | btc-vol | 34 | 2 | 8 | 18 | 0 | 6 | 0 | 0 | 1 | 7% | live |
+| 4 | btc-vol | 34 | 2 | 8 | 19 | 0 | 5 | 0 | 0 | 1 | 7% | live |
 | 5 | fed-term-structure | 11 | 0 | 4 | 6 | 0 | 1 | 0 | 0 | 1 | 0% | live |
 | 6 | weather | 18 | 2 | 4 | 1 | 0 | 11 | 0 | 0 | 0 | 29% | live |
 | 7 | print-response | 8 | 1 | 0 | 5 | 2 | 0 | 0 | 0 | 0 | 17% | live |
-| 8 | level-gap | 21 | 1 | 5 | 3 | 0 | 10 | 2 | 0 | 0 | 11% | live |
+| 8 | level-gap | 23 | 1 | 5 | 3 | 0 | 12 | 2 | 0 | 0 | 11% | live |
 | 9 | component-to-aggregate | 4 | 0 | 0 | 4 | 0 | 0 | 0 | 0 | 0 | 0% | live |
 | 10 | awards | 1 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0% | live |
 | 11 | fundamentals | 1 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0% | live |
@@ -71,7 +71,7 @@ Model-sensitive, not tradeable as a bias. H-004's +1.66F warmth gap is mostly NW
 
 Live family. CPI moved the Dec leg 81% of the futures move (H-070 print window); PPI (H-082) tests whether it generalizes. Score moves against the survey surprise (S-049), not the raw print, and anchor deltas to the pre-print level, not the test baseline. No closed entries yet, so the mechanical rank understates it — its next read is the Nov 13 PPI print.
 
-### level-gap (21 entries; members: H-053, H-067, H-073, H-083, H-127, H-133, H-139, H-141, H-143, H-144, H-145, H-149, H-151, H-153, H-154, H-155, H-157, H-158, H-159, H-161, H-162)
+### level-gap (23 entries; members: H-053, H-067, H-073, H-083, H-127, H-133, H-139, H-141, H-143, H-144, H-145, H-149, H-151, H-153, H-154, H-155, H-157, H-158, H-159, H-161, H-162, H-163, H-164)
 
 Dead as a level trade. Gaps whipsaw (H-067: -16.2c to +10.1c to +0.2c) and the venues move in opposite directions (H-073 sign agreement 1/4); the futures moves were positioning unwinds (S-043 COT), not information. A gap needs a persistence bar AND a sign-agreement check, and must never be scored against a stale benchmark (H-053).
 

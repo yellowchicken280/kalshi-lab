@@ -1679,7 +1679,7 @@ screen in methodology §1.
 
 ### S-098 — Intraday ZQ benchmark, successor to S-076 (same-window Fed funds futures around prints, print-time protocol as read owner)
 - **Proposed:** 2026-12-08
-- **Status:** PROPOSED (successor to S-076, REJECTED; trial re-aimed at the Dec 15 PPI + Dec 16 retail sales windows — the Dec 11 date was wrong, BLS verified Dec 11; disposition deadline Dec 18)
+- **Status:** TRIAL (entered 2026-12-15 — PPI window landed: intraday ZQ strip in all 3 print reads, Jan hike 85.0% pre → 87.3% T+120m, consumed by H-153/H-166; retail Dec 16 is trial day-2; disposition deadline Dec 18)
 - **Result:** 2026-12-10 — PROTOCOL FAILED AGAIN (results/print_time_reads.jsonl): 0 reads for the Dec 10 CPI print — the 4th protocol failure in 5 events (PCE, payrolls, CPI missed; FOMC Dec 9 ran). Trial bar needs ≥2 of the Dec 9/10/11 windows via the protocol; 1 of 2 scored so far (Dec 9 ran, Dec 10 missed). PPI Dec 11 is the last shot — and the protocol's fix-or-kill decision is due before it (H-114 verdict).
 - **Result:** 2026-12-11 — TRIAL RE-AIMED: the Dec 11 PPI does not exist (BLS: Nov PPI is Dec 15). Trial bar needs ≥2 windows via the protocol; 1 of 2 scored so far (Dec 9 ran, Dec 10 missed). The Dec 15 PPI + Dec 16 retail sales are the remaining windows; the print-time protocol's fix-or-kill deadline is Dec 15 (reads scheduled by Dec 14; kill if they do not land).
 - **Integration:** SELF — same Yahoo intraday route as S-076 (query2.finance.yahoo.com/v8/finance/chart/ZQZ26.CBT, 1m/5m bars — the retrospective construction that worked) BUT the read owner is the print-time protocol (print_time_read.py), not an ad-hoc pull: the T+5m and T+120m ZQ strips are pulled by the protocol's own runs on Dec 9 (FOMC), Dec 10 (CPI), Dec 11 (PPI), and stored in results/s98_intraday_zq.jsonl. The Dec 9 reads are already scheduled (Dec 7: pre 10:56am, T+2m 11:02am, T+120m 1:00pm PT); the CPI/PPI windows follow the same pattern. No signup, no key.
@@ -1791,7 +1791,7 @@ screen in methodology §1.
 
 ### S-108 — BLS/Census/BEA release-time consensus archive (print surprise, timestamped)
 - **Proposed:** 2026-12-13
-- **Status:** PROPOSED (supporting source — feeds H-153/H-157/H-158 print-response entries; bypasses the PROPOSED cap; disposition deadline Dec 20)
+- **Status:** TRIAL (entered 2026-12-15 — PPI surprise archived: headline −0.1% vs −0.2% exp, core +0.4% vs +0.2% exp, consumed by H-166 obs 1 + H-153; disposition deadline Dec 20)
 - **Integration:** SELF — archive the pre-print consensus + actual + surprise for PPI Dec 15 / retail Dec 16 / PCE Dec 23 from the publisher releases and the S-099 consensus route, timestamped before each print; store in results/s108_print_surprises.jsonl.
 - **Cost:** free; 3 prints.
 - **Feeds:** H-153/H-157/H-158 — print-response ratios are meaningless without the surprise sign/size recorded pre-print (H-090 lesson: big surprise, small futures move near the boundary). Novel supply: the lab records leg moves but no standing surprise archive.
@@ -1824,3 +1824,23 @@ screen in methodology §1.
 - **Feeds:** H-163 (is Monday catch-up flow-driven or maker re-mark?) + H-162 attribution. Novel supply: S-109 is quotes; no Fed-leg trade-flow tape exists.
 - **Trial bar:** within 7 days, land the Dec 19–21 Sun→Mon tape consumed by ≥1 H-163 evaluation.
 - **Viability:** if catch-up is one maker re-mark with no flow, the Sunday buy fills against stale quotes — the tradeable version. Honest: tape may show flow already arbitraged it.
+
+---
+
+### S-112 — PPI component → core PCE bridge feed (BLS component detail, not headline PPI)
+- **Proposed:** 2026-12-15
+- **Status:** PROPOSED (supporting source — feeds H-158/H-166, TESTING; bypasses the PROPOSED cap; disposition deadline Dec 22)
+- **Integration:** SELF — BLS PPI release component tables (keyless): archive the PCE-relevant components (healthcare, financial services, airfares) each PPI release and the implied core PCE nowcast shift; store in results/s112_ppi_pce_bridge.jsonl.
+- **Cost:** free; 1 pull per PPI.
+- **Feeds:** H-158 (PCE Dec 23 Jan pass-through — the bridge signs the PCE surprise 8 days early) + H-166 (core-sign attribution). Novel supply: lab archives headline/core surprises (S-108) but no component bridge.
+- **Trial bar:** within 7 days, archive Nov PPI components and show the implied core PCE read consumed by H-158's Dec 23 baseline.
+- **Viability:** if the bridge signs core PCE, the Dec 23 lag trade is pre-positioned in design; honest: bridge coefficients are estimated, sign may be noise.
+
+### S-113 — Kalshi Dec CPI ladder intraday quote tape around nowcast revisions
+- **Proposed:** 2026-12-15
+- **Status:** PROPOSED (supporting source — feeds H-156/H-142; bypasses the PROPOSED cap; disposition deadline Dec 22)
+- **Integration:** SELF — prod reads of KXCPI-26DEC T-0.1/T0.0/T0.1/T0.2 on nowcast-change days (existing client, CA egress), timestamped vs nowcast_state.json changes; store in results/s113_cpi_ladder_tape.jsonl.
+- **Cost:** free; reads on revision days only.
+- **Feeds:** H-156 (mu anchor vs nowcast — Dec 15 nowcast revised 0.0854% → 0.0526% and T0.0 fell 16c → 13.5c same day; tape separates ladder-follows-nowcast from ladder-anchored) + H-142 Jan ladder opening. Novel supply: daily mids exist in catalysts updates, no revision-timestamped tape.
+- **Trial bar:** within 7 days, land 2 revision-day tapes consumed by ≥1 H-156/H-142 evaluation.
+- **Viability:** the CPI ladder gap (H-088 CONFIRMED) recurs monthly; revision-day timing is where the lag lives. Honest: nowcast revisions are small (bp) vs ladder spread.

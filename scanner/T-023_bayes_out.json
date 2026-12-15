@@ -1,0 +1,37 @@
+{
+  "thesis": "T-023 (DRAFT) - H-161 Mar H25 level gap vs ZQ direct bucket",
+  "catalyst": "2026-12-16 retail sales / 2026-12-23 PCE / 2026-12-30 minutes (repricing forcing events); hold to Dec 26",
+  "portfolio_cents": 28306.0,
+  "n_observations": 3,
+  "posterior": {
+    "posterior_mean_c": 3.52,
+    "posterior_sd_c": 1.83,
+    "p_positive": 0.973,
+    "mean_gate": true,
+    "confidence_gate": true,
+    "arm": true
+  },
+  "monte_carlo": {
+    "p05": -6.6,
+    "p25": -6.6,
+    "p50": 4.4,
+    "p75": 4.4,
+    "p95": 4.4,
+    "mean": 0.38,
+    "loss_limit_dollars": 14.15,
+    "p_loss_gt_limit": 0.0,
+    "mc_gate": true
+  },
+  "factors": {
+    "per_factor": {
+      "fed-mar-2027": 6.6
+    },
+    "factor_cap_dollars": 14.15,
+    "factor_gate": true
+  },
+  "sizing": {
+    "half_size_gate": true,
+    "note": "probationary per-position cap: max(2.5% of portfolio, $2.50) = $7.08"
+  },
+  "PROBATIONARY_ARM": true
+}

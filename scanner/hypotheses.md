@@ -4635,7 +4635,7 @@ Any market counts — sports, awards, weather, Fed, crypto, anything Kalshi list
 - **Economics:** BUY YES Mar H25 at ask 56c (52/56, spread 4c); target pre-drift 60.5c → +4.5c gross; taker fee ceil(0.07 × 0.56 × 0.44) = 2c → +2.5c net; probationary size 4 contracts (max loss $2.50 at 56c risk) → +$0.10 expected per trigger. Honest: thin dollars — the value is the drift pattern, not the one trade; a CONFIRM here + H-098's payrolls Mar beta arms a recurring print-response thesis.
 - **Trade shape:** BUY YES KXFEDDECISION-27MAR-H25 at the executable ask when the leg has moved ≥5c on a day with no new ZQ close and no print; spread ≤4c; size 4 contracts at the probationary cap; exit at the pre-drift level or T+2 days. Route marketable via CA egress (Economics category).
 - **Source:** S-047 (ZQ strip, fedwatch_fallback) + Kalshi prod client for Mar H25; results/h146_mar_drift_fade.jsonl.
-- **Result:** 2026-12-10 (observation 6 — results/h146_mar_drift_fade.jsonl): Mar 63.5 (−1.0c vs Dec 9 t120m). No new ≥5c drift; the benchmark move is unknown (Dec 9 close pending), so the no-benchmark-move trigger cannot be evaluated. Obs 1 recovery stands at +2.0c of 6.5c = 30.8% (already FAILED at T+2 Dec 7). Verdict Dec 19.
+- **Result:** 2026-12-15 obs2 T+2 check: Mar H25 57/58 mid 57.5c — recovery from Dec 13 drift low 55.5c is +2.0c of 5.0c = 40% (<50% bar; Dec 14 was 20%). Obs1 failed (30.8%), obs2 fails at T+2; verdict Dec 20, one more drift obs needed for any confirm path.
   2026-12-09 (obs 5 — results/h146_mar_drift_fade.jsonl): Mar 56.0 (−0.5c), obs 1 recovery now +2.0c of 6.5c = 30.8% (still < 50% bar; obs 1 already FAILED at T+2 Dec 7). No new ≥5c drift; a new ZQ close landed today (Dec 8, Mar fair +3.8pp), so the strict no-new-close trigger condition is not met either. Correction: the Dec 8 row's 23.1% was the day-over-day move (+1.5c), not cumulative from the trough (38.5% on Dec 8); obs-1 outcome unchanged (FAILED). Verdict Dec 20.
   2026-12-08 (obs 4 — results/h146_mar_drift_fade.jsonl): Mar 56.5 (+1.5c), obs 1 recovery now 23.1% (still < 50% bar; obs 1 already FAILED at T+2 Dec 7). No new ≥5c drift; a new ZQ close landed today (Dec 7, Mar fair −0.1pp). Verdict Dec 20.
 2026-12-07 (obs 3 — results/h146_mar_drift_fade.jsonl): Mar flat 55.0, zero benchmark move — drift only. Obs 1 recovery scored at T+2: +1.0c of −6.5c = 15.4% < 50% bar — OBS 1 FAILS; simulated execution (buy YES at ask 56c Dec 5, exit at bid 54c) nets −2c gross before fees. Verdict Dec 11.
@@ -4768,7 +4768,7 @@ Any market counts — sports, awards, weather, Fed, crypto, anything Kalshi list
 
 ## H-153 — PPI Dec 11 → Jan H25 transmission: does the back leg under-move Dec on the last pre-Jan inflation print? (Muse self-triage winner #1, 2026-12-09; trade-track, contingent)
 - **Proposed:** 2026-12-09 (Muse self-triage winner #1, 2026-12-09 — Gemini triage SKIPPED on the credit outage; Muse ranked it 1st among trade-track pitches, 23/35)
-- **Status:** QUEUED (trade-track; window opens Tue Dec 15, 2026 (PPI, BLS — corrected from Dec 11), confirmation deadline Dec 15, 2026; test window Dec 15–16, 2026, verdict Dec 16, 2026; owner hypothesis job)
+- **Status:** TESTING (trade-track; window Dec 15–16, 2026, verdict Dec 16, 2026; owner hypothesis job; confirmation met Dec 15 — all 3 print reads landed)
 - **Market(s):** KXFEDDECISION-27JAN-H25/H0; ZQ strip (S-047 fallback)
 - **Hypothesis:** On the Dec 11 PPI print (8:30 ET), the Jan H25 leg under-moves the ZQ-implied Jan move the way H-071's CPI window showed the back leg repricing with a beta ≠ 1 — the Dec leg moves first on the print and the Jan leg follows with a lag. The PPI is the last inflation print before the Jan 27 meeting and the M-05 Dec→Jan-on-PPI slot is untested (H-082 tested PPI→Dec, H-071 tested CPI→Jan).
 - **Mechanism:** M-05 (Fed term-structure lag), PPI slot. H-096 scores the Jan leg's print-response; H-114 scores Dec→Jan/Mar transmission but verdicts Dec 10, before the PPI — this entry owns the Dec 11 PPI window. Distinct from H-082: different back leg (Jan, not Dec) and a different benchmark (the Jan fair, not the Dec hike %).
@@ -4779,7 +4779,7 @@ Any market counts — sports, awards, weather, Fed, crypto, anything Kalshi list
 - **Catalyst:** PPI Dec 11, 8:30 ET.
 - **Source:** S-047 (ZQ fallback) + S-098 (intraday ZQ for the print window, PROPOSED — the print-time protocol is the read owner); Kalshi prod client via CA egress. Results in results/h153_ppi_transmission.jsonl.
 - **Pre-arm bar (SPR-004):** the trigger fires on Dec 11 (ZQ Jan ≥5pp, leg <50%) + the leg quotable at ≤2c spread → same-day thesis draft + bayes_arm + gate check. NOTE: arming is BLOCKED without a red-team PASS until Dec 21 at the earliest — the Dec 11 print passes first, so any thesis draft is a design record (same as T-021/T-022), not an arming. INFRASTRUCTURE GATE: the print-time protocol (print_time_read.py) is the read owner — it failed Nov 25 + Dec 4 and runs Dec 9 (third attempt). If the Dec 9 protocol fails, this entry goes BLOCKED with a Dec 11 kill date; if Dec 9 works, the Dec 11 read is credible.
-- **Result:** 2026-12-11 (CORRECTION — results/h153_ppi_transmission.jsonl): the PPI is NOT Dec 11. BLS schedule (verified today via web search, corroborated by 4 independent calendars): the November PPI releases Tue Dec 15, 2026, 8:30 AM ET; the Dec 11 date in the ledger and catalysts.md was wrong. The Dec 9 baseline (Jan H25 59.0c; ZQ Jan fair 68.9%, Dec 8 close) is stale — the test re-baselines Dec 14/15. Entry moves back to QUEUED with the corrected window (Dec 15–16, verdict Dec 16). No print today; no read due.
+- **Result:** 2026-12-15 PPI PRINTED: headline −0.1% m/m (exp −0.2), core +0.4% (exp +0.2), y/y 5.7% (BLS). Print reads all landed: pre Jan H25 77.5c vs ZQ Jan hike 85.0% (gap −7.5c); T+2m unchanged 77.5c; T+120m 79.5c vs ZQ 87.3% (gap −7.8c, pass-through ratio 0.862 on ΔZQ +2.3pp). |ΔZQ Jan| 2.3pp < 5pp scoring threshold → INCONCLUSIVE-leaning, verdict Dec 16 on the close construction. Mar flat 57.5c all window vs ZQ Mar 68.0% (gap −10.5c).
   2026-12-09 (baseline, first read — results/h153_ppi_transmission.jsonl): Jan H25 58/60 mid 59.0c; ZQ Jan fair 68.9% (Dec 8 close), gap −9.9pp. PPI Dec 11, 8:30 ET is the test. Verdict Dec 12.
 - **Verdict:** —
 - **Note:** Muse self-triage winner #1, 2026-12-09, ranked 1st among trade-track pitches (23/35) — "the only trade-track pitch with a dated catalyst in 2 days and a quotable leg; the untested M-05 PPI slot." Gemini triage SKIPPED (credit outage). Triaged-out today: P2 Jan H26 vs ZQ Jan tail bucket (validation, ranked 1st overall 26/35 — loses the slot: it adjudicates CLOSED H-083, while the second slot goes to a validation adjudicating a LIVE trade-track entry; deferred, its read is folded into the daily panel meanwhile); P3 LAX cold-trigger below-bracket YES (trade, ranked 4th, 22/35 — deferred pending the LAX below-bracket leg read); P5 Apr H0 vs conditional-ZQ hold band (validation, ranked 5th, 22/35 — deferred; H-149's Mar read comes first). Killed at drafting: NFL Dec 13 slate moneyline vs consensus (H-006/H-056/H-034/H-062 rejected the mechanism); 5-day BTC weekend compression (H-093 REJECTED); B45 convergence buy (H-091 INCONCLUSIVE on the same trade); Dec CPI T0.1 fade (duplicates H-135/H-152).
@@ -4913,7 +4913,7 @@ Any market counts — sports, awards, weather, Fed, crypto, anything Kalshi list
 - **Test:** daily read (leg + strip mar27_hike) Dec 13–26. Verdict bar: CONFIRM if gap halves (≤4.1c) by Dec 20 or leg ≥60c with benchmark flat; REJECT if gap ≥8c through Dec 20 with benchmark flat; INCONCLUSIVE if benchmark moves >5pp (gap closes from the benchmark side). Sample: ~10 reads. Free.
 - **Catalyst:** PPI Dec 15, retail sales Dec 16, PCE Dec 23, 2026.
 - **Source:** post-Dec-9 ZQ strip + prod leg reads. Results in results/h161_mar_level_gap.jsonl.
-- **Result:** 2026-12-13 entry read: Mar H25 55/56 (mid 55.5c, −5.0c vs Dec 12) vs direct 63.7% (Dec 11 close) → gap −8.2c. Jan 74/75 vs 80.4% (−5.9), Apr 18/20 vs 17.6% (+1.4 rich) — near tenors cheap, Apr rich.
+- **Result:** 2026-12-15 post-PPI read: Mar H25 57/58 mid 57.5c vs ZQ Mar direct 67.9% (Dec 14 close strip; intraday 68.0%) → gap −10.4c, WIDENED from −8.2c (Dec 13) / −7.2c (Dec 14) despite hawkish core PPI. PRE-ARM BAR MET (gap ≥5c, 2+ consecutive incl. post-print, spread 1c) → T-023 drafted Dec 15; arming BLOCKED, no red-team until Dec 21.
 - **Verdict:** —
 - **Note:** Muse self-triage winner #1, 2026-12-13, ranked 1st (27/35). Gemini triage SKIPPED — Gemini credit outage (to Dec 21); self-triage fallback per job banner.
 
@@ -4943,7 +4943,7 @@ Any market counts — sports, awards, weather, Fed, crypto, anything Kalshi list
 - **Test:** weekends Dec 19–21 and Dec 26–28 (2 windows; Dec 14 baseline post-move): Sunday mid vs Friday ZQ, Monday mid recovery. Verdict bar: CONFIRM if both windows show ≥3c discount and ≥50% recovery; REJECT if either discount <3c or recovery ≤0; INCONCLUSIVE if benchmark moves >5pp over a weekend (news weekend). Sample: 2 weekends. Free.
 - **Catalyst:** weekends Dec 19–21, Dec 26–28 (recurring); PPI Dec 15 / retail Dec 16 set the Friday benchmark.
 - **Source:** Kalshi prod via CA egress; post-Dec-9 ZQ strip. Results in results/h163_monday_reopen_jan.jsonl.
-- **Result:** 2026-12-14 entry read: Jan 79/80 mid 79.5 (+5.0c vs Sun 74.5), gap −0.9c vs ZQ 80.4% (Dec 11 close). Mar +1.0, Apr −0.5 same window.
+- **Result:** 2026-12-15: Jan H25 78/79 mid 78.5c — Monday catch-up HELD Tuesday (79.5c Mon → 78.5c, gap −4.2c vs Dec 14 close strip 82.7%; −8.8c vs intraday ZQ 87.3% post-PPI). Next windows Dec 19–21, Dec 26–28.
 - **Verdict:** —
 
 ---
@@ -4961,4 +4961,37 @@ Any market counts — sports, awards, weather, Fed, crypto, anything Kalshi list
 - **Catalyst:** FOMC minutes Wed Dec 30, 2026, 14:00 ET (verified Dec 14 via Fed calendar reporting).
 - **Source:** Kalshi prod via CA egress; ZQ strip. Results in results/h164_minutes_mar_lag.jsonl.
 - **Result:** 2026-12-14 entry baseline: Mar 56/57 mid 56.5 vs direct 63.7% (Dec 11 close), gap −7.2c. Re-baseline Dec 29.
+- **Verdict:** —
+
+---
+
+## H-165 — Retail sales Dec 16 → Mar H25 pass-through: does the back leg lag a Tier-2 print? (Muse self-triage winner #1, 2026-12-15; trade-track, contingent)
+- **Proposed:** 2026-12-15 (Muse self-triage — Hydrogen SKIPPED, Gemini credit outage to Dec 21)
+- **Status:** TESTING (trade-track, contingent; hard window: Dec 16–17, 2026, verdict Dec 17, 2026; owner hypothesis job)
+- **Market(s):** KXFEDDECISION-27MAR-H25; ZQ strip mar27_hike (direct bucket)
+- **Hypothesis:** On the Nov retail sales print (Wed Dec 16, 8:30 ET, Census), the Mar H25 leg moves <50% of the ZQ Mar direct-bucket move by T+120m. H-157 owns the Jan leg on this print; the Mar leg — flat at 57.5c through today's hawkish-core PPI while ZQ Mar sat at 68.0% — is the slower tenor (H-161 gap −10.4c).
+- **Mechanism:** M-01 print-response + M-05 term structure, Tier-2-print back-leg slot. Distinct from H-157 (Jan leg, same print) and H-139 (Tier-1 prints).
+- **Counterparty:** Mar makers anchoring to Jan/stale levels on a Tier-2 print they may not staff. **Why-it-survives:** retail sales is a consumption print with an indirect rate read; futures reprice the path, the back binary leg reprices last, nobody wires the intraday ZQ Mar move into a Kalshi screen for Tier-2 prints.
+- **Economics:** Mar H25 57/58 (spread 1c, ask depth 432) vs direct 67.9% — level gap −10.4c is H-161's trade; this entry prices only the print-window lag: if |ΔZQ Mar| ≥4pp and leg <50%, catch-up ≥2c gross, fee 2c at 58c, net ~0–2c/contract, size 11 probationary ($6.38 max loss at Dec 8 portfolio) — honest-small; value is the recurring Tier-2 slot.
+- **Trade shape:** leg KXFEDDECISION-27MAR-H25, BUY YES (NO if shock down) ask ≤62c, spread ≤2c, fee 2c, size 11 probationary, marketable via CA egress, only if |ΔZQ Mar| ≥4pp and pass-through <50% at T+30m. Pre-arm bar: trigger fires + ≥50% catch-up by Dec 17 close → thesis draft (red-team blocked to Dec 21).
+- **Test:** print-time reads Dec 16 (pre/T+2m/T+120m, protocol owner) + Dec 17 close; ZQ scored close-to-close (H-109). Verdict bar: CONFIRM pass-through <50% on |ΔZQ Mar| ≥4pp with ≥50% catch-up by Dec 17; REJECT pass-through ≥80%; INCONCLUSIVE |ΔZQ Mar| <4pp. Sample: 1 print. Free.
+- **Catalyst:** retail sales Wed Dec 16, 2026, 8:30 ET (Census, verified Dec 11).
+- **Source:** Kalshi prod via CA egress; ZQ strip; S-099 consensus (trial fires Dec 16). Results in results/h165_retail_mar_lag.jsonl.
+- **Result:** 2026-12-15 entry baseline: Mar 57/58 mid 57.5c vs direct 67.9% (Dec 14 close), gap −10.4c; leg flat through PPI.
+- **Verdict:** —
+
+---
+
+## H-166 — Core-vs-headline sign attribution: does the Jan leg follow the core surprise, not the headline? (Muse self-triage winner #2, 2026-12-15; validation-track, adjudicates H-153/H-141)
+- **Proposed:** 2026-12-15 (Muse self-triage — Hydrogen SKIPPED, Gemini credit outage to Dec 21)
+- **Status:** TESTING (validation-track, hard window: Dec 15–30, 2026, verdict Dec 31, 2026; owner hypothesis job; adjudicates H-153 + H-141; does not count toward trade-track WIP cap)
+- **Market(s):** KXFEDDECISION-27JAN-H25; ZQ strip jan27_hike; print consensus/actual archive (S-108)
+- **Hypothesis:** When a print's headline and core surprises disagree in sign, the Jan H25 leg (and ZQ Jan) move with the CORE surprise. Obs 1 today: PPI headline −0.1% (dovish vs −0.2 exp) but core +0.4% (hawkish vs +0.2 exp) → Jan H25 +2.0c by T+120m, ZQ Jan hike 85.0% → 87.3%.
+- **Mechanism:** M-01 print-response, sign-attribution slot: the leg prices the PCE-relevant core component, headline-only screens mis-sign the trade. Adjudicates H-153 (PPI transmission unscored on |ΔZQ| <5pp — was the move core-driven?) and H-141 (Jan impulse lag).
+- **Counterparty:** headline-reactive flow in the first minutes. **Why-it-survives:** the split print needs component parsing; a screen keyed to core surprise signs the lag trade correctly while headline flow is wrong-sided. Validation-track: no trade until the sign rule scores ≥3 split prints.
+- **Economics:** no position; if confirmed, the trade is H-141/H-153's lag entry signed by core — edge = the lag catch-up (~2c/print) with the sign error removed. Cost: free (S-108 archive + print reads).
+- **Test:** score every Dec 15–30 print with a headline/core split (PPI Dec 15 obs 1; retail Dec 16 control-group vs headline; PCE Dec 23 core vs headline; minutes Dec 30 excluded, no core): sign of ΔJan H25 (pre→T+120m) and ΔZQ Jan vs core-surprise sign. Verdict bar: CONFIRM core sign matches leg sign on ≥3 split prints with no headline-sign match; REJECT headline sign matches on ≥2; INCONCLUSIVE <3 split prints. Sample: 3 prints. Free.
+- **Catalyst:** PPI Dec 15 (obs 1 landed); retail Dec 16; PCE Dec 23.
+- **Source:** S-108 (consensus archive, TRIAL Dec 15) + print_time_reads.jsonl. Results in results/h166_core_sign.jsonl.
+- **Result:** 2026-12-15 obs 1: headline surprise +0.1pp dovish-side, core surprise +0.2pp hawkish; Jan H25 77.5c → 79.5c, ZQ Jan 85.0% → 87.3% — core sign wins.
 - **Verdict:** —
