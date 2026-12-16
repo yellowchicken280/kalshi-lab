@@ -1679,7 +1679,7 @@ screen in methodology §1.
 
 ### S-098 — Intraday ZQ benchmark, successor to S-076 (same-window Fed funds futures around prints, print-time protocol as read owner)
 - **Proposed:** 2026-12-08
-- **Status:** TRIAL (entered 2026-12-15 — PPI window landed: intraday ZQ strip in all 3 print reads, Jan hike 85.0% pre → 87.3% T+120m, consumed by H-153/H-166; retail Dec 16 is trial day-2; disposition deadline Dec 18)
+- **Status:** TRIAL (2026-12-16 — retail window: print-time protocol reads did NOT land Dec 16, second protocol miss after Dec 10 CPI; trial bar already met on Dec 9 + Dec 15 PPI windows consumed by H-153; disposition deadline Dec 18)
 - **Result:** 2026-12-10 — PROTOCOL FAILED AGAIN (results/print_time_reads.jsonl): 0 reads for the Dec 10 CPI print — the 4th protocol failure in 5 events (PCE, payrolls, CPI missed; FOMC Dec 9 ran). Trial bar needs ≥2 of the Dec 9/10/11 windows via the protocol; 1 of 2 scored so far (Dec 9 ran, Dec 10 missed). PPI Dec 11 is the last shot — and the protocol's fix-or-kill decision is due before it (H-114 verdict).
 - **Result:** 2026-12-11 — TRIAL RE-AIMED: the Dec 11 PPI does not exist (BLS: Nov PPI is Dec 15). Trial bar needs ≥2 windows via the protocol; 1 of 2 scored so far (Dec 9 ran, Dec 10 missed). The Dec 15 PPI + Dec 16 retail sales are the remaining windows; the print-time protocol's fix-or-kill deadline is Dec 15 (reads scheduled by Dec 14; kill if they do not land).
 - **Integration:** SELF — same Yahoo intraday route as S-076 (query2.finance.yahoo.com/v8/finance/chart/ZQZ26.CBT, 1m/5m bars — the retrospective construction that worked) BUT the read owner is the print-time protocol (print_time_read.py), not an ad-hoc pull: the T+5m and T+120m ZQ strips are pulled by the protocol's own runs on Dec 9 (FOMC), Dec 10 (CPI), Dec 11 (PPI), and stored in results/s98_intraday_zq.jsonl. The Dec 9 reads are already scheduled (Dec 7: pre 10:56am, T+2m 11:02am, T+120m 1:00pm PT); the CPI/PPI windows follow the same pattern. No signup, no key.
@@ -1692,7 +1692,7 @@ screen in methodology §1.
 
 ### S-099 — Retail sales consensus + surprise feed (the one Tier-2 print S-049 doesn't cover)
 - **Proposed:** 2026-12-08
-- **Status:** PROPOSED (trial fires on the Dec 16 retail sales print; disposition deadline Dec 18)
+- **Status:** TRIAL (entered 2026-12-16 — retail print consumed: headline 0.0% vs 0.0% exp, control +0.7% vs +0.4% exp, archived and consumed by H-157/H-165/H-166 evaluations; disposition deadline Dec 18)
 - **Result:** 2026-12-10 — STILL UNCOVERED: retail sales Dec 16 has no ledger entry covering it — the Dec 10 H-141 Phase-2 pitch (retail sales + Dec CPI print-response) was triaged 3rd (24/35) and did not enter. The consensus feed's trial still fires on the Dec 16 print; a print-response entry for retail sales would need to enter by Dec 15.
 - **Result:** 2026-12-11 — COVERED: H-157 entered today (retail sales Dec 16 → Jan H25 pass-through, Muse self-triage winner #1); it consumes S-099's trial on the Dec 16 print (consensus + actual + surprise). Trial fires Dec 16 as scheduled; disposition deadline Dec 18 stands.
 - **Integration:** SELF — pull the survey-median consensus for the Nov retail sales m/m (Dec 16, 8:30 ET) from the same free public calendar route as S-049 (ForexFactory economic calendar consensus column, or Investing.com consensus; verify which serves the consensus without auth) + the Census release value; store consensus, actual, and surprise (pp) in results/s99_retail_consensus.jsonl. No signup, no key.
@@ -1705,7 +1705,7 @@ screen in methodology §1.
 
 ### S-100 — Truflation real-time CPI (a private daily inflation index, not BLS/Cleveland Fed)
 - **Proposed:** 2026-12-09
-- **Status:** PROPOSED (disposition deadline Dec 16)
+- **Status:** DEPRECATED (2026-12-16 — PROPOSED past Dec 16 disposition deadline, no trial started, no result file; Dec CPI ladder nowcast wedge question carries to H-142/S-113)
 - **Integration:** SELF first — check the public Truflation dashboard/API free tier (truflation.com; daily CPI headline, keyless read if the public endpoint serves it); VINNY fallback if a key is needed (free signup, ~2-min, name the exact action in the chat report). Store the daily headline + core (if served) in results/s100_truflation.jsonl.
 - **Cost:** free tier if the public endpoint serves it; ~1 pull per day.
 - **Feeds:** H-088/H-135/H-152 (the Dec nowcast cliff: is the −29bp one-day nowcast drop real or a vintage artifact? Truflation's daily CPI is an independent read on the same month's run rate); P7 (the Jan-ladder repeat — the wedge-verification gate that killed T-019 on Dec 2 explicitly asked for "a fresh Truflation pull + seasonal/energy-services checks confirming headline ≥ 0.30% while T0.2 stays mispriced"). Genuinely novel supply: a PRIVATE real-time inflation index — the lab has BLS prints (S-049 consensus), the Cleveland Fed nowcast (2h watch), and EIA/FRED energy (S-004, REJECTED) but no independent daily CPI.
@@ -1716,7 +1716,7 @@ screen in methodology §1.
 
 ### S-101 — CPC 6–10 / 8–14 day temperature outlooks (NOAA Climate Prediction Center, not NWS point forecasts)
 - **Proposed:** 2026-12-09
-- **Status:** PROPOSED (disposition deadline Dec 16)
+- **Status:** DEPRECATED (2026-12-16 — PROPOSED past Dec 16 disposition deadline, no trial started, no result file; H-105 verdict Dec 18 proceeds on overnight ΔF alone)
 - **Integration:** SELF — CPC outlooks (cpc.ncep.noaa.gov, keyless public pages; 6–10 day and 8–14 day temperature probability outlooks, updated daily): pull the outlook probability for the NYC/CHI/LAX/MIA regions and store alongside the H-105 whiplash rows in results/s101_cpc_outlook.jsonl. No signup, no key.
 - **Cost:** free; ~1 pull per day.
 - **Feeds:** H-105 (the whiplash classifier: is an unstable day predictable 6–10 days out from the CPC outlook, or only visible in the overnight NWS revision?); H-119/H-125/H-129/H-131 (trigger-day second opinion — a CPC warm/cold signal ahead of an H-117 trigger day). Genuinely novel supply: a DIFFERENT NOAA center's probabilistic outlook — the lab has NWS point forecasts (H-105's feed), NWS hourly grids (H-117), AFD text (S-070, REJECTED), and ASOS actuals, but no medium-range probabilistic outlook.
@@ -1844,3 +1844,21 @@ screen in methodology §1.
 - **Feeds:** H-156 (mu anchor vs nowcast — Dec 15 nowcast revised 0.0854% → 0.0526% and T0.0 fell 16c → 13.5c same day; tape separates ladder-follows-nowcast from ladder-anchored) + H-142 Jan ladder opening. Novel supply: daily mids exist in catalysts updates, no revision-timestamped tape.
 - **Trial bar:** within 7 days, land 2 revision-day tapes consumed by ≥1 H-156/H-142 evaluation.
 - **Viability:** the CPI ladder gap (H-088 CONFIRMED) recurs monthly; revision-day timing is where the lag lives. Honest: nowcast revisions are small (bp) vs ladder spread.
+
+### S-114 — CME Fed funds futures options implied distribution (options-implied Jan/Mar hike probabilities vs ZQ strip point estimates)
+- **Proposed:** 2026-12-16
+- **Status:** PROPOSED (supporting source — feeds H-154/H-149/H-167/H-168, TESTING; bypasses the PROPOSED cap; disposition deadline Dec 23)
+- **Integration:** SELF — CME public options settlement/quotes for ZQ options (keyless delayed data if served; verify route day 1, kill fast if gated).
+- **Cost:** free if public route works; 1 pull per print.
+- **Feeds:** H-154 (strip validation — options-implied distribution is a third construction beside direct bucket and E-based fair) + H-167/H-168 print triggers. Novel supply: lab has ZQ futures strip only, no options-implied distribution.
+- **Trial bar:** within 7 days, pull Jan/Mar options-implied hike probabilities once and show consumed by ≥1 evaluation, or record route-gated and reject.
+- **Viability:** benchmark construction disputes (H-145/H-098) killed more verdicts than leg behavior; a market-implied distribution settles which construction is wrong. Honest: CME may gate the data; then trial fails on access.
+
+### S-115 — NOAA HRRR ensemble spread feed (forecast uncertainty, not point forecast, for weather ladders)
+- **Proposed:** 2026-12-16
+- **Status:** PROPOSED (supporting source — feeds H-105/H-124; bypasses the PROPOSED cap; disposition deadline Dec 23)
+- **Integration:** SELF — NOAA NOMADS HRRR ensemble/time-lagged fields (keyless GRIB); archive spread per station-day.
+- **Cost:** free; GRIB parsing time.
+- **Feeds:** H-105 (whiplash sigma — ensemble spread is the ex-ante instability measure the overnight ΔF proxies) + H-124 wedge. Novel supply: lab uses NWS point/hourly grids (S-064/S-093), never ensemble dispersion. Weather family verdicts Dec 16 showed point-residual triggers are unexecutable; spread may price bracket width instead.
+- **Trial bar:** within 7 days, archive 3 station-days of HRRR spread consumed by H-105 verdict or H-124 scan.
+- **Viability:** if spread predicts ladder sigma mispricing, width trades survive where directional bracket trades died on rung spacing. Honest: GRIB plumbing is the cost; H-105 window closes Dec 17, so consumer may be successor-only.

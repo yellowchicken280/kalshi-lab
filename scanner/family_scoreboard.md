@@ -8,20 +8,20 @@ Per-family notes are hand-written commentary in the script's NOTES dict, current
 
 ## Funnel
 
-Funnel: 161 entries → 158 TESTING → 127 closed → 13 CONFIRMED → 5 theses → 0 armed → 0 traded. Bottleneck: theses → armed.
+Funnel: 165 entries → 163 TESTING → 138 closed → 13 CONFIRMED → 5 theses → 0 armed → 0 traded. Bottleneck: theses → armed.
 
-Definitions, all from this same parse: TESTING = entries that entered TESTING (closed + TESTING + BLOCKED); closed = CONFIRMED + REJECTED + INCONCLUSIVE + STALE; theses = distinct theses graduated on an explicit 'Tracking hypothesis' / 'Graduation package' line; armed = graduated theses that reached LIVE-ARMED (a thesis with a live order row counts as ever-armed even if its Status line no longer says so); traded = graduated theses with live order rows in live_trades.jsonl (none). 8 theses overall ever reached LIVE-ARMED (including pre-pipeline theses); 4 distinct theses in live_trades.jsonl overall (T-007, T-009, T-012, T-016), of which the non-pipeline ones are T-007, T-009, T-012, T-016 — so the pipeline's own traded count is 0.
+Definitions, all from this same parse: TESTING = entries that entered TESTING (closed + TESTING + BLOCKED); closed = CONFIRMED + REJECTED + INCONCLUSIVE + STALE; theses = distinct theses graduated on an explicit 'Tracking hypothesis' / 'Graduation package' line; armed = graduated theses that reached LIVE-ARMED (a thesis with a live order row counts as ever-armed even if its Status line no longer says so); traded = graduated theses with live order rows in live_trades.jsonl (none). 9 theses overall ever reached LIVE-ARMED (including pre-pipeline theses); 5 distinct theses in live_trades.jsonl overall (T-007, T-009, T-012, T-016, T-023), of which the non-pipeline ones are T-007, T-009, T-012, T-016, T-023 — so the pipeline's own traded count is 0.
 
 | Rank | Family | n | Conf | Rej | Inc | Stale | Testing | Queued | Blocked | Theses | Confirm rate | Status |
 |-----:|--------|---:|-----:|----:|----:|------:|--------:|-------:|--------:|-------:|-------------:|--------|
 | 1 | sums | 10 | 3 | 5 | 1 | 0 | 1 | 0 | 0 | 1 | 33% | dead |
 | 2 | cross-venue | 19 | 3 | 7 | 8 | 1 | 0 | 0 | 0 | 1 | 17% | live |
-| 3 | cpi-ladder | 14 | 1 | 6 | 5 | 0 | 1 | 1 | 0 | 1 | 8% | live |
+| 3 | cpi-ladder | 14 | 1 | 6 | 6 | 0 | 0 | 1 | 0 | 1 | 8% | live |
 | 4 | btc-vol | 34 | 2 | 8 | 19 | 0 | 5 | 0 | 0 | 1 | 7% | live |
 | 5 | fed-term-structure | 11 | 0 | 4 | 6 | 0 | 1 | 0 | 0 | 1 | 0% | live |
-| 6 | weather | 18 | 2 | 4 | 1 | 0 | 11 | 0 | 0 | 0 | 29% | live |
-| 7 | print-response | 8 | 1 | 0 | 5 | 2 | 0 | 0 | 0 | 0 | 17% | live |
-| 8 | level-gap | 23 | 1 | 5 | 3 | 0 | 12 | 2 | 0 | 0 | 11% | live |
+| 6 | print-response | 8 | 1 | 0 | 5 | 2 | 0 | 0 | 0 | 0 | 17% | live |
+| 7 | weather | 18 | 2 | 5 | 5 | 0 | 6 | 0 | 0 | 0 | 17% | live |
+| 8 | level-gap | 27 | 1 | 5 | 8 | 0 | 12 | 1 | 0 | 0 | 7% | live |
 | 9 | component-to-aggregate | 4 | 0 | 0 | 4 | 0 | 0 | 0 | 0 | 0 | 0% | live |
 | 10 | awards | 1 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0% | live |
 | 11 | fundamentals | 1 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0% | live |
@@ -63,15 +63,15 @@ Jan over-moved on the print (H-071 beta 2.38, reject direction); the H0 tail leg
 
 Graduated theses: T-013.
 
-### weather (18 entries; members: H-004, H-044, H-046, H-060, H-079, H-100, H-103, H-105, H-111, H-113, H-117, H-119, H-121, H-122, H-124, H-125, H-129, H-131)
-
-Model-sensitive, not tradeable as a bias. H-004's +1.66F warmth gap is mostly NWS underforecasting (H-046: the ladder beats NWS by 1.05F MAE); width tracks the ensemble (H-044/H-079). Any weather trade needs a skill read against actuals first.
-
 ### print-response (8 entries; members: H-009, H-041, H-070, H-082, H-090, H-096, H-098, H-109)
 
 Live family. CPI moved the Dec leg 81% of the futures move (H-070 print window); PPI (H-082) tests whether it generalizes. Score moves against the survey surprise (S-049), not the raw print, and anchor deltas to the pre-print level, not the test baseline. No closed entries yet, so the mechanical rank understates it — its next read is the Nov 13 PPI print.
 
-### level-gap (23 entries; members: H-053, H-067, H-073, H-083, H-127, H-133, H-139, H-141, H-143, H-144, H-145, H-149, H-151, H-153, H-154, H-155, H-157, H-158, H-159, H-161, H-162, H-163, H-164)
+### weather (18 entries; members: H-004, H-044, H-046, H-060, H-079, H-100, H-103, H-105, H-111, H-113, H-117, H-119, H-121, H-122, H-124, H-125, H-129, H-131)
+
+Model-sensitive, not tradeable as a bias. H-004's +1.66F warmth gap is mostly NWS underforecasting (H-046: the ladder beats NWS by 1.05F MAE); width tracks the ensemble (H-044/H-079). Any weather trade needs a skill read against actuals first.
+
+### level-gap (27 entries; members: H-053, H-067, H-073, H-083, H-127, H-133, H-139, H-141, H-143, H-144, H-145, H-149, H-151, H-153, H-154, H-155, H-157, H-158, H-159, H-161, H-162, H-163, H-164, H-165, H-166, H-167, H-168)
 
 Dead as a level trade. Gaps whipsaw (H-067: -16.2c to +10.1c to +0.2c) and the venues move in opposite directions (H-073 sign agreement 1/4); the futures moves were positioning unwinds (S-043 COT), not information. A gap needs a persistence bar AND a sign-agreement check, and must never be scored against a stale benchmark (H-053).
 
