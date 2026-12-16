@@ -311,6 +311,16 @@ red-team is clean and the numeric gates pass, even if borderline,
 ARM probationary — do not hold for more evidence. Hold only if the
 red-team is EXIT or flags are unresolved, or a gate fails
 mechanically. T-014 stays blocked because its red-team was EXIT.
+
+**Red-team-later rule (2026-12-15, Vinny).** The red-team no longer
+blocks arming: a thesis that passes gate_check (pre-redteam checks) +
+Bayes arms and trades right away, and the red-team runs after — at the
+next weekly pass, or when Gemini credit returns if it is out. A
+post-trade red-team EXIT means exit the position; REVISE flags get
+resolved in writing or the position comes off. This supersedes the
+red-team-PASS precondition in §2 bar 5 / §2b(b) and the Dec 3 outage
+arming block. First application: T-023 armed and filled Dec 15 (10x
+Mar H25 YES @57c, probationary), red-team owed Dec 21.
 T-003 arming is autonomous on a FLAG >=5c with settlement
 equivalence and the paired harness, never legged alone; it is not
 armed Oct 29 because its latest edges are -7c to -2c, no FLAG.

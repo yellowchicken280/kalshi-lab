@@ -28,6 +28,13 @@ Note: live_armed() skips any bullet containing the word "pair" (the
 T-003 guard) — an arming bullet must not use that word.
 
 - T-001, T-002, T-005, T-007, T-008, T-009
+- T-023 (armed 2026-12-15, probationary): Mar H25 level gap vs ZQ
+  direct bucket, buy YES KXFEDDECISION-27MAR-H25 at ask ≤60c while
+  gap ≥5c on a fresh strip read; exit on gap ≤2c, Dec 26, or benchmark
+  move >5pp. Factor fed-mar-2027, cap_pct 2.5. Armed under Vinny's
+  2026-12-15 red-team-later rule: gate_check + Bayes passed, red-team
+  owed when Gemini credit returns (Dec 21); a red-team EXIT then means
+  exit the position.
 - T-012 (added 2026-10-21): one-shot cross-venue level fade, E48 only,
   6ct max, no adds — EXITED 2026-10-22 07:52 PT (thesis CLOSED, position
   flat; disarmed 2026-10-22 22:12 PT by the watch, conservative direction
@@ -2947,11 +2954,11 @@ T-003 guard) — an arming bullet must not use that word.
 
 ## T-023 — Mar H25 level gap vs ZQ direct bucket: buy YES on the persistently cheap back leg (trade-track, probationary)
 
-- **Status:** DRAFT (2026-12-15, parent H-161 TESTING verdict Dec 27; H-161 pre-arm bar MET Dec 15 — gap ≥5c on 3 consecutive reads incl. post-PPI, spread 1c). NOT ARMED: arming requires gate_check PASS + a clean red-team PASS; red-team SKIPPED — Gemini credit outage to Dec 21, so arming is BLOCKED until Dec 21 at the earliest and must be re-read then (gap, book, portfolio).
+- **Status:** LIVE-ARMED probationary 2026-12-15 (parent H-161 TESTING verdict Dec 27; H-161 pre-arm bar MET Dec 15 — gap ≥5c on 3 consecutive reads incl. post-PPI, spread 1c). Armed under Vinny's 2026-12-15 red-team-later rule ("do not block arming... trade right away and red team later if it alr passed everything"): gate_check --pre-redteam PASS + Bayes PASS at draft; red-team SKIPPED on the Gemini credit outage and OWED when credit returns Dec 21 — a red-team EXIT then means exit the position. Fresh read at arming (Dec 15 ~17:31 PT): ask 57c (56/57, spread 1c, ask depth 9545), ZQ Mar direct 67.9% (Dec 14 close strip), gap 10.9c vs ask; portfolio ~$258, probationary cap ~646c.
 - **Hypothesis:** The Mar H25 leg trades persistently cheap vs the ZQ Mar direct bucket: 55.5c vs 63.7% (Dec 13, gap −8.2c), 56.5c vs 63.7% (Dec 14, −7.2c), 57.5c vs 67.9% Dec 14 close / 68.0% intraday (Dec 15 post-PPI, −10.4c). The leg did not move on a hawkish core PPI (+0.4% vs +0.2% exp) that lifted ZQ Jan +2.3pp — the discount is a stale-anchor/thin-book level gap, not information, and converges as prints force repricing (retail Dec 16, PCE Dec 23, minutes Dec 30).
 - **Mechanism / evidence:** M-05 term-structure level gap, Mar tenor. H-145 (INCONCLUSIVE Dec 12) settled the direct bucket as the working Mar benchmark post-decision (constructions converged); H-146 obs2 recovery only 40% at T+2 says drift does not snap back in 2 days — this is a level-convergence hold to Dec 26, not a 2-day fade. Counter-consideration stated plainly: the gap may be a structural binary-vs-futures discount (H-148: Jan discount was venue-wide); if so the leg stays cheap and the thesis loses the spread+fee.
 - **Counterparty:** Mar makers anchoring to Jan-leg levels / stale flow. **Why-it-survives:** nobody wires the post-Dec-9 ZQ strip's Mar direct bucket into a standing Kalshi Mar screen; the strip itself is new (Dec 10).
 - **Economics (Dec 15 ~08:50 PT prod + Dec 14 close strip; portfolio $283.06 Dec 8 read, probationary cap $7.08, recompute at arming):** BUY YES KXFEDDECISION-27MAR-H25 ask 58c (57/58, spread 1c, ask depth 432), fee ceil(0.07×1×0.58×0.42×100) = 2c, size floor(708/60)=11 contracts, max loss $6.38. Fair 67.9% → net edge: +7.9c/contract if convergence is full, +2.9c if half the gap closes by Dec 26; expected dollars +$0.32–0.87 at probationary size — honest-small, capacity is the point (depth 432 at ask, more behind).
 - **Trade shape:** marketable BUY YES at ask ≤60c, spread ≤2c, only while gap ≥5c on a fresh strip read; exit on gap ≤2c, Dec 26, or benchmark move >5pp (gap closing from the benchmark side invalidates). Factor fed-mar-2027.
 - **Invalidation:** exit / do not arm if gap <5c on a fresh strip read, benchmark moves >5pp (gap closes from benchmark side), spread >2c at entry, or Dec 26 passes without convergence.
-- **Bayes plan:** T-023_bayes_plan.json — prior N(0,3c); observations = gap net of 3c costs on Dec 13/14/15 reads (+5.2/+4.2/+7.4c, sigma_i 4c declared: structural-discount risk). Posterior mean +3.52c, posterior sd 1.83c, P(theta>0) = 0.973, MC P(loss > 5%) = 0.0 (bayes_arm.py, T-023_bayes_out.json) — bayes gates PASS at draft; arming still blocked on red-team. Red-team: SKIPPED — Gemini credit outage; queue for Dec 21.
+- **Bayes plan:** T-023_bayes_plan.json — prior N(0,3c); observations = gap net of 3c costs on Dec 13/14/15 reads (+5.2/+4.2/+7.4c, sigma_i 4c declared: structural-discount risk). Posterior mean +3.52c, posterior sd 1.83c, P(theta>0) = 0.973, MC P(loss > 5%) = 0.0 (bayes_arm.py, T-023_bayes_out.json) — bayes gates PASS at draft. Red-team: SKIPPED — Gemini credit outage; owed Dec 21 under the red-team-later rule (armed 2026-12-15 without it, Vinny's call).
