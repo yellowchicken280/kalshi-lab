@@ -3446,7 +3446,7 @@ Any market counts — sports, awards, weather, Fed, crypto, anything Kalshi list
 
 ## H-100 — Morning-screened NWS forecast-revision lag on Kalshi high-temp ladders (Carbon proposal #1, 2026-11-18; validation-track)
 - **Proposed:** 2026-11-18 (gemini-4-carbon, role-swap experiment). **Proposer red-team (Muse, 2026-11-18):** (a) mechanism 4 — overnight NWS revisions vs stale D-1 anchored brackets is plausible; the midnight-high truncation confounder is explicitly screened via METAR and the design is symmetric (no warmth bias, so it avoids the dead list); weather is the highest-confirming live family (40%). (b) falsifiability 4 — clean beta + settlement-residual + paper-PnL bars with symmetric subsamples. (c) novelty 4 — no live weather hypothesis; distinct from dead warmth-bias and M-07; converges with S-064 (NWS feed, proposed by the worker today) which is the source this pitch needs. (d) edge/effort 3 — needs a new panel (NWS + 4 station ladders daily); S-064 wires the NWS side. (e) viability 3 — validation-track; value is deciding whether a trade exists on the highest-confirming family. (f) meatiness 2 — validation-track, zero immediate capacity. (g) executability 4 — NWS free API + Kalshi orderbooks; leg/side specified. Hard gates pass (b 4, c 4, e 3, no fatal flaw). FLAG: the proposal claims an already-collected KXHIGH* panel — no such panel exists in results/ (no temp reads); the entry runs on the forward panel only and the sample bar is restated to n≥25 screened revision events.
-- **Status:** TESTING (validation-track, hard window: Nov 18–Dec 16, 2026, verdict Dec 17, 2026; owner hypothesis job; does not count toward trade-track WIP cap)
+- **Status:** INCONCLUSIVE (2026-12-17 — panel 14/25 scored events, mean β 0.88, settlement-residual and paper-PnL legs never scored; reads stopped Dec 10)
 - **Market(s):** KXHIGHNY / KXHIGHCHI / KXHIGHMIA / KXHIGHLAX high-temp ladders (series verified in the market index 2026-11-18; daily events e.g. KXHIGHNY-26NOV18); NWS point forecasts (S-064)
 - **Hypothesis:** Kalshi lists KXHIGH* 6-rung brackets where initial quotes anchor to F_NWS(D-1); when overnight 00Z/06Z NWP cycles shift F_NWS(D0) by |ΔF| ≥2°F by 08:00 PT D0, the absence of auto-cancel on NWS updates leaves stale D-1 resting bracket orders anchoring μ_Kalshi(D0) behind F_NWS(D0) — so the ladder under-reacts to overnight forecast revisions, in both warm and cold directions.
 - **Mechanism:** M-01/M-06 mean-anchoring generalized to weather: the overnight official-forecast revision is the print, and the temp ladder is the slow book. The two model-error confounders are handled by design: (a) midnight-high truncation — screened out via free ASOS/METAR observations (Tmax 00LST–08PT ≤ F_NWS(D0) − 2°F); (b) rational Bayesian shrinkage — the realized CLI settlement test (sign(ΔF)·(T_CLI − μ_Kalshi,D0) ≥ +0.6°F) separates a real lag from NWS over-reaction. Distinct from the dead warmth-bias trade (symmetric, no directional bet) and from M-07 width-vs-model-average (a level test, not a width test).
@@ -3454,7 +3454,8 @@ Any market counts — sports, awards, weather, Fed, crypto, anything Kalshi list
 - **Test:** Daily Nov 18–Dec 16, four stations (NYC/CHI/MIA/LAX): ΔF_NWS = F_NWS(D0 08PT) − F_NWS(D−1 08PT) from the NWS 7-day forecast; on days |ΔF| ≥2°F passing the METAR screen, fit the day's ladder μ (moment fit over the 6 rungs, same construction daily) and compute β = Δμ_Kalshi / ΔF_NWS; record the realized CLI settlement residual. Verdict bar: CONFIRM iff (1) β ≤0.75 (p<0.05), (2) realized settlement residual sign(ΔF)·(T_CLI − μ_Kalshi,D0) ≥ +0.6°F (p<0.05), and (3) mean paper PnL buying at observed D0 08:00 PT ask + 2c taker fee held to CLI settlement is ≥ +2.0c/contract with positive sign in both +ΔF and −ΔF subsamples; REJECT otherwise. Sample: n≥25 morning-screened revision events, forward panel only (the proposal's archived-panel claim was not verified — no KXHIGH panel exists in results/). Free (NWS keyless + prod ladder reads).
 - **Catalyst:** Thanksgiving-week continental frontal wave (Nov 24–29) and early-December polar outbreaks (Dec 1–15) driving frequent |ΔF| ≥2°F overnight revisions.
 - **Source:** S-064 (NWS forecast feed — PROPOSED today) for F_NWS + the METAR screen; Kalshi prod client for the ladders.
-- **Result:** 2026-12-10 (h4 read): CHI bias +0.26°F, LAX +4.41°F, NYC gate-failed (3 two-sided legs); H-105 ΔF all ≤1°F — no revision events ≥3°F. No scored revision today.
+- **Result:** 2026-12-17 VERDICT: panel 14 scored revision events of 25 bar, mean β 0.88 (above 0.75 confirm bar), CLI settlement residual + paper PnL unscored, last panel read Dec 9 (Dec 10 h4 note). Sample + scoring legs unmet at hard-window close.
+  2026-12-10 (h4 read): CHI bias +0.26°F, LAX +4.41°F, NYC gate-failed (3 two-sided legs); H-105 ΔF all ≤1°F — no revision events ≥3°F. No scored revision today.
   2026-12-09 (day-22 — results/h100_nws_temp_lag.jsonl): 0 revision events (|ΔF| ≥ 2 bar; max |ΔF| 0 — all four stations ΔF 0). Panel stays 14 scored events of 25, mean β 0.88. Verdict Dec 17.
 2026-12-08 (day-21 — results/h100_nws_temp_lag.jsonl): 1 revision event — CHI ΔF +2 (45→47°F), SCORABLE: CHI μ 42.29 (Dec 7) → 46.77, Δμ +4.48, β +2.24 — level-move dominated (day-to-day forecast 41→47°F, same confound as Dec 1/Dec 3). METAR screen PASS (CHI morning max 39.0°F vs 45°F bar). Panel 14 of 27 events, mean β 0.88 (was 13 of 26, 0.78). Verdict Dec 17.
 2026-12-07 (day-20 — results/h100_nws_temp_lag.jsonl): 1 revision event — LAX ΔF +4 (67→71°F), SCORABLE: LAX μ 68.2→70.18, Δμ +1.98, β +0.50 — the ladder moved only half the revision. NYC ΔF −1 (μ null), CHI 0, MIA 0. Panel 13 of 26 events, mean β 0.78 (was 12 of 25, 0.80). Verdict Dec 17.
@@ -3475,7 +3476,7 @@ Any market counts — sports, awards, weather, Fed, crypto, anything Kalshi list
   2026-11-20 (day-3, FIRST REVISION-SCORING DAY — results/h100_nws_temp_lag.jsonl): THREE revision events — NYC ΔF +9°F (D−1 61 → D0 70), ladder μ 68.18°F (was 63.70), β +0.50; CHI ΔF +5°F (D−1 64 → D0 69), μ 68.96°F (was 66.17), β +0.56; MIA ΔF +3°F (D−1 80 → D0 83), μ 81.57°F (was 81.12), β +0.15; LAX ΔF −1°F (D−1 66 → D0 65), μ 66.58°F (was 65.92), no event. All three βs ≤0.75 (inside the 0.25–0.75 band, partial response); all three METAR screens PASS via IEM ASOS (morning max 00LST–08PT: KNYC 61.0°F ≤ 68, KMDW 60.0°F ≤ 67, KMIA 76.0°F ≤ 81 — no midnight-high truncation). Revision events scored: 3 of 25 needed. Note: the NWS observations API returned only recent obs (start param ignored) — the IEM asos.py endpoint worked for the screens. S-064 day-2 pull consumed. Window Nov 18–Dec 16, verdict Dec 17.
   2026-11-19 (day-2, first revision-scoring day — results/h100_nws_temp_lag.jsonl): NYC F_NWS 61°F (unchanged from Nov 18) → ΔF = 0.0°F, NO revision event (needs |ΔF| ≥2°F); ladder μ 63.70°F (was 62.81°F, +0.89°F on no forecast change — drift, not a revision response). Baselines stored for the other stations (no D−1 forecast yet): CHI F_NWS 64°F, μ 66.17°F; MIA F_NWS 80°F, μ 81.12°F; LAX F_NWS 66°F, μ 65.92°F. Level devs (μ − F_NWS, NOT scored — the test scores revision β only): NYC +2.70, CHI +2.17, MIA +1.12, LAX −0.08. Revision events scored: 0 of 25 needed. Window Nov 18–Dec 16, verdict Dec 17.
   2026-11-18 (day-1, baseline — results/h100_nws_temp_lag.jsonl): NWS NYC forecast high 61°F (OKX 33,42 7-day forecast); KXHIGHNY-26NOV18 ladder (6 rungs, settlement = max temp at NYC (CLINYC) per The Weather Company): modal rung 62–63 at 84c (bid 83/ask 85), 60–61 at 1.5c, 64–65 at 17.5c; tails one-sided at 1c ask; moment μ 62.81°F, σ 0.8°F (3 two-sided rungs). Level dev μ − F_NWS = +1.81°F, NOT scored (the test scores revision β, not the level gap; the gap may be a Weather Company vs NWS definition difference or staleness — the revision panel adjudicates). KNYC morning max 55.0°F at 10:51 ET — METAR screen passes (≤ 59°F). No ΔF scoreable today (no D−1 forecast stored — baseline day); revision scoring starts Nov 19. Window Nov 18–Dec 16, verdict Dec 17.
-- **Verdict:** —
+- **Verdict:** INCONCLUSIVE (2026-12-17) — underpowered and unscored on 2 of 3 confirm legs; β point estimate 0.88 does not support under-response at |ΔF|≥2. Large-revision subset is H-111.
 - **Note:** Proposed by: gemini-4-carbon (role-swap experiment, started 2026-11-17). Converges with S-064 (NWS feed), proposed independently by the worker the same run — the source and the hypothesis arrive together; S-064's trial day-1 pull IS this read. The Nov 18 level dev (+1.81°F, market above forecast) is a baseline observation only — do not cite it as a revision lag until the β panel scores.
 
 ---
@@ -3718,7 +3719,7 @@ Any market counts — sports, awards, weather, Fed, crypto, anything Kalshi list
 
 ## H-111 — Large-revision NWS beta: does the temp ladder track big forecast revisions? (Flash winner #1, 2026-11-23; validation-track)
 - **Proposed:** 2026-11-23 (Flash triage winner #1, 26/35)
-- **Status:** TESTING — window Nov 23–Dec 17, verdict Dec 17
+- **Status:** CONFIRMED (2026-12-17 — mean β −0.16, n=5 large-revision events, median β 0.50; literal bar mean β <0.75 on n≥3 met)
 - **Market(s):** KXHIGH* high-temp ladders (NYC/CHI/MIA/LAX); NWS forecast highs (api.weather.gov, S-064)
 - **Hypothesis:** on NWS high-temp revisions with |ΔF| ≥ 3°F, the Kalshi high-temp ladder's revision beta (β = Δμ_Kalshi / ΔF_NWS) is < 0.75 — the ladder under-responds to large revisions, while small revisions (|ΔF| < 3°F) are noise-dominated (the Nov 23 NYC ΔF +2 event printed β +3.09 on day-to-day warming of +5°F).
 - **Mechanism:** H-100's panel mean β is 1.08 (n=4) but the only large-revision events (Nov 20) all printed β ≤ 0.56; the small-ΔF events are dominated by the day-to-day temperature move, not the revision. Restricting to |ΔF| ≥ 3°F isolates the revision response from the weather noise.
@@ -3729,7 +3730,8 @@ Any market counts — sports, awards, weather, Fed, crypto, anything Kalshi list
 - **Trade shape:** n/a (validation-track; a confirmed β < 0.75 with n ≥ 3 strengthens H-105's pre-arm bar; it does not itself open a trade).
 - **Catalyst:** daily NWS revisions through Dec 17.
 - **Source:** H-100 panel (results/h100_nws_temp_lag.jsonl) + the daily NWS forecast feed (S-064).
-- **Result:** 2026-12-10 (h4 read): max |ΔF| = 1°F across NYC/CHI/LAX/MIA — no large-revision days; the ladder's revision beta has nothing to track today.
+- **Result:** 2026-12-17 VERDICT: βs [0.50, 0.56, 0.15, −2.48, +0.50], mean −0.16, median 0.50, 4/5 ≤0.56. Caveat: Dec 1 β −2.48 is level-move confounded and drags the mean; median and 4/5 count carry the confirm. Reads stopped Dec 9; no |ΔF|≥3 events Dec 10–16 recorded.
+  2026-12-10 (h4 read): max |ΔF| = 1°F across NYC/CHI/LAX/MIA — no large-revision days; the ladder's revision beta has nothing to track today.
   2026-12-09 (day-20 — results/h111_large_revision_beta.jsonl): no |ΔF| ≥ 3°F events (max |ΔF| 0). Backfill+prospective mean β −0.16 (n=5) stands. Verdict Dec 17.
 2026-12-08 (day-19 — results/h111_large_revision_beta.jsonl): No |ΔF| ≥ 3°F events (max |ΔF| 2: CHI +2). Backfill+prospective mean β −0.16 (n=5) stands. Verdict Dec 17.
 2026-12-07 (day-18 — results/h111_large_revision_beta.jsonl): 1 |ΔF| ≥ 3°F event (LAX +4, β +0.50 — see H-100). Backfill+prospective mean β −0.16 (n=5, was −0.32, n=4). Verdict Dec 17.
@@ -3747,7 +3749,7 @@ Any market counts — sports, awards, weather, Fed, crypto, anything Kalshi list
   2026-11-25 (day-3 — results/h111_large_revision_beta.jsonl): 0 large events (max |ΔF| = 2°F, below the ≥3°F bar). Backfill mean β 0.40 (n=3) stands. Verdict Dec 17.
   2026-11-24 (day-2 — results/h111_large_revision_beta.jsonl): no large-revision events (max |ΔF| = 1°F). Backfill mean β 0.40 (n=3). Verdict Dec 17.
   2026-11-23 (day-1, backfill — results/h111_large_revision_beta.jsonl): 3 large-revision events from the H-100 panel (Nov 20 NYC ΔF +9 β 0.50, CHI ΔF +5 β 0.56, MIA ΔF +3 β 0.15), mean β **0.40** — below the 0.75 under-response bar on the backfill alone. Excluded: Nov 23 NYC ΔF +2 β 3.09 (below the |ΔF| ≥ 3 threshold) and Nov 21 NYC ΔF −9 β 0.42 (METAR screen failed, unscored per design). The bar is met at n=3, but the verdict waits for prospective events through Dec 17 (the backfill is a single day, 3 cities, one weather regime). Verdict Dec 17.
-- **Verdict:** —
+- **Verdict:** CONFIRMED (2026-12-17) on the literal bar — temp ladder under-responds to large NWS revisions; supports H-105 premise (its own verdict Dec 18, qualifying 2/20).
 
 ## H-112 — Jan vs Mar H25 relative value: does the pair spread track the ZQ-implied term structure? (Flash winner #2, 2026-11-23; validation-track)
 - **Proposed:** 2026-11-23 (Flash triage winner #2, 19/35)
@@ -4264,7 +4266,7 @@ Any market counts — sports, awards, weather, Fed, crypto, anything Kalshi list
 
 ## H-131 — Warm-trigger modal YES buy: the executable warm side (Muse self-triage winner #1, 2026-11-29; trade-track)
 - **Proposed:** 2026-11-29 (Muse self-triage winner #1, 2026-11-29 — Hydrogen triage blocked on the Gemini budget gate, $9.20 > ~$9; Muse ranked it 1st)
-- **Status:** TESTING (trade-track, hard window: Nov 30–Dec 16, 2026, verdict Dec 17, 2026; owner hypothesis job)
+- **Status:** INCONCLUSIVE (2026-12-17 — warm triggers fired but modal leg unlisted/null-book on Dec 4–7 trigger days, settlements unscored, reads stopped Dec 9)
 - **Market(s):** KXHIGH* daily ladders (modal bracket); ASOS METARs + NWS hourly grid (S-075)
 - **Hypothesis:** On warm-trigger days (ASOS residual R ≥ +2.0°F vs the NWS hourly grid), the modal bracket is priced off a too-cold NWS forecast, so its YES is underpriced — and the modal is the EXECUTABLE warm leg: the above-bracket YES (H-129's leg) was LISTED but UNQUOTABLE on both warm triggers today (CHI B49.5, LAX B73.5, null books), while the modal is quotable at a 1c spread.
 - **Mechanism:** M-10 / H-117 lead, executable-leg form. Distinct from H-129 (different leg: modal vs one-rung-above; different payoff — the modal pays if the high lands in [modal, modal+1°F), the above-bracket pays one rung higher) and from H-119 (the cold-side modal fade).
@@ -4275,7 +4277,8 @@ Any market counts — sports, awards, weather, Fed, crypto, anything Kalshi list
 - **Catalyst:** the next warm-trigger day (recurring; 2 today).
 - **Source:** Kalshi KXHIGH* ladders (prod client via CA egress); S-075 NWS hourly grid; IEM ASOS.
 - **Pre-arm bar (SPR-004):** H-117 warm-lead confirmation (≥2 warm triggers with the high landing at/above the modal — currently 1 of 2) + the modal quotable at ≤2c spread.
-- **Result:** 2026-12-09 (no warm trigger — direct read 09:12 PT): NYC R +1.0, CHI −1.0, MIA −1.0 — no read. Warm-trigger days stay 4 (Dec 4, 5, 6, 7). Nov 29 settlements STILL unscored (CLI route dry). Verdict Dec 17.
+- **Result:** 2026-12-17 VERDICT: 4 warm-trigger days (Dec 4–7) produced 0 quotable modal YES reads (NOT listed Dec 4, null books Dec 5–7); Nov 29 settlements still unscored (CLI route dry); 0 of 5 sample days scored.
+  2026-12-09 (no warm trigger — direct read 09:12 PT): NYC R +1.0, CHI −1.0, MIA −1.0 — no read. Warm-trigger days stay 4 (Dec 4, 5, 6, 7). Nov 29 settlements STILL unscored (CLI route dry). Verdict Dec 17.
 2026-12-08 (no warm trigger — results/h131_warm_modal_yes.jsonl): No warm trigger today (NYC R +0.0, CHI R −5.0, MIA R +1.0) — no read. Nov 29 settlements STILL unscored. Verdict Dec 17.
 2026-12-07 (trigger day — results/h131_warm_modal_yes.jsonl): MIA warm trigger (R +2.0°F). Modal B82.5 LISTED but YES bid/ask null — no modal YES read. NYC warm trigger (R +13.0°F, grid-suspect); modal B51.5 NOT listed. Nov 29 settlements STILL unscored. Verdict Dec 10.
 2026-12-06 (trigger day — results/h131_warm_modal_yes.jsonl): MIA warm trigger (R +2.0F). Modal B81.5 LISTED but YES bid/ask null — no modal YES read. Nov 29 settlements STILL unscored. Verdict Dec 10.
@@ -4285,7 +4288,7 @@ Any market counts — sports, awards, weather, Fed, crypto, anything Kalshi list
   2026-12-02 (day-3 — results/h131_warm_modal_yes.jsonl): 0 warm triggers; warm arm confirmed running. Nov 29 settlements STILL UNSCORED — the CLI route is dry today (products/types/CLI/locations/KLOT and /KLOX both return 0 entries; the Nov 29 report, issued Nov 30, has aged out of the listing; start/end query params 400; /products?issuingOffice= 400; IEM afos.py 404). IEM daily maxes (NOT settlement truth, not scored): LAX 71.0°F vs modal B72.5, CHI 47.0°F vs modal B48.5 — both 1°F below modal, would both MISS on IEM, but they stay pending until the CLI lands. Warm-lead confirmations stay 1 of 4. Verdict Dec 17.
   2026-11-30 (day-2 — results/h131_modal_bracket_yes.jsonl): NYC warm +3.0°F, modal B59.5 YES 54/NO 46 (1c spread, quotable). Nov 29 settlements PENDING CLI (IEM daily maxes LAX 71.0°F, CHI 47.0°F — each 1°F below its modal bracket; CLI is the settlement truth and S-074 still pulls only LOT reliably — do not score on IEM alone). Verdict Dec 17.
   2026-11-29 (day-1, first read — results/h131_warm_modal_yes.jsonl): 2 warm triggers (CHI +2.0°F boundary, LAX +2.4°F). LAX modal B72.5 YES 56/NO 44 (spread 1c, quotable — pre-arm spread bar met on LAX); CHI modal B48.5 YES 46/NO 54 (spread 4c — fails the ≤2c spread bar). Settlements tonight; scored tomorrow. Pre-arm bar 1 of 2 on the warm lead. Verdict Dec 17.
-- **Verdict:** —
+- **Verdict:** INCONCLUSIVE (2026-12-17) — unexecutable as designed, same failure as H-117/H-119/H-122/H-129 family (Dec 16).
 - **Note:** Muse self-triage winner #1, 2026-11-29 — Hydrogen triage was blocked on the Gemini budget gate ($9.20 > ~$9; Muse fallback egress-blocked); Muse ranked it 1st on executability (the modal is quotable where H-129's above-bracket is not). Red-team flags carried as falsification pressure: the warm-lead hit rate is 1 of 2 with the one hit at a 96c modal (nearly certain, +2c net at best) — the lead's edge, if any, is in the modal's price, not the trigger alone; and the T+10m modal read has no owner on the warm side (the h119 script is cold-only), so the entry read is the morning read until the build lands (due Dec 1).
 
 ---
@@ -4687,7 +4690,7 @@ Any market counts — sports, awards, weather, Fed, crypto, anything Kalshi list
 
 ## H-149 — Mar H0 vs conditional-ZQ hold band (Muse self-triage winner #1, 2026-12-07; validation-track)
 - **Proposed:** 2026-12-07 (Muse self-triage winner #1, ranked 1st, 27/35 — Gemini triage SKIPPED: Gemini credit outage, Dec 3–21)
-- **Status:** TESTING (validation-track, hard window: Dec 7–16, 2026, verdict Dec 17, 2026; owner hypothesis job; adjudicates H-144 + H-118 Mar S_tail; does not count toward trade-track WIP cap)
+- **Status:** REJECTED (2026-12-17 — Mar H0 inside conditional band 5c bar on 3 of 4 reads; REJECT bar ≥3 inside met)
 - **Market(s):** KXFEDDECISION-27MAR-H0 (Mar hold leg); ZQ strip (S-047)
 - **Hypothesis:** The Mar H0 leg is mismeasured against its conditional-ZQ hold band the way the Jan H0 leg is (H-143: 4 of 5 reads ≥5c outside the band). The Mar slot in M-10 (Jan/Mar tail legs vs ZQ buckets) is untested — H-143 tested Jan only. If Mar H0 sits outside its band on ≥3 of 5 reads, H-118's Mar S_tail is built on a mismeasured leg and a Mar H0 fade (the H-144 mirror) is live; if it sits inside, the Mar tail is fairly priced and the Mar fade dies before a cent is risked.
 - **Mechanism:** M-10 (Jan/Mar tail legs vs ZQ buckets) + H-143's conditional-band construction extended to Mar. The Mar band uses the same algebra (p25 + 2·p50 = E-based Mar fair / 100; p50 bounded by the Mar terminal ≥4.75% bucket) — with a JOINT-DISTRIBUTION CAVEAT: the Mar conditional requires the Dec×Jan×Mar joint, while the strip gives marginals per meeting, so the band is identified only within the p50 bound's width. If the band isn't identified within ±5c, the entry closes INCONCLUSIVE by construction.
@@ -4696,11 +4699,12 @@ Any market counts — sports, awards, weather, Fed, crypto, anything Kalshi list
 - **Test:** Daily reads Dec 7–16: Mar H0 mid vs the conditional-ZQ hold band (re-based on each fresh ZQ close, H-143 algebra). Verdict bar: CONFIRM if the leg sits ≥5c outside the band (mid-band gap ≥5c) on ≥3 of 5 reads; REJECT if it sits inside the band on ≥3 reads; INCONCLUSIVE if the band is not identified within ±5c. Sample: 5 daily reads. Free (Kalshi + S-047 ZQ).
 - **Catalyst:** Dec 9 FOMC (re-bases the band); Mar meeting Mar 17, 2027.
 - **Source:** Kalshi prod client for Mar H0; S-047 (ZQ strip) for the conditional construction; results/h149_mar_h0_conditional.jsonl.
-- **Result:** 2026-12-10 (read 4 — results/h149_mar_h0_conditional.jsonl): Mar H0 32.5c (was 37.5c) vs band [26.4%, 30.0%] (Dec 8 close) — leg +2.5c above band top (was +7.5c), mid-band gap +4.3c, INSIDE the 5c bar (3 of 4 reads inside). The Mar H0 fade is no longer live on the numbers (NO ask 68c, +0.5c net). Verdict Dec 17.
+- **Result:** 2026-12-17 VERDICT: reads Dec 7–10: inside, inside, outside (+7.5c above band top), inside (+2.5c). Today Mar H0 36/37 mid 36.5c (band stale pre-decision, not re-struck — reads stopped Dec 10). Mar H0 fade dead.
+  2026-12-10 (read 4 — results/h149_mar_h0_conditional.jsonl): Mar H0 32.5c (was 37.5c) vs band [26.4%, 30.0%] (Dec 8 close) — leg +2.5c above band top (was +7.5c), mid-band gap +4.3c, INSIDE the 5c bar (3 of 4 reads inside). The Mar H0 fade is no longer live on the numbers (NO ask 68c, +0.5c net). Verdict Dec 17.
   2026-12-09 (read 3 — results/h149_mar_h0_conditional.jsonl): Mar H0 37.5c (was 34.5c) vs band [26.4%, 30.0%] — leg +7.5c above band top, mid-band gap +9.3c, OUTSIDE the 5c bar (first outside read; 2 of 3 reads inside). Mar H0 fade now live on the numbers (NO ask 63c, convergence gains +7.5c gross − 2c fee = +5.5c net). Verdict Dec 17.
   2026-12-08 (read 2 — results/h149_mar_h0_conditional.jsonl): Mar H0 32/37→33/36 mid 34.5c vs band [30.2%, 33.6%] — leg +0.9c above band top, mid-band gap +2.6c, INSIDE the 5c bar (2 of 2 reads inside). Mar H0 fade stays dead (NO ask 67c, net negative). Verdict Dec 17.
 2026-12-07 (day-1, first read — results/h149_mar_h0_conditional.jsonl): Mar H0 32/37 (mid 34.5c). Conditional band on the Dec 4 close: p25 + 2·p50 = 0.699 (E-based Mar fair 69.9%); p50 ∈ [0, 0.025] bounded by the 2.5% Mar terminal ≥4.75% bucket → p0 ∈ [30.1%, 32.6%]. The leg sits +1.9c above the band top, mid-band gap +3.15c — INSIDE the 5c bar on read 1. The Mar H0 fade (P4) is dead on this band: at the 68c NO ask, convergence to the band top gains +0.3c gross − 2c fee = negative net. Verdict Dec 17.
-- **Verdict:** —
+- **Verdict:** REJECTED (2026-12-17) — Mar tail leg does not sit persistently outside its conditional band like Jan did (H-143); no Mar H0 fade.
 - **Note:** Muse self-triage winner #1, 2026-12-07, ranked 1st (27/35) — "H-143's proven construction on the untested Mar slot; the first read already adjudicates the Mar fade." Gemini triage SKIPPED (credit outage). Triaged-out today: P2 Jan conditional re-basing (ranked 4th, 19/35 — KILLED on novelty, duplicates H-148/H-143; the W_0_cond figure +7.5c is recorded in H-141's Result line instead); P4 Mar H0 NO fade (ranked 5th, 18/35 — KILLED at the viability screen: net edge ≤0c at the 68c NO ask on the approximate band, spread 5c fails the ≤3c executability bar); P5 ETH quotability gradient (ranked 3rd, 23/35 — deferred, enters only if a slot frees; its read is folded into H-140's daily row meanwhile). No trade-track candidate cleared triage today — the live trade-track book (H-141/H-144/H-146/H-147, all with Dec 9–16 catalysts) carries the trade-track slot this run.
 
 ## H-150 — Macro-vol-day BTC ladder sigma response: does the daily ladder move on FOMC/CPI/PPI? (Muse self-triage winner #2, 2026-12-07; validation-track)
@@ -4788,7 +4792,7 @@ Any market counts — sports, awards, weather, Fed, crypto, anything Kalshi list
 
 ## H-154 — Post-Dec-9 ZQ strip Jan-fair validation: does the new strip reproduce the E-based Jan fair? (Muse self-triage winner #2, 2026-12-09; validation-track, adjudicates H-144)
 - **Proposed:** 2026-12-09 (Muse self-triage winner #2, 2026-12-09 — Gemini triage SKIPPED on the credit outage; Muse ranked it 2nd overall, 24/35, first adjudicating validation)
-- **Status:** TESTING (validation-track, hard window: Dec 10–16, 2026, verdict Dec 17, 2026; owner hypothesis job; adjudicates H-144 + H-141; does not count toward trade-track WIP cap)
+- **Status:** INCONCLUSIVE (2026-12-17 — 0 scored reads: strip rows landed Dec 10–16 but no E-based comparator was ever pulled post-decision; Dec 9 re-base invalidates Dec 8 baseline)
 - **Market(s):** ZQ strip (zq_strip_post_dec9.py, S-090/S-091) vs E-based Jan fair (S-047)
 - **Hypothesis:** The post-Dec-9 ZQ strip's Jan fair reproduces the E-based Jan fair within 2pp — the strip construction (SPR-004 workstream c) is a valid benchmark for the Jan-leg entries after the Dec 9 sunset. If the strip's Jan fair disagrees with the E-based fair by ≥5pp, the conditional-band verdicts (H-143/H-144/H-141) are benchmark artifacts, not leg mispricings.
 - **Mechanism:** Benchmark hygiene, not a mispricing mechanism. H-145 covers the Mar strip construction; the Jan strip is unvalidated. The strip's first row lands Dec 10.
@@ -4798,8 +4802,9 @@ Any market counts — sports, awards, weather, Fed, crypto, anything Kalshi list
 - **Test:** Daily Dec 10–16: the strip's Jan fair (results/zq_strip_post_dec9.jsonl) vs the E-based Jan fair (S-047, Dec 8 close baseline 68.9%). Verdict bar: CONFIRM (strip valid) if |strip − E-based| ≤2pp on ≥3 of 5 reads; REJECT if ≥5pp on ≥2 reads; INCONCLUSIVE if the strip publishes <3 rows in-window. Sample: 5 daily reads. Free (strip script + S-047).
 - **Catalyst:** first strip row Dec 10.
 - **Source:** zq_strip_post_dec9.py (S-090/S-091) + S-047 (E-based fair). Results in results/h154_zq_strip_jan.jsonl.
-- **Result:** 2026-12-09 (baseline, first read — results/h154_zq_strip_jan.jsonl): strip not yet live (first row Dec 10); E-based Jan fair 68.9% (Dec 8 close) is the baseline. First scored read Dec 10. Verdict Dec 17.
-- **Verdict:** —
+- **Result:** 2026-12-17 VERDICT: strip Jan hike Dec 10–16 closes 75.8/80.4/82.7/82.7/80.4%; E-based Jan fair baseline 68.9% is pre-decision (Dec 8) and not comparable after Dec 9 hike realized; no fresh E-based pull in window. <3 scored reads.
+  2026-12-09 (baseline, first read — results/h154_zq_strip_jan.jsonl): strip not yet live (first row Dec 10); E-based Jan fair 68.9% (Dec 8 close) is the baseline. First scored read Dec 10. Verdict Dec 17.
+- **Verdict:** INCONCLUSIVE (2026-12-17) — benchmark-validation entry died on the re-base it was meant to police; strip is the working benchmark by default, unvalidated against E-based.
 - **Note:** Muse self-triage winner #2, 2026-12-09, ranked 2nd overall (24/35) — "benchmark hygiene for the Jan-leg theses; the strip's first row lands tomorrow." Gemini triage SKIPPED (credit outage). Triaged-out today: see H-153's note.
 
 ---
@@ -4843,7 +4848,7 @@ Any market counts — sports, awards, weather, Fed, crypto, anything Kalshi list
 
 ## H-157 — Retail sales Dec 16 → Jan H25 pass-through: does the back leg lag a Tier-2 print? (Muse self-triage winner #1, 2026-12-11; trade-track)
 - **Proposed:** 2026-12-11 (Muse self-triage winner #1, 2026-12-11, ranked 1st, 28/35)
-- **Status:** TESTING (trade-track, hard window: Dec 16–17, 2026, verdict Dec 17, 2026; owner hypothesis job)
+- **Status:** INCONCLUSIVE (2026-12-17 — retail close-to-close |ΔZQ Jan| 2.3pp < 5pp scoring threshold)
 - **Market(s):** KXFEDDECISION-27JAN-H25
 - **Hypothesis:** on the Nov retail sales print (Wed Dec 16, 8:30 ET), the Jan H25 leg moves <50% of the ZQ Jan move — the back-month leg lags a Tier-2 data print the way H-139's Mar leg lagged the Tier-1 prints.
 - **Mechanism:** M-05 (Fed term-structure lag) — the untested "other data prints → Jan leg" slot. The Jan leg has no direct mechanical anchor on a retail-sales print (no Dec-leg move to follow), so it reprices through the futures-implied path with a lag; the front of the curve moves first and the back leg follows late or not at all.
@@ -4853,8 +4858,9 @@ Any market counts — sports, awards, weather, Fed, crypto, anything Kalshi list
 - **Test:** baseline Dec 15 close (leg + ZQ Jan fair from the post-Dec-9 strip); post-print read Dec 16 08:46 PT run (~3h after the print); ZQ move scored Dec 17 on the Dec 16 close. Verdict bar: CONFIRM if the Jan leg moves <50% of the ZQ Jan move on |ΔZQ Jan| ≥5pp; REJECT if it tracks ≥80%; INCONCLUSIVE if |ΔZQ Jan| <5pp (a non-event print for the Jan tenor). Sample: 1 print. Read owner: this job's Dec 16 run (post-print level) + the Dec 17 close (ZQ side). Free (Kalshi + post-Dec-9 ZQ strip).
 - **Catalyst:** Nov retail sales, Wed Dec 16, 2026, 8:30 AM ET (Census, verified Dec 11). This catalyst was UNCOVERED by any ledger entry until today (S-099).
 - **Source:** S-099 (retail sales consensus + surprise — its trial fires on this print; the surprise is the trigger's input) + post-Dec-9 ZQ strip. Results in results/h157_retail_sales_jan.jsonl.
-- **Result:** 2026-12-16 retail PRINTED: headline 0.0% m/m (exp 0.0%), control group +0.7% (exp +0.4%), Oct revised +0.3% (Census). Jan H25 78/79 mid 78.5c post-print (79.5c Dec 15 PPI T+120m, -1.0c) vs ZQ Jan hike 82.7% Dec 15 strip; print-time protocol reads did NOT land for retail (no pre/T+2m/T+120m rows) — scored close-to-close on Dec 16 ZQ close, verdict Dec 17. INCONCLUSIVE-leaning: headline in line, shock likely <4pp.
-- **Verdict:** —
+- **Result:** 2026-12-17 VERDICT: ZQ Jan hike 82.7% (Dec 15 close) → 80.4% (Dec 16 close), Δ−2.3pp; Jan H25 79.5c → 78.5c, Δ−1.0c, ratio 43% (confirm-direction but below threshold). Today Jan 82/83 mid 82.5c (+4.0c, gap +2.1c rich vs Dec 16 strip) — overshoot, not lag, on no benchmark move.
+  2026-12-16 retail PRINTED: headline 0.0% m/m (exp 0.0%), control group +0.7% (exp +0.4%), Oct revised +0.3% (Census). Jan H25 78/79 mid 78.5c post-print (79.5c Dec 15 PPI T+120m, -1.0c) vs ZQ Jan hike 82.7% Dec 15 strip; print-time protocol reads did NOT land for retail (no pre/T+2m/T+120m rows) — scored close-to-close on Dec 16 ZQ close, verdict Dec 17. INCONCLUSIVE-leaning: headline in line, shock likely <4pp.
+- **Verdict:** INCONCLUSIVE (2026-12-17) — non-event print for Jan tenor per pre-registered bar.
 - **Note:** Muse self-triage winner #1, 2026-12-11, ranked 1st (28/35) — "the only trade-track pitch with a dated catalyst in 5 days and a quotable leg; the untested M-05 retail-sales slot; covers the uncovered Dec 16 catalyst". Self-triage (Gemini credit outage — Hydrogen call SKIPPED). Triaged-out today: P4 PPI-day global-vs-Kalshi Jan agreement (validation, 28/35, tied 1st — deferred: it adjudicates CLOSED H-148, not a live trade-track entry, so it does not fit the second slot; enters if H-141/H-144's Dec 16 verdicts revive its adjudication value); P5 PCE Dec 23 → Jan H25 (trade, 27/35 — ENTERED as H-158, QUEUED); P3 weekend BTC compression re-test Dec 12–13 (trade, 23/35 — deferred: the weekend closes are collectable by the Dec 13 run if it wants them); P2 Jan H26 tail vs ZQ tail bucket — KILLED at drafting (fresh read: H26 2/3 mid 2.5c vs ZQ >25bp ~0%, gap ~2.5c < 5c entry gap; same failure as Dec 9). Red-team flags carried as falsification pressure: the Jan leg OVER-moved on the Nov 25 PCE print (+9.0c on Dec 9 too), so the lag direction is contested by the only live print observations — this print is the third observation, and two over-moves would kill the lag as stated.
 
 ---
@@ -4967,7 +4973,7 @@ Any market counts — sports, awards, weather, Fed, crypto, anything Kalshi list
 
 ## H-165 — Retail sales Dec 16 → Mar H25 pass-through: does the back leg lag a Tier-2 print? (Muse self-triage winner #1, 2026-12-15; trade-track, contingent)
 - **Proposed:** 2026-12-15 (Muse self-triage — Hydrogen SKIPPED, Gemini credit outage to Dec 21)
-- **Status:** TESTING (trade-track, contingent; hard window: Dec 16–17, 2026, verdict Dec 17, 2026; owner hypothesis job)
+- **Status:** INCONCLUSIVE (2026-12-17 — retail close-to-close ΔZQ Mar direct 0.0pp < 4pp threshold)
 - **Market(s):** KXFEDDECISION-27MAR-H25; ZQ strip mar27_hike (direct bucket)
 - **Hypothesis:** On the Nov retail sales print (Wed Dec 16, 8:30 ET, Census), the Mar H25 leg moves <50% of the ZQ Mar direct-bucket move by T+120m. H-157 owns the Jan leg on this print; the Mar leg — flat at 57.5c through today's hawkish-core PPI while ZQ Mar sat at 68.0% — is the slower tenor (H-161 gap −10.4c).
 - **Mechanism:** M-01 print-response + M-05 term structure, Tier-2-print back-leg slot. Distinct from H-157 (Jan leg, same print) and H-139 (Tier-1 prints).
@@ -4977,8 +4983,9 @@ Any market counts — sports, awards, weather, Fed, crypto, anything Kalshi list
 - **Test:** print-time reads Dec 16 (pre/T+2m/T+120m, protocol owner) + Dec 17 close; ZQ scored close-to-close (H-109). Verdict bar: CONFIRM pass-through <50% on |ΔZQ Mar| ≥4pp with ≥50% catch-up by Dec 17; REJECT pass-through ≥80%; INCONCLUSIVE |ΔZQ Mar| <4pp. Sample: 1 print. Free.
 - **Catalyst:** retail sales Wed Dec 16, 2026, 8:30 ET (Census, verified Dec 11).
 - **Source:** Kalshi prod via CA egress; ZQ strip; S-099 consensus (trial fires Dec 16). Results in results/h165_retail_mar_lag.jsonl.
-- **Result:** 2026-12-16 retail PRINTED: headline 0.0% (exp 0.0%), control +0.7% (exp +0.4%). Mar H25 56/57 mid 56.5c post-print (57.5c Dec 15, -1.0c) vs ZQ Mar direct 68.1% Dec 15 strip, gap -11.6c (T-023 position +10 @57c). No protocol reads landed; close-to-close scoring Dec 17.
-- **Verdict:** —
+- **Result:** 2026-12-17 VERDICT: ZQ Mar direct 68.1% Dec 15 → 68.1% Dec 16, Δ0.0pp; Mar H25 57.5c → 56.5c → 58/59 mid 58.5c today, gap −9.6c vs direct (T-023 +10 @57c mark +1.5c). Global Mar hike25 57/58 mid 57.5c today agrees with Kalshi within 1c — gap is venue-wide vs ZQ construction.
+  2026-12-16 retail PRINTED: headline 0.0% (exp 0.0%), control +0.7% (exp +0.4%). Mar H25 56/57 mid 56.5c post-print (57.5c Dec 15, -1.0c) vs ZQ Mar direct 68.1% Dec 15 strip, gap -11.6c (T-023 position +10 @57c). No protocol reads landed; close-to-close scoring Dec 17.
+- **Verdict:** INCONCLUSIVE (2026-12-17) — Tier-2 print moved neither benchmark nor leg at scoring size.
 
 ---
 
@@ -5026,4 +5033,37 @@ Any market counts — sports, awards, weather, Fed, crypto, anything Kalshi list
 - **Catalyst:** FOMC minutes Wed Dec 30, 2026, 14:00 ET (Fed calendar, verified Dec 14 for H-164).
 - **Source:** Kalshi prod via CA egress; ZQ strip; S-110 minutes feed (PROPOSED). Results in results/h168_minutes_jan_lag.jsonl.
 - **Result:** 2026-12-16 entry baseline: Jan 78/79 mid 78.5c vs ZQ 82.7%, gap -4.2c.
+- **Verdict:** —
+
+---
+
+## H-169 — Dec CPI ladder T0.0 convergence: buy YES at 13c vs nowcast-implied ~58c, stability-gated (Muse self-triage winner #1, 2026-12-17; trade-track)
+- **Proposed:** 2026-12-17 (Muse self-triage — Hydrogen SKIPPED, Gemini credit outage to Dec 21; ranked 1st)
+- **Status:** TESTING (trade-track, hard window: Dec 17, 2026–Jan 12, 2027, verdict Jan 14, 2027; owner hypothesis job)
+- **Market(s):** KXCPI-26DEC-T0.0 (settles Dec CPI print Wed Jan 13, 2027, BLS — verified Dec 17); Cleveland Fed Dec nowcast (S-015); core ladder cross-check KXCPICORE-26DEC-*
+- **Hypothesis:** The Dec headline ladder still prices a deeply negative mu (~-0.13% fitted from T-0.1 40/43, T0.0 11/13, T0.1 5/7, T0.2 2/3) while the Dec nowcast sits at +0.0526% (core +0.2407%, unchanged Dec 17) — T0.0 YES fair is ~58c at sigma 0.25 (~63c at sigma 0.16) vs 13c ask. H-088 CONFIRMED this dislocation pattern; H-135/H-152 closed INCONCLUSIVE on wrong-print/bar construction, not on the gap. This entry re-strikes it with the correct settlement print and a nowcast-stability gate (H-092 lesson: benchmark cliffed 0.4145→0.0526 once already).
+- **Mechanism:** M-06 CPI mu anchoring, post-cliff vintage: makers anchor headline mu to Nov print (-0.1%) / energy drag; core ladder mu ~0.16% vs core nowcast 0.2407% shows the same direction, smaller. Headline-core wedge: ladder -0.29pp vs nowcast -0.188pp.
+- **Counterparty:** ladder makers quoting a static negative-mu template who do not re-mark to daily nowcast vintages. **Why-it-survives:** nowcast updates daily, ladder mu is sticky (H-088: gap ≥0.03pp on all 10 reads); separating ladder lag from nowcast error needs the stability gate + core cross-check nobody wires together. **Economics:** T0.0 ask 13c, spread 2c, ask depth 1,030, fee ~1c; fair 58c (conservative sigma) → net edge ~+44c/contract; probationary size 19 contracts ($2.47 max loss) → ~+$8.36 expected if fair holds; even at mu -0.05% fair ~42c, edge +28c. Honest: edge is mostly nowcast-vs-market disagreement; stability gate is the protection.
+- **Trade shape:** leg KXCPI-26DEC-T0.0, BUY YES ask ≤20c, spread ≤3c, fee 1c, size 19 probationary, marketable via CA egress, ONLY after pre-arm bar. Pre-arm bar: nowcast stable within ±3bp for 3 consecutive daily checks AND T0.0 ask ≤20c AND core T0.1 mid ≥55c (core cross-check alive) → thesis draft + bayes_arm + gate_check same day (red-team post-trade per Dec 15 rule; Gemini owed Dec 21+).
+- **Test:** daily reads Dec 17–Jan 12: T0.0 bid/ask, nowcast headline/core, core T0.1 mid. Verdict bar: CONFIRM if T0.0 mid converges ≥50% of entry gap toward nowcast-implied fair by Jan 12 with nowcast stable ±5bp, or print ≥0.0% with entry ask ≤20c; REJECT if print <0.0% and nowcast was stable (market right) or gap closes only via nowcast falling to ladder; INCONCLUSIVE if nowcast cliffs >10bp in window (benchmark artifact). Sample: 1 ladder, ~15 daily reads. Free.
+- **Catalyst:** Dec CPI print Wed Jan 13, 2027, 8:30 ET (BLS schedule verified Dec 17); daily nowcast revisions until then.
+- **Source:** Kalshi prod via CA egress; S-015 nowcast; S-117 breakeven cross-check (proposed today). Results in results/h169_dec_cpi_t00.jsonl.
+- **Result:** 2026-12-17 entry read: T0.0 11/13 mid 12c, T-0.1 40/43, T0.1 5/7, T0.2 2/3; core T0.0 90/91, T0.1 64/65, T0.2 22/26; nowcast headline 0.0526% core 0.2407% unchanged. Gap ask-to-fair ~45c. Stability clock starts today (day 1).
+- **Verdict:** —
+- **Note:** Triaged-out today: P3 Dec 23 triple-print (PCE+GDP+durable) → Apr H25 lag (Apr 17/20, spread 3c, ask depth 1 — unexecutable); P4 global-Mar agreement adjudicating H-161/T-023 (validation; today's read recorded in H-165/S-103 instead); P5 BTC daily tail skew-adjusted fade (Deribit 19DEC downside skew ~-13pp explains tail richness; H-147 owns crash slot to Dec 21). Viability-killed: NFL Christmas cross-venue (sports 0/8 confirms, consensus-priced).
+
+---
+
+## H-170 — Jobless claims Dec 24/31 → Jan H25 lag: holiday-week Tier-2 print, thin book (Muse self-triage winner #2, 2026-12-17; trade-track)
+- **Proposed:** 2026-12-17 (Muse self-triage — Hydrogen SKIPPED, Gemini credit outage to Dec 21; ranked 2nd)
+- **Status:** TESTING (trade-track, contingent; hard window: Dec 24, 2026–Jan 2, 2027, verdict Jan 3, 2027; owner hypothesis job)
+- **Market(s):** KXFEDDECISION-27JAN-H25; ZQ strip jan27_hike; DOL initial claims Thu Dec 24 + Thu Dec 31, 8:30 ET (verified Dec 17; Dec 17 claims 181k vs 188k exp)
+- **Hypothesis:** On holiday-week claims prints, Jan H25 moves <50% of the ZQ Jan move close-to-close. Claims are the only labor prints between PCE Dec 23 and payrolls Jan 8, uncovered by any ledger entry; Christmas/New Year staffing thins the binary-leg book while futures still reprice.
+- **Mechanism:** M-01 print-response, Tier-2 weekly-print slot (retail H-157 scored INCONCLUSIVE on shock size; claims give 2 shots). Jan leg today 82/83 mid 82.5c vs ZQ 80.4% (+2.1c rich after +4c no-benchmark jump) — a hawkish claims surprise has room to be under-followed, a dovish one tests the rich leg.
+- **Counterparty:** Jan makers on holiday rotation anchoring to PCE/minutes levels. **Why-it-survives:** weekly claims surprise mapping into Jan-meeting probability is a cross-instrument computation; nobody staffs it Dec 24/31. **Economics:** Jan ask 83c spread 1c depth 54k, fee 2c; if |ΔZQ Jan|≥4pp and pass-through <50%, catch-up ≥2c gross, net ~0-2c/contract, size 8 probationary — thin; value is recurring weekly slot (52 prints/yr) if it confirms.
+- **Trade shape:** leg KXFEDDECISION-27JAN-H25, BUY YES (NO if shock down) ask ≤86c, spread ≤2c, fee 2c, size 8 probationary, marketable via CA egress, only if |ΔZQ Jan|≥4pp and pass-through <50% at T+120m. Pre-arm bar: either print triggers + ≥50% catch-up next close → thesis draft.
+- **Test:** reads Dec 24 + Dec 31 pre/T+120m + next close; ZQ close-to-close (H-109 construction). Verdict bar: CONFIRM pass-through <50% on ≥1 print with |ΔZQ|≥4pp and catch-up; REJECT pass-through ≥80% on a qualifying print; INCONCLUSIVE both prints |ΔZQ|<4pp. Sample: 2 prints. Free.
+- **Catalyst:** initial jobless claims Thu Dec 24 + Thu Dec 31, 2026, 8:30 ET (DOL weekly, verified Dec 17).
+- **Source:** Kalshi prod via CA egress; ZQ strip; S-116 claims consensus archive (proposed today). Results in results/h170_claims_jan_lag.jsonl.
+- **Result:** 2026-12-17 entry baseline: Jan 82/83 mid 82.5c vs ZQ Jan hike 80.4% (Dec 16 close), gap +2.1c rich. Dec 17 claims printed 181k (exp 188k) before entry — not scored.
 - **Verdict:** —

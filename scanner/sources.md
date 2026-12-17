@@ -1727,7 +1727,7 @@ screen in methodology §1.
 
 ### S-102 — Deribit BTC 25-delta skew feed (the wing-pricing input H-147/H-095 need)
 - **Proposed:** 2026-12-10
-- **Status:** PROPOSED (supporting source — feeds H-147/H-095, both TESTING; bypasses the PROPOSED cap; disposition deadline Dec 17)
+- **Status:** DEPRECATED (2026-12-17 — PROPOSED past disposition deadline, trial bar unmet; day-1 pull landed today: Deribit 19DEC26 ATM IV ~65%, downside skew steep (42k put IV 88.8 vs 49k call 63.8, approx 25d skew ~-13pp), BTC index $45,648 — archived in results/s102_btc_25d_skew.jsonl; revive if H-147 crash trigger fires before Dec 21)
 - **Integration:** SELF — Deribit public API (keyless, same route as S-041/S-082/S-085): pull the 25-delta call and put IVs on the daily BTC expiry (from the Deribit vol surface), compute the skew (25d call IV − 25d put IV), and store in results/s102_btc_25d_skew.jsonl alongside the H-147 crash-day read. No signup, no key.
 - **Cost:** free; ~1 Deribit call per day.
 - **Feeds:** H-147 (its tail fade needs the skew to tell whether the tails are rich because makers skew the surface — a real pricing constraint — or because the ladder overshoots the surface) + H-095 (the same question on the crash-day expansion). Genuinely novel supply: the lab has BTC ATM IV (S-041/S-085) but no BTC SKEW series — and the tail price is the skew, not the ATM level. (S-096 is the ETH skew; BTC is a different underlying with a different surface.)
@@ -1738,7 +1738,7 @@ screen in methodology §1.
 
 ### S-103 — Polymarket global Mar decision market feed (the third venue's Mar stance, for H-145/H-133)
 - **Proposed:** 2026-12-10
-- **Status:** TRIAL (entered 2026-12-10 — day-1 baseline read landed; see Result; disposition deadline Dec 17)
+- **Status:** REJECTED (2026-12-17 — TRIAL bar unmet: 2 of 3 reads, consumer H-145 closed INCONCLUSIVE Dec 12; Dec 17 read: global Mar hike25 57/58 mid 57.5c, no-change 37/38, vs Kalshi Mar H25 58.5c / H0 36.5c — venues agree within 1c, both ~10c below ZQ direct 68.1%, archived results/s103_poly_global_mar.jsonl)
 - **Result:** 2026-12-10 — TRIAL DAY-1 (results/s103_poly_global_mar.jsonl): global Mar hike 62.5% (bid 61/ask 64) vs Kalshi Mar H25 63.5c — gap −1.0c, venues agree; vs ZQ E-based 73.6% (−11.1pp) and direct 53.6% (+8.9pp) — the global book sits BETWEEN the two constructions, so it does not yet adjudicate H-145's dispute. Trial bar: 3 reads + consumption by ≥1 H-145 evaluation.
 - **Integration:** SELF — Polymarket.com Gamma API (keyless, public; same route as S-084/S-092, which resolved): pull the 'Fed Decision in March?' event (slug fed-decision-in-march-2027, $1.13M vol, ends 2027-03-18) — hike25/no-change outcome prices daily Dec 10–16 — and store in results/s103_poly_global_mar.jsonl alongside the H-145 panel read. No signup, no key.
 - **Cost:** free; 1 Gamma call per day.
@@ -1862,3 +1862,21 @@ screen in methodology §1.
 - **Feeds:** H-105 (whiplash sigma — ensemble spread is the ex-ante instability measure the overnight ΔF proxies) + H-124 wedge. Novel supply: lab uses NWS point/hourly grids (S-064/S-093), never ensemble dispersion. Weather family verdicts Dec 16 showed point-residual triggers are unexecutable; spread may price bracket width instead.
 - **Trial bar:** within 7 days, archive 3 station-days of HRRR spread consumed by H-105 verdict or H-124 scan.
 - **Viability:** if spread predicts ladder sigma mispricing, width trades survive where directional bracket trades died on rung spacing. Honest: GRIB plumbing is the cost; H-105 window closes Dec 17, so consumer may be successor-only.
+
+### S-116 — DOL initial jobless claims consensus + actual archive (weekly Tier-2 surprise)
+- **Proposed:** 2026-12-17
+- **Status:** PROPOSED (supporting source — feeds H-170, TESTING; bypasses the PROPOSED cap; disposition deadline Dec 24)
+- **Integration:** SELF — DOL weekly release + free calendar consensus route (same as S-099); archive consensus/actual/surprise in results/s116_claims_consensus.jsonl. No signup, no key.
+- **Cost:** free; 1 pull/week.
+- **Feeds:** H-170 (claims Dec 24/31 trigger input). Novel supply: lab archives CPI/PPI/retail consensus (S-049/S-099/S-108), never weekly claims — the only recurring labor print.
+- **Trial bar:** within 7 days, archive Dec 24 claims consensus+actual+surprise consumed by H-170 evaluation.
+- **Viability:** weekly print-response slot is 52 shots/yr if H-170 confirms; surprise size is the trigger. Honest: claims rarely move ZQ ≥4pp — trial may show the slot is unscoreable.
+
+### S-117 — FRED TIPS breakeven inflation cross-check (market-implied CPI vs nowcast/ladder)
+- **Proposed:** 2026-12-17
+- **Status:** PROPOSED (supporting source — feeds H-169, TESTING; bypasses the PROPOSED cap; disposition deadline Dec 24)
+- **Integration:** SELF — FRED API (key in Secure Vault custom.fred): T5YIE/T10YIE daily breakevens archived alongside H-169 reads in results/s117_breakeven.jsonl.
+- **Cost:** free; 1 pull/day.
+- **Feeds:** H-169 (third construction: if breakevens side with ladder mu over nowcast, gap is nowcast error; if with nowcast, ladder lag). Novel supply: lab has nowcast + ladder, no market-implied inflation series.
+- **Trial bar:** within 7 days, archive 3 daily breakeven reads consumed by ≥1 H-169 evaluation.
+- **Viability:** benchmark-dispute adjudication for the largest live gap (~45c); honest: breakevens are annual-average, not Dec m/m — level comparison needs care, direction only.
