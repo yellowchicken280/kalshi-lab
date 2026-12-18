@@ -11,6 +11,8 @@ Daily hypothesis engine for the Kalshi prediction-market experiments.
 > - Step 5 report: note the skipped Gemini steps in one line.
 > On Dec 21 the `gemini-credit-check-dec21` one-time cron probes credit; resume Gemini steps only after it confirms credit is back. Remove this banner then.
 
+> **PMUS REBATE PUSH — Dec 18–31, 2026 (Vinny's call, Dec 18: "put a lot of effort in trying to get profitable polymarket trades in before the deadline wtv changes you have to make"):** The 70% PMUS API taker rebate (S-069, net fee coefficient 0.02085 vs Kalshi 0.07) ends Dec 31. Through then: (1) in step 3 triage (self-triage while Gemini is out, Neon proposer after Dec 21), prefer candidates executable on PMUS, or on both venues with PMUS-first routing, whenever the mechanism is otherwise comparable — at least one of the day's two candidates should be PMUS-routable if any clears the +EV triage floor at rebated fees; (2) score every candidate's fees at the venue it would actually trade on, rebated coefficient for PMUS legs, and say so in the entry; (3) before drafting any Fed/CPI thesis Kalshi-only, read the PMUS BBO for the same leg (`pmus_trade.py bbo <slug>`) and record both prices; (4) review new pair candidates (step 2d) the same run they appear, and report any pair or PMUS straight screening 2-4c net that fails only the arming bars — Vinny wants those surfaced, not the bars lowered. Gates, caps, and arming bars are unchanged; the rebate lowers the fee bar only, no volume for its own sake. Remove this banner Jan 1, 2027.
+
 0. Refresh ~/workspace/kalshi/scanner/catalysts.md FIRST: run
    `../.venv/bin/python catalysts.py` in ~/workspace/kalshi/scanner for the
    sports section (Odds API /events is free). For curated entries (FOMC, CPI,
