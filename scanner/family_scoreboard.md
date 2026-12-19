@@ -8,7 +8,7 @@ Per-family notes are hand-written commentary in the script's NOTES dict, current
 
 ## Funnel
 
-Funnel: 167 entries → 165 TESTING → 145 closed → 14 CONFIRMED → 5 theses → 0 armed → 0 traded. Bottleneck: theses → armed.
+Funnel: 169 entries → 167 TESTING → 146 closed → 14 CONFIRMED → 5 theses → 0 armed → 0 traded. Bottleneck: theses → armed.
 
 Definitions, all from this same parse: TESTING = entries that entered TESTING (closed + TESTING + BLOCKED); closed = CONFIRMED + REJECTED + INCONCLUSIVE + STALE; theses = distinct theses graduated on an explicit 'Tracking hypothesis' / 'Graduation package' line; armed = graduated theses that reached LIVE-ARMED (a thesis with a live order row counts as ever-armed even if its Status line no longer says so); traded = graduated theses with live order rows in live_trades.jsonl (none). 9 theses overall ever reached LIVE-ARMED (including pre-pipeline theses); 5 distinct theses in live_trades.jsonl overall (T-007, T-009, T-012, T-016, T-023), of which the non-pipeline ones are T-007, T-009, T-012, T-016, T-023 — so the pipeline's own traded count is 0.
 
@@ -19,8 +19,8 @@ Definitions, all from this same parse: TESTING = entries that entered TESTING (c
 | 3 | cpi-ladder | 15 | 1 | 6 | 6 | 0 | 1 | 1 | 0 | 1 | 8% | live |
 | 4 | btc-vol | 34 | 2 | 8 | 19 | 0 | 5 | 0 | 0 | 1 | 7% | live |
 | 5 | fed-term-structure | 11 | 0 | 4 | 6 | 0 | 1 | 0 | 0 | 1 | 0% | live |
-| 6 | weather | 18 | 3 | 5 | 7 | 0 | 3 | 0 | 0 | 0 | 20% | live |
-| 7 | print-response | 8 | 1 | 0 | 5 | 2 | 0 | 0 | 0 | 0 | 17% | live |
+| 6 | weather | 18 | 3 | 5 | 8 | 0 | 2 | 0 | 0 | 0 | 19% | live |
+| 7 | print-response | 9 | 1 | 0 | 5 | 2 | 1 | 0 | 0 | 0 | 17% | live |
 | 8 | level-gap | 28 | 1 | 6 | 11 | 0 | 9 | 1 | 0 | 0 | 6% | live |
 | 9 | component-to-aggregate | 4 | 0 | 0 | 4 | 0 | 0 | 0 | 0 | 0 | 0% | live |
 | 10 | awards | 1 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0% | live |
@@ -28,7 +28,7 @@ Definitions, all from this same parse: TESTING = entries that entered TESTING (c
 | 12 | flow | 2 | 0 | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0% | live |
 | 13 | tails | 2 | 0 | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0% | live |
 | 14 | quoting | 2 | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0% | live |
-| 15 | attention | 3 | 0 | 3 | 0 | 0 | 0 | 0 | 0 | 0 | 0% | dead |
+| 15 | attention | 4 | 0 | 3 | 0 | 0 | 1 | 0 | 0 | 0 | 0% | dead |
 | 16 | sports | 9 | 0 | 3 | 5 | 1 | 0 | 0 | 0 | 0 | 0% | live |
 
 ## Per-family notes
@@ -67,7 +67,7 @@ Graduated theses: T-013.
 
 Model-sensitive, not tradeable as a bias. H-004's +1.66F warmth gap is mostly NWS underforecasting (H-046: the ladder beats NWS by 1.05F MAE); width tracks the ensemble (H-044/H-079). Any weather trade needs a skill read against actuals first.
 
-### print-response (8 entries; members: H-009, H-041, H-070, H-082, H-090, H-096, H-098, H-109)
+### print-response (9 entries; members: H-009, H-041, H-070, H-082, H-090, H-096, H-098, H-109, H-172)
 
 Live family. CPI moved the Dec leg 81% of the futures move (H-070 print window); PPI (H-082) tests whether it generalizes. Score moves against the survey surprise (S-049), not the raw print, and anchor deltas to the pre-print level, not the test baseline. No closed entries yet, so the mechanical rank understates it — its next read is the Nov 13 PPI print.
 
@@ -99,7 +99,7 @@ Lottery-premium story dead venue-wide (H-026: Senate tails trade BELOW model, B4
 
 Not an edge on liquid books (H-050: resting orders earn -0.39c/fill; H-051: no Rewards pool on House, Senate cannot clear 1c/contract/day). Never cite liquidity pools as a generic edge without a per-market badge check.
 
-### attention (3 entries; members: H-007, H-008, H-018)
+### attention (4 entries; members: H-007, H-008, H-018, H-171)
 
 0-3 record (H-007/H-008/H-018). 'More eyeballs -> tighter prices' has failed on primetime, CPI week, and blackout spreads. Any attention candidate needs a sharper mechanism than watching.
 

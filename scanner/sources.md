@@ -1900,3 +1900,21 @@ screen in methodology §1.
 - **Feeds:** H-172 (surprise size vs ZQ Mar move). Novel supply: lab has claims consensus proposed (S-116) but never archived a payrolls surprise — Dec 4's −6k vs +90k was hand-copied.
 - **Trial bar:** within 7 days of Jan 8, archive the payrolls consensus/actual/surprise consumed by H-172's evaluation.
 - **Viability:** monthly Tier-1 slot recurs 12x/yr; honest: near a decided Jan path the futures move may stay under the 5pp scoring bar.
+
+### S-120 — PMUS Fed-leg BBO daily archive (Jan/Mar/Apr hike25 + nochng, timestamped)
+- **Proposed:** 2026-12-18 evening
+- **Status:** PROPOSED (supporting source — feeds H-173/H-174, TESTING; bypasses the PROPOSED cap; disposition deadline Dec 25)
+- **Integration:** SELF — pmus_trade.py bbo on the 6 Fed slugs, archived daily alongside Kalshi legs + strip in results/s120_pmus_fed_bbo.jsonl. No signup, no key beyond existing PMUS harness.
+- **Cost:** free; 6 reads/day.
+- **Feeds:** H-173 (2-consecutive-read pre-arm gate needs an owned daily PMUS read, not watch-run leftovers) + H-174 (Dec 23 baseline). Novel supply: lab archives Kalshi legs (snapshot) and pair screens, never a standalone PMUS Fed BBO series.
+- **Trial bar:** within 7 days, archive Dec 19–23 reads consumed by H-173's pre-arm check or H-174's baseline.
+- **Viability:** PMUS-first routing through Dec 31 needs PMUS-native history to score lag vs Kalshi; honest: BBO only, no depth tape.
+
+### S-121 — FOMC minutes text + dot/SEP revision archive (Dec 30 minutes vs Dec 9 statement)
+- **Proposed:** 2026-12-18 evening
+- **Status:** PROPOSED (supporting source — feeds H-164/H-168, TESTING; bypasses the PROPOSED cap; disposition deadline Dec 31)
+- **Integration:** SELF — federalreserve.gov minutes release Dec 30, archive text + hawkish/dovish phrase diff vs statement in results/s121_minutes_diff.jsonl. Keyless.
+- **Cost:** free; 1 pull.
+- **Feeds:** H-164/H-168 (minutes Dec 30 Mar/Jan lag — surprise sign needs a text-diff input, not just ZQ move). Novel supply: lab archives print surprises, never Fed communication diffs.
+- **Trial bar:** archive Dec 30 minutes diff consumed by H-164/H-168 evaluation by Dec 31.
+- **Viability:** minutes are a recurring 8x/yr catalyst inside the rebate window once; honest: text-diff sign is judgment, ZQ move remains the trigger.
