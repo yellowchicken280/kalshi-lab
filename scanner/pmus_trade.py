@@ -583,13 +583,14 @@ def bbo(slug):
             shares(md.get("askShares")))
 
 
-def place_order(slug, action, count, price_c):
-    # NOTE (audit 2026-10-18): "tif" uses TIME_IN_FORCE_GOOD_TILL_CANCELLED
-    # but the public docs show TIME_IN_FORCE_GOOD_TILL_CANCEL -- the enum
-    # value is UNVERIFIED (no real order has ever been placed). If wrong,
-    # the API will reject loudly; the first live order confirms it.
-    # No IOC/FOK variant is documented; remainders may rest GTC (see the
-    # fill verification in cmd_trade).
+def place_order(slug, action, count, price_c, marketable=False):
+    # Verified live 2026-12-18/19: the GTC enum is
+    # TIME_IN_FORCE_GOOD_TILL_CANCEL; the old ..._CANCELLED spelling was
+    # silently mapped to DAY by the venue (no loud rejection). Displayed
+    # MM depth is not executable at touch for resting DAY orders (T-023
+    # leg filled 0.01 of 4 at the ask), while IOC limits fill, NO-side
+    # orders needing a 1-tick cross to trigger at the touch price.
+    # Marketable mode therefore sends IOC; resting mode sends GTC.
     body = {
         "marketSlug": slug,
         "type": "ORDER_TYPE_LIMIT",
@@ -597,7 +598,8 @@ def place_order(slug, action, count, price_c):
         "quantity": count,
         "intent": ("ORDER_INTENT_BUY_LONG" if action == "buy"
                    else "ORDER_INTENT_SELL_LONG"),
-        "tif": "TIME_IN_FORCE_GOOD_TILL_CANCELLED",
+        "tif": ("TIME_IN_FORCE_IMMEDIATE_OR_CANCEL" if marketable
+                else "TIME_IN_FORCE_GOOD_TILL_CANCEL"),
         "synchronousExecution": True,
         "maxBlockTime": "5",
         "manualOrderIndicator": "MANUAL_ORDER_INDICATOR_MANUAL",
@@ -700,7 +702,7 @@ def cmd_trade(slug, action, count, price_c, thesis, live, marketable,
     if not live:
         print(f"DRY RUN (PMUS PROD): {desc}")
         return
-    resp = place_order(slug, action, count, price_c)
+    resp = place_order(slug, action, count, price_c, marketable=marketable)
     print(f"PLACED REAL ORDER (PMUS): {desc} -> {json.dumps(resp)[:300]}")
     # Best-effort extraction into RAW fields: the exact response shape is
     # unverified (no real order has ever been placed through this harness),
