@@ -1,0 +1,40 @@
+{
+ "thesis": "T-024 (DRAFT) - H-169 Dec CPI T0.0 convergence vs nowcast",
+ "catalyst": "2026-12-23 PCE / daily nowcast revisions; Dec CPI print 2027-01-13; hold to Jan 12",
+ "prior": {
+  "mu": 0.0,
+  "sigma": 3.0,
+  "note": "skeptical default N(0,3c); market efficient until data"
+ },
+ "observations": [
+  [
+   28.1,
+   15.0
+  ],
+  [
+   27.1,
+   15.0
+  ],
+  [
+   26.1,
+   15.0
+  ]
+ ],
+ "portfolio_cents": 26817,
+ "positions": [
+  {
+   "name": "BUY YES KXCPI-26DEC-T0.0 x19 at 15c ask",
+   "contracts": 19,
+   "entry_c": 15.0,
+   "fee_c": 1.0,
+   "factors": [
+    "cpi-2026-12-print"
+   ]
+  }
+ ],
+ "notes": {
+  "arming": "H-169 pre-arm bar MET 2026-12-19: nowcast stable 3 consecutive days (0.0526/0.2407 unchanged Dec 17/18/19), T0.0 ask 15c <= 20c, core T0.1 mid 63.5c >= 55c. Red-team SKIPPED Gemini credit outage, owed Dec 21+ per red-team-later rule.",
+  "sigma_i": "15c declared: observations use conservative fair 42.1c (mu -0.05%, sigma 0.25) not nowcast fair 58.3c; reads are correlated (same nowcast vintage) and nowcast cliff risk (H-092) dominates, hence wide sigma_i.",
+  "portfolio_source": "Dec 19 live read: cash $251.46 + positions value $16.71 = portfolio $268.17."
+ }
+}

@@ -1,0 +1,16 @@
+{
+ "thesis": "T-026 (DRAFT) - H-159 Apr H25 rich fade vs ZQ direct bucket (Kalshi)",
+ "catalyst": "2026-12-23 PCE triple-print; 2026-12-30 FOMC minutes; hold to Dec 26",
+ "prior": {"mu": 0.0, "sigma": 3.0, "note": "skeptical default N(0,3c); market efficient until data"},
+ "observations": [[2.6, 4.0], [2.4, 4.0]],
+ "portfolio_cents": 26817,
+ "positions": [
+  {"name": "BUY NO KXFEDDECISION-27APR-H25 x8 at 76c ask", "contracts": 8,
+   "entry_c": 76.0, "fee_c": 2.0, "factors": ["fed-apr-2027"]}
+ ],
+ "notes": {
+  "arming": "H-159 pre-arm bar MET 2026-12-19: gap >=5c on 2 consecutive reads (Dec 18 +5.6c, Dec 19 +5.4c vs Dec 18 strip bucket 19.6%), spread 2c. PMUS version T-025 gate-blocked on venue-blind checks; Kalshi leg is H-159's own trade shape. Red-team SKIPPED Gemini credit outage, owed Dec 21+.",
+  "sigma_i": "4c declared: gap may be structural binary-vs-futures tenor effect (T-023 precedent).",
+  "portfolio_source": "Dec 19 live read: cash $251.46 + positions $16.71 = $268.17."
+ }
+}

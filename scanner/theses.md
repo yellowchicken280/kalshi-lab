@@ -35,6 +35,20 @@ T-003 guard) — an arming bullet must not use that word.
   2026-12-15 red-team-later rule: gate_check + Bayes passed, red-team
   owed when Gemini credit returns (Dec 21); a red-team EXIT then means
   exit the position.
+- T-024 (armed 2026-12-19, probationary): Dec CPI T0.0 convergence,
+  buy YES KXCPI-26DEC-T0.0 at ask ≤20c while nowcast stable ±3bp and
+  core T0.1 mid ≥55c; exit on nowcast cliff >10bp, mid ≥40c, or Jan 12.
+  Factor cpi-2026-12-print, cap_pct 2.5. Armed under Vinny's
+  2026-12-15 red-team-later rule: gate_check --pre-redteam PASS + Bayes
+  PASS, red-team owed when Gemini credit returns (Dec 21); a red-team
+  EXIT then means exit the position.
+- T-026 (armed 2026-12-19, probationary): Apr H25 rich fade, buy NO
+  KXFEDDECISION-27APR-H25 at ask ≤82c while gap ≥5c on a fresh strip
+  read; exit on gap ≤2c, Dec 26, or benchmark move >5pp. Factor
+  fed-apr-2027, cap_pct 2.5. Armed under Vinny's 2026-12-15
+  red-team-later rule: gate_check --pre-redteam PASS + Bayes PASS,
+  red-team owed when Gemini credit returns (Dec 21); a red-team EXIT
+  then means exit the position.
 - T-012 (added 2026-10-21): one-shot cross-venue level fade, E48 only,
   6ct max, no adds — EXITED 2026-10-22 07:52 PT (thesis CLOSED, position
   flat; disarmed 2026-10-22 22:12 PT by the watch, conservative direction
@@ -2962,3 +2976,33 @@ T-003 guard) — an arming bullet must not use that word.
 - **Trade shape:** marketable BUY YES at ask ≤60c, spread ≤2c, only while gap ≥5c on a fresh strip read; exit on gap ≤2c, Dec 26, or benchmark move >5pp (gap closing from the benchmark side invalidates). Factor fed-mar-2027.
 - **Invalidation:** exit / do not arm if gap <5c on a fresh strip read, benchmark moves >5pp (gap closes from benchmark side), spread >2c at entry, or Dec 26 passes without convergence.
 - **Bayes plan:** T-023_bayes_plan.json — prior N(0,3c); observations = gap net of 3c costs on Dec 13/14/15 reads (+5.2/+4.2/+7.4c, sigma_i 4c declared: structural-discount risk). Posterior mean +3.52c, posterior sd 1.83c, P(theta>0) = 0.973, MC P(loss > 5%) = 0.0 (bayes_arm.py, T-023_bayes_out.json) — bayes gates PASS at draft. Red-team: SKIPPED — Gemini credit outage; owed Dec 21 under the red-team-later rule (armed 2026-12-15 without it, Vinny's call).
+
+## T-024 — Dec CPI T0.0 convergence: buy YES at 15c vs nowcast-implied fair (trade-track, probationary)
+
+- **Status:** LIVE-ARMED probationary 2026-12-19 (parent H-169 TESTING verdict Jan 14, 2027; H-169 pre-arm bar MET Dec 19 — nowcast stable 3 consecutive days at headline 0.0526% / core 0.2407% unchanged Dec 17/18/19, T0.0 ask 15c ≤ 20c, core T0.1 mid 63.5c ≥ 55c). Red-team SKIPPED — Gemini credit outage; owed Dec 21+ under Vinny's 2026-12-15 red-team-later rule — a red-team EXIT then means exit the position.
+- **Hypothesis:** The Dec headline CPI ladder prices a deeply negative mu (T-0.1 50/53, T0.0 14/15, T0.1 6/7 on Dec 19) while the Cleveland Fed Dec nowcast sits at +0.0526% (core +0.2407%, unchanged 3 days) and the core ladder agrees directionally (core T0.1 63/64). T0.0 YES fair is 58.3c at nowcast mu (sigma 0.25) and 42.1c at a conservative mu of -0.05% — both far above the 15c ask. H-088 CONFIRMED this dislocation pattern; the stability gate + core cross-check are the H-092/H-135 protections.
+- **Mechanism / evidence:** M-06 CPI mu anchoring, post-cliff vintage. Counterparty: ladder makers quoting a static negative-mu template who do not re-mark to daily nowcast vintages. Why-it-survives: nowcast updates daily, ladder mu is sticky; separating ladder lag from nowcast error needs the stability gate + core cross-check nobody wires together. Counter-consideration stated plainly: the gap is mostly nowcast-vs-market disagreement and the nowcast cliffed once already (0.4145→0.0526, H-092); if the nowcast is wrong the leg settles NO and the thesis loses the full stake.
+- **Economics (Dec 19 prod read; portfolio $268.17 (cash $251.46 + positions $16.71), probationary cap $6.70):** BUY YES KXCPI-26DEC-T0.0 ask 15c (14/15, spread 1c, ask depth 4,772), fee ceil(0.07×1×0.15×0.85×100) = 1c, size 19 contracts, max loss $3.04. Conservative fair 42.1c → net edge: +26.1c/contract; nowcast fair 58.3c → +42.3c. Expected dollars +$4.96 at conservative fair, probationary size.
+- **Trade shape:** marketable BUY YES at ask ≤20c, spread ≤3c, only while nowcast stable ±3bp and core T0.1 mid ≥55c; exit on nowcast cliff >10bp, T0.0 mid ≥40c (convergence mostly done), or Jan 12. Factor cpi-2026-12-print.
+- **Invalidation:** exit / do not arm if nowcast headline falls >10bp from 0.0526%, core T0.1 mid <45c (cross-check dies), ask >20c at entry, or Jan 12 passes without convergence.
+- **Bayes plan:** T-024_bayes_plan.json — prior N(0,3c); observations = conservative-fair edge net of fees on Dec 17/18/19 reads (+28.1/+27.1/+26.1c, sigma_i 15c declared: correlated reads, nowcast cliff risk). Posterior mean +2.9c, posterior sd 2.83c, P(theta>0) = 0.847, MC P(loss > 5%) = 0.0 (bayes_arm.py, T-024_bayes_out.json) — bayes gates PASS at draft. Red-team: SKIPPED — Gemini credit outage; owed Dec 21+ under the red-team-later rule.
+
+## T-025 — PMUS Apr hike25 rich fade: buy NO at 75c vs ZQ direct bucket 19.6% (trade-track, probationary)
+
+- **Status:** DRAFT 2026-12-19 (parent H-173 TESTING verdict Dec 31; H-173 pre-arm bar MET Dec 19 — gap ≥5c on 2 consecutive reads, Dec 18 +6.6c and Dec 19 +5.9c, NO ask 75c ≤ 78c). Red-team SKIPPED — Gemini credit outage; owed Dec 21+ under Vinny's 2026-12-15 red-team-later rule — a red-team EXIT then means exit the position.
+- **Hypothesis:** The PMUS Apr hike25 leg prices rich vs the ZQ Apr direct bucket (mid 25.5c vs 19.6% Dec 18 close strip, gap +5.9c; Dec 18 read 25.0c vs 18.4%, +6.6c) while Jan/Mar legs price cheap vs strip (Jan 82.5c vs 85.0%, Mar 60.5c vs 71.9%) — sign flip by tenor is the anchoring tell (H-159 Kalshi Apr first ≥5c read Dec 18). PMUS is the executable venue inside the rebate window: NO ask 75c, spread 1c, depth 24k.
+- **Mechanism / evidence:** M-10 far-tenor vs ZQ bucket, PMUS venue slot. Counterparty: PMUS macro flow marking Apr off the Mar leg rather than the strip. Why-it-survives: nobody wires the ZQ Apr direct bucket to the PMUS Apr tab. Counter-consideration stated plainly: the gap may be a structural binary-vs-futures tenor effect (T-023 Mar discount precedent in reverse); if so the leg stays rich and the thesis loses spread+fee, bounded by the Dec 31 exit.
+- **Economics (Dec 19 PMUS read; PMUS balance $43.02, probationary cap $2.50):** BUY NO on PMUS rdc-usfed-fomc-2027-04-28-hike25 ask 75c (YES 25/26, spread 1c), fee ceil(0.02085×2×0.75×0.25×100) = 1c total at rebated coefficient, size 2 contracts (3 would put max loss $2.29 above 5% of the PMUS book and fail the Bayes MC gate), max loss $1.51. Fair NO 80.4c → net edge: +5.0c/contract; expected dollars +$0.10 at probationary size — honest-small; capacity is the point (depth 24k) if it confirms.
+- **Trade shape:** marketable BUY NO at ask ≤78c, spread ≤3c, only while gap ≥5c on a fresh strip read; exit on gap ≤2c, Dec 31, or benchmark move >5pp. Factor fed-apr-2027.
+- **Invalidation:** exit / do not arm if gap <5c on a fresh strip read, benchmark moves >5pp (gap closes from benchmark side), spread >3c at entry, or Dec 31 passes without convergence.
+- **Bayes plan:** T-025_bayes_plan.json — prior N(0,3c); observations = gap net of rebated fees on Dec 18/19 reads (+5.2/+5.0c, sigma_i 4c declared: structural tenor effect risk). Posterior mean +2.7c, posterior sd 2.06c, P(theta>0) = 0.905, MC P(loss > 5%) = 0.0 (bayes_arm.py, T-025_bayes_out.json) — bayes gates PASS at draft. Red-team: SKIPPED — Gemini credit outage; owed Dec 21+ under the red-team-later rule.
+
+## T-026 — Apr H25 rich fade: buy NO at 76c vs ZQ direct bucket 19.6% (trade-track, probationary)
+
+- **Status:** LIVE-ARMED probationary 2026-12-19 (parent H-159 TESTING verdict Dec 27; H-159 pre-arm bar MET Dec 19 — gap ≥5c on 2 consecutive reads, Dec 18 +5.6c and Dec 19 +5.4c, spread 2c; H-159 CONFIRM bar also met). Red-team SKIPPED — Gemini credit outage; owed Dec 21+ under Vinny's 2026-12-15 red-team-later rule — a red-team EXIT then means exit the position.
+- **Hypothesis:** The Apr H25 leg prices rich vs the ZQ Apr direct bucket (Kalshi mid 25.0c vs 19.6% Dec 18 close strip, gap +5.4c; Dec 18 mid 24.0c vs 18.4%, +5.6c) while Jan/Mar price cheap vs strip (Jan 81.5c vs 85.0%, Mar 60.5c vs 71.9%) — sign flip by tenor is the anchoring tell. The PMUS version (T-025, NO ask 75c, rebated fee) is gate-blocked on venue-blind gate checks; this Kalshi leg is H-159's own trade shape and executes today.
+- **Mechanism / evidence:** M-10 far-tenor vs ZQ bucket. Counterparty: Apr makers quoting off the Mar leg / static template. Why-it-survives: nobody wires the ZQ Apr direct bucket into a standing Kalshi Apr screen; the strip itself is new (Dec 10). Counter-consideration stated plainly: the gap may be a structural binary-vs-futures tenor effect; if so the leg stays rich and the thesis loses spread+fee, bounded by the Dec 26 exit.
+- **Economics (Dec 19 prod read; portfolio $268.17, probationary cap $6.70):** BUY NO KXFEDDECISION-27APR-H25 ask 76c (YES 24/26, spread 2c, ask depth 251), fee ceil(0.07×1×0.76×0.24×100) = 2c, size 8 contracts, max loss $6.24. Fair NO 80.4c → net edge: +2.4c/contract; expected dollars +$0.19 at probationary size — honest-small, capacity thin (depth 251).
+- **Trade shape:** marketable BUY NO at ask ≤82c, spread ≤2c, only while gap ≥5c on a fresh strip read; exit on gap ≤2c, Dec 26, or benchmark move >5pp. Factor fed-apr-2027.
+- **Invalidation:** exit / do not arm if gap <5c on a fresh strip read, benchmark moves >5pp (gap closes from benchmark side), spread >2c at entry, or Dec 26 passes without convergence.
+- **Bayes plan:** T-026_bayes_plan.json — prior N(0,3c); observations = gap net of fees on Dec 18/19 reads (+2.6/+2.4c, sigma_i 4c declared: structural tenor effect risk). Posterior mean +1.32c, posterior sd 2.06c, P(theta>0) = 0.74, MC P(loss > 5%) = 0.0 (bayes_arm.py, T-026_bayes_out.json) — bayes gates PASS at draft. Red-team: SKIPPED — Gemini credit outage; owed Dec 21+ under the red-team-later rule.

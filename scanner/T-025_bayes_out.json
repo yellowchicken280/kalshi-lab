@@ -1,0 +1,37 @@
+{
+  "thesis": "T-025 (DRAFT) - H-173 PMUS Apr hike25 rich fade vs ZQ direct bucket",
+  "catalyst": "2026-12-23 triple-print / 2026-12-30 FOMC minutes; verdict Dec 31 (rebate expiry)",
+  "portfolio_cents": 4302.0,
+  "n_observations": 2,
+  "posterior": {
+    "posterior_mean_c": 2.7,
+    "posterior_sd_c": 2.06,
+    "p_positive": 0.905,
+    "mean_gate": true,
+    "confidence_gate": true,
+    "arm": true
+  },
+  "monte_carlo": {
+    "p05": -1.51,
+    "p25": 0.49,
+    "p50": 0.49,
+    "p75": 0.49,
+    "p95": 0.49,
+    "mean": 0.05,
+    "loss_limit_dollars": 2.15,
+    "p_loss_gt_limit": 0.0,
+    "mc_gate": true
+  },
+  "factors": {
+    "per_factor": {
+      "fed-apr-2027": 1.51
+    },
+    "factor_cap_dollars": 5.0,
+    "factor_gate": true
+  },
+  "sizing": {
+    "half_size_gate": true,
+    "note": "probationary per-position cap: max(2.5% of portfolio, $2.50) = $2.50"
+  },
+  "PROBATIONARY_ARM": true
+}

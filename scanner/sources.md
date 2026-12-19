@@ -1772,7 +1772,7 @@ screen in methodology §1.
 
 ### S-106 — CME official ZQ settlement prices (the strip's settlement source, not a Yahoo proxy)
 - **Proposed:** 2026-12-12
-- **Status:** PROPOSED (supporting source — feeds the post-Dec-9 ZQ strip consumed by H-141/H-144/H-153/H-154/H-155/H-157/H-158/H-159; bypasses the PROPOSED cap; disposition deadline Dec 19)
+- **Status:** DEPRECATED (2026-12-19 — disposition deadline reached, no trial started, no result file; Yahoo-close strip is recording daily and consumers have moved to H-159/H-161/H-173 reads; revive if a strip fair is ever disputed by >2pp against a second construction)
 - **Integration:** SELF — CME Group public settlement files / delayed quotes for ZQ (30-day fed funds futures): pull official daily settlements for the front 6 contracts and diff against the Yahoo closes the strip uses; store in results/s106_cme_settlements.jsonl. No signup if the public file serves; VINNY fallback only if CME gates it (name the exact action then).
 - **Cost:** free if public; 1 pull/day.
 - **Feeds:** every ZQ-strip consumer — the strip's Jan/Mar fairs inherit Yahoo-close error (stale bars, unpublished settles: Nov 27 never published); official settlements remove the proxy layer. Genuinely novel supply: the lab has Yahoo closes (S-047) but no official settlement series.
@@ -1781,7 +1781,7 @@ screen in methodology §1.
 
 ### S-107 — Deribit DVOL BTC volatility index (a traded vol index vs the ATM point)
 - **Proposed:** 2026-12-12
-- **Status:** PROPOSED (supporting source — feeds H-147/H-160, both TESTING; bypasses the PROPOSED cap; disposition deadline Dec 19)
+- **Status:** TRIAL (entered 2026-12-19 — DVOL day-1 pull landed: latest 66.51, 24h open 67.11, archived results/s107_dvol.jsonl, consumed by H-147/H-160 evaluation Dec 19; disposition deadline Dec 26)
 - **Integration:** SELF — Deribit public API (keyless, S-041 route): pull DVOL (30d BTC implied vol index) daily alongside the ATM IV read; store in results/s107_dvol.jsonl.
 - **Cost:** free; 1 call/day.
 - **Feeds:** H-160 (weekend compression: does DVOL crush on weekends while the ladder tracks ATM, or vice versa?) + H-147 (crash-day tail richness vs index-level vol). Genuinely novel supply: the lab has point ATM IVs (S-041/S-082) but no vol-index series — DVOL integrates the smile the ATM point misses.
@@ -1903,7 +1903,7 @@ screen in methodology §1.
 
 ### S-120 — PMUS Fed-leg BBO daily archive (Jan/Mar/Apr hike25 + nochng, timestamped)
 - **Proposed:** 2026-12-18 evening
-- **Status:** PROPOSED (supporting source — feeds H-173/H-174, TESTING; bypasses the PROPOSED cap; disposition deadline Dec 25)
+- **Status:** TRIAL (entered 2026-12-19 — day-1 archive landed: Jan 82/83, Mar 60/61, Apr 25/26 hike25 + nochng legs, results/s120_pmus_fed_bbo.jsonl, consumed by H-173 pre-arm check Dec 19; disposition deadline Dec 25)
 - **Integration:** SELF — pmus_trade.py bbo on the 6 Fed slugs, archived daily alongside Kalshi legs + strip in results/s120_pmus_fed_bbo.jsonl. No signup, no key beyond existing PMUS harness.
 - **Cost:** free; 6 reads/day.
 - **Feeds:** H-173 (2-consecutive-read pre-arm gate needs an owned daily PMUS read, not watch-run leftovers) + H-174 (Dec 23 baseline). Novel supply: lab archives Kalshi legs (snapshot) and pair screens, never a standalone PMUS Fed BBO series.
@@ -1918,3 +1918,21 @@ screen in methodology §1.
 - **Feeds:** H-164/H-168 (minutes Dec 30 Mar/Jan lag — surprise sign needs a text-diff input, not just ZQ move). Novel supply: lab archives print surprises, never Fed communication diffs.
 - **Trial bar:** archive Dec 30 minutes diff consumed by H-164/H-168 evaluation by Dec 31.
 - **Viability:** minutes are a recurring 8x/yr catalyst inside the rebate window once; honest: text-diff sign is judgment, ZQ move remains the trigger.
+
+### S-122 — Cleveland Fed core nowcast vintage archive (daily core vintage vs ladder mu)
+- **Proposed:** 2026-12-19
+- **Status:** PROPOSED (supporting source — feeds H-175/T-024, TESTING/LIVE-ARMED; bypasses the PROPOSED cap; disposition deadline Dec 26)
+- **Integration:** SELF — nowcast_watch.py already fetches headline+core; archive every daily vintage (not just change events) in results/s122_core_nowcast_vintages.jsonl alongside core ladder mids. No signup, no key.
+- **Cost:** free; 1 pull/day (rides existing check).
+- **Feeds:** H-175 (core T0.2 pre-arm stability gate needs a vintage series, not a last-seen state file) + T-024 invalidation (nowcast cliff >10bp). Novel supply: lab archives headline change events, never the full core vintage path.
+- **Trial bar:** within 7 days, archive 3 daily core vintages consumed by ≥1 H-175/T-024 evaluation.
+- **Viability:** the largest live gap in the book (~26-42c) is a nowcast-vs-ladder disagreement; the vintage path is what separates ladder lag from nowcast error. Honest: nowcast updates are small most days — the archive's value is the cliff day.
+
+### S-123 — PMUS Fed nochng/hike26 leg inventory + conditional-bucket construction
+- **Proposed:** 2026-12-19
+- **Status:** PROPOSED (supporting source — feeds H-173/H-176, TESTING; bypasses the PROPOSED cap; disposition deadline Dec 26)
+- **Integration:** SELF — enumerate PMUS Fed slugs (hike25/nochng per meeting Jan/Mar/Apr, hike26 if listed) via pmus_trade.py bbo, archive daily with the ZQ strip's conditional nochng construction in results/s123_pmus_nochng.jsonl. No signup.
+- **Cost:** free; ~6 reads/day (rides S-120).
+- **Feeds:** H-173/H-176 (Apr nochng PMUS 63/64 vs Kalshi H0 65/66 on Dec 19 is a 2c cross-venue gap nobody scores; conditional nochng fair is the missing construction). Novel supply: lab archives hike25 legs only, never nochng legs or their conditional fairs.
+- **Trial bar:** within 7 days, archive 3 days of nochng BBOs + one conditional-fair computation consumed by ≥1 evaluation.
+- **Viability:** nochng legs are the mirror trade when hike25 gaps close; a 2c cross-venue gap at rebated fees is inside the NOTE band Vinny wants surfaced. Honest: conditional construction disputes killed H-149 — the fair must be named before scoring.

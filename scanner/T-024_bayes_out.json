@@ -1,0 +1,37 @@
+{
+  "thesis": "T-024 (DRAFT) - H-169 Dec CPI T0.0 convergence vs nowcast",
+  "catalyst": "2026-12-23 PCE / daily nowcast revisions; Dec CPI print 2027-01-13; hold to Jan 12",
+  "portfolio_cents": 26817.0,
+  "n_observations": 3,
+  "posterior": {
+    "posterior_mean_c": 2.9,
+    "posterior_sd_c": 2.83,
+    "p_positive": 0.847,
+    "mean_gate": true,
+    "confidence_gate": true,
+    "arm": true
+  },
+  "monte_carlo": {
+    "p05": -3.04,
+    "p25": -3.04,
+    "p50": -3.04,
+    "p75": -3.04,
+    "p95": 15.96,
+    "mean": 0.54,
+    "loss_limit_dollars": 13.41,
+    "p_loss_gt_limit": 0.0,
+    "mc_gate": true
+  },
+  "factors": {
+    "per_factor": {
+      "cpi-2026-12-print": 3.04
+    },
+    "factor_cap_dollars": 13.41,
+    "factor_gate": true
+  },
+  "sizing": {
+    "half_size_gate": true,
+    "note": "probationary per-position cap: max(2.5% of portfolio, $2.50) = $6.70"
+  },
+  "PROBATIONARY_ARM": true
+}
