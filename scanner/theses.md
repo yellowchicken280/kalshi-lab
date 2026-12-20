@@ -49,6 +49,16 @@ T-003 guard) — an arming bullet must not use that word.
   red-team-later rule: gate_check --pre-redteam PASS + Bayes PASS,
   red-team owed when Gemini credit returns (Dec 21); a red-team EXIT
   then means exit the position.
+- T-027 (armed 2026-12-20, probationary): Dec core CPI T0.2
+  convergence, buy YES KXCPICORE-26DEC-T0.2 at ask ≤30c while core
+  nowcast ≥0.22% and headline T0.0 mid ≥14c; exit on core nowcast
+  cliff >5bp, mid ≥45c, or Jan 12. Factor cpi-2026-12-print,
+  cap_pct 2.5. Armed under Vinny's 2026-12-15 red-team-later rule:
+  gate_check --pre-redteam PASS + Bayes PASS, red-team owed when
+  Gemini credit returns (Dec 21); a red-team EXIT then means exit
+  the position. (Bullet added by 2026-12-20 09:12 PT watch — the
+  arming run wrote the thesis entry but omitted this list bullet,
+  so live_armed() would have refused the entry.)
 - T-012 (added 2026-10-21): one-shot cross-venue level fade, E48 only,
   6ct max, no adds — EXITED 2026-10-22 07:52 PT (thesis CLOSED, position
   flat; disarmed 2026-10-22 22:12 PT by the watch, conservative direction
