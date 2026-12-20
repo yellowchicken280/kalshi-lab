@@ -8,16 +8,16 @@ Per-family notes are hand-written commentary in the script's NOTES dict, current
 
 ## Funnel
 
-Funnel: 171 entries → 169 TESTING → 146 closed → 14 CONFIRMED → 5 theses → 0 armed → 0 traded. Bottleneck: theses → armed.
+Funnel: 173 entries → 171 TESTING → 147 closed → 14 CONFIRMED → 5 theses → 0 armed → 0 traded. Bottleneck: theses → armed.
 
-Definitions, all from this same parse: TESTING = entries that entered TESTING (closed + TESTING + BLOCKED); closed = CONFIRMED + REJECTED + INCONCLUSIVE + STALE; theses = distinct theses graduated on an explicit 'Tracking hypothesis' / 'Graduation package' line; armed = graduated theses that reached LIVE-ARMED (a thesis with a live order row counts as ever-armed even if its Status line no longer says so); traded = graduated theses with live order rows in live_trades.jsonl (none). 9 theses overall ever reached LIVE-ARMED (including pre-pipeline theses); 5 distinct theses in live_trades.jsonl overall (T-007, T-009, T-012, T-016, T-023), of which the non-pipeline ones are T-007, T-009, T-012, T-016, T-023 — so the pipeline's own traded count is 0.
+Definitions, all from this same parse: TESTING = entries that entered TESTING (closed + TESTING + BLOCKED); closed = CONFIRMED + REJECTED + INCONCLUSIVE + STALE; theses = distinct theses graduated on an explicit 'Tracking hypothesis' / 'Graduation package' line; armed = graduated theses that reached LIVE-ARMED (a thesis with a live order row counts as ever-armed even if its Status line no longer says so); traded = graduated theses with live order rows in live_trades.jsonl (none). 11 theses overall ever reached LIVE-ARMED (including pre-pipeline theses); 7 distinct theses in live_trades.jsonl overall (T-007, T-009, T-012, T-016, T-023, T-024, T-026), of which the non-pipeline ones are T-007, T-009, T-012, T-016, T-023, T-024, T-026 — so the pipeline's own traded count is 0.
 
 | Rank | Family | n | Conf | Rej | Inc | Stale | Testing | Queued | Blocked | Theses | Confirm rate | Status |
 |-----:|--------|---:|-----:|----:|----:|------:|--------:|-------:|--------:|-------:|-------------:|--------|
 | 1 | sums | 10 | 3 | 5 | 1 | 0 | 1 | 0 | 0 | 1 | 33% | dead |
-| 2 | cross-venue | 21 | 3 | 7 | 8 | 1 | 2 | 0 | 0 | 1 | 17% | live |
-| 3 | cpi-ladder | 15 | 1 | 6 | 6 | 0 | 1 | 1 | 0 | 1 | 8% | live |
-| 4 | btc-vol | 34 | 2 | 8 | 19 | 0 | 5 | 0 | 0 | 1 | 7% | live |
+| 2 | cross-venue | 22 | 3 | 7 | 8 | 1 | 3 | 0 | 0 | 1 | 17% | live |
+| 3 | cpi-ladder | 16 | 1 | 6 | 6 | 0 | 2 | 1 | 0 | 1 | 8% | live |
+| 4 | btc-vol | 34 | 2 | 8 | 20 | 0 | 4 | 0 | 0 | 1 | 7% | live |
 | 5 | fed-term-structure | 11 | 0 | 4 | 6 | 0 | 1 | 0 | 0 | 1 | 0% | live |
 | 6 | weather | 18 | 3 | 5 | 8 | 0 | 2 | 0 | 0 | 0 | 19% | live |
 | 7 | print-response | 9 | 1 | 0 | 5 | 2 | 1 | 0 | 0 | 0 | 17% | live |
@@ -39,13 +39,13 @@ Closed by Vinny's direction (2026-10-25, 2026-11-05). Adding-up deviations are s
 
 Graduated theses: T-014.
 
-### cross-venue (21 entries; members: H-025, H-028, H-030, H-031, H-032, H-034, H-035, H-037, H-038, H-039, H-040, H-047, H-049, H-054, H-057, H-075, H-081, H-136, H-148, H-173, H-174)
+### cross-venue (22 entries; members: H-025, H-028, H-030, H-031, H-032, H-034, H-035, H-037, H-038, H-039, H-040, H-047, H-049, H-054, H-057, H-075, H-081, H-136, H-148, H-173, H-174, H-176)
 
 Liquid books agree to the cent (H-030/H-032/H-034: mean |dev| 0.25-0.44c; H-075 Dec decision legs 0.86c, agreeing exactly on 4 of 7 days including the print). Gaps need an illiquidity, timing, or settlement reason; devs between non-equivalent contracts are rules spreads (H-054), not mispricings. The drift-gap idea is closed (H-075 REJECTED Nov 14).
 
 Graduated theses: T-015.
 
-### cpi-ladder (15 entries; members: H-005, H-012, H-013, H-045, H-052, H-058, H-068, H-077, H-088, H-092, H-135, H-142, H-152, H-156, H-169)
+### cpi-ladder (16 entries; members: H-005, H-012, H-013, H-045, H-052, H-058, H-068, H-077, H-088, H-092, H-135, H-142, H-152, H-156, H-169, H-175)
 
 The ladder tracks the nowcast within noise (H-045/H-052: between bars, and the print beat both anchors); the Nov ladder's mu is anchored near -0.02% while the nowcast is volatile (H-068/H-077). No lottery premium on CPI tails (H-005). Early-month nowcasts are unanchored: never use a day-2 nowcast as ground truth.
 

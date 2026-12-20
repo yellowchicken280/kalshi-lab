@@ -1936,3 +1936,23 @@ screen in methodology §1.
 - **Feeds:** H-173/H-176 (Apr nochng PMUS 63/64 vs Kalshi H0 65/66 on Dec 19 is a 2c cross-venue gap nobody scores; conditional nochng fair is the missing construction). Novel supply: lab archives hike25 legs only, never nochng legs or their conditional fairs.
 - **Trial bar:** within 7 days, archive 3 days of nochng BBOs + one conditional-fair computation consumed by ≥1 evaluation.
 - **Viability:** nochng legs are the mirror trade when hike25 gaps close; a 2c cross-venue gap at rebated fees is inside the NOTE band Vinny wants surfaced. Honest: conditional construction disputes killed H-149 — the fair must be named before scoring.
+
+### S-124 — Weekend cross-venue Fed BBO archive (Kalshi vs PMUS Jan/Mar/Apr, Sat/Sun timestamps)
+- **Proposed:** 2026-12-19 evening
+- **Status:** PROPOSED (supporting source — feeds H-177/H-163, TESTING; bypasses the PROPOSED cap; disposition deadline Dec 26)
+- **Integration:** SELF — pmus_trade.py bbo on the 3 hike25 slugs + Kalshi prod orderbooks via CA egress, archived Sat/Sun alongside the Friday ZQ close in results/s124_weekend_xvenue_fed.jsonl. No signup.
+- **Cost:** free; 6 reads/weekend day (rides S-120).
+- **Feeds:** H-177 (PMUS Jan weekend lag needs a timestamped weekend series, not morning/evening anecdotes) + H-163 (Kalshi Monday-reopen). Novel supply: S-120 archives PMUS daily BBOs without the paired Kalshi weekend leg or move timing.
+- **Trial bar:** within 7 days, archive Dec 20–21 weekend reads consumed by ≥1 H-177/H-163 evaluation.
+- **Viability:** weekend venue lags are only tradeable inside the rebate window if the gap is documented before Monday; honest: 2 weekends of data max before Dec 31.
+- **Integration type:** SELF. **Owner:** hypothesis job.
+
+### S-125 — Minutes-day Apr direct-bucket archive (Dec 30 strip vintages + PMUS/Kalshi Apr BBOs)
+- **Proposed:** 2026-12-19 evening
+- **Status:** PROPOSED (supporting source — feeds H-178/H-164, TESTING; bypasses the PROPOSED cap; disposition deadline Dec 31)
+- **Integration:** SELF — zq strip close Dec 29 vs Dec 30 + intraday PMUS/Kalshi Apr BBOs (pre, T+120m, close) archived in results/s125_minutes_apr.jsonl. No signup.
+- **Cost:** free; 1 catalyst day.
+- **Feeds:** H-178 (pass-through ratio needs the Apr bucket move and both venues' Apr legs on one timestamped record) + H-164. Novel supply: S-121 archives minutes text, never the far-tenor bucket response.
+- **Trial bar:** archive Dec 30 minutes-day record consumed by H-178 evaluation by Jan 2.
+- **Viability:** Dec 30 is the last rebate-window catalyst; the archive is what makes a same-day contingent trigger auditable. Honest: single-catalyst source, value dies if |ΔZQ Apr|<3pp.
+- **Integration type:** SELF. **Owner:** hypothesis job.
