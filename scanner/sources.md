@@ -1791,7 +1791,7 @@ screen in methodology §1.
 
 ### S-108 — BLS/Census/BEA release-time consensus archive (print surprise, timestamped)
 - **Proposed:** 2026-12-13
-- **Status:** TRIAL (entered 2026-12-15 — PPI surprise archived: headline −0.1% vs −0.2% exp, core +0.4% vs +0.2% exp, consumed by H-166 obs 1 + H-153; disposition deadline Dec 20)
+- **Status:** REJECTED 2026-12-20 — trial bar missed at disposition deadline: 1 of ≥2 prints archived (PPI Dec 15 only; no s108 archive file landed, PCE Dec 23 is past the 7-day trial window). Print-surprise archiving continues ad hoc via S-116/S-118/S-119/S-126 per-print sources.
 - **Integration:** SELF — archive the pre-print consensus + actual + surprise for PPI Dec 15 / retail Dec 16 / PCE Dec 23 from the publisher releases and the S-099 consensus route, timestamped before each print; store in results/s108_print_surprises.jsonl.
 - **Cost:** free; 3 prints.
 - **Feeds:** H-153/H-157/H-158 — print-response ratios are meaningless without the surprise sign/size recorded pre-print (H-090 lesson: big surprise, small futures move near the boundary). Novel supply: the lab records leg moves but no standing surprise archive.
@@ -1800,7 +1800,7 @@ screen in methodology §1.
 
 ### S-109 — Kalshi Fed-leg weekend quote tape (tenor drift panel)
 - **Proposed:** 2026-12-13
-- **Status:** PROPOSED (supporting source — feeds H-162/H-146/H-161, all TESTING; bypasses the PROPOSED cap; disposition deadline Dec 20)
+- **Status:** TRIAL (entered 2026-12-20 — weekend window 1 landed: Sun Dec 20 Kalshi Jan 84/85 Mar 60/61 Apr 24/25 + PMUS Jan 82/83 Mar 60/61 Apr 25/26 vs Dec 18 ZQ close, results/s109_weekend_tenor_tape.jsonl, consumed by H-177 read 2; disposition deadline Dec 27)
 - **Integration:** SELF — Sat/Sun/Mon prod reads of Jan/Mar/Apr H25+H0 (existing client, CA egress), stored in results/s109_weekend_tenor_tape.jsonl with ZQ-close dates marked.
 - **Cost:** free; 3 reads/weekend.
 - **Feeds:** H-162 (weekend drift attribution) + H-146/H-161 — the drift panel currently depends on the daily job happening to read on weekends. Novel supply: no standing weekend tenor tape exists.
@@ -1903,7 +1903,7 @@ screen in methodology §1.
 
 ### S-120 — PMUS Fed-leg BBO daily archive (Jan/Mar/Apr hike25 + nochng, timestamped)
 - **Proposed:** 2026-12-18 evening
-- **Status:** TRIAL (entered 2026-12-19 — day-1 archive landed: Jan 82/83, Mar 60/61, Apr 25/26 hike25 + nochng legs, results/s120_pmus_fed_bbo.jsonl, consumed by H-173 pre-arm check Dec 19; disposition deadline Dec 25)
+- **Status:** TRIAL (entered 2026-12-19 — day-2 archive landed Dec 20: Jan 82/83, Mar 60/61, Apr 25/26 hike25, nochng Jan 15/16 Mar 35/36 Apr 63/64, results/s120_pmus_fed_bbo.jsonl, consumed by H-173 read 3 + H-177 read 2; disposition deadline Dec 25)
 - **Integration:** SELF — pmus_trade.py bbo on the 6 Fed slugs, archived daily alongside Kalshi legs + strip in results/s120_pmus_fed_bbo.jsonl. No signup, no key beyond existing PMUS harness.
 - **Cost:** free; 6 reads/day.
 - **Feeds:** H-173 (2-consecutive-read pre-arm gate needs an owned daily PMUS read, not watch-run leftovers) + H-174 (Dec 23 baseline). Novel supply: lab archives Kalshi legs (snapshot) and pair screens, never a standalone PMUS Fed BBO series.
@@ -1921,7 +1921,7 @@ screen in methodology §1.
 
 ### S-122 — Cleveland Fed core nowcast vintage archive (daily core vintage vs ladder mu)
 - **Proposed:** 2026-12-19
-- **Status:** PROPOSED (supporting source — feeds H-175/T-024, TESTING/LIVE-ARMED; bypasses the PROPOSED cap; disposition deadline Dec 26)
+- **Status:** TRIAL (entered 2026-12-20 — vintage 1 archived: core nowcast 0.2407% / headline 0.0526% unchanged, core T0.2 23/24, results/s122_core_nowcast_vintages.jsonl, consumed by H-175 pre-arm graduation to T-027; disposition deadline Dec 27)
 - **Integration:** SELF — nowcast_watch.py already fetches headline+core; archive every daily vintage (not just change events) in results/s122_core_nowcast_vintages.jsonl alongside core ladder mids. No signup, no key.
 - **Cost:** free; 1 pull/day (rides existing check).
 - **Feeds:** H-175 (core T0.2 pre-arm stability gate needs a vintage series, not a last-seen state file) + T-024 invalidation (nowcast cliff >10bp). Novel supply: lab archives headline change events, never the full core vintage path.
@@ -1930,7 +1930,7 @@ screen in methodology §1.
 
 ### S-123 — PMUS Fed nochng/hike26 leg inventory + conditional-bucket construction
 - **Proposed:** 2026-12-19
-- **Status:** PROPOSED (supporting source — feeds H-173/H-176, TESTING; bypasses the PROPOSED cap; disposition deadline Dec 26)
+- **Status:** TRIAL (entered 2026-12-20 — nochng inventory day 1: Jan 15/16, Mar 35/36, Apr 63/64; hike26 slug 404 on Apr (RemoteDisconnected Jan/Mar, unverified), results/s123_pmus_nochng.jsonl; disposition deadline Dec 27)
 - **Integration:** SELF — enumerate PMUS Fed slugs (hike25/nochng per meeting Jan/Mar/Apr, hike26 if listed) via pmus_trade.py bbo, archive daily with the ZQ strip's conditional nochng construction in results/s123_pmus_nochng.jsonl. No signup.
 - **Cost:** free; ~6 reads/day (rides S-120).
 - **Feeds:** H-173/H-176 (Apr nochng PMUS 63/64 vs Kalshi H0 65/66 on Dec 19 is a 2c cross-venue gap nobody scores; conditional nochng fair is the missing construction). Novel supply: lab archives hike25 legs only, never nochng legs or their conditional fairs.
@@ -1939,7 +1939,7 @@ screen in methodology §1.
 
 ### S-124 — Weekend cross-venue Fed BBO archive (Kalshi vs PMUS Jan/Mar/Apr, Sat/Sun timestamps)
 - **Proposed:** 2026-12-19 evening
-- **Status:** PROPOSED (supporting source — feeds H-177/H-163, TESTING; bypasses the PROPOSED cap; disposition deadline Dec 26)
+- **Status:** TRIAL (entered 2026-12-20 — weekend read 1 archived: Sun Dec 20 PMUS Jan 82/83 vs Kalshi Jan 84/85, gap −2.0c persists, results/s124_weekend_xvenue_fed.jsonl, consumed by H-177 read 2; disposition deadline Dec 27)
 - **Integration:** SELF — pmus_trade.py bbo on the 3 hike25 slugs + Kalshi prod orderbooks via CA egress, archived Sat/Sun alongside the Friday ZQ close in results/s124_weekend_xvenue_fed.jsonl. No signup.
 - **Cost:** free; 6 reads/weekend day (rides S-120).
 - **Feeds:** H-177 (PMUS Jan weekend lag needs a timestamped weekend series, not morning/evening anecdotes) + H-163 (Kalshi Monday-reopen). Novel supply: S-120 archives PMUS daily BBOs without the paired Kalshi weekend leg or move timing.
@@ -1955,4 +1955,24 @@ screen in methodology §1.
 - **Feeds:** H-178 (pass-through ratio needs the Apr bucket move and both venues' Apr legs on one timestamped record) + H-164. Novel supply: S-121 archives minutes text, never the far-tenor bucket response.
 - **Trial bar:** archive Dec 30 minutes-day record consumed by H-178 evaluation by Jan 2.
 - **Viability:** Dec 30 is the last rebate-window catalyst; the archive is what makes a same-day contingent trigger auditable. Honest: single-catalyst source, value dies if |ΔZQ Apr|<3pp.
+- **Integration type:** SELF. **Owner:** hypothesis job.
+
+### S-126 — JOLTS consensus + surprise archive (Tier-2 labor print, Jan 5)
+- **Proposed:** 2026-12-20
+- **Status:** PROPOSED (supporting source — feeds H-179, TESTING; bypasses the PROPOSED cap; disposition deadline Jan 7, 2027)
+- **Integration:** SELF — BLS JOLTS release + free calendar consensus route (same as S-099/S-119); archive openings/quits/hires consensus, actual, surprise in results/s126_jolts.jsonl. No signup, no key.
+- **Cost:** free; 1 pull per JOLTS.
+- **Feeds:** H-179 (surprise size vs ZQ Mar move on Jan 5). Novel supply: lab archives payrolls/claims surprises, never JOLTS — the openings level is the Fed-relevant series and its consensus is not in any archive.
+- **Trial bar:** within 7 days of Jan 5, archive the JOLTS consensus/actual/surprise consumed by H-179's evaluation.
+- **Viability:** monthly Tier-2 slot recurs 12x/yr ahead of payrolls; honest: JOLTS surprises rarely move futures at scoring size near a decided Jan path.
+- **Integration type:** SELF. **Owner:** hypothesis job.
+
+### S-127 — Claims-day Apr direct-bucket archive (Dec 31 strip vintages + PMUS/Kalshi Apr BBOs)
+- **Proposed:** 2026-12-20
+- **Status:** PROPOSED (supporting source — feeds H-180/H-170, TESTING; bypasses the PROPOSED cap; disposition deadline Jan 3, 2027)
+- **Integration:** SELF — zq strip close Dec 30 vs Dec 31 + intraday PMUS/Kalshi Apr BBOs (pre, T+120m, close) + claims consensus/actual/surprise archived in results/s127_claims_apr.jsonl. No signup.
+- **Cost:** free; 1 catalyst day.
+- **Feeds:** H-180 (pass-through ratio needs the Apr bucket move and both venues' Apr legs on one timestamped record) + H-170. Novel supply: S-125 archives the minutes-day Apr response, never a claims-day far-tenor response; holiday-week claims consensus is unarchived.
+- **Trial bar:** archive Dec 31 claims-day record consumed by H-180 evaluation by Jan 3.
+- **Viability:** Dec 31 is the last rebate-window print; the archive makes a same-day contingent trigger auditable. Honest: single-catalyst source, value dies if |ΔZQ Apr|<3pp.
 - **Integration type:** SELF. **Owner:** hypothesis job.

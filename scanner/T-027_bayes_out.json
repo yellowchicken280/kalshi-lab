@@ -1,0 +1,37 @@
+{
+  "thesis": "T-027 (DRAFT) - H-175 Dec core CPI T0.2 convergence vs core nowcast",
+  "catalyst": "2026-12-23 PCE interim inflation read; Dec CPI print 2027-01-13; hold to Jan 12",
+  "portfolio_cents": 26753.0,
+  "n_observations": 2,
+  "posterior": {
+    "posterior_mean_c": 1.74,
+    "posterior_sd_c": 2.89,
+    "p_positive": 0.727,
+    "mean_gate": true,
+    "confidence_gate": true,
+    "arm": true
+  },
+  "monte_carlo": {
+    "p05": -6.32,
+    "p25": -6.32,
+    "p50": -6.32,
+    "p75": 17.68,
+    "p95": 17.68,
+    "mean": 0.38,
+    "loss_limit_dollars": 13.38,
+    "p_loss_gt_limit": 0.0,
+    "mc_gate": true
+  },
+  "factors": {
+    "per_factor": {
+      "cpi-2026-12-print": 6.32
+    },
+    "factor_cap_dollars": 13.38,
+    "factor_gate": true
+  },
+  "sizing": {
+    "half_size_gate": true,
+    "note": "probationary per-position cap: max(2.5% of portfolio, $2.50) = $6.69"
+  },
+  "PROBATIONARY_ARM": true
+}
