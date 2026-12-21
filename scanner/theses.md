@@ -42,13 +42,13 @@ T-003 guard) — an arming bullet must not use that word.
   2026-12-15 red-team-later rule: gate_check --pre-redteam PASS + Bayes
   PASS, red-team owed when Gemini credit returns (Dec 21); a red-team
   EXIT then means exit the position.
-- T-026 (armed 2026-12-19, probationary): Apr H25 rich fade, buy NO
-  KXFEDDECISION-27APR-H25 at ask ≤82c while gap ≥5c on a fresh strip
-  read; exit on gap ≤2c, Dec 26, or benchmark move >5pp. Factor
-  fed-apr-2027, cap_pct 2.5. Armed under Vinny's 2026-12-15
-  red-team-later rule: gate_check --pre-redteam PASS + Bayes PASS,
-  red-team owed when Gemini credit returns (Dec 21); a red-team EXIT
-  then means exit the position.
+T-026 disarmed 2026-12-21: owed arming red-team returned KILL at the
+weekly pass (round-trip spread+fees exceed the theoretical gap under
+its own Dec 26 / gap ≤2c exit; ZQ bucket model error; Bayes
+double-count). Per the red-team-later rule the position was exited
+same run (NO 8 closed via buy 8 YES @24c, flat verified, ~-20c fees)
+and the thesis is CLOSED — no re-entry. (Non-bullet line on purpose:
+live_armed() arms any bullet mentioning a thesis id.)
 - T-027 (armed 2026-12-20, probationary): Dec core CPI T0.2
   convergence, buy YES KXCPICORE-26DEC-T0.2 at ask ≤30c while core
   nowcast ≥0.22% and headline T0.0 mid ≥14c; exit on core nowcast
@@ -3009,7 +3009,7 @@ T-003 guard) — an arming bullet must not use that word.
 
 ## T-026 — Apr H25 rich fade: buy NO at 76c vs ZQ direct bucket 19.6% (trade-track, probationary)
 
-- **Status:** LIVE-ARMED probationary 2026-12-19 (parent H-159 TESTING verdict Dec 27; H-159 pre-arm bar MET Dec 19 — gap ≥5c on 2 consecutive reads, Dec 18 +5.6c and Dec 19 +5.4c, spread 2c; H-159 CONFIRM bar also met). Red-team SKIPPED — Gemini credit outage; owed Dec 21+ under Vinny's 2026-12-15 red-team-later rule — a red-team EXIT then means exit the position.
+- **Status:** CLOSED 2026-12-21. Was LIVE-ARMED probationary 2026-12-19 (parent H-159 TESTING verdict Dec 27; H-159 pre-arm bar MET Dec 19 — gap ≥5c on 2 consecutive reads, Dec 18 +5.6c and Dec 19 +5.4c, spread 2c; H-159 CONFIRM bar also met). Owed arming red-team ran Dec 21 weekly pass: KILL — round-trip spread+fees exceed the full theoretical gap under the Dec 26 / gap ≤2c exit (even 0c-gap convergence nets -1c/contract), ZQ-to-binary model error dwarfs the Apr edge (Mar basis -11.4c), Bayes double-counted two reads of one static spread and used hold-to-expiry edges. Position exited same run per the red-team-later rule: NO 8 @76c closed via buy 8 YES @24c marketable, filled, position_fp 0 verified; gross ~0c, total fees 20.44c. Disarmed in the LIVE-ARMED list; no re-entry.
 - **Hypothesis:** The Apr H25 leg prices rich vs the ZQ Apr direct bucket (Kalshi mid 25.0c vs 19.6% Dec 18 close strip, gap +5.4c; Dec 18 mid 24.0c vs 18.4%, +5.6c) while Jan/Mar price cheap vs strip (Jan 81.5c vs 85.0%, Mar 60.5c vs 71.9%) — sign flip by tenor is the anchoring tell. The PMUS version (T-025, NO ask 75c, rebated fee) is gate-blocked on venue-blind gate checks; this Kalshi leg is H-159's own trade shape and executes today.
 - **Mechanism / evidence:** M-10 far-tenor vs ZQ bucket. Counterparty: Apr makers quoting off the Mar leg / static template. Why-it-survives: nobody wires the ZQ Apr direct bucket into a standing Kalshi Apr screen; the strip itself is new (Dec 10). Counter-consideration stated plainly: the gap may be a structural binary-vs-futures tenor effect; if so the leg stays rich and the thesis loses spread+fee, bounded by the Dec 26 exit.
 - **Economics (Dec 19 prod read; portfolio $268.17, probationary cap $6.70):** BUY NO KXFEDDECISION-27APR-H25 ask 76c (YES 24/26, spread 2c, ask depth 251), fee ceil(0.07×1×0.76×0.24×100) = 2c, size 8 contracts, max loss $6.24. Fair NO 80.4c → net edge: +2.4c/contract; expected dollars +$0.19 at probationary size — honest-small, capacity thin (depth 251).
