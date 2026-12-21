@@ -1976,3 +1976,23 @@ screen in methodology §1.
 - **Trial bar:** archive Dec 31 claims-day record consumed by H-180 evaluation by Jan 3.
 - **Viability:** Dec 31 is the last rebate-window print; the archive makes a same-day contingent trigger auditable. Honest: single-catalyst source, value dies if |ΔZQ Apr|<3pp.
 - **Integration type:** SELF. **Owner:** hypothesis job.
+
+### S-128 — Triple-print Jan direct-bucket archive (Dec 23 strip vintages + PMUS/Kalshi Jan BBOs)
+- **Proposed:** 2026-12-20 evening
+- **Status:** PROPOSED (supporting source — feeds H-181/H-158, TESTING; bypasses the PROPOSED cap; disposition deadline Dec 27)
+- **Integration:** SELF — zq strip close Dec 22 vs Dec 23 + intraday PMUS/Kalshi Jan BBOs (pre, T+120m, close) archived in results/s128_triple_jan.jsonl. No signup.
+- **Cost:** free; 1 catalyst day.
+- **Feeds:** H-181 (pass-through ratio needs the Jan bucket move and both venues' Jan legs on one timestamped record) + H-158. Novel supply: S-118 archives triple-print consensus, never the front-tenor bucket response on the PMUS leg.
+- **Trial bar:** archive Dec 23 triple-print record consumed by H-181 evaluation by Dec 27.
+- **Viability:** Dec 23 is the biggest remaining rebate-window catalyst; the archive makes a same-day contingent trigger auditable. Honest: single-catalyst source, value dies if |ΔZQ Jan|<4pp.
+- **Integration type:** SELF. **Owner:** hypothesis job.
+
+### S-129 — Claims-day Mar direct-bucket archive (Dec 24 strip vintages + PMUS/Kalshi Mar BBOs)
+- **Proposed:** 2026-12-20 evening
+- **Status:** PROPOSED (supporting source — feeds H-182/H-170, TESTING; bypasses the PROPOSED cap; disposition deadline Dec 28)
+- **Integration:** SELF — zq strip close Dec 23 vs Dec 24 + intraday PMUS/Kalshi Mar BBOs (pre, T+120m, close) + claims consensus/actual/surprise archived in results/s129_claims_mar.jsonl. No signup.
+- **Cost:** free; 1 catalyst day.
+- **Feeds:** H-182 (pass-through ratio needs the Mar bucket move and both venues' Mar legs on one timestamped record) + H-170. Novel supply: S-127 archives the Dec 31 claims-day Apr response, never a Dec 24 claims-day Mar response; holiday-week claims consensus is unarchived.
+- **Trial bar:** archive Dec 24 claims-day record consumed by H-182 evaluation by Dec 28.
+- **Viability:** Dec 24 claims is the second-to-last rebate-window print; the archive makes a same-day contingent trigger auditable. Honest: single-catalyst source, value dies if |ΔZQ Mar|<4pp.
+- **Integration type:** SELF. **Owner:** hypothesis job.
