@@ -1809,7 +1809,7 @@ screen in methodology §1.
 
 ### S-110 — FOMC minutes release text + calendar feed (Fed Board)
 - **Proposed:** 2026-12-14
-- **Status:** PROPOSED (supporting source — feeds H-164, TESTING; bypasses the PROPOSED cap; disposition deadline Dec 21)
+- **Status:** DEPRECATED (2026-12-21 — disposition deadline reached, no trial started; superseded by S-121 minutes text diff, which carries the same Dec 30 archive with a disposition deadline of Dec 31)
 - **Integration:** SELF — federalreserve.gov FOMC calendar + minutes release page (keyless): archive release timestamp, full text, and participant-projection language diff vs statement; store in results/s110_fomc_minutes.jsonl.
 - **Cost:** free; 8 releases/yr.
 - **Feeds:** H-164 (Dec 30 minutes Mar lag) and the recurring M-01 minutes slot. Novel supply: lab has statement/SEP (S-097) but no minutes text archive.
@@ -1818,7 +1818,7 @@ screen in methodology §1.
 
 ### S-111 — Kalshi Fed-leg Monday-reopening trade tape (flow, not quotes)
 - **Proposed:** 2026-12-14
-- **Status:** PROPOSED (supporting source — feeds H-163/H-162, TESTING; bypasses the PROPOSED cap; disposition deadline Dec 21)
+- **Status:** TRIAL (entered 2026-12-21 — Dec 19–21 Sun→Mon tape landed via public trades API: Mar Monday +2c was taker-YES flow (2,251 vs NO 26), Jan held 84/85 against taker-NO 39,636 vs YES 3,408; results/s111_monday_tape.jsonl, consumed by H-163 verdict + H-162 window + H-184 entry; disposition deadline Dec 28)
 - **Integration:** SELF — Kalshi prod trade tape for Jan/Mar/Apr H25 Sun→Mon windows (existing client, CA egress): taker side, size, price; store in results/s111_monday_tape.jsonl.
 - **Cost:** free; 2 windows/weekend.
 - **Feeds:** H-163 (is Monday catch-up flow-driven or maker re-mark?) + H-162 attribution. Novel supply: S-109 is quotes; no Fed-leg trade-flow tape exists.
@@ -1995,4 +1995,24 @@ screen in methodology §1.
 - **Feeds:** H-182 (pass-through ratio needs the Mar bucket move and both venues' Mar legs on one timestamped record) + H-170. Novel supply: S-127 archives the Dec 31 claims-day Apr response, never a Dec 24 claims-day Mar response; holiday-week claims consensus is unarchived.
 - **Trial bar:** archive Dec 24 claims-day record consumed by H-182 evaluation by Dec 28.
 - **Viability:** Dec 24 claims is the second-to-last rebate-window print; the archive makes a same-day contingent trigger auditable. Honest: single-catalyst source, value dies if |ΔZQ Mar|<4pp.
+- **Integration type:** SELF. **Owner:** hypothesis job.
+
+### S-130 — DOL claims publication-schedule archive (holiday-week release-date shifts)
+- **Proposed:** 2026-12-21
+- **Status:** PROPOSED (supporting source — feeds H-170/H-182/H-180, TESTING; bypasses the PROPOSED cap; disposition deadline Dec 28)
+- **Integration:** SELF — DOL UI Weekly Claims Publication Schedule (keyless): archive the next 8 release dates each Monday, diff against the ledger's assumed Thursdays, flag shifts in catalysts.md; store in results/s130_claims_schedule.jsonl.
+- **Cost:** free; 1 pull/week.
+- **Feeds:** every claims-anchored entry — today claims was Dec 23, not Dec 24 (Christmas Eve federal closure), mis-aiming H-170/H-182 for a week. Novel supply: lab verifies econ dates ad hoc (S-104), never the claims schedule as a standing series.
+- **Trial bar:** within 7 days, archive the Dec 23/31 + Jan release dates and show the Dec 23 correction consumed by H-170/H-182 window shifts (done Dec 21) plus one Monday re-check.
+- **Viability:** a one-day date error inside a quadruple print destroys attribution for two contingent entries; the schedule check is the cheapest insurance in the lab. Honest: shifts are rare (holiday Thursdays only) — value is concentrated, not daily.
+- **Integration type:** SELF. **Owner:** hypothesis job.
+
+### S-131 — Kalshi public orderbook/trades API read route (tunnel-down fallback for Economics legs)
+- **Proposed:** 2026-12-21
+- **Status:** PROPOSED (supporting source — feeds all Fed/CPI TESTING entries; bypasses the PROPOSED cap; disposition deadline Dec 28)
+- **Integration:** SELF — unauthenticated api.elections.kalshi.com orderbook + trades endpoints via direct egress (Economics category passes from any exit; restricted categories still need the CA tunnel): archive fallback reads labeled by route in results/s131_public_api_reads.jsonl.
+- **Cost:** free; reads only, never orders.
+- **Feeds:** H-159/H-161/H-173/H-177/H-183/H-184 evaluations on tunnel-down days — today egress_ensure failed twice (proxy CONNECT 407) and every Kalshi leg read in this run came via the public route. Novel supply: lab reads prod via authenticated client + tunnel only; no labeled public fallback exists.
+- **Trial bar:** within 7 days, land 2 labeled fallback read sets consumed by ≥1 evaluation, or record tunnel healed and route unused.
+- **Viability:** a dead tunnel currently zeroes a whole run's Kalshi panel; Economics legs are the lab's core book and the public route serves them. Honest: public BBO depth is top-5 only and restricted categories (Sports/Politics) remain tunnel-only — this is a fallback, not a replacement.
 - **Integration type:** SELF. **Owner:** hypothesis job.
