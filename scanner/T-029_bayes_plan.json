@@ -1,0 +1,33 @@
+{
+ "catalyst": "2026-12-23 PCE quadruple print repricing; Monday reopen Dec 28; hold to Dec 29",
+ "notes": {
+  "arming": "H-184 pre-arm bar MET 2026-12-22: PMUS Mar ask 61c (60/61 frozen since Dec 19), Kalshi Mar mid 62.5c (62/63), ZQ Mar direct 71.7% Dec 21 close (>=68%).",
+  "edge_basis": "Cross-venue convergence edge only: Kalshi mid 62.5 - PMUS ask 61 - rebated fee 0.5 = +1.0c. The -11.2c level gap vs ZQ direct bucket is T-023's edge, already owned (Kalshi +10 @57c, PMUS +3 @61c); counting it here would double-count one factor bucket (Dec 21 T-023 red-team REVISE: venue/carry discount unmodeled, pseudo-replication).",
+  "portfolio_source": "PMUS balance $43.02 Dec 19 read (T-025 plan); probationary cap max(2.5%, $2.50) = $2.50, planned max loss $2.46 fits. Factor fed-mar-2027 PMUS bucket already carries T-023 PMUS leg ~$1.83 vs $5.00 bucket floor cap.",
+  "sigma_i": "3c declared, ONE cluster observation (Dec 21/22 frozen reads are one stale quote, not two draws)."
+ },
+ "observations": [
+  [
+   1.0,
+   3.0
+  ]
+ ],
+ "portfolio_cents": 4302,
+ "positions": [
+  {
+   "contracts": 4,
+   "entry_c": 61.0,
+   "factors": [
+    "fed-mar-2027"
+   ],
+   "fee_c": 0.5,
+   "name": "BUY YES PMUS rdc-usfed-fomc-2027-03-17-hike25 x4 at 61c ask"
+  }
+ ],
+ "prior": {
+  "mu": 0.0,
+  "note": "skeptical default N(0,3c); market efficient until data",
+  "sigma": 3.0
+ },
+ "thesis": "T-029 (DRAFT) - H-184 PMUS Mar hike25 Monday stale-lag catch-up vs Kalshi"
+}

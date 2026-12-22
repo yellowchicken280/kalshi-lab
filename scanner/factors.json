@@ -57,5 +57,13 @@
  "T-027": {
   "factor": "cpi-2026-12-print",
   "cap_pct": 2.5
+ },
+ "T-028": {
+  "factor": "cpi-2026-12-print",
+  "cap_pct": 2.5
+ },
+ "T-029": {
+  "factor": "fed-mar-2027",
+  "cap_pct": 2.5
  }
 }

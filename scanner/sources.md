@@ -1829,7 +1829,7 @@ screen in methodology §1.
 
 ### S-112 — PPI component → core PCE bridge feed (BLS component detail, not headline PPI)
 - **Proposed:** 2026-12-15
-- **Status:** PROPOSED (supporting source — feeds H-158/H-166, TESTING; bypasses the PROPOSED cap; disposition deadline Dec 22)
+- **Status:** DEPRECATED (2026-12-22 — disposition deadline reached, no trial started; Nov PPI components never archived, H-158 Dec 23 baseline runs without the bridge sign. Re-propose only with a landed component pull.)
 - **Integration:** SELF — BLS PPI release component tables (keyless): archive the PCE-relevant components (healthcare, financial services, airfares) each PPI release and the implied core PCE nowcast shift; store in results/s112_ppi_pce_bridge.jsonl.
 - **Cost:** free; 1 pull per PPI.
 - **Feeds:** H-158 (PCE Dec 23 Jan pass-through — the bridge signs the PCE surprise 8 days early) + H-166 (core-sign attribution). Novel supply: lab archives headline/core surprises (S-108) but no component bridge.
@@ -1838,7 +1838,7 @@ screen in methodology §1.
 
 ### S-113 — Kalshi Dec CPI ladder intraday quote tape around nowcast revisions
 - **Proposed:** 2026-12-15
-- **Status:** PROPOSED (supporting source — feeds H-156/H-142; bypasses the PROPOSED cap; disposition deadline Dec 22)
+- **Status:** DEPRECATED (2026-12-22 — disposition deadline reached, no revision-day tape landed; nowcast has been unchanged 0.0526/0.2407 since Dec 19 so no revision day occurred in the window. Superseded in part by S-133 corrected-cutoff ladder-fit archive.)
 - **Integration:** SELF — prod reads of KXCPI-26DEC T-0.1/T0.0/T0.1/T0.2 on nowcast-change days (existing client, CA egress), timestamped vs nowcast_state.json changes; store in results/s113_cpi_ladder_tape.jsonl.
 - **Cost:** free; reads on revision days only.
 - **Feeds:** H-156 (mu anchor vs nowcast — Dec 15 nowcast revised 0.0854% → 0.0526% and T0.0 fell 16c → 13.5c same day; tape separates ladder-follows-nowcast from ladder-anchored) + H-142 Jan ladder opening. Novel supply: daily mids exist in catalysts updates, no revision-timestamped tape.
@@ -2025,4 +2025,24 @@ screen in methodology §1.
 - **Feeds:** H-186 (mirror pass-through ratio needs both PMUS legs on one timestamped record) + any future nochng-mirror slot (minutes Dec 30 pitch P5). Novel supply: S-128 archives the Jan hike25 response, never the nochng mirror sum.
 - **Trial bar:** archive Dec 23 quadruple-print mirror record consumed by H-186 evaluation by Dec 27.
 - **Viability:** the mirror sum is the falsifier — without timestamped both-leg reads the lag claim is unscoreable. Honest: single-catalyst source, value dies if |Δhike25|<3c.
+- **Integration type:** SELF. **Owner:** hypothesis job.
+
+### S-133 — Rounding-corrected CPI ladder implied-mu/sigma archive (headline + core, daily)
+- **Proposed:** 2026-12-22
+- **Status:** PROPOSED (supporting source — feeds H-187/H-183/T-024/T-027, TESTING/LIVE; bypasses the PROPOSED cap; disposition deadline Dec 29)
+- **Integration:** SELF — daily public-API reads of KXCPI-26DEC + KXCPICORE-26DEC ladders, fit mu/sigma at BLS 1-decimal rounding cutoffs (T-0.1 at -0.05%, T0.0 at +0.05%, core T0.3 at 0.35%), archive vs Cleveland nowcast vintages in results/s133_cpi_ladder_fits.jsonl. No signup.
+- **Cost:** free; 8 reads/day.
+- **Feeds:** H-187 (T-0.1 convergence needs the implied-mu series, not anecdotes), H-183/T-028 (tail fair is sigma-driven), T-024/T-027 Dec 21 red-team repairs (recomputed fairs at corrected cutoffs). Novel supply: lab archived ladder mids and nowcast vintages (S-122) but never the corrected-cutoff fit — the uncorrected fit fabricated ~19c of phantom edge (T-027 red-team).
+- **Trial bar:** within 7 days, archive Dec 22-29 daily fits consumed by ≥1 H-187 evaluation, with Dec 22 baseline (headline mu -0.041%/sigma 0.079, core mu 0.182%/sigma 0.102) as row 1.
+- **Viability:** every CPI-ladder thesis prices off this fit; a standing corrected series kills the rounding bug class permanently. Honest: fits on 3 rungs are noisy; sigma is the fragile parameter.
+- **Integration type:** SELF. **Owner:** hypothesis job.
+
+### S-134 — PMUS placeholder-book census (novelty legs vs Kalshi same-event BBOs)
+- **Proposed:** 2026-12-22
+- **Status:** PROPOSED (supporting source — feeds quoting/weather successor to Dec 22 snow pitch P3; bypasses the PROPOSED cap; disposition deadline Dec 29)
+- **Integration:** SELF — pmus_trade.py bbo on PMUS novelty/event legs (snow-on-Christmas cities today) paired with Kalshi same-event public-API BBOs, archive spread + mid-deviation in results/s134_pmus_placeholder_books.jsonl. No signup.
+- **Cost:** free; ~16 reads/day during event windows.
+- **Feeds:** quoting family successor (P3 Christmas-snow resting bid triaged out Dec 22, 17/35 — adverse selection on a placeholder book) + weather family. Novel supply: S-120 archives PMUS Fed BBOs; nobody censuses PMUS novelty books against Kalshi to find where spreads are placeholder-wide (>30c) vs real.
+- **Trial bar:** within 7 days, archive Dec 22-25 snow-leg census (8 PMUS cities vs Kalshi NYC/PHL/MSP/BOS) consumed by ≥1 evaluation or a quoting pitch with fill data.
+- **Viability:** if placeholder spreads persist into event day with any flow, resting bids inside them are the quoting edge; if books are dead, census kills the family cheaply. Honest: Dec 19 lesson — displayed PMUS depth is not executable taker-side; maker fill rate is the unknown the census must measure.
 - **Integration type:** SELF. **Owner:** hypothesis job.

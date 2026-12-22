@@ -1,0 +1,37 @@
+{
+  "thesis": "T-029 (DRAFT) - H-184 PMUS Mar hike25 Monday stale-lag catch-up vs Kalshi",
+  "catalyst": "2026-12-23 quadruple print repricing; Monday reopen Dec 28; hold to Dec 29",
+  "portfolio_cents": 4302.0,
+  "n_observations": 1,
+  "posterior": {
+    "posterior_mean_c": 0.5,
+    "posterior_sd_c": 2.12,
+    "p_positive": 0.593,
+    "mean_gate": true,
+    "confidence_gate": false,
+    "arm": false
+  },
+  "monte_carlo": {
+    "p05": -2.46,
+    "p25": -2.46,
+    "p50": 1.54,
+    "p75": 1.54,
+    "p95": 1.54,
+    "mean": 0.02,
+    "loss_limit_dollars": 2.15,
+    "p_loss_gt_limit": 0.3811,
+    "mc_gate": false
+  },
+  "factors": {
+    "per_factor": {
+      "fed-mar-2027": 2.46
+    },
+    "factor_cap_dollars": 5.0,
+    "factor_gate": true
+  },
+  "sizing": {
+    "half_size_gate": true,
+    "note": "probationary per-position cap: max(2.5% of portfolio, $2.50) = $2.50"
+  },
+  "PROBATIONARY_ARM": false
+}
