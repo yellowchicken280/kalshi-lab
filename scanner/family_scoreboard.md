@@ -8,13 +8,13 @@ Per-family notes are hand-written commentary in the script's NOTES dict, current
 
 ## Funnel
 
-Funnel: 181 entries → 179 TESTING → 150 closed → 14 CONFIRMED → 5 theses → 0 armed → 0 traded. Bottleneck: theses → armed.
+Funnel: 182 entries → 179 TESTING → 150 closed → 14 CONFIRMED → 5 theses → 0 armed → 0 traded. Bottleneck: theses → armed.
 
 Definitions, all from this same parse: TESTING = entries that entered TESTING (closed + TESTING + BLOCKED); closed = CONFIRMED + REJECTED + INCONCLUSIVE + STALE; theses = distinct theses graduated on an explicit 'Tracking hypothesis' / 'Graduation package' line; armed = graduated theses that reached LIVE-ARMED (a thesis with a live order row counts as ever-armed even if its Status line no longer says so); traded = graduated theses with live order rows in live_trades.jsonl (none). 12 theses overall ever reached LIVE-ARMED (including pre-pipeline theses); 8 distinct theses in live_trades.jsonl overall (T-007, T-009, T-012, T-016, T-023, T-024, T-026, T-027), of which the non-pipeline ones are T-007, T-009, T-012, T-016, T-023, T-024, T-026, T-027 — so the pipeline's own traded count is 0.
 
 | Rank | Family | n | Conf | Rej | Inc | Stale | Testing | Queued | Blocked | Theses | Confirm rate | Status |
 |-----:|--------|---:|-----:|----:|----:|------:|--------:|-------:|--------:|-------:|-------------:|--------|
-| 1 | sums | 10 | 3 | 5 | 1 | 0 | 1 | 0 | 0 | 1 | 33% | dead |
+| 1 | sums | 11 | 3 | 5 | 1 | 0 | 1 | 1 | 0 | 1 | 33% | dead |
 | 2 | cross-venue | 29 | 3 | 7 | 8 | 1 | 10 | 0 | 0 | 1 | 17% | live |
 | 3 | cpi-ladder | 17 | 1 | 6 | 6 | 0 | 3 | 1 | 0 | 1 | 8% | live |
 | 4 | btc-vol | 34 | 2 | 8 | 21 | 0 | 3 | 0 | 0 | 1 | 6% | live |
@@ -33,7 +33,7 @@ Definitions, all from this same parse: TESTING = entries that entered TESTING (c
 
 ## Per-family notes
 
-### sums (10 entries; members: H-016, H-017, H-027, H-036, H-042, H-043, H-064, H-065, H-066, H-118)
+### sums (11 entries; members: H-016, H-017, H-027, H-036, H-042, H-043, H-064, H-065, H-066, H-118, H-185)
 
 Closed by Vinny's direction (2026-10-25, 2026-11-05). Adding-up deviations are structural over-rounding shared across venues (H-017/H-036/H-040) and fee-negative as baskets; definitional identities (H-064/65/66) are consistency audits, not edges. No new sum candidates.
 

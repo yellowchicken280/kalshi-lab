@@ -2016,3 +2016,13 @@ screen in methodology §1.
 - **Trial bar:** within 7 days, land 2 labeled fallback read sets consumed by ≥1 evaluation, or record tunnel healed and route unused.
 - **Viability:** a dead tunnel currently zeroes a whole run's Kalshi panel; Economics legs are the lab's core book and the public route serves them. Honest: public BBO depth is top-5 only and restricted categories (Sports/Politics) remain tunnel-only — this is a fallback, not a replacement.
 - **Integration type:** SELF. **Owner:** hypothesis job.
+
+### S-132 — PMUS mirror-sum archive (hike25+nochng intraday sum deviation on print days)
+- **Proposed:** 2026-12-21 evening
+- **Status:** PROPOSED (supporting source — feeds H-186, TESTING; bypasses the PROPOSED cap; disposition deadline Dec 28)
+- **Integration:** SELF — pmus_trade.py bbo for Jan hike25 + nochng (pre, T+2m, T+120m, close on Dec 23) + Kalshi Jan H25/H0 public reads, archived with sum-deviation computed in results/h186_pmus_jan_nochng_mirror.jsonl. No signup.
+- **Cost:** free; 1 catalyst day.
+- **Feeds:** H-186 (mirror pass-through ratio needs both PMUS legs on one timestamped record) + any future nochng-mirror slot (minutes Dec 30 pitch P5). Novel supply: S-128 archives the Jan hike25 response, never the nochng mirror sum.
+- **Trial bar:** archive Dec 23 quadruple-print mirror record consumed by H-186 evaluation by Dec 27.
+- **Viability:** the mirror sum is the falsifier — without timestamped both-leg reads the lag claim is unscoreable. Honest: single-catalyst source, value dies if |Δhike25|<3c.
+- **Integration type:** SELF. **Owner:** hypothesis job.
