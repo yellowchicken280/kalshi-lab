@@ -1,0 +1,25 @@
+# 2026-12-23 Gemini proposals (gemini-4-neon, high, role-swap) — TRUNCATED MAX_TOKENS, red-teamed as-arrived
+
+## Prompt
+
+You are proposing candidate prediction-market hypotheses for a research lab (Kalshi + Polymarket US "PMUS"). Propose TWO new hypotheses in this exact format each: mechanism (who misprices and why), Counterparty, Why-it-survives, Economics (expected edge vs fees + spread in cents, expected dollars at a realistic probationary position size: PMUS cap ~$2.50, Kalshi cap ~$7), catalyst within 1-4 weeks (preferably settling/triggering before Dec 31, 2026), exact leg ticker/slug and side, live ask/bid if you can infer it from the context (do not invent prices — if unsure, state the entry gate as a price condition), hard window end date, verdict bar (CONFIRM/REJECT/INCONCLUSIVE), sample size, pre-arm bar.
+
+Context Dec 23, 2026 (post quadruple print: core PCE 3.4% y/y, headline 3.8% vs 3.7 cons, GDP 4.3% unrevised, durables -1.6%, claims 181k vs 190k): Kalshi Jan H25 86/87, Mar 61/63, Apr 23/24; PMUS Jan hike25 87/88, nochng 11/12, Mar 60/61 frozen since Dec 19, Apr 25/26 frozen; ZQ Dec 22 close Jan hike 82.7%, Mar direct 71.6%, Apr bucket 21.6%. Dec CPI ladders: headline T-0.1 54/55, T0.0 12/13, core T0.1 62/63, T0.2 23/24, T0.3 4/5; Cleveland nowcast headline 0.0216%, core 0.2407%. PMUS taker fees rebated 70% through Dec 31 (net coefficient 0.02085 vs Kalshi 0.07) — prefer PMUS-routable candidates. PMUS Christmas NFL: GB@CHI YES 37/38 (books devig GB 38.2), BUF@DEN YES 61/62 (books 61.2). PMUS Christmas snow books are placeholder-wide (NYC 8/58, ORD 10/84, BUF 14/99, MSP 4/8).
+
+Top LIVE families by yield scoreboard: cross-venue, cpi-ladder, btc-vol, fed-term-structure, weather, print-response, level-gap. Dead families (no pitches): sums, attention.
+Mechanism library untested slots: M-02 CPI component -> headline ladder (needs component market, may not exist); M-09 BTC IV-rise days without index move (clean test); M-10 Jan/Mar tail legs vs ZQ buckets (Mar slot just died — CME options route gated, do not re-propose options-benchmark designs); M-01/M-05 minutes slots are covered Dec 30.
+Anomaly screen today: FLAG c_btc_5day -73.7% (stale construction, known artifact), FLAG d_fed_beta 0.67 (Jan-on-Dec beta); NOTE btc tail richness daily 6.93c / 5day 27.04c (stale), btc weekend compression 10.42%, race->seats dev -4.91c (settled election).
+Dead list (do not recycle): lottery premium on tails, attention-tightening, cross-venue gaps on liquid books without illiquidity/timing reason (agreement is default, mean |dev| 0.25-0.44c), sums/adding-up, quoting on liquid books (adverse selection), Monday-reopen Jan catch-up (discount closes inside weekend), festival buzz drift, fundraising residuals.
+Already covered (do not duplicate): Dec 23 print lags all tenors/venues; minutes Dec 30 lags x4; claims Dec 31 -> PMUS Apr + Kalshi Jan; JOLTS Jan 5 -> PMUS Mar; payrolls Jan 8 -> Kalshi Mar + PMUS Mar; PMUS Mar Monday freeze catch-up; PMUS Apr rich NO fade; Dec CPI ladder convergence (T-0.1/T0.0/core T0.2/T0.3); Jan over-move fade vs ZQ (entered today); Sunday Dec 27 NFL inactives panel (entered today); weather ensemble modal fade (QUEUED, build due Dec 24); BTC weekend compression + shoulder strangle (TESTING).
+Last 3 days' triage losers (do not recycle): PMUS Jan overshoot fade vs Kalshi (+0.2c), Dec CPI Jan 13 -> PMUS Jan lag, PMUS Christmas-snow resting bid, minutes -> PMUS Jan nochng mirror, PMUS Apr nochng mirror, PMUS Mar nochng fade, home-sales second-wave lag, consumer-confidence -> PMUS Apr, claims attribution validation, Christmas NFL stale-book (today, marquee games wired), claims Dec 31 -> PMUS Jan (today, Tier-2 vs 87% leg), payrolls -> Kalshi Apr (today, fee drag).
+
+Presume the market is efficient; a candidate whose honest edge is inside the fee floor dies. Name the exact leg and side. Two proposals only.
+## Response (truncated, 202 candidate tokens, 32566 thoughts)
+
+### Hypothesis 1: BTC Flat-Spot IV-Rise Lag on PMUS Shoulder Binaries (Family: `btc-vol` | Untested Slot: `M-09`)
+
+- **Mechanism (who misprices and why):** On PMUS daily/next-day BTC price-above contracts, retail traders and lightweight bots update quotes primarily on BTC spot-index ticks (delta-updating) rather than streaming short-dated options implied volatility surfaces. On an `M-09` regime day—when Deribit matching-tenor (1–3 DTE) IV jumps $\ge +5.0$ vol points while BTC spot stays flat ($|\Delta S / S| < 0.75\%$)—OTM binary options gain fair value via positive binary vega ($\partial N(d_2)/\partial \sigma = -n(d_2)\,d_1/\sigma \approx 0.45\text{–}0.5
+
+## Muse red-team
+
+H1 BTC flat-spot IV-rise lag on PMUS shoulder binaries: KILL — same design killed Dec 21 (H-185 entry note): no PMUS 1D-3D BTC binaries verified in catalog, spreads unread, benchmark unbuilt; truncated before economics/verdict bar arrived. Scores (a)3 (b)2 (c)2 (d)2 (e)2 (f)2 (g)1 — fails falsifiability/novelty/viability gates. H2 never arrived (truncation). No entries from role-swap today; morning floor stands at H-191+H-192 (both PMUS-routable), evening run owes 2 more for the 4/day velocity floor.

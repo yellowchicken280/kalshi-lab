@@ -1847,7 +1847,7 @@ screen in methodology §1.
 
 ### S-114 — CME Fed funds futures options implied distribution (options-implied Jan/Mar hike probabilities vs ZQ strip point estimates)
 - **Proposed:** 2026-12-16
-- **Status:** PROPOSED (supporting source — feeds H-154/H-149/H-167/H-168, TESTING; bypasses the PROPOSED cap; disposition deadline Dec 23)
+- **Status:** REJECTED (2026-12-23 — disposition deadline: CME route IP-blocked, 403 scraping block on both quote API and options page; route-gated per trial bar. H-185 died at its confirmation gate same run.)
 - **Integration:** SELF — CME public options settlement/quotes for ZQ options (keyless delayed data if served; verify route day 1, kill fast if gated).
 - **Cost:** free if public route works; 1 pull per print.
 - **Feeds:** H-154 (strip validation — options-implied distribution is a third construction beside direct bucket and E-based fair) + H-167/H-168 print triggers. Novel supply: lab has ZQ futures strip only, no options-implied distribution.
@@ -1856,7 +1856,7 @@ screen in methodology §1.
 
 ### S-115 — NOAA HRRR ensemble spread feed (forecast uncertainty, not point forecast, for weather ladders)
 - **Proposed:** 2026-12-16
-- **Status:** PROPOSED (supporting source — feeds H-105/H-124; bypasses the PROPOSED cap; disposition deadline Dec 23)
+- **Status:** DEPRECATED (2026-12-23 — disposition deadline reached, no HRRR spread archive landed; consumer H-105 closed, ensemble successor H-189 uses Open-Meteo keyless route instead of NOMADS GRIB.)
 - **Integration:** SELF — NOAA NOMADS HRRR ensemble/time-lagged fields (keyless GRIB); archive spread per station-day.
 - **Cost:** free; GRIB parsing time.
 - **Feeds:** H-105 (whiplash sigma — ensemble spread is the ex-ante instability measure the overnight ΔF proxies) + H-124 wedge. Novel supply: lab uses NWS point/hourly grids (S-064/S-093), never ensemble dispersion. Weather family verdicts Dec 16 showed point-residual triggers are unexecutable; spread may price bracket width instead.
@@ -1865,7 +1865,7 @@ screen in methodology §1.
 
 ### S-116 — DOL initial jobless claims consensus + actual archive (weekly Tier-2 surprise)
 - **Proposed:** 2026-12-17
-- **Status:** PROPOSED (supporting source — feeds H-170, TESTING; bypasses the PROPOSED cap; disposition deadline Dec 24)
+- **Status:** TRIAL (entered 2026-12-23 — Dec 23 claims archived: actual 181k vs 190k Reuters consensus, surprise -9k, consumed by H-170 evaluation same run; results/s116_claims_consensus.jsonl; disposition deadline Dec 31)
 - **Integration:** SELF — DOL weekly release + free calendar consensus route (same as S-099); archive consensus/actual/surprise in results/s116_claims_consensus.jsonl. No signup, no key.
 - **Cost:** free; 1 pull/week.
 - **Feeds:** H-170 (claims Dec 24/31 trigger input). Novel supply: lab archives CPI/PPI/retail consensus (S-049/S-099/S-108), never weekly claims — the only recurring labor print.
@@ -1885,7 +1885,7 @@ screen in methodology §1.
 
 ### S-118 — Dec 23 triple-print consensus archive (PCE + GDP third estimate + durable goods surprises)
 - **Proposed:** 2026-12-18
-- **Status:** PROPOSED (supporting source — feeds H-171, TESTING; bypasses the PROPOSED cap; disposition deadline Dec 25)
+- **Status:** TRIAL (entered 2026-12-23 — quadruple-print archive landed: core PCE +0.2% m/m 3.4% y/y, headline 3.8% y/y vs 3.7 cons, GDP 3rd 4.3% unrevised, durables -1.6% vs -0.6 cons, claims 181k vs 190k; consumed by H-171/H-158 evaluations; results/s118_triple_print.jsonl; disposition deadline Dec 30)
 - **Integration:** SELF — BEA/Census releases + free calendar consensus route (same as S-099); archive consensus/actual/surprise for all three Dec 23 releases in results/s118_triple_print.jsonl. No signup, no key.
 - **Cost:** free; 1 pull.
 - **Feeds:** H-171 (which of the three releases drove any ZQ Apr move — attribution on a confounded morning). Novel supply: lab archives single-print surprises, never a same-morning triple.
@@ -2055,4 +2055,24 @@ screen in methodology §1.
 - **Feeds:** H-190 (pass-through ratio needs both venues on one timestamped record) + H-164/H-178 minutes family. Novel supply: S-128 archives Jan hike25 print response; no minutes-day Mar archive exists.
 - **Trial bar:** archive Dec 30 minutes record consumed by H-190 evaluation by Jan 2.
 - **Viability:** without timestamped both-venue reads the lag claim is unscoreable. Honest: single-catalyst source, value dies if minutes are a non-event.
+- **Integration type:** SELF. **Owner:** hypothesis job.
+
+### S-136 — PMUS NFL slate BBO archive (all moneyline legs, inactives-window timestamps)
+- **Proposed:** 2026-12-23
+- **Status:** PROPOSED (supporting source — feeds H-192, TESTING; bypasses the PROPOSED cap; disposition deadline Dec 30)
+- **Integration:** SELF — pmus_trade.py bbo across Dec 27 slate slugs from market index at 11:00/12:00/13:00 ET, archived in results/h192_sunday_slate_lag.jsonl. No signup.
+- **Cost:** free; ~48 reads one day.
+- **Feeds:** H-192 (pass-through ratio needs every leg on one timestamped record, marquee vs non-marquee split). Novel supply: lab archives PMUS Fed BBOs (S-120), never a full sports slate.
+- **Trial bar:** archive Dec 27 slate record consumed by H-192 evaluation by Dec 29.
+- **Viability:** without timestamped all-leg reads the bandwidth claim is unscoreable. Honest: single-catalyst source, value dies if inactives move <3 games.
+- **Integration type:** SELF. **Owner:** hypothesis job.
+
+### S-137 — Odds API NFL consensus archive (devig median panel, Christmas + Sunday slate)
+- **Proposed:** 2026-12-23
+- **Status:** PROPOSED (supporting source — feeds H-192, TESTING; bypasses the PROPOSED cap; disposition deadline Dec 30)
+- **Integration:** SELF — Odds API americanfootball_nfl h2h, american format, devig median across books (curl route, urllib truncates), archived in results/s137_nfl_consensus.jsonl. Key on file, 446 credits remaining Dec 23.
+- **Cost:** 1 credit/read; ~5 reads Dec 24-27.
+- **Feeds:** H-192 trigger (book move >=2pp) + any sports stale-book successor. Novel supply: lab pulls tennis/NBA odds for CLV, never an NFL slate consensus panel.
+- **Trial bar:** archive Dec 23 baseline (GB 38.2, BUF 61.2, HOU 75.3, LAR 36.7 devig medians, 9 books) + Dec 27 inactives reads consumed by H-192 by Dec 29.
+- **Viability:** the book-consensus move IS the trigger; no archive, no test. Honest: consensus median hides book dispersion; stale-book edge may be feed latency, not MM bandwidth.
 - **Integration type:** SELF. **Owner:** hypothesis job.
