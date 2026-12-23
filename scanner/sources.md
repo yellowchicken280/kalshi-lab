@@ -2046,3 +2046,13 @@ screen in methodology §1.
 - **Trial bar:** within 7 days, archive Dec 22-25 snow-leg census (8 PMUS cities vs Kalshi NYC/PHL/MSP/BOS) consumed by ≥1 evaluation or a quoting pitch with fill data.
 - **Viability:** if placeholder spreads persist into event day with any flow, resting bids inside them are the quoting edge; if books are dead, census kills the family cheaply. Honest: Dec 19 lesson — displayed PMUS depth is not executable taker-side; maker fill rate is the unknown the census must measure.
 - **Integration type:** SELF. **Owner:** hypothesis job.
+
+### S-135 — PMUS Mar minutes-response archive (Dec 30 both-venue timestamped reads)
+- **Proposed:** 2026-12-22 evening
+- **Status:** PROPOSED (supporting source — feeds H-190, TESTING; bypasses the PROPOSED cap; disposition deadline Dec 29)
+- **Integration:** SELF — pmus_trade.py bbo Mar hike25/nochng + Kalshi Mar H25/H0 public reads at Dec 30 pre/T+2m/T+120m/close, archived with pass-through ratio in results/h190_pmus_mar_minutes.jsonl. No signup.
+- **Cost:** free; 1 catalyst day.
+- **Feeds:** H-190 (pass-through ratio needs both venues on one timestamped record) + H-164/H-178 minutes family. Novel supply: S-128 archives Jan hike25 print response; no minutes-day Mar archive exists.
+- **Trial bar:** archive Dec 30 minutes record consumed by H-190 evaluation by Jan 2.
+- **Viability:** without timestamped both-venue reads the lag claim is unscoreable. Honest: single-catalyst source, value dies if minutes are a non-event.
+- **Integration type:** SELF. **Owner:** hypothesis job.

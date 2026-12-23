@@ -8,18 +8,18 @@ Per-family notes are hand-written commentary in the script's NOTES dict, current
 
 ## Funnel
 
-Funnel: 183 entries → 180 TESTING → 150 closed → 14 CONFIRMED → 5 theses → 0 armed → 0 traded. Bottleneck: theses → armed.
+Funnel: 187 entries → 183 TESTING → 150 closed → 14 CONFIRMED → 5 theses → 0 armed → 0 traded. Bottleneck: theses → armed.
 
 Definitions, all from this same parse: TESTING = entries that entered TESTING (closed + TESTING + BLOCKED); closed = CONFIRMED + REJECTED + INCONCLUSIVE + STALE; theses = distinct theses graduated on an explicit 'Tracking hypothesis' / 'Graduation package' line; armed = graduated theses that reached LIVE-ARMED (a thesis with a live order row counts as ever-armed even if its Status line no longer says so); traded = graduated theses with live order rows in live_trades.jsonl (none). 12 theses overall ever reached LIVE-ARMED (including pre-pipeline theses); 8 distinct theses in live_trades.jsonl overall (T-007, T-009, T-012, T-016, T-023, T-024, T-026, T-027), of which the non-pipeline ones are T-007, T-009, T-012, T-016, T-023, T-024, T-026, T-027 — so the pipeline's own traded count is 0.
 
 | Rank | Family | n | Conf | Rej | Inc | Stale | Testing | Queued | Blocked | Theses | Confirm rate | Status |
 |-----:|--------|---:|-----:|----:|----:|------:|--------:|-------:|--------:|-------:|-------------:|--------|
 | 1 | sums | 11 | 3 | 5 | 1 | 0 | 1 | 1 | 0 | 1 | 33% | dead |
-| 2 | cross-venue | 30 | 3 | 7 | 8 | 1 | 11 | 0 | 0 | 1 | 17% | live |
-| 3 | cpi-ladder | 17 | 1 | 6 | 6 | 0 | 3 | 1 | 0 | 1 | 8% | live |
+| 2 | cross-venue | 32 | 3 | 7 | 8 | 1 | 13 | 0 | 0 | 1 | 17% | live |
+| 3 | cpi-ladder | 18 | 1 | 6 | 6 | 0 | 4 | 1 | 0 | 1 | 8% | live |
 | 4 | btc-vol | 34 | 2 | 8 | 21 | 0 | 3 | 0 | 0 | 1 | 6% | live |
 | 5 | fed-term-structure | 11 | 0 | 5 | 6 | 0 | 0 | 0 | 0 | 1 | 0% | live |
-| 6 | weather | 18 | 3 | 5 | 8 | 0 | 2 | 0 | 0 | 0 | 19% | live |
+| 6 | weather | 19 | 3 | 5 | 8 | 0 | 2 | 1 | 0 | 0 | 19% | live |
 | 7 | print-response | 9 | 1 | 0 | 5 | 2 | 1 | 0 | 0 | 0 | 17% | live |
 | 8 | level-gap | 28 | 1 | 7 | 11 | 0 | 8 | 1 | 0 | 0 | 5% | live |
 | 9 | component-to-aggregate | 4 | 0 | 0 | 4 | 0 | 0 | 0 | 0 | 0 | 0% | live |
@@ -39,13 +39,13 @@ Closed by Vinny's direction (2026-10-25, 2026-11-05). Adding-up deviations are s
 
 Graduated theses: T-014.
 
-### cross-venue (30 entries; members: H-025, H-028, H-030, H-031, H-032, H-034, H-035, H-037, H-038, H-039, H-040, H-047, H-049, H-054, H-057, H-075, H-081, H-136, H-148, H-173, H-174, H-176, H-177, H-178, H-179, H-180, H-181, H-182, H-184, H-186)
+### cross-venue (32 entries; members: H-025, H-028, H-030, H-031, H-032, H-034, H-035, H-037, H-038, H-039, H-040, H-047, H-049, H-054, H-057, H-075, H-081, H-136, H-148, H-173, H-174, H-176, H-177, H-178, H-179, H-180, H-181, H-182, H-184, H-186, H-188, H-190)
 
 Liquid books agree to the cent (H-030/H-032/H-034: mean |dev| 0.25-0.44c; H-075 Dec decision legs 0.86c, agreeing exactly on 4 of 7 days including the print). Gaps need an illiquidity, timing, or settlement reason; devs between non-equivalent contracts are rules spreads (H-054), not mispricings. The drift-gap idea is closed (H-075 REJECTED Nov 14).
 
 Graduated theses: T-015.
 
-### cpi-ladder (17 entries; members: H-005, H-012, H-013, H-045, H-052, H-058, H-068, H-077, H-088, H-092, H-135, H-142, H-152, H-156, H-169, H-175, H-183)
+### cpi-ladder (18 entries; members: H-005, H-012, H-013, H-045, H-052, H-058, H-068, H-077, H-088, H-092, H-135, H-142, H-152, H-156, H-169, H-175, H-183, H-187)
 
 The ladder tracks the nowcast within noise (H-045/H-052: between bars, and the print beat both anchors); the Nov ladder's mu is anchored near -0.02% while the nowcast is volatile (H-068/H-077). No lottery premium on CPI tails (H-005). Early-month nowcasts are unanchored: never use a day-2 nowcast as ground truth.
 
@@ -63,7 +63,7 @@ Jan over-moved on the print (H-071 beta 2.38, reject direction); the H0 tail leg
 
 Graduated theses: T-013.
 
-### weather (18 entries; members: H-004, H-044, H-046, H-060, H-079, H-100, H-103, H-105, H-111, H-113, H-117, H-119, H-121, H-122, H-124, H-125, H-129, H-131)
+### weather (19 entries; members: H-004, H-044, H-046, H-060, H-079, H-100, H-103, H-105, H-111, H-113, H-117, H-119, H-121, H-122, H-124, H-125, H-129, H-131, H-189)
 
 Model-sensitive, not tradeable as a bias. H-004's +1.66F warmth gap is mostly NWS underforecasting (H-046: the ladder beats NWS by 1.05F MAE); width tracks the ensemble (H-044/H-079). Any weather trade needs a skill read against actuals first.
 
