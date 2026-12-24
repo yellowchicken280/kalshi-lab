@@ -2076,3 +2076,23 @@ screen in methodology §1.
 - **Trial bar:** archive Dec 23 baseline (GB 38.2, BUF 61.2, HOU 75.3, LAR 36.7 devig medians, 9 books) + Dec 27 inactives reads consumed by H-192 by Dec 29.
 - **Viability:** the book-consensus move IS the trigger; no archive, no test. Honest: consensus median hides book dispersion; stale-book edge may be feed latency, not MM bandwidth.
 - **Integration type:** SELF. **Owner:** hypothesis job.
+
+### S-138 — PMUS Christmas NBA slate BBO archive (5 legs, injury-news window)
+- **Proposed:** 2026-12-23 evening
+- **Status:** PROPOSED (supporting source — feeds H-193, TESTING; bypasses the PROPOSED cap; disposition deadline Dec 30)
+- **Integration:** SELF — pmus_trade.py bbo across the 5 Dec 25 NBA slugs at Dec 23 evening / Dec 24 / Dec 25 pregame, archived with Odds API consensus devs in results/h193_christmas_nba_stale.jsonl. No signup.
+- **Cost:** free BBO reads; 2 Odds API credits (NBA h2h).
+- **Feeds:** H-193 (dev panel needs every leg on one timestamped record; DEN second rich leg is the corroboration read) + any sports stale-book successor. Novel supply: S-136 archives the NFL Sunday slate; no PMUS NBA slate archive exists, and H-062's Kalshi NBA panel ended Nov 9.
+- **Trial bar:** archive Dec 23 baseline (PHI dev +8.1c mid, DEN +3.2c, SA/MIA/OKC within 0.6c) + Dec 24/pregame reads consumed by H-193 evaluation by Dec 26.
+- **Viability:** without timestamped all-leg reads the stale-template claim is unscoreable against the sharp-flow alternative. Honest: single-slate source, value dies if James news moves both venues together Dec 24.
+- **Integration type:** SELF. **Owner:** hypothesis job.
+
+### S-139 — Odds API CFB bowl consensus archive (devig median panel, Dec 24-26 bowls)
+- **Proposed:** 2026-12-23 evening
+- **Status:** PROPOSED (supporting source — feeds H-194, TESTING; bypasses the PROPOSED cap; disposition deadline Dec 30)
+- **Integration:** SELF — Odds API americanfootball_ncaaf h2h, american format, devig median across books (curl route, urllib truncates), archived in results/h194_bowl_news_lag.jsonl. Key on file.
+- **Cost:** 1 credit/read; ~3 reads Dec 24-26.
+- **Feeds:** H-194 trigger (book move >=3pp) + any CFB stale-book successor. Novel supply: lab archives NFL consensus (S-137) and NBA odds (S-014), never a CFB bowl panel; opt-out news is the bowl-specific trigger no other source captures.
+- **Trial bar:** archive Dec 23 baseline (6 games, all PMUS legs within 0.8c of consensus) + Dec 24-26 pregame reads consumed by H-194 by Dec 27.
+- **Viability:** the book-consensus move IS the trigger; no archive, no test. Honest: consensus median hides book dispersion; automated feeds may keep PMUS synced and kill the family cheaply.
+- **Integration type:** SELF. **Owner:** hypothesis job.

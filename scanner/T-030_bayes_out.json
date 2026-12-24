@@ -1,0 +1,37 @@
+{
+  "thesis": "T-030 (DRAFT) - H-193 PMUS PHI@LAL Christmas injury-news stale leg fade vs book consensus",
+  "catalyst": "2026-12-25 Christmas NBA PHI@LAL tip 17:00 ET; trade date 2026-12-24 on pre-arm read, exit on convergence or pregame",
+  "portfolio_cents": 3013.0,
+  "n_observations": 1,
+  "posterior": {
+    "posterior_mean_c": 1.75,
+    "posterior_sd_c": 2.57,
+    "p_positive": 0.751,
+    "mean_gate": true,
+    "confidence_gate": true,
+    "arm": true
+  },
+  "monte_carlo": {
+    "p05": -1.29,
+    "p25": -1.29,
+    "p50": 0.71,
+    "p75": 0.71,
+    "p95": 0.71,
+    "mean": 0.03,
+    "loss_limit_dollars": 1.51,
+    "p_loss_gt_limit": 0.0,
+    "mc_gate": true
+  },
+  "factors": {
+    "per_factor": {
+      "nba-christmas-2026": 1.29
+    },
+    "factor_cap_dollars": 5.0,
+    "factor_gate": true
+  },
+  "sizing": {
+    "half_size_gate": true,
+    "note": "probationary per-position cap: max(2.5% of portfolio, $2.50) = $2.50"
+  },
+  "PROBATIONARY_ARM": true
+}

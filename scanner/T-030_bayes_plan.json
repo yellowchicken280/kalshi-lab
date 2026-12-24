@@ -1,0 +1,33 @@
+{
+ "catalyst": "2026-12-25 Christmas NBA PHI@LAL tip 17:00 ET; trade date 2026-12-24 on pre-arm read, exit on convergence or pregame",
+ "notes": {
+  "arming": "H-193 entered 2026-12-23 evening; pre-arm bar is the Dec 24 read (gap >=4c net persists, books still Lakers -7.5). Draft + Bayes run tonight per graduation procedure (3 evening reads above bar, catalyst within 14 days, one cluster observation).",
+  "edge_basis": "PMUS PHI YES 36/38 (reads 34/37, 36/38, 37/38, 36/38 on Dec 23 evening) vs Odds API devig-median consensus PHI 28.9% (5 books, Lakers -7.5 everywhere). BUY NO ask 64c, fair NO 71.1c, rebated fee 0.48c, net edge +6.6c/contract. DEN@GS second rich leg (+3.2c mid vs consensus) corroborates slate-level staleness, not counted in the observation.",
+  "portfolio_source": "PMUS balance $28.29 + Mar hike25 position value $1.84 read Dec 23 evening = $30.13 book; probationary cap max(2.5%, $2.50) = $2.50, planned max loss $1.29 at size 2 (size 3 max loss $1.93 would exceed 5% of book and fail the MC gate).",
+  "sigma_i": "5c declared, ONE cluster observation (four evening reads of one stale quote are not four draws). Sigma covers LeBron James Fri status mixture (out Wed, unannounced Fri; if he plays PHI fair rises toward PMUS), consensus sampling error, and the sharp-flow alternative Hydrogen raised."
+ },
+ "observations": [
+  [
+   6.6,
+   5.0
+  ]
+ ],
+ "portfolio_cents": 3013,
+ "positions": [
+  {
+   "contracts": 2,
+   "entry_c": 64.0,
+   "factors": [
+    "nba-christmas-2026"
+   ],
+   "fee_c": 0.48,
+   "name": "BUY NO PMUS aec-nba-phi-lal-2026-12-25-v2 x2 at 64c NO ask (YES 36/38)"
+  }
+ ],
+ "prior": {
+  "mu": 0.0,
+  "note": "skeptical default N(0,3c); market efficient until data",
+  "sigma": 3.0
+ },
+ "thesis": "T-030 (DRAFT) - H-193 PMUS PHI@LAL Christmas injury-news stale leg fade vs book consensus"
+}

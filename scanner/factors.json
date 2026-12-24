@@ -65,5 +65,9 @@
  "T-029": {
   "factor": "fed-mar-2027",
   "cap_pct": 2.5
+ },
+ "T-030": {
+  "factor": "nba-christmas-2026",
+  "cap_pct": 2.5
  }
 }
