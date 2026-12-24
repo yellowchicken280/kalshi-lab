@@ -1874,7 +1874,7 @@ screen in methodology §1.
 
 ### S-117 — FRED TIPS breakeven inflation cross-check (market-implied CPI vs nowcast/ladder)
 - **Proposed:** 2026-12-17
-- **Status:** PROPOSED (supporting source — feeds H-169, TESTING; bypasses the PROPOSED cap; disposition deadline Dec 24)
+- **Status:** TRIAL (entered 2026-12-24 — breakeven archive landed via FRED fredgraph keyless route: T5YIE 2.11->2.18 and T10YIE 2.13->2.17 Dec 17-23, rising while CPI ladder fell; consumed by H-169/H-195 evaluations same run; results/s117_breakeven.jsonl; disposition deadline Dec 31)
 - **Integration:** SELF — FRED API (key in Secure Vault custom.fred): T5YIE/T10YIE daily breakevens archived alongside H-169 reads in results/s117_breakeven.jsonl.
 - **Cost:** free; 1 pull/day.
 - **Feeds:** H-169 (third construction: if breakevens side with ladder mu over nowcast, gap is nowcast error; if with nowcast, ladder lag). Novel supply: lab has nowcast + ladder, no market-implied inflation series.
@@ -2095,4 +2095,24 @@ screen in methodology §1.
 - **Feeds:** H-194 trigger (book move >=3pp) + any CFB stale-book successor. Novel supply: lab archives NFL consensus (S-137) and NBA odds (S-014), never a CFB bowl panel; opt-out news is the bowl-specific trigger no other source captures.
 - **Trial bar:** archive Dec 23 baseline (6 games, all PMUS legs within 0.8c of consensus) + Dec 24-26 pregame reads consumed by H-194 by Dec 27.
 - **Viability:** the book-consensus move IS the trigger; no archive, no test. Honest: consensus median hides book dispersion; automated feeds may keep PMUS synced and kill the family cheaply.
+- **Integration type:** SELF. **Owner:** hypothesis job.
+
+### S-140 — PMUS Jan nochng/hike25 mirror-sum + ZQ hold-bucket archive (level-gap panel)
+- **Proposed:** 2026-12-24
+- **Status:** PROPOSED (supporting source — feeds H-196/H-191, TESTING; bypasses the PROPOSED cap; disposition deadline Dec 30)
+- **Integration:** SELF — pmus_trade.py bbo Jan nochng/hike25 + Kalshi Jan H25/H0 public reads + ZQ strip hold bucket, archived daily in results/h196_jan_nochng_level.jsonl. No signup.
+- **Cost:** free; ~5 reads.
+- **Feeds:** H-196 (level gap needs both venues + futures bucket on one timestamped record) + H-191 gate reads. Novel supply: S-120 archives PMUS Fed BBOs, S-132 mirror sums on print days; nobody archives the nochng-vs-hold-bucket level gap daily.
+- **Trial bar:** archive Dec 24-29 panel consumed by H-196 evaluation by Jan 3.
+- **Viability:** without the bucket side the gap claim is unscoreable against strip error. Honest: single-leg source, dies with H-196 verdict.
+- **Integration type:** SELF. **Owner:** hypothesis job.
+
+### S-141 — Deribit smile-adjusted wing fair archive (BTC ladder +/-1sigma devs)
+- **Proposed:** 2026-12-24
+- **Status:** PROPOSED (supporting source — feeds H-197, TESTING; bypasses the PROPOSED cap; disposition deadline Jan 6, 2027)
+- **Integration:** SELF — Deribit public options chain (S-041 route) smile fit + Kalshi KXBTCD wing BBOs via btc_daily_read.py extension, archived in results/h197_btc_vega_wings.jsonl. No signup.
+- **Cost:** free; hypothesis-run reads Dec 26-Jan 13.
+- **Feeds:** H-197 trigger (smile-adjusted dev per wing) + M-09 mechanism evidence. Novel supply: lab archives ATM IV and ladder sigma (H-072/H-074), never per-wing smile-adjusted devs.
+- **Trial bar:** archive >=3 read days with wing devs consumed by H-197 evaluation by Jan 14.
+- **Viability:** flat-ATM fair overstates wing edge where smile is steep; smile adjustment is the difference between edge and model error. Honest: chain pull may need the S-041 route verified first.
 - **Integration type:** SELF. **Owner:** hypothesis job.
