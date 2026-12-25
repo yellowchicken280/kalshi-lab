@@ -2116,3 +2116,23 @@ screen in methodology §1.
 - **Trial bar:** archive >=3 read days with wing devs consumed by H-197 evaluation by Jan 14.
 - **Viability:** flat-ATM fair overstates wing edge where smile is steep; smile adjustment is the difference between edge and model error. Honest: chain pull may need the S-041 route verified first.
 - **Integration type:** SELF. **Owner:** hypothesis job.
+
+### S-142 — PMUS Dec 26 NBA slate BBO archive (listing-time panel)
+- **Proposed:** 2026-12-25
+- **Status:** PROPOSED (supporting source — feeds H-200, TESTING; bypasses the PROPOSED cap; disposition deadline Dec 31)
+- **Integration:** SELF — pmus_trade.py bbo across the 8 Dec 26 NBA slugs at Dec 25 baseline / Dec 26 book-open / pregame, archived in results/h200_dec26_nba_panel.jsonl. No signup.
+- **Cost:** free BBO reads; 2 Odds API credits (NBA h2h consensus).
+- **Feeds:** H-200 (pass-through ratio needs every leg on one timestamped record) + any sports stale-book successor. Novel supply: S-138 archives the Christmas NBA slate; no Dec 26 listing-time archive exists, and the books-unpriced-at-entry fact is itself the datum.
+- **Trial bar:** archive Dec 25 baseline (8 legs, spreads 1-2c, books unpriced) + Dec 26 reads consumed by H-200 evaluation by Dec 27.
+- **Viability:** without timestamped all-leg reads the listing-time claim is unscoreable against the sharp-opener alternative. Honest: single-slate source, value dies if no game moves >=3pp.
+- **Integration type:** SELF. **Owner:** hypothesis job.
+
+### S-143 — Payrolls consensus + ZQ hold-bucket print archive (Jan 8)
+- **Proposed:** 2026-12-25
+- **Status:** PROPOSED (supporting source — feeds H-201, TESTING; bypasses the PROPOSED cap; disposition deadline Jan 10, 2027)
+- **Integration:** SELF — survey consensus pull (S-049 route) for Jan 8 payrolls by Jan 7 + ZQ strip hold bucket Jan 7/8/9 closes + PMUS nochng BBOs, archived in results/h201_payrolls_jan_nochng.jsonl. No signup.
+- **Cost:** free.
+- **Feeds:** H-201 (surprise denominator + bucket pass-through) + H-172/H-188 payrolls->Mar evaluations. Novel supply: S-049 archives consensus per release, S-140 the nochng level gap; nobody archives consensus + hold bucket + nochng leg on one print record.
+- **Trial bar:** archive Jan 7 consensus + Jan 7-9 bucket/leg panel consumed by H-201 evaluation by Jan 11.
+- **Viability:** the bucket move IS the trigger; without the consensus side a soft/hot print cannot be scored as surprise. Honest: single-print source.
+- **Integration type:** SELF. **Owner:** hypothesis job.
