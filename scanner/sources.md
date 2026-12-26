@@ -2136,3 +2136,23 @@ screen in methodology §1.
 - **Trial bar:** archive Jan 7 consensus + Jan 7-9 bucket/leg panel consumed by H-201 evaluation by Jan 11.
 - **Viability:** the bucket move IS the trigger; without the consensus side a soft/hot print cannot be scored as surprise. Honest: single-print source.
 - **Integration type:** SELF. **Owner:** hypothesis job.
+
+### S-144 — PMUS Dec 28-29 bowl slate BBO archive (news-lag panel)
+- **Proposed:** 2026-12-25 evening
+- **Status:** PROPOSED (supporting source — feeds H-203, TESTING; bypasses the PROPOSED cap; disposition deadline Dec 31)
+- **Integration:** SELF — pmus_trade.py bbo across the 4 Dec 28-29 bowl slugs at Dec 25 evening baseline / Dec 27 / pregame, archived with Odds API consensus devs in results/h203_bowl_dec28_panel.jsonl. No signup.
+- **Cost:** free BBO reads; 2 Odds API credits (NCAAF h2h).
+- **Feeds:** H-203 (pass-through ratio needs every leg on one timestamped record) + any bowl stale-book successor. Novel supply: S-139 archives Dec 24-26 bowls; no Dec 28-29 archive exists.
+- **Trial bar:** archive Dec 25 baseline (Duke 32/33 vs 34.4, only cheap leg) + Dec 27/pregame reads consumed by H-203 evaluation by Dec 30.
+- **Viability:** without timestamped all-leg reads the news-lag claim is unscoreable against devig error. Honest: single-slate source, value dies if no game moves >=3pp.
+- **Integration type:** SELF. **Owner:** hypothesis job.
+
+### S-145 — Week 18 seeding/rest announcement timestamp archive (Jan 2-3)
+- **Proposed:** 2026-12-25 evening
+- **Status:** PROPOSED (supporting source — feeds H-204, TESTING; bypasses the PROPOSED cap; disposition deadline Jan 4, 2027)
+- **Integration:** SELF — seeding-scenario table + rest-announcement timestamps (team beat reports / Odds line-move timestamps) archived with PMUS BBOs + consensus devs in results/h204_week18_rest_panel.jsonl. No signup.
+- **Cost:** free; 3 Odds API credits (NFL h2h).
+- **Feeds:** H-204 (pass-through needs announcement time vs book/PMUS move times on one record). Novel supply: S-137 archives NFL consensus, nobody archives rest-announcement timestamps against PMUS legs.
+- **Trial bar:** archive Dec 28 baseline + announcement-window reads consumed by H-204 evaluation by Jan 4.
+- **Viability:** without announcement timestamps a dev cannot be attributed to rest news vs sharp flow. Honest: post-rebate fee crush may make the archive untradeable even if lag is real.
+- **Integration type:** SELF. **Owner:** hypothesis job.
