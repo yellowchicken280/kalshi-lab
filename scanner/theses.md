@@ -28,13 +28,15 @@ Note: live_armed() skips any bullet containing the word "pair" (the
 T-003 guard) — an arming bullet must not use that word.
 
 - T-001, T-002, T-005, T-007, T-008, T-009
-- T-023 (armed 2026-12-15, probationary): Mar H25 level gap vs ZQ
-  direct bucket, buy YES KXFEDDECISION-27MAR-H25 at ask ≤60c while
-  gap ≥5c on a fresh strip read; exit on gap ≤2c, Dec 26, or benchmark
-  move >5pp. Factor fed-mar-2027, cap_pct 2.5. Armed under Vinny's
-  2026-12-15 red-team-later rule: gate_check + Bayes passed, red-team
-  owed when Gemini credit returns (Dec 21); a red-team EXIT then means
-  exit the position.
+T-023 disarmed 2026-12-26: Dec 26 date exit executed at the 01:12 PT
+watch — gap had not converged (12.1c Kalshi 61/62, 11.1c PMUS 62/63 vs
+ZQ Dec 23 strip Mar direct 73.6). Kalshi +10 sold @61c filled
+(order 01a2b1a3, +5c net); PMUS 3 sold @62c IOC (response lost,
+AmbiguousOrder, fill verified via positions, 0.01 dust remains,
+~-7c net gross fees, rebate pending). Thesis CLOSED — no re-entry,
+and the Dec 18-31 rebate-banner top-up no longer applies to it.
+(Non-bullet line on purpose: live_armed() arms any bullet mentioning
+a thesis id.)
 - T-024 (armed 2026-12-19, probationary): Dec CPI T0.0 convergence,
   buy YES KXCPI-26DEC-T0.0 at ask ≤20c while nowcast stable ±3bp and
   core T0.1 mid ≥55c; exit on nowcast cliff >10bp, mid ≥40c, or Jan 12.
@@ -2978,7 +2980,7 @@ live_armed() arms any bullet mentioning a thesis id.)
 
 ## T-023 — Mar H25 level gap vs ZQ direct bucket: buy YES on the persistently cheap back leg (trade-track, probationary)
 
-- **Status:** LIVE-ARMED probationary 2026-12-15 (parent H-161 TESTING verdict Dec 27; H-161 pre-arm bar MET Dec 15 — gap ≥5c on 3 consecutive reads incl. post-PPI, spread 1c). Armed under Vinny's 2026-12-15 red-team-later rule ("do not block arming... trade right away and red team later if it alr passed everything"): gate_check --pre-redteam PASS + Bayes PASS at draft; red-team SKIPPED on the Gemini credit outage and OWED when credit returns Dec 21 — a red-team EXIT then means exit the position. Fresh read at arming (Dec 15 ~17:31 PT): ask 57c (56/57, spread 1c, ask depth 9545), ZQ Mar direct 67.9% (Dec 14 close strip), gap 10.9c vs ask; portfolio ~$258, probationary cap ~646c.
+- **Status:** CLOSED 2026-12-26 — Dec 26 date exit executed 01:12 PT watch, both venues (Kalshi +10 sold @61c filled, +5c net; PMUS 3 sold @62c IOC, fill verified after lost response, 0.01 dust, ~-7c net gross fees). Gap never converged (12.1c/11.1c at exit vs ZQ Dec 23 strip 73.6) — the level discount was structural, as the counter-consideration warned; round trip ~-2c combined. Was LIVE-ARMED probationary 2026-12-15 (parent H-161 TESTING verdict Dec 27; H-161 pre-arm bar MET Dec 15 — gap ≥5c on 3 consecutive reads incl. post-PPI, spread 1c). Armed under Vinny's 2026-12-15 red-team-later rule ("do not block arming... trade right away and red team later if it alr passed everything"): gate_check --pre-redteam PASS + Bayes PASS at draft; red-team SKIPPED on the Gemini credit outage and OWED when credit returns Dec 21 — a red-team EXIT then means exit the position. Fresh read at arming (Dec 15 ~17:31 PT): ask 57c (56/57, spread 1c, ask depth 9545), ZQ Mar direct 67.9% (Dec 14 close strip), gap 10.9c vs ask; portfolio ~$258, probationary cap ~646c.
 - **Hypothesis:** The Mar H25 leg trades persistently cheap vs the ZQ Mar direct bucket: 55.5c vs 63.7% (Dec 13, gap −8.2c), 56.5c vs 63.7% (Dec 14, −7.2c), 57.5c vs 67.9% Dec 14 close / 68.0% intraday (Dec 15 post-PPI, −10.4c). The leg did not move on a hawkish core PPI (+0.4% vs +0.2% exp) that lifted ZQ Jan +2.3pp — the discount is a stale-anchor/thin-book level gap, not information, and converges as prints force repricing (retail Dec 16, PCE Dec 23, minutes Dec 30).
 - **Mechanism / evidence:** M-05 term-structure level gap, Mar tenor. H-145 (INCONCLUSIVE Dec 12) settled the direct bucket as the working Mar benchmark post-decision (constructions converged); H-146 obs2 recovery only 40% at T+2 says drift does not snap back in 2 days — this is a level-convergence hold to Dec 26, not a 2-day fade. Counter-consideration stated plainly: the gap may be a structural binary-vs-futures discount (H-148: Jan discount was venue-wide); if so the leg stays cheap and the thesis loses the spread+fee.
 - **Counterparty:** Mar makers anchoring to Jan-leg levels / stale flow. **Why-it-survives:** nobody wires the post-Dec-9 ZQ strip's Mar direct bucket into a standing Kalshi Mar screen; the strip itself is new (Dec 10).
