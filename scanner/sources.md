@@ -1619,7 +1619,7 @@ screen in methodology §1.
 
 ### S-093 — NWS hourly-grid T-1 wedge feed (the H-124 build as a standing source)
 - **Proposed:** 2026-12-05
-- **Status:** TRIAL (2026-12-14 — feed functioning: Dec 9 evening scan both passes consumed by H-124 FIXED; original Dec 5–7 trial bar missed on operations, re-aimed: 3 nightly scans consumed by H-124 by Dec 21)
+- **Status:** REJECTED (2026-12-26 — re-aimed trial bar missed: nightly scans stopped Dec 10, 3-scan bar by Dec 21 unmet; H-124 continues on its own reads)
 - **Result:** 2026-12-07 — TRIAL AT RISK: the Dec 6 nightly scan MISSED (no cron owner — no 20:00–22:00 local run landed; the H-124 row records it as NULL). Trial bar needs 3 nightly scans; 1 of 3 landed (Dec 5 dry run). Needs the Dec 7 scan TONIGHT + one more, or the trial fails on operations, not data. Disposition deadline extended to Dec 12 (the Dec 7 scan is tonight's shot).
 - **Integration:** SELF — h124_t1_wedge.py (built Dec 5, 2026; S-075 NWS hourly grid, api.weather.gov, keyless): nightly T-1 scan of 6 stations (NYC, CHI, DEN, AUS, MIA, LAX), computing MaxT_24h_LST − MaxT_daytime per station and flagging wedges ≥3.0°F; store in results/h124_t1_wedge.jsonl. No signup, no key. NOTE: the script is UNCOMMITTED pending Gemini review (blocked until Dec 21) — the feed runs from the working tree until then.
 - **Cost:** free; 6 NWS calls per nightly scan.
@@ -1781,7 +1781,7 @@ screen in methodology §1.
 
 ### S-107 — Deribit DVOL BTC volatility index (a traded vol index vs the ATM point)
 - **Proposed:** 2026-12-12
-- **Status:** TRIAL (entered 2026-12-19 — DVOL day-1 pull landed: latest 66.51, 24h open 67.11, archived results/s107_dvol.jsonl, consumed by H-147/H-160 evaluation Dec 19; disposition deadline Dec 26)
+- **Status:** REJECTED (2026-12-26 — disposition deadline today; trial bar unmet: 1 DVOL pull Dec 19 of 3 required days, no weekend day; consumer H-160 verdict Dec 28)
 - **Integration:** SELF — Deribit public API (keyless, S-041 route): pull DVOL (30d BTC implied vol index) daily alongside the ATM IV read; store in results/s107_dvol.jsonl.
 - **Cost:** free; 1 call/day.
 - **Feeds:** H-160 (weekend compression: does DVOL crush on weekends while the ladder tracks ATM, or vice versa?) + H-147 (crash-day tail richness vs index-level vol). Genuinely novel supply: the lab has point ATM IVs (S-041/S-082) but no vol-index series — DVOL integrates the smile the ATM point misses.
@@ -2155,4 +2155,24 @@ screen in methodology §1.
 - **Feeds:** H-204 (pass-through needs announcement time vs book/PMUS move times on one record). Novel supply: S-137 archives NFL consensus, nobody archives rest-announcement timestamps against PMUS legs.
 - **Trial bar:** archive Dec 28 baseline + announcement-window reads consumed by H-204 evaluation by Jan 4.
 - **Viability:** without announcement timestamps a dev cannot be attributed to rest news vs sharp flow. Honest: post-rebate fee crush may make the archive untradeable even if lag is real.
+- **Integration type:** SELF. **Owner:** hypothesis job.
+
+### S-146 — NBA official injury report timestamp feed
+- **Proposed:** 2026-12-26
+- **Status:** PROPOSED (supporting source — feeds H-207, TESTING; bypasses the PROPOSED cap; disposition deadline Jan 2, 2027)
+- **Integration:** SELF — scrape official NBA injury report PDFs (published ~5:30pm ET daily + updates), parse player status changes with timestamps, archive in results/h207_dec27_nba_b2b.jsonl. No signup.
+- **Cost:** free.
+- **Feeds:** H-207 (B2B rest-news attribution: status-change timestamp vs book/PMUS move times) + any NBA stale-leg successor. Novel supply: lab uses Odds consensus moves as news proxy; nobody archives the official report timestamps against PMUS legs.
+- **Trial bar:** archive Dec 27 report consumed by H-207 evaluation by Dec 28.
+- **Viability:** without news timestamps a dev cannot be attributed to rest news vs sharp flow; attribution is what separates H-207 from the rejected H-200 form. Honest: single-slate value if no >=3pp move.
+- **Integration type:** SELF. **Owner:** hypothesis job.
+
+### S-147 — ECMWF open-data ensemble (IFS ENS) for weather ladders
+- **Proposed:** 2026-12-26
+- **Status:** PROPOSED (supporting source — feeds H-189, TESTING; bypasses the PROPOSED cap; disposition deadline Jan 9, 2027)
+- **Integration:** SELF — ECMWF open data ENS members via public S3/HTTPS GRIB, city-point extraction for Kalshi weather cities, archived beside GEFS in results/h189_ensemble_modal_fade.jsonl. No signup (open data).
+- **Cost:** free; GRIB parsing effort ~1 session.
+- **Feeds:** H-189 (second ensemble sigma: GEFS-vs-ECMWF spread disagreement is a cleaner modal-fade trigger than either alone) + weather family generally. Novel supply: lab ensembles are GEFS-only (S-050 third model deprecated); ECMWF ENS is a genuinely independent provider.
+- **Trial bar:** archive >=3 city-days of ECMWF sigma consumed by H-189 evaluation by Jan 25, 2027.
+- **Viability:** modal fade edge lives in sigma estimation error; two-model disagreement identifies where ladder sigma is most likely wrong. Honest: GRIB pipeline may eat the trial window.
 - **Integration type:** SELF. **Owner:** hypothesis job.
