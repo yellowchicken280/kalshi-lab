@@ -2196,3 +2196,23 @@ screen in methodology §1.
 - **Trial bar:** archive Dec 28 reopen panel consumed by H-209 evaluation by Dec 31.
 - **Viability:** every Fed level-gap claim this week is benchmark-staleness-sensitive; the reopen record is what separates basis from stale strip. Honest: one-session archive.
 - **Integration type:** SELF. **Owner:** hypothesis job.
+
+### S-150 — CME reopen Apr/Jan bucket-vs-PMUS archive (Dec 28)
+- **Proposed:** 2026-12-27
+- **Status:** PROPOSED (supporting source — feeds H-211/H-212, TESTING; bypasses the PROPOSED cap; disposition deadline Jan 2, 2027)
+- **Integration:** SELF — zq_strip_post_dec9.py Dec 28 row with Jan hold + Apr direct buckets archived beside PMUS nochng/Apr BBOs in results/h211_pmus_apr_no_fade.jsonl + h212_jan_nochng_restrike.jsonl. No signup.
+- **Cost:** free.
+- **Feeds:** H-211/H-212 Dec 28 pre-arm gates (both are stale-benchmark contingent) + H-209 Mar recompute same morning. Novel supply: S-149 archives Mar tenor; nobody archives Jan-hold/Apr buckets against PMUS legs on the reopen record.
+- **Trial bar:** archive Dec 28 reopen panel consumed by H-211/H-212 evaluation by Dec 31.
+- **Viability:** every Fed level-gap claim this week is benchmark-staleness-sensitive; the reopen record separates basis from stale strip. Honest: one-session archive.
+- **Integration type:** SELF. **Owner:** hypothesis job.
+
+### S-151 — PMUS NO-route verification record (shared gate)
+- **Proposed:** 2026-12-27
+- **Status:** PROPOSED (supporting source — feeds H-202/H-205/H-208/H-211, TESTING; bypasses the PROPOSED cap; disposition deadline Dec 30, 2026)
+- **Integration:** SELF — 1-contract BUY_SHORT verification via pmus_trade.py on a liquid leg, position read-back archived; resolves the NO-side gate blocking four TESTING entries. No signup; ~$0.50 at risk on the check contract.
+- **Cost:** free aside from check contract.
+- **Feeds:** H-202/H-205/H-208/H-211 pre-arm bars (all NO-gated, kill dates Dec 27-30). Novel supply: lab has YES-route fills only; NO execution semantics (BUY_SHORT = buy NO, IOC cross) verified in AGENTS.md Dec 18-19 but never as a recorded harness check.
+- **Trial bar:** verification fill + position read-back consumed by >=1 gated entry evaluation by Dec 30.
+- **Viability:** four entries die on this gate Dec 30 without it; cheapest unblock in the funnel. Honest: check contract is a real-money micro-trade, owner thesis-watch sizing rules apply.
+- **Integration type:** SELF. **Owner:** hypothesis job.
