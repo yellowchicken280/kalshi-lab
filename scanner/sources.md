@@ -2176,3 +2176,23 @@ screen in methodology §1.
 - **Trial bar:** archive >=3 city-days of ECMWF sigma consumed by H-189 evaluation by Jan 25, 2027.
 - **Viability:** modal fade edge lives in sigma estimation error; two-model disagreement identifies where ladder sigma is most likely wrong. Honest: GRIB pipeline may eat the trial window.
 - **Integration type:** SELF. **Owner:** hypothesis job.
+
+### S-148 — NFL inactives timestamp archive (Dec 27 slate)
+- **Proposed:** 2026-12-26 evening
+- **Status:** PROPOSED (supporting source — feeds H-210, TESTING; bypasses the PROPOSED cap; disposition deadline Dec 29)
+- **Integration:** SELF — official inactives lists (11:30 ET Dec 27) timestamped against Odds consensus + PMUS BBO reads at 11:30/12:30/pregame, archived in results/h210_dec27_nfl_inactives.jsonl. No signup.
+- **Cost:** free; 3 Odds API credits (NFL h2h).
+- **Feeds:** H-210 (pass-through attribution needs news time vs move times on one record; H-198 died unscored for lack of exactly this) + any inactives successor. Novel supply: lab archives consensus moves, nobody archives inactives timestamps against PMUS legs.
+- **Trial bar:** archive Dec 27 inactives + reads consumed by H-210 evaluation by Dec 28.
+- **Viability:** without timestamps a dev cannot be attributed to inactives vs sharp flow. Honest: single-slate value if no >=3pp move.
+- **Integration type:** SELF. **Owner:** hypothesis job.
+
+### S-149 — CME reopen ZQ tenor-bucket archive (Dec 28)
+- **Proposed:** 2026-12-26 evening
+- **Status:** PROPOSED (supporting source — feeds H-209, TESTING; bypasses the PROPOSED cap; disposition deadline Jan 2, 2027)
+- **Integration:** SELF — zq_strip_post_dec9.py Dec 28 row (first post-holiday settle) with Jan/Mar/Apr/Jun direct buckets archived beside PMUS/Kalshi Fed BBOs in results/h209_mar_basis_convergence.jsonl. No signup.
+- **Cost:** free.
+- **Feeds:** H-209 (Dec 28 pre-arm recompute is its gate; Dec 23 strip is holiday-stale) + the held Apr hike25 recheck (Hydrogen P1, 17/35 on stale ZQ — re-enter only if Dec 28 bucket keeps dev >=2.5c). Novel supply: strip rows exist, nobody archives bucket-vs-both-venues BBOs on the reopen record.
+- **Trial bar:** archive Dec 28 reopen panel consumed by H-209 evaluation by Dec 31.
+- **Viability:** every Fed level-gap claim this week is benchmark-staleness-sensitive; the reopen record is what separates basis from stale strip. Honest: one-session archive.
+- **Integration type:** SELF. **Owner:** hypothesis job.
