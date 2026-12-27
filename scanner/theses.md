@@ -51,16 +51,14 @@ double-count). Per the red-team-later rule the position was exited
 same run (NO 8 closed via buy 8 YES @24c, flat verified, ~-20c fees)
 and the thesis is CLOSED — no re-entry. (Non-bullet line on purpose:
 live_armed() arms any bullet mentioning a thesis id.)
-- T-027 (armed 2026-12-20, probationary): Dec core CPI T0.2
-  convergence, buy YES KXCPICORE-26DEC-T0.2 at ask ≤30c while core
-  nowcast ≥0.22% and headline T0.0 mid ≥14c; exit on core nowcast
-  cliff >5bp, mid ≥45c, or Jan 12. Factor cpi-2026-12-print,
-  cap_pct 2.5. Armed under Vinny's 2026-12-15 red-team-later rule:
-  gate_check --pre-redteam PASS + Bayes PASS, red-team owed when
-  Gemini credit returns (Dec 21); a red-team EXIT then means exit
-  the position. (Bullet added by 2026-12-20 09:12 PT watch — the
-  arming run wrote the thesis entry but omitted this list bullet,
-  so live_armed() would have refused the entry.)
+T-027 disarmed 2026-12-27: invalidation tripped at the 05:12 PT
+watch — headline KXCPI-26DEC-T0.0 ticked 10/11 → 9/10 (mid 9.5c,
+below the written <10c cross-check floor; confirmed on re-reads).
+Position exited same run: sold 24x KXCPICORE-26DEC-T0.2 @22c
+marketable, filled (order 01a2b7a4), flat verified, realized
+-133c net (entry 25c, fees 32c+29c). Thesis CLOSED — no re-entry.
+(Non-bullet line on purpose: live_armed() arms any bullet mentioning
+a thesis id.)
 - T-012 (added 2026-10-21): one-shot cross-venue level fade, E48 only,
   6ct max, no adds — EXITED 2026-10-22 07:52 PT (thesis CLOSED, position
   flat; disarmed 2026-10-22 22:12 PT by the watch, conservative direction
@@ -3021,7 +3019,7 @@ live_armed() arms any bullet mentioning a thesis id.)
 
 ## T-027 — Dec core CPI T0.2 convergence: buy YES at 25c vs core nowcast 0.2407% (trade-track, probationary)
 
-- **Status:** LIVE-ARMED probationary 2026-12-20 (parent H-175 TESTING verdict Jan 14, 2027; H-175 pre-arm bar MET Dec 20 — core T0.2 ask 25c Dec 19 / 24c Dec 20, both ≤ 30c, core nowcast 0.2407% unchanged ≥ 0.22%, headline T0.0 mid 14.5c both reads ≥ 14c). Entry order NOT placed Dec 20: Kalshi API returned 429 (too_many_requests) on the balance read after the book reads — hard stop for Kalshi requests this run; the 2h watch executes the entry at ask ≤ 30c. Red-team SKIPPED — Gemini credit outage; owed Dec 21+ under Vinny's 2026-12-15 red-team-later rule — a red-team EXIT then means exit the position.
+- **Status:** CLOSED 2026-12-27. Was LIVE-ARMED probationary 2026-12-20 (parent H-175 TESTING verdict Jan 14, 2027; H-175 pre-arm bar MET Dec 20 — core T0.2 ask 25c Dec 19 / 24c Dec 20, both ≤ 30c, core nowcast 0.2407% unchanged ≥ 0.22%, headline T0.0 mid 14.5c both reads ≥ 14c). Invalidation tripped Dec 27 05:12 PT watch: headline T0.0 mid fell to 9.5c (9/10), below the written <10c cross-check floor — position exited same run, sold 24x @22c filled (order 01a2b7a4), flat verified, realized -133c net. Disarmed in the LIVE-ARMED list; no re-entry. (Dec 21 red-team REVISE repairs were still owed at exit; the invalidation exit moots them for this position.)
 - **Hypothesis:** The Dec core CPI ladder prices mu ~0.16% (core T0.1 63/64, T0.2 23/24, T0.3 4/5 on Dec 20) while the Cleveland Fed Dec core nowcast sits at 0.2407% unchanged — T0.2 YES fair is 50.0c at conservative mu 0.20%/sigma 0.10 and 65.8c at nowcast mu, vs a 24c ask (depth 1.81 at 24c, 1,427 at 25c). Same M-06 anchoring as H-169/T-024, core slot; headline T0.0 (T-024 long) corroborates directionally.
 - **Mechanism / evidence:** M-06 CPI mu anchoring, core-ladder slot. Counterparty: core ladder makers quoting a static mu template who do not re-mark to daily nowcast vintages. Why-it-survives: daily nowcast vintages vs sticky ladder mu; nobody wires both ladders to the nowcast. Counter-consideration stated plainly: this is the same nowcast-error risk as T-024, correlated in one factor bucket — if the nowcast cliffs (H-092 precedent) both legs lose; bucket cap binds combined exposure.
 - **Economics (Dec 20 prod read; portfolio $267.53 (cash $242.25 + positions $25.28), probationary cap $6.69):** BUY YES KXCPICORE-26DEC-T0.2 ask 25c (23/24, spread 1c, ask depth 1.81 at 24c + 1,427 at 25c), fee ceil(0.07×24×0.25×0.75×100) = 32c total (~1.33c/contract) at size 24, size 24 contracts, max loss $6.32. Conservative fair 50.0c → net edge: +23.7c/contract; nowcast fair 65.8c → +39.5c. Expected dollars +$5.69 at conservative fair, probationary size.
