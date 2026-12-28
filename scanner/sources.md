@@ -2216,3 +2216,23 @@ screen in methodology §1.
 - **Trial bar:** verification fill + position read-back consumed by >=1 gated entry evaluation by Dec 30.
 - **Viability:** four entries die on this gate Dec 30 without it; cheapest unblock in the funnel. Honest: check contract is a real-money micro-trade, owner thesis-watch sizing rules apply.
 - **Integration type:** SELF. **Owner:** hypothesis job.
+
+### S-152 — Deribit smile skew-slope-corrected digital fair archive (1JAN27)
+- **Proposed:** 2026-12-27 evening
+- **Status:** PROPOSED (supporting source — feeds H-214, TESTING; bypasses the PROPOSED cap; disposition deadline Jan 2, 2027)
+- **Integration:** SELF — Deribit public book summary (keyless): archive 1JAN27 smile IVs + call-spread digital fair with skew-slope correction beside PMUS wk BBOs in results/h214_btc_crashday_wk.jsonl, Dec 28 + Dec 31 reads. No signup.
+- **Cost:** free.
+- **Feeds:** H-214 Dec 28 pre-arm recompute (Hydrogen flag: naive N(d2) without skew-slope correction may manufacture the dev) + H-208 $48k recheck same morning. Novel supply: lab archives smile IV at strike, never the slope-corrected call-spread fair on the PMUS weekly record.
+- **Trial bar:** archive Dec 28 corrected fairs consumed by H-214/H-208 evaluation by Dec 31.
+- **Viability:** separates crash-day richness from digital-pricing model error — the whole claim. Honest: one expiry.
+- **Integration type:** SELF. **Owner:** hypothesis job.
+
+### S-153 — PMUS BTC daily digital listing + impulse shadow log (Dec 28-31)
+- **Proposed:** 2026-12-27 evening
+- **Status:** PROPOSED (supporting source — feeds H-202/H-214, TESTING; bypasses the PROPOSED cap; disposition deadline Dec 31, 2026)
+- **Integration:** SELF — market_find.py on refreshed index + pmus_trade.py bbo probes for Dec 28-31 daily BTC digitals each morning; log listing/spread/depth in results/s153_btc_daily_listing.jsonl. No signup.
+- **Cost:** free.
+- **Feeds:** H-202 (daily shoulders unlisted Dec 26 — listing check is its gate) + any upward-impulse successor to tonight's killed Neon H2 (needs listed dailies + a shadow log before entry, not after). Novel supply: lab probes weekly legs, never archives daily-listing state.
+- **Trial bar:** listing state archived Dec 28-31 consumed by H-202 evaluation by Jan 2.
+- **Viability:** a daily-expiry test entered without a listing check dies unscored (H-103 lesson). Honest: listing may never appear.
+- **Integration type:** SELF. **Owner:** hypothesis job.
