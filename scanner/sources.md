@@ -1989,7 +1989,7 @@ screen in methodology §1.
 
 ### S-129 — Claims-day Mar direct-bucket archive (Dec 24 strip vintages + PMUS/Kalshi Mar BBOs)
 - **Proposed:** 2026-12-20 evening
-- **Status:** PROPOSED (supporting source — feeds H-182/H-170, TESTING; bypasses the PROPOSED cap; disposition deadline Dec 28)
+- **Status:** DEPRECATED 2026-12-28 — disposition deadline reached, archive never landed (no results/s129 file), consumers H-182/H-170 verdicted; single-catalyst source, value expired
 - **Integration:** SELF — zq strip close Dec 23 vs Dec 24 + intraday PMUS/Kalshi Mar BBOs (pre, T+120m, close) + claims consensus/actual/surprise archived in results/s129_claims_mar.jsonl. No signup.
 - **Cost:** free; 1 catalyst day.
 - **Feeds:** H-182 (pass-through ratio needs the Mar bucket move and both venues' Mar legs on one timestamped record) + H-170. Novel supply: S-127 archives the Dec 31 claims-day Apr response, never a Dec 24 claims-day Mar response; holiday-week claims consensus is unarchived.
@@ -1999,7 +1999,7 @@ screen in methodology §1.
 
 ### S-130 — DOL claims publication-schedule archive (holiday-week release-date shifts)
 - **Proposed:** 2026-12-21
-- **Status:** PROPOSED (supporting source — feeds H-170/H-182/H-180, TESTING; bypasses the PROPOSED cap; disposition deadline Dec 28)
+- **Status:** DEPRECATED 2026-12-28 — disposition deadline reached; Dec 23 correction was consumed Dec 21 but the standing schedule archive + Monday re-check never landed (no results/s130 file); trial bar unmet as written
 - **Integration:** SELF — DOL UI Weekly Claims Publication Schedule (keyless): archive the next 8 release dates each Monday, diff against the ledger's assumed Thursdays, flag shifts in catalysts.md; store in results/s130_claims_schedule.jsonl.
 - **Cost:** free; 1 pull/week.
 - **Feeds:** every claims-anchored entry — today claims was Dec 23, not Dec 24 (Christmas Eve federal closure), mis-aiming H-170/H-182 for a week. Novel supply: lab verifies econ dates ad hoc (S-104), never the claims schedule as a standing series.
@@ -2009,7 +2009,7 @@ screen in methodology §1.
 
 ### S-131 — Kalshi public orderbook/trades API read route (tunnel-down fallback for Economics legs)
 - **Proposed:** 2026-12-21
-- **Status:** PROPOSED (supporting source — feeds all Fed/CPI TESTING entries; bypasses the PROPOSED cap; disposition deadline Dec 28)
+- **Status:** ACTIVE 2026-12-28 — trial bar met: labeled public-route fallback read sets landed Dec 21 and Dec 28 (egress tunnel down both days, Kalshi Fed/CPI legs read direct, consumed by hypothesis evaluations); reads only, never orders
 - **Integration:** SELF — unauthenticated api.elections.kalshi.com orderbook + trades endpoints via direct egress (Economics category passes from any exit; restricted categories still need the CA tunnel): archive fallback reads labeled by route in results/s131_public_api_reads.jsonl.
 - **Cost:** free; reads only, never orders.
 - **Feeds:** H-159/H-161/H-173/H-177/H-183/H-184 evaluations on tunnel-down days — today egress_ensure failed twice (proxy CONNECT 407) and every Kalshi leg read in this run came via the public route. Novel supply: lab reads prod via authenticated client + tunnel only; no labeled public fallback exists.
@@ -2019,7 +2019,7 @@ screen in methodology §1.
 
 ### S-132 — PMUS mirror-sum archive (hike25+nochng intraday sum deviation on print days)
 - **Proposed:** 2026-12-21 evening
-- **Status:** PROPOSED (supporting source — feeds H-186, TESTING; bypasses the PROPOSED cap; disposition deadline Dec 28)
+- **Status:** DEPRECATED 2026-12-28 — disposition deadline reached, mirror-sum archive never landed (no h186 results file), consumer H-186 REJECTED Dec 24; single-catalyst source, value expired
 - **Integration:** SELF — pmus_trade.py bbo for Jan hike25 + nochng (pre, T+2m, T+120m, close on Dec 23) + Kalshi Jan H25/H0 public reads, archived with sum-deviation computed in results/h186_pmus_jan_nochng_mirror.jsonl. No signup.
 - **Cost:** free; 1 catalyst day.
 - **Feeds:** H-186 (mirror pass-through ratio needs both PMUS legs on one timestamped record) + any future nochng-mirror slot (minutes Dec 30 pitch P5). Novel supply: S-128 archives the Jan hike25 response, never the nochng mirror sum.
@@ -2235,4 +2235,24 @@ screen in methodology §1.
 - **Feeds:** H-202 (daily shoulders unlisted Dec 26 — listing check is its gate) + any upward-impulse successor to tonight's killed Neon H2 (needs listed dailies + a shadow log before entry, not after). Novel supply: lab probes weekly legs, never archives daily-listing state.
 - **Trial bar:** listing state archived Dec 28-31 consumed by H-202 evaluation by Jan 2.
 - **Viability:** a daily-expiry test entered without a listing check dies unscored (H-103 lesson). Honest: listing may never appear.
+- **Integration type:** SELF. **Owner:** hypothesis job.
+
+### S-154 — PMUS NHL listing + goalie-news timestamp archive (Dec 29-31)
+- **Proposed:** 2026-12-28
+- **Status:** PROPOSED (supporting source — feeds H-216, TESTING; bypasses the PROPOSED cap; disposition deadline Jan 2, 2027)
+- **Integration:** SELF — pmus_trade.py bbo probes for NHL moneyline slugs Dec 29 morning + goalie-confirmation timestamps vs Odds consensus/PMUS reads, archived in results/h216_nhl_holiday_panel.jsonl. No signup.
+- **Cost:** free; 2 Odds API credits (NHL h2h).
+- **Feeds:** H-216 (listing state is its gate; goalie-news attribution needs news time vs move times on one record, H-198/H-210 lesson). Novel supply: lab archives NFL inactives, never NHL listing state or goalie timestamps.
+- **Trial bar:** archive Dec 29 listing state + reads consumed by H-216 evaluation by Jan 2.
+- **Viability:** without the listing check a new-sport panel dies unscored (H-103 lesson). Honest: PMUS may list no NHL at all.
+- **Integration type:** SELF. **Owner:** hypothesis job.
+
+### S-155 — BTC weekend fixed-expiry sigma archive with named read owner (Jan 2-10)
+- **Proposed:** 2026-12-28
+- **Status:** PROPOSED (supporting source — feeds H-215, TESTING; bypasses the PROPOSED cap; disposition deadline Jan 11, 2027)
+- **Integration:** SELF — btc_daily_read.py Sat/Sun mornings Jan 2-3 + Jan 9-10 (hypothesis job, named at H-215 entry) + weekday controls, archived in results/h215_btc_weekend_retest.jsonl. No signup.
+- **Cost:** free.
+- **Feeds:** H-215 (H-160 died 2-of-6 reads for lack of a named weekend owner; this archive is the fix). Novel supply: lab archives weekday BTC reads, never a complete weekend panel on the fixed-expiry construction.
+- **Trial bar:** 4 weekend + 2 weekday reads archived consumed by H-215 evaluation by Jan 11.
+- **Viability:** a weekend-mechanism test without weekend reads is a test of the schedule, not the mechanism. Honest: two weekends is still small n.
 - **Integration type:** SELF. **Owner:** hypothesis job.

@@ -4896,7 +4896,7 @@ Any market counts — sports, awards, weather, Fed, crypto, anything Kalshi list
 - **Note:** Muse self-triage winner #1, 2026-12-12, ranked 1st (26/35). Gemini triage SKIPPED — Gemini credit outage (to Dec 21); self-triage fallback per job banner.
 
 ## H-160 — BTC weekend daily-ladder compression, fixed-expiry construction (Muse self-triage winner #2, 2026-12-12; trade-track)
-- **Status:** TESTING (trade-track, hard window: Dec 12–27, 2026, verdict Dec 28, 2026; owner hypothesis job)
+- **Status:** INCONCLUSIVE (2026-12-28 — hard window closed, 2 of 6 weekend reads taken; see Verdict)
 - **Market(s):** KXBTCD daily ladders (Sat/Sun closes); Deribit fixed-expiry ATM IV (S-082)
 - **Hypothesis:** On weekend closes the BTC daily ladder's fitted sigma compresses ≥20% below the Deribit fixed-expiry implied move (H-072's split, retested with the roll-free construction H-106/H-134 demanded), leaving tail legs rich enough to fade.
 - **Mechanism:** M-03 (weekend compression) — tested on the roll-confounded construction, INCONCLUSIVE on the clean one; anomaly screen NOTE today (weekend dev 10.42% vs 10% bar, H-078).
@@ -4905,8 +4905,8 @@ Any market counts — sports, awards, weather, Fed, crypto, anything Kalshi list
 - **Test:** btc_daily_read.py each Sat/Sun Dec 12–27 (6 weekend closes) + weekday controls. Verdict bar: CONFIRM if weekend mean dev ≤−20% with ≥2 tail triggers; REJECT if weekend mean dev within ±10%; INCONCLUSIVE otherwise. Sample: 6 weekend + ~6 weekday reads. Free.
 - **Catalyst:** weekend closes Dec 12–13, 19–20, 26–27, 2026 (recurring).
 - **Source:** btc_daily_read.py + S-082 fixed-expiry IV. Results in results/h160_btc_weekend.jsonl.
-- **Result:** 2026-12-12 (Sat) entry read: ladder sigma $400, dev −6.4% vs horizon-scaled Deribit (13DEC26 ATM IV 36.52%, index ~$48,074) — tracks today, no compression, no trigger. Weekday control pending Dec 14.
-- **Verdict:** —
+- **Result:** 2026-12-12 (Sat) entry read: ladder sigma $400, dev −6.4% vs horizon-scaled Deribit (13DEC26 ATM IV 36.52%, index ~$48,074) — tracks today, no compression, no trigger. Weekday control pending Dec 14. 2026-12-28 verdict read: no further weekend reads were taken after Dec 14 (results/h160_btc_weekend.jsonl has 3 rows: Sat Dec 12 -6.4%, Sun Dec 13 -27.5%, Mon Dec 14 control -2.9%); Mon Dec 28 weekday sigma dev -8.6% (btc_daily_read.py).
+- **Verdict:** INCONCLUSIVE 2026-12-28 — weekend mean dev -17.0% (n=2) sits between the <=-20% CONFIRM and +-10% REJECT bars, and 4 of 6 weekend closes were never read (read-owner failure, not falsification). Successor H-215 retests with named Sat/Sun read owner. Lesson in learnings.md.
 - **Note:** Muse self-triage winner #2, 2026-12-12, ranked 2nd (24/35). Gemini triage SKIPPED — Gemini credit outage (to Dec 21); self-triage fallback per job banner.
 
 ## H-161 — Mar H25 level gap vs ZQ direct bucket: buy YES on the weekend-cheapened back leg (Muse self-triage winner #1, 2026-12-13; trade-track)
@@ -4924,15 +4924,15 @@ Any market counts — sports, awards, weather, Fed, crypto, anything Kalshi list
 - **Note:** Muse self-triage winner #1, 2026-12-13, ranked 1st (27/35). Gemini triage SKIPPED — Gemini credit outage (to Dec 21); self-triage fallback per job banner.
 
 ## H-162 — Weekend tenor-drift attribution: is no-benchmark drift Mar-specific? (Muse self-triage winner #2, 2026-12-13; validation-track, adjudicates H-161 + H-146)
-- **Status:** TESTING (validation-track, hard window: Dec 13–27, 2026, verdict Dec 28, 2026; owner hypothesis job; adjudicates H-161/H-146; does not count toward trade-track WIP cap)
+- **Status:** INCONCLUSIVE (2026-12-28 — hard window closed, 3 of 6 windows scored; see Verdict)
 - **Market(s):** KXFEDDECISION-27JAN/MAR/APR-H25 weekend moves vs ZQ closes
 - **Hypothesis:** No-benchmark weekend drift concentrates in the Mar leg (today Jan +1.0 / Mar −5.0 / Apr −1.0 with no ZQ close) because Mar makers reprice once daily off stale flow, while Jan (front, deep) and Apr (thin but anchored) barely move. If drift is Mar-specific, H-146's fade and H-161's level gap are the same artifact; if all tenors drift, it is curve-wide weekend illiquidity and neither trade is tenor-specific.
 - **Mechanism:** M-05 term-structure, weekend-drift slot. **Counterparty:** n/a (validation). **Why-it-survives:** weekend tenor panel is free from existing reads and nobody scores it. **Economics:** n/a; value is adjudicating H-161/H-146 before either arms.
 - **Test:** each Sat→Sun and Sun→Mon window Dec 13–27 (6 windows): Jan/Mar/Apr mid changes with no intervening ZQ close. Verdict bar: CONFIRM (Mar-specific) if |Mar move| ≥3c and ≥2x both other tenors on ≥3 windows; REJECT if moves are curve-wide (all same-sign within 2c) on ≥3; INCONCLUSIVE otherwise. Sample: 6 windows. Free.
 - **Catalyst:** weekend closes Dec 13–14, 19–21, 26–27, 2026 (recurring).
 - **Source:** prod leg reads + ZQ strip dates. Results in results/h162_tenor_drift_attribution.jsonl.
-- **Result:** 2026-12-13 entry read (Sat→Sun): Jan +1.0c, Mar −5.0c, Apr −1.0c, no ZQ close — Mar-specific direction, 1 window.
-- **Verdict:** —
+- **Result:** 2026-12-13 entry read (Sat→Sun): Jan +1.0c, Mar −5.0c, Apr −1.0c, no ZQ close — Mar-specific direction, 1 window. 2026-12-28 verdict read: panel stands at 3 windows (Dec 13 Mar-specific Jan +1/Mar -5/Apr -1; Dec 14 Jan catch-up +5/+1/-0.5; Dec 21 mixed 0/+2/-1); Dec 19-20 and Dec 26-27 windows never scored.
+- **Verdict:** INCONCLUSIVE 2026-12-28 — 1 of 3 scored windows Mar-specific, neither the >=3 CONFIRM nor >=3 curve-wide REJECT bar reachable at n=3 of 6 planned. Weekend tenor drift is not cleanly Mar-specific on this panel. Lesson in learnings.md.
 - **Note:** Muse self-triage winner #2, 2026-12-13, ranked 2nd (24/35). Gemini triage SKIPPED — Gemini credit outage (to Dec 21).
 
 ---
@@ -5541,7 +5541,7 @@ Any market counts — sports, awards, weather, Fed, crypto, anything Kalshi list
 
 ## H-207 — Dec 27 NBA listing + B2B rest-news lag panel (Hydrogen triage winner #1, 2026-12-26; trade-track, PMUS-routable)
 - **Proposed:** 2026-12-26 (Hydrogen triage winner #1 of 5, 23/35; P3 BTC wk also 23, P1 MNF NYG 20, P4 Dec 26 NBA residual 18, P5 Dec 27 NFL ARI 15 — losers dead, not recycled)
-- **Status:** TESTING (trade-track, contingent; hard window: Dec 26-27, 2026, verdict Dec 28, 2026; owner hypothesis job)
+- **Status:** INCONCLUSIVE (2026-12-28 — bar-literal; pass-through tracked, pregame read missing; see Verdict)
 - **Market(s):** PMUS aec-nba-*-2026-12-27-v2, 12 games, all spreads 1c Dec 26 morning: OKC 29/30, CHA 24/25, BKN 25/26, MIL 26/27, WAS 20/21, UTA 56/57, POR 43/44, ATL 22/23, IND 31/32, MIN 52/53, PHI 71/72, MEM 38/39; Odds API books price ZERO Dec 27 NBA games yet. B2B teams (play Dec 26 + 27): CHA, IND, DET-opp POR, MEM, PHI-opp LAC.
 - **Hypothesis:** PMUS opens the Sunday slate off power ratings before books price B2B rest/injury news from Saturday games; book-open + Sunday injury reports move consensus >=3pp on >=1 game and PMUS pass-through lags <50% at +90m or leaves >=2c pregame dev.
 - **Mechanism:** listing-time asymmetry + B2B rest-news channel (H-200 form plus the channel H-200 lacked; H-200 trending REJECT on pure book-open tracking). **Counterparty:** PMUS MM quoting rating-based openers. **Why-it-survives:** team-specific rest news, no wired consensus feed on non-marquee legs. **Economics:** target >=1 leg dev >=2c, net >=+1.5c/contract after ~0.5c rebated fee (0.02085 coefficient), size 5/leg probationary, ~+$0.08/leg at bar.
@@ -5549,12 +5549,12 @@ Any market counts — sports, awards, weather, Fed, crypto, anything Kalshi list
 - **Test:** reads Dec 26 baseline (above) + Dec 27 book-open/injury window + pregame: Odds API NBA consensus (1 credit/read) + PMUS BBOs all 12 legs. Verdict bar: CONFIRM >=1 game books move >=3pp open-to-pregame with PMUS pass-through <50% at +90m or pregame dev >=2c; REJECT pass-through >=80% on every >=3pp game and all pregame devs <1c; INCONCLUSIVE no game moves >=3pp. Sample: 12 games, 3 reads. Cost: 2 Odds credits.
 - **Catalyst:** Dec 27, 2026 NBA slate, inside rebate window.
 - **Source:** pmus_trade.py bbo + Odds API basketball_nba h2h devig median. Results in results/h207_dec27_nba_b2b.jsonl.
-- **Result:** 2026-12-26 entry baseline above; books unpriced is the listing-time fact.
-- **Verdict:** —
+- **Result:** 2026-12-26 entry baseline above; books unpriced is the listing-time fact. 2026-12-27 morning read (results/h207_dec27_nba_b2b.jsonl): OKC consensus collapsed 29->10.7 on rest news, PMUS tracked 29/30->9/10; ATL 22->33.3 consensus PMUS 33/34, IND 31->21.7 PMUS 20/21, MEM 38->44.7 PMUS 45/46, PHI 71->76.5 PMUS 77/78; max dev MIN +1.2c, all legs within ~1.5c. No pregame read was taken.
+- **Verdict:** INCONCLUSIVE 2026-12-28 bar-literal — pass-through >=80% on every >=3pp game (REJECT direction, listing+B2B channel tracked like H-193/194/199) but max dev +1.2c breaks the all-devs-<1c REJECT clause and the pregame read is missing, so neither bar is met as written. In substance the channel is dead. Lesson in learnings.md.
 
 ## H-208 — PMUS BTC week Jan 1 $48k shoulder rich vs Deribit smile (Hydrogen triage winner #2, 2026-12-26; trade-track, PMUS-routable, NO-side gated)
 - **Proposed:** 2026-12-26 (Hydrogen triage winner #2 of 5, 23/35)
-- **Status:** TESTING (trade-track, contingent; hard window: Dec 26, 2026-Jan 1, 2027, verdict Jan 2, 2027; owner hypothesis job)
+- **Status:** REJECTED (2026-12-28 — Dec 28 recheck dev <1c, own bar; see Verdict)
 - **Market(s):** PMUS cpc-btc-above-wk-2027-01-01-48000 YES 64/65 (spread 1c), cpc-btc-above-wk-2027-01-01-51000 YES 32/33; Deribit 1JAN27 smile (index $49,296 Dec 26, IV 60.4% at 48k / 58.4% at 51k).
 - **Hypothesis:** PMUS weekly BTC digitals price the downside shoulder rich vs smile-adjusted Deribit fair: $48k mid 64.5c vs fair P(above) 62.0% (+2.5c), $51k mid 32.5c vs fair 31.2% (+1.3c corroboration).
 - **Mechanism:** M-04 tail/shoulder richness, weekly-expiry slot. **Counterparty:** retail upside/lottery flow + MM flat-vol quoting. **Why-it-survives:** nobody wires Deribit smile to PMUS weekly digitals; NO-route gap blocks the fade. **Economics:** BUY NO ask 36c, fee 0.48c rebated (0.02085 coefficient, trade by Dec 31), net edge +1.52c/contract, size 6 probationary ($2.16 max loss), ~+$0.09 at bar.
@@ -5562,8 +5562,8 @@ Any market counts — sports, awards, weather, Fed, crypto, anything Kalshi list
 - **Test:** reads Dec 26 baseline + Dec 28 recheck + Dec 31 close: PMUS wk BBOs ($48k/$51k) + Deribit 1JAN27 smile fair (Black d2, smile IV at strike). Verdict bar: CONFIRM mean net CLV at Dec 31 close >=+1.5c on >=2 strikes or realized net >0 with entry dev >=2c; REJECT entry dev <1c on Dec 28 recheck or NO route unverified by Dec 30; INCONCLUSIVE dev 1-2c with CLV ~0. Sample: 2-4 strikes. Free.
 - **Catalyst:** trade by Dec 31, 2026 inside rebate window; settles Jan 1, 2027.
 - **Source:** pmus_trade.py bbo + Deribit public options chain. Results in results/h208_btc_wk_jan1.jsonl.
-- **Result:** 2026-12-26 entry read above; H-202 Dec 28-31 daily shoulders still unlisted, this weekly leg is the listed substitute.
-- **Verdict:** —
+- **Result:** 2026-12-26 entry read above; H-202 Dec 28-31 daily shoulders still unlisted, this weekly leg is the listed substitute. 2026-12-28 recheck: BTC spot $48,518, PMUS wk Jan1 $48k 56/57 vs Deribit 1JAN27 smile fair 56.0 (IV 61.08% at strike, Black d2) — mid-fair +0.5c, NO ask 44c vs fair NO 44.0, net ~0.0c. $51k 20/21 vs fair 19.7 (+0.8c).
+- **Verdict:** REJECTED 2026-12-28 — entry dev collapsed below the 1c Dec 28 recheck bar (+2.5c Dec 26 -> +0.5c Dec 28) as spot fell through the strike; weekly shoulder richness was a level snapshot, not a persistent dev. NO-route gate moot. Lesson in learnings.md.
 
 ## H-209 — PMUS Mar hike25 basis convergence vs ZQ direct curve into year-end (Neon proposal 1, 2026-12-26; trade-track, PMUS-routable)
 - **Proposed:** 2026-12-26 (gemini-4-neon, role-swap experiment, started 2026-11-17; response truncated MAX_TOKENS, red-teamed what arrived; Muse red-team (a)3 (b)4 (c)3 (d)3 (e)3 (f)3 (g)5 PASS; slug corrected from Neon's fed-mar-2027-hike25, tail-cap math corrected below)
@@ -5580,7 +5580,7 @@ Any market counts — sports, awards, weather, Fed, crypto, anything Kalshi list
 
 ## H-210 — Dec 27 NFL inactives-lag panel: 11:30 ET inactives vs PMUS 9-game slate (Hydrogen evening triage winner, 2026-12-26; trade-track, PMUS-routable)
 - **Proposed:** 2026-12-26 evening (Hydrogen triage winner 23/35; P1 Apr hike25 NO fade 17, P4 minutes->Apr nochng 17, P3 Dec30-31 bowls 17, P5 BTC $50.5k kink 16 — losers dead, not recycled; P1 held only for a Dec 28 ZQ-refresh recheck, not entered on a holiday-stale benchmark). Day total 4 entered (H-207/H-208/H-209 morning + H-210 evening), 4 PMUS-routable — 4/day floor met.
-- **Status:** TESTING (trade-track, contingent; hard window: Dec 26-27, 2026, verdict Dec 28, 2026; owner hypothesis job — Dec 27 reads owned by the Dec 27 morning hypothesis run + 2h thesis watch, named at entry per the H-198 read-owner lesson)
+- **Status:** INCONCLUSIVE (2026-12-28 — no >=3pp inactives move; see Verdict)
 - **Market(s):** PMUS aec-nfl-*-2026-12-27-v2, 9 games, all spreads 1c Dec 26 evening, dev vs devig consensus (fair - YES ask): LAC 67/68 vs 66.1, CLE 40/41 vs 40.9, NE 43/44 vs 43.4, ARI 26/27 vs 27.4 (+0.4 best), TEN 40/41 vs 41.1, SF 59/60 vs 58.7, JAX 63/64 vs 62.9, CAR 59/60 vs 58.7, TB 62/63 vs 61.9; MNF NYG 28/29 vs 30.0 (+1.0, context only). No leg >=1.5c cheap at baseline — the claim is the inactives channel, not a level dev.
 - **Hypothesis:** the 11:30 ET Dec 27 inactives drop is a simultaneous timestamped news event across 9 games; book consensus moves >=3pp on >=1 game (QB/OL/DB news) and PMUS pass-through lags <50% at +60m or leaves a >=2c pregame dev. Distinct from the rejected book-open family (H-193/194/199): H-198 tested this channel on Christmas and closed INCONCLUSIVE unscored (reads never taken), so the mechanism is untested, not falsified.
 - **Mechanism:** simultaneous-news MM bandwidth. **Counterparty:** PMUS MM template quotes across 9 legs. **Why-it-survives:** timestamped team-specific news on 9 legs at once; the lab's devig-consensus cross-check is the computation. Hydrogen red-team: inactives are the most automated feed in US sports betting — the +60m pass-through bar is set strict for exactly that reason. **Economics:** trigger dev >=2c, net >=+1.5c/contract after ~0.5c rebated fee (0.02085 coefficient), size 5/leg probationary, ~+$0.08/leg at bar.
@@ -5588,8 +5588,8 @@ Any market counts — sports, awards, weather, Fed, crypto, anything Kalshi list
 - **Test:** reads Dec 26 evening baseline (above) + Dec 27 11:30 ET inactives / 12:30 ET / pregame: Odds API NFL consensus (1 credit/read) + PMUS BBOs all 9 legs. Verdict bar: CONFIRM >=1 game consensus moves >=3pp post-inactives with PMUS pass-through <50% at +60m or pregame dev >=2c; REJECT pass-through >=80% on every >=3pp game and all pregame devs <1c; INCONCLUSIVE no game moves >=3pp. Sample: 9 games, 4 reads. Cost: 3 Odds credits.
 - **Catalyst:** Sun Dec 27, 2026 NFL slate, inside rebate window.
 - **Source:** pmus_trade.py bbo + Odds API americanfootball_nfl h2h devig median. Results in results/h210_dec27_nfl_inactives.jsonl.
-- **Result:** 2026-12-26 evening entry baseline above; evening panel also showed H-207 Dec 27 NBA books now priced with PMUS within 0.7c of consensus on all 12 legs (tracking, no lag dev yet) and H-203 Duke converged 30/31 vs 30.8.
-- **Verdict:** —
+- **Result:** 2026-12-26 evening entry baseline above; evening panel also showed H-207 Dec 27 NBA books now priced with PMUS within 0.7c of consensus on all 12 legs (tracking, no lag dev yet) and H-203 Duke converged 30/31 vs 30.8. 2026-12-27 inactives-window read ~12:00 ET (results/h210_dec27_nfl_inactives.jsonl): all 9 legs within ~1.3c of consensus (CAR consensus 58.7->61.3, PMUS 62/63; TB 61.9->60.9, PMUS 62/63); no cheap YES >=1.5c; pregame read owed and not taken.
+- **Verdict:** INCONCLUSIVE 2026-12-28 — no game moved >=3pp post-inactives (max CAR +2.6pp), so the CONFIRM/REJECT pass-through bars never armed; PMUS tracked what little moved. Inactives channel remains untested at bar, third sports panel in a row with no trigger. Lesson in learnings.md.
 
 ## H-211 — PMUS Apr hike25 NO fade vs ZQ direct bucket, Dec 28 reopen contingent (Hydrogen triage winner #1, 2026-12-27; trade-track, PMUS-routable, NO-side gated)
 - **Proposed:** 2026-12-27 (Hydrogen triage winner #1 of 5, P2 22/35; P5 25, P1 14, P3 13, P4 12 — losers dead, not recycled; morning slot 1 of 4/day floor, PMUS-routable)
@@ -5632,7 +5632,7 @@ Any market counts — sports, awards, weather, Fed, crypto, anything Kalshi list
 
 ## H-214 — BTC crash-day weekly richness panel: PMUS wk Jan1 upside shoulders vs Deribit smile after Dec 27 spot drop (Hydrogen evening triage winner, 2026-12-27; trade-track, PMUS-routable, NO-side gated)
 - **Proposed:** 2026-12-27 evening (Hydrogen evening triage winner 20/35, sole entry — P3 Jan nochng 10c dupe of H-212, P4 CPI cross-venue basis, P2 MNF NYG stale consensus, P5 claims->Jun dupe all dead, not recycled. Day total 4 entered (H-211/H-212/H-213 morning + H-214 evening), 4 of 4 PMUS-routable — 4/day floor met. Neon role-swap: H1 minutes->PMUS Mar first-difference KILLED (dupe H-190/H-164, novelty 1); H2 BTC daily upward-impulse lag KILLED (dupe H-202 Dec28-31 shoulders + H-214 sibling, novelty 2, intraday shadow-log harness does not exist).)
-- **Status:** TESTING (trade-track, contingent; hard window: Dec 27-31, 2026, verdict Jan 2, 2027; owner hypothesis job)
+- **Status:** REJECTED (2026-12-28 — Dec 28 dev <1.5c on $51k, own bar; see Verdict)
 - **Market(s):** PMUS cpc-btc-above-wk-2027-01-01-{45000,48000,51000,54000} YES 84/85, 55/56, 21/22, 6/7 evening Dec 27; Deribit 1JAN27 smile fairs (Black d2, smile IV at strike, T~4d, spot $48,274) 83.4 / 52.5 / 17.4 / 3.8 — all four strikes rich, upside shoulders +3.6c ($51k mid) / +2.7c ($54k).
 - **Hypothesis:** PMUS weekly upside digitals stay rich vs smile fair after a down day (spot $49,886 -> $48,274 Dec 27) because dip-buying retail lottery flow + flat-vol MM template do not mark skew; morning $51k dev was ~+1c (triaged out), evening +3.6c — crash-day widening is the claim, distinct from H-208's static $48k level.
 - **Mechanism:** M-04 shoulder/tail richness, crash-day amplification slot. **Counterparty:** dip-buying retail YES flow. **Why-it-survives:** nobody wires Deribit smile to PMUS weekly digitals. **Economics:** BUY NO $51k ask 79c, rebated fee 0.35c (0.02085 coefficient), fair NO 82.6, net +3.25c/contract; size 3 probationary ($2.37 max loss) ~+$0.10; $54k NO ask 94c fee 0.12c net +2.1c size 2. Factor btc-wk-jan1 shared with H-208 — combined size never beyond bucket cap, $51k leg is the expression, $48k stays H-208's.
@@ -5640,5 +5640,31 @@ Any market counts — sports, awards, weather, Fed, crypto, anything Kalshi list
 - **Test:** reads Dec 27 evening baseline (above) + Dec 28 recompute + Dec 31 close: PMUS wk BBOs 4 strikes + Deribit 1JAN27 smile fair. Verdict bar: CONFIRM Dec 28 dev >=2.5c on >=2 strikes and mean net CLV at Dec 31 close >=+1.5c; REJECT Dec 28 dev <1.5c on $51k (skew-slope/expiry basis explained it) or NO route unverified Dec 30; INCONCLUSIVE dev 1.5-2.5c with CLV ~0. Sample: 4 strikes, 3 reads. Free.
 - **Catalyst:** trade by Dec 31, 2026 inside rebate window; settles Jan 1, 2027.
 - **Source:** pmus_trade.py bbo + Deribit public options chain. Results in results/h214_btc_crashday_wk.jsonl.
-- **Result:** 2026-12-27 evening entry read above. Evening panel: PMUS Fed Jan 89/90 nochng 9/10 (cheapened 1c from morning), Mar 62/63, Apr 25/26, Jun 30/31; Kalshi Jan 88/89 Mar 61/62 Apr 23/24; CPI PMUS gt-0.1 44/45 vs Kalshi 42/43. Pair review 0 PROPOSED; anomaly 2 FLAG/4 NOTE stale constructions; tennis null 0 credits; zq Dec 25 holiday unpublished, Dec 23 close stands.
+- **Result:** 2026-12-27 evening entry read above. Evening panel: PMUS Fed Jan 89/90 nochng 9/10 (cheapened 1c from morning), Mar 62/63, Apr 25/26, Jun 30/31; Kalshi Jan 88/89 Mar 61/62 Apr 23/24; CPI PMUS gt-0.1 44/45 vs Kalshi 42/43. Pair review 0 PROPOSED; anomaly 2 FLAG/4 NOTE stale constructions; tennis null 0 credits; zq Dec 25 holiday unpublished, Dec 23 close stands. 2026-12-28 recompute: spot $48,518 (recovered from $48,274), PMUS wk Jan1 45k 85/86, 48k 56/57, 51k 20/21, 54k 4/5 vs Deribit smile fairs 85.2/56.0/19.7/4.3 — devs +0.3/+0.5/+0.8/+0.2c, no strike >=1.5c.
+- **Verdict:** REJECTED 2026-12-28 — crash-day richness (+3.6c $51k Dec 27 evening) fully mean-reverted overnight; Dec 28 dev +0.8c breaks the >=2.5c pre-arm and <1.5c REJECT bar fires. One-evening dislocation, gone before any NO-route trade could arm. Lesson in learnings.md.
+
+## H-215 — BTC weekend daily-ladder compression retest, named read owner (Hydrogen triage winner #1, 2026-12-28; trade-track)
+- **Proposed:** 2026-12-28 (Hydrogen triage winner #1 of 5, P3 26/35; P5 NHL 23, P1 Dec30-31 bowls/SMU 18, P4 minutes->Jun nochng 13, P2 claims->Apr nochng mirror 14 — losers dead, not recycled; SMU 26/27 vs 29.1 consensus +1.7c net surfaced in report, not entered. Morning slot 1 of 4/day floor; evening owes 2, at least 1 more PMUS-routable. Neon role-swap BLOCKED: Gemini spend $9.01 hit the ~$9 budget gate, Meta fallback egress 403 (known unverified) — no proposals, triage winners stand.)
+- **Status:** TESTING (trade-track, contingent; hard window: Jan 2-10, 2027, verdict Jan 11, 2027; owner hypothesis job — Sat/Sun morning reads named at entry per H-160 read-owner failure)
+- **Market(s):** KXBTCD daily ladders Sat/Sun closes Jan 2-3 + Jan 9-10; Deribit fixed-expiry ATM IV. Baseline Mon Dec 28: sigma dev -8.6% (btc_daily_read.py, ATM leg mid 49.5c), spot $48,518.
+- **Hypothesis:** weekend closes compress ladder sigma >=20% below Deribit fixed-expiry implied (H-160 panel: Sat -6.4%, Sun -27.5%, weekday control -2.9%, closed INCONCLUSIVE underpowered 2/6 reads — mechanism untested at bar, not falsified), leaving tail legs rich enough to fade.
+- **Mechanism:** M-03 weekend compression, fixed-expiry construction. **Counterparty:** weekend retail tail buyers + makers quoting off weekday vol. **Why-it-survives:** Deribit weekend IV vs Kalshi weekend flow are different clocks; nobody cross-checks the fixed-expiry construction. **Economics:** trigger tail dev >=5c, BUY NO ask <=90c, Kalshi fee <=2c, net >=+3c/contract, size 8 probationary, ~+$0.24 at bar.
+- **Trade shape:** richest tail leg of the day's KXBTCD ladder, BUY NO, spread <=3c, marketable; no trade if sigma dev >-20% or tail dev <5c. Pre-arm bar: 2 weekend days dev <=-20% AND >=5c tail -> thesis draft + bayes_arm + gate_check same day (red-team post-trade). Factor btc-weekend.
+- **Test:** btc_daily_read.py Sat/Sun Jan 2-3 + Jan 9-10 mornings (hypothesis job) + 2 weekday controls. Verdict bar: CONFIRM weekend mean dev <=-20% with >=2 tail triggers; REJECT weekend mean within +-10%; INCONCLUSIVE otherwise. Sample: 4 weekend + 2 weekday reads. Free.
+- **Catalyst:** weekend closes Jan 2-3 + Jan 9-10, 2027 (recurring).
+- **Source:** btc_daily_read.py + Deribit public chain. Results in results/h215_btc_weekend_retest.jsonl.
+- **Result:** 2026-12-28 entry baseline above. Panel today: PMUS Fed Jan 88/89 nochng 10/11, Mar 62/63, Apr 25/26 nochng 60/62, Jun 30/31 nochng 62/63; Kalshi Jan 88/89 Mar 61/62 Apr 26/28 Jun 31/33; CPI T-0.1 43/44 T0.0 9/10 core T0.2 20/21, nowcast unchanged 0.0216/0.2407; bowls Duke 22/23 vs 23.7, Army 68/69 vs 67.5, MNF NYG 26/27 vs 26.7 (all tracked, H-203 tracking); BTC wk Jan1 devs <=+0.8c all strikes. VERDICTS today: H-160/H-162/H-207/H-210 INCONCLUSIVE, H-208/H-214 REJECTED. Pair review 0 PROPOSED; anomaly 2 FLAG/4 NOTE stale constructions; tennis null 0 credits; zq Dec 24 partial bars + Dec 25 holiday, Dec 23 close stands (Jan 85.0, Mar 73.6, Apr 22.8) — Dec 28 close publishes Dec 29, H-209/211/212/213 gates score then. Egress systemd tunnel still broken; Kalshi Economics reads direct.
+- **Verdict:** —
+
+## H-216 — NHL holiday slate Dec 29-31 listing + goalie-news lag panel (Hydrogen triage winner #2, 2026-12-28; trade-track, PMUS-routable)
+- **Proposed:** 2026-12-28 (Hydrogen triage winner #2 of 5, P5 23/35; morning slot 2 of 4/day floor, PMUS-routable, evening owes 2)
+- **Status:** TESTING (trade-track, contingent; hard window: Dec 29-31, 2026, verdict Jan 2, 2027; owner hypothesis job — Dec 29 listing check is the gate, kill same day if PMUS lists no NHL moneylines)
+- **Market(s):** PMUS NHL moneyline legs Dec 29-31 (slugs TBD at Dec 29 listing check; no NHL entry exists in the ledger). Baseline owed Dec 29 morning: PMUS BBOs + Odds API icehockey_nhl devig consensus.
+- **Hypothesis:** PMUS NHL openers off power ratings lag goalie-confirmation/injury news on the holiday slate; books move >=3pp on >=1 game and PMUS pass-through <50% or pregame dev >=2c. Distinct from dead NFL/NBA/CFB stale-book family: NHL untested on PMUS, goalie news is discrete, timestamped, team-specific, and not in power ratings.
+- **Mechanism:** listing-time asymmetry + goalie-news channel, new sport slot. **Counterparty:** PMUS MM template quotes on a new sport. **Why-it-survives:** goalie confirmation cross-check vs devig consensus nobody wires for NHL. Hydrogen red-team: same automated MM feed may propagate in seconds — the listing + first-panel read is the test. **Economics:** trigger dev >=2c, rebated fee ~0.52c at 50c (0.02085 coefficient, trade by Dec 31), net >=+1.5c/contract, size 5/leg, ~+$0.08/leg.
+- **Trade shape:** triggered cheap YES legs only, spread <=2c at read or leg drops, marketable IOC via pmus_trade.py, YES-side only. Pre-arm bar: dev >=1.5c net persisting to pregame read -> thesis draft + bayes_arm + gate_check same day (red-team post-trade). Factor nhl-dec29.
+- **Test:** reads Dec 29 listing/baseline + goalie-news window + pregame Dec 30/31: Odds API NHL consensus (1 credit/read) + PMUS BBOs up to 8 legs. Verdict bar: CONFIRM >=1 leg pregame dev >=2c or pass-through <50% on >=3pp move; REJECT all pregame devs <1c and pass-through >=80%; INCONCLUSIVE no listing or no >=3pp move. Sample: up to 8 legs, 3 reads. Cost: 2 Odds credits.
+- **Catalyst:** Dec 29-31, 2026 NHL slate, inside rebate window.
+- **Source:** pmus_trade.py bbo + Odds API icehockey_nhl h2h devig median. Results in results/h216_nhl_holiday_panel.jsonl.
+- **Result:** 2026-12-28 entry; listing check owed Dec 29 morning.
 - **Verdict:** —
