@@ -172,7 +172,8 @@ AMBIGUOUS_MONTHS = {"may", "march"}
 # Event keywords check 6 recognises (catalyst families in catalysts.md).
 EVENT_KEYWORDS = ("cpi", "ppi", "fomc", "payroll", "minutes",
                   "retail sales", "pce", "gdp", "opex", "election",
-                  "midterm")
+                  "midterm", "claims", "jolts", "nba", "nfl", "bowl",
+                  "epl", "nhl")
 
 
 def pmus_fee_coefficient(when):
@@ -998,8 +999,8 @@ def parse_arming_bars(section):
         head, ["concentration", "largest single trade", "largest trade"],
         r"([+-]?[\d.]+)\s*%")
     bars["avg_edge"] = _find_num(
-        [rf"average edge{bold}\s*[:=]\s*{bold}\s*([+-]?[\d.]+)\s*c",
-         rf"avg\.?\s*edge{bold}\s*[:=]\s*{bold}\s*([+-]?[\d.]+)\s*c"],
+        [rf"average edge{bold}\s*[:=]\s*{bold}\s*([+-]?\d+(?:\.\d+)?)\s*c",
+         rf"avg\.?\s*edge{bold}\s*[:=]\s*{bold}\s*([+-]?\d+(?:\.\d+)?)\s*c"],
         head)
     bars["mechanism"] = bool(re.search(
         r"^\s*-\s*\*\*(?:Mechanism|Hypothesis|Edge source)", head, re.M))
@@ -1401,7 +1402,21 @@ def _resolve_plan_positions(plan, when):
         try:
             n = _count_int(p.get("contracts"))
             entry = _num(p.get("entry_c"))
-            venue = str(p.get("venue", "kalshi")).lower()
+            # Venue: explicit field wins; else infer from the position
+            # name ('BUY YES PMUS ...' / 'BUY NO PMUS ...'). Defaulting
+            # a PMUS leg to Kalshi priced its fee at the gross 0.07
+            # coefficient and failed every rebated PMUS thesis
+            # (venue-blind block, fixed 2026-12-29).
+            venue_raw = p.get("venue")
+            if venue_raw is None:
+                low = str(name).lower()
+                venue_raw = ("pmus" if ("pmus" in low
+                                        or "polymarket" in low
+                                        or any(s in low for s in
+                                               ("rdc-", "aec-", "asc-",
+                                                "tsc-", "ewc-", "paccc-")))
+                             else "kalshi")
+            venue = _venue(str(venue_raw).lower())
             true_pc = fee_cents(n, entry, venue, when) / n
         except (TypeError, ValueError, KeyError) as e:
             problems.append(f"position {name}: unverifiable ({e})")
@@ -1410,6 +1425,7 @@ def _resolve_plan_positions(plan, when):
             problems.append(f"position {name}: entry_c not finite")
             continue
         q = dict(p)
+        q["venue"] = venue
         q["contracts"] = n
         q["entry_c"] = entry
         stated = q.get("fee_c")
@@ -1647,12 +1663,12 @@ def check_bayes_math(thesis_id, section, probationary):
     claimed = {}
     mc_pct = bayes_arm.MC_LOSS_PCT
     for key, pat, is_pct in (
-            ("mean", r"posterior mean\s*(?:[=:]\s*)?([+-]?[\d.]+)\s*c",
+            ("mean", r"posterior mean\s*(?:[=:]\s*)?([+-]?\d+(?:\.\d+)?)\s*c",
              False),
-            ("p", r"P\(\s*(?:θ|theta)\s*>\s*0\s*\)\s*[:=]\s*([\d.]+)",
+            ("p", r"P\(\s*(?:θ|theta)\s*>\s*0\s*\)\s*[:=]\s*(\d+(?:\.\d+)?)",
              False),
             ("mc", rf"MC P\(\s*loss\s*>\s*{mc_pct:g}%\s*\)\s*[:=]\s*"
-             rf"([\d.]+)\s*(%?)", True)):
+             rf"(\d+(?:\.\d+)?)\s*(%?)", True)):
         m = re.search(pat, head, re.I)
         if m:
             try:
@@ -1898,9 +1914,9 @@ def check_fee_math(thesis_id, section):
                          f"unverifiable ceil claim: {line.strip()[:80]!r}",
                          "FAIL")
     for m in re.finditer(
-            r"net edge\s*=\s*([+-]?[\d.]+)\s*c?\s*-\s*"
-            r"([+-]?[\d.]+)\s*c?\s*-\s*([+-]?[\d.]+)\s*c?\s*=\s*"
-            r"([+-]?[\d.]+)\s*c", section, re.I):
+            r"net edge\s*=\s*([+-]?\d+(?:\.\d+)?)\s*c?\s*-\s*"
+            r"([+-]?\d+(?:\.\d+)?)\s*c?\s*-\s*([+-]?\d+(?:\.\d+)?)\s*c?\s*=\s*"
+            r"([+-]?\d+(?:\.\d+)?)\s*c", section, re.I):
         try:
             a, b, fee, edge = (float(m.group(i)) for i in range(1, 5))
         except ValueError:
@@ -2058,9 +2074,9 @@ def check_fee_math(thesis_id, section):
         # 0.0695)') states both values without claiming both: a
         # number whose preceding 30 chars carry 'vs'/'versus'/
         # 'compared to' is the contrast value, not the claim.
-        for pat in (r"(?<!correlation\s)\bcoefficient\b\s*(?:\([^)]*\)\s*)?"
+        for pat in (r"(?<!correlation\s)\bcoeff(?:icient)?\b\.?\s*(?:\([^)]*\)\s*)?"
                     r"(?:[:=]|is|of)?\s*(?<![\d-])([\d.]+)\s*(%)?",
-                    r"pmus[^\n]{0,40}?(?<!correlation\s)\bcoefficient\b"
+                    r"pmus[^\n]{0,40}?(?<!correlation\s)\bcoeff(?:icient)?\b\.?"
                     r".{0,20}?(?<![\d-])([\d.]+)\s*(%)?"):
             for m in re.finditer(pat, section, re.I):
                 try:
@@ -2218,10 +2234,40 @@ def build_timeline(factors):
         entry = factors.get(thesis)
         return entry.get("factor") if isinstance(entry, dict) else None
 
+    def netted():
+        """Open lots netted by (thesis, ticker) in signed-YES space:
+        buy NO 8 then buy YES 8 on one ticker is FLAT, not two open
+        lots occupying the factor bucket forever (T-026 close,
+        2026-12-29). Remaining avg/fees come from the larger side,
+        pro-rated."""
+        by_key = {}
+        for (th, tk, side), lot in lots.items():
+            if lot["qty"] == 0:
+                continue
+            signed = lot["qty"] if side == "yes" else -lot["qty"]
+            yes_avg = lot["avg_c"] if side == "yes" else 100.0 - lot["avg_c"]
+            by_key.setdefault((th, tk), []).append(
+                (signed, yes_avg, lot["fees_c"]))
+        out = {}
+        for (th, tk), parts in by_key.items():
+            net = sum(s for s, _a, _f in parts)
+            if net == 0:
+                continue
+            same = [(s, a, f) for s, a, f in parts
+                    if (s > 0) == (net > 0)]
+            gross_same = sum(abs(s) for s, _a, _f in same)
+            avg = (sum(abs(s) * a for s, a, _f in same) / gross_same
+                   if gross_same else 0.0)
+            fees = (sum(f for _s, _a, f in same)
+                    * abs(net) / gross_same if gross_same else 0.0)
+            out[(th, tk, "yes")] = {"qty": net, "avg_c": avg,
+                                    "fees_c": fees}
+        return out
+
     def snapshot():
         buckets = {}
         dir_ml = {}
-        for (th, tk, side), lot in lots.items():
+        for (th, tk, side), lot in netted().items():
             if lot["qty"] == 0:
                 continue
             ml_d = (sz.lot_max_loss_c(lot["qty"], lot["avg_c"])
@@ -2370,7 +2416,7 @@ def build_timeline(factors):
                 lots.pop(k, None)
             continue
         snapshot()
-    open_lots = {k: v for k, v in lots.items() if v["qty"] != 0}
+    open_lots = netted()
     return max_pos, max_bucket, open_lots, errors
 
 
@@ -2383,7 +2429,15 @@ def _position_max_loss_cents(position, when=None):
     short); default long YES."""
     n = int(position["contracts"])
     entry = float(position["entry_c"])
-    venue = str(position.get("venue", "kalshi")).lower()
+    venue_raw = position.get("venue")
+    if venue_raw is None:
+        low = str(position.get("name", "")).lower()
+        venue_raw = ("pmus" if ("pmus" in low or "polymarket" in low
+                                or any(s in low for s in
+                                       ("rdc-", "aec-", "asc-", "tsc-",
+                                        "ewc-", "paccc-")))
+                     else "kalshi")
+    venue = _venue(str(venue_raw).lower())
     if position.get("fee_c") is not None:
         fee = float(position["fee_c"]) * n
     else:
@@ -2484,7 +2538,7 @@ def _parse_planned_positions(section):
     return (legs, max_legs) if legs else (None, None)
 
 
-def latest_cap_statement(exclude_thesis=None):
+def latest_cap_statement(exclude_thesis=None, venue=None):
     """Latest dated cap statement in OTHER thesis sections:
     'cap ... P% x/of $V.dd' (x, ×, *, or 'of'; '~$260' without cents
     never matches). The candidate's own section never corroborates
@@ -2499,6 +2553,12 @@ def latest_cap_statement(exclude_thesis=None):
     for tid, section in all_sections():
         if tid == exclude_thesis:
             continue
+        if venue is not None:
+            sec_venue = ("pmus" if has_pmus_legs(header_of(section))
+                         else "kalshi")
+            if sec_venue != venue:
+                continue  # a PMUS book never corroborates a Kalshi
+                # cap statement or vice versa (venue-blind, 2026-12-29)
         sy = None  # the section's year anchors yearless bullet dates
         sm = re.search(r"20\d\d-\d\d-\d\d", section)
         if sm:
@@ -2549,7 +2609,7 @@ def _other_usable(other, latest_trade):
     return True
 
 
-def _portfolio_cents(thesis_id, plan):
+def _portfolio_cents(thesis_id, plan, venue=None):
     """Portfolio value in cents + source note. The plan's figure is
     cross-checked against cap statements in OTHER thesis sections;
     the candidate's own section never corroborates itself. A plan
@@ -2584,7 +2644,7 @@ def _portfolio_cents(thesis_id, plan):
         return None, ("plan portfolio_cents is malformed (not a "
                       "number); cannot fall back to another thesis's "
                       "cap statement")
-    other = latest_cap_statement(exclude_thesis=thesis_id)
+    other = latest_cap_statement(exclude_thesis=thesis_id, venue=venue)
     latest_trade = _latest_trade_date()
     if plan_v is not None and other is not None \
             and _other_usable(other, latest_trade):
@@ -2634,7 +2694,9 @@ def check_cap_math(thesis_id, section, probationary):
     cap_pct = float(entry.get("cap_pct", sz.DEFAULT_CAP_PCT))
     bucket_pct = float(entry.get("bucket_cap_pct", sz.DEFAULT_CAP_PCT))
     plan = load_bayes_plan(thesis_id)
-    portfolio_c, pf_source = _portfolio_cents(thesis_id, plan)
+    cand_venue = "pmus" if has_pmus_legs(header_of(section)) else "kalshi"
+    portfolio_c, pf_source = _portfolio_cents(thesis_id, plan,
+                                              venue=cand_venue)
     if portfolio_c is None:
         return Check("4. cap-math",
                      "portfolio value readable from plan or another "

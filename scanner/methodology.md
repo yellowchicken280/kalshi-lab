@@ -312,6 +312,17 @@ ARM probationary — do not hold for more evidence. Hold only if the
 red-team is EXIT or flags are unresolved, or a gate fails
 mechanically. T-014 stays blocked because its red-team was EXIT.
 
+**Gemini-nice-to-have rule (2026-12-29, Vinny).** Gemini review /
+red-team / triage is a nice-to-have, never a blocker: when Gemini is
+out of budget or otherwise unavailable, testing, code fixes, arming
+(gate_check + Bayes), and execution proceed to the best of our ability
+with self-review and tests standing in, and the Gemini review is owed
+retroactively when budget/credit returns. Nothing dies on a Gemini
+blocker alone (first application: PMUS NO-route + gate venue-blindness
+fix Dec 29, H-211 kill date Dec 30). This supersedes any
+review-before-commit precondition during an outage; the review itself
+is not waived, only deferred.
+
 **Red-team-later rule (2026-12-15, Vinny).** The red-team no longer
 blocks arming: a thesis that passes gate_check (pre-redteam checks) +
 Bayes arms and trades right away, and the red-team runs after — at the

@@ -38,8 +38,17 @@ Fees: PMUS taker = ceil_cents(0.0695 * C * P * (1-P)) per order
 is NOT modeled — this harness only crosses the spread (taker).
 
 Each binary outcome is its own market slug on PMUS
-(e.g. ewc-usse-tx-2026-11-03-dem). This harness trades YES shares per
-slug; "buy NO on X" = buy YES on X's complementary slug.
+(e.g. ewc-usse-tx-2026-11-03-dem). YES side: buy/sell (BUY_LONG /
+SELL_LONG). NO side: buy-no/sell-no (BUY_SHORT / SELL_SHORT), added
+2026-12-29 (Vinny: Gemini blockers never block execution; review owed
+retroactively). price.value is ALWAYS the YES price (preview-verified
+2026-12-29: BUY_SHORT @0.32 on a 32/33 book = buy No at 68c,
+outcomeSide NO), so buy-no takes a NO limit price and encodes
+YES = 100 - limit. Internal accounting stays in signed-YES space
+(buy-no = negative qty at the YES price), reusing sizing/P&L lots.
+Marketable NO orders must sit >=1c inside the limit: IOC at the touch
+did not fill on the NO side Dec 19, a 1-tick cross filled at touch;
+requiring headroom keeps the cross inside the stated cap.
 
 Safety rules:
   - Dry-run by default; pass --live to submit a real order.
@@ -85,6 +94,11 @@ Usage:
   pmus_trade.py bbo SLUG
   pmus_trade.py buy SLUG 5 42 --thesis T-003 [--live] [--marketable]
   pmus_trade.py sell SLUG 5 42 --thesis T-003 [--live] [--marketable]
+  pmus_trade.py buy-no SLUG 5 68 --thesis T-034 [--live] [--marketable]
+      (68 = max NO price; encoded YES 32)
+  pmus_trade.py sell-no SLUG 5 60 --thesis T-034 [--live] [--marketable]
+      (60 = min NO price; encoded YES 40)
+  pmus_trade.py selftest
   pmus_trade.py journal [--pnl]
 """
 import argparse
@@ -127,6 +141,49 @@ def taker_fee_cents(count, price_c):
     ceil(0.0695 * C * P * (1-P)) with P in dollars."""
     p = price_c / 100
     return math.ceil(0.0695 * count * p * (1 - p) * 100)
+
+
+# action -> (venue intent, signed-YES delta sign, side)
+ACTIONS = {
+    "buy": ("ORDER_INTENT_BUY_LONG", +1, "yes"),
+    "sell": ("ORDER_INTENT_SELL_LONG", -1, "yes"),
+    "buy-no": ("ORDER_INTENT_BUY_SHORT", -1, "no"),
+    "sell-no": ("ORDER_INTENT_SELL_SHORT", +1, "no"),
+}
+
+
+def signed_delta(action, count, price_c):
+    """(dq, yes_px_c) for an order: signed YES qty delta and the YES
+    price it trades at. price_c is the limit in the side's own terms
+    (YES price for buy/sell, NO price for buy-no/sell-no)."""
+    _intent, sign, side = ACTIONS[action]
+    yes_px = price_c if side == "yes" else 100 - price_c
+    return sign * count, yes_px
+
+
+def marketable_ok(action, price_c, bid, ask, bsz, asz, count,
+                  strict_size=True):
+    """True iff the public BBO crosses the limit right now. NO-side
+    IOC needs a 1-tick cross to fill at touch (Dec 19), so buy-no /
+    sell-no require the touch >=1c inside the limit; the encoded
+    limit then crosses by that tick without exceeding the cap."""
+    if action == "buy":
+        return (ask is not None and ask <= price_c and bool(asz)
+                and (asz >= count if strict_size else True)), ask
+    if action == "sell":
+        return (bid is not None and bid >= price_c and bool(bsz)
+                and (bsz >= count if strict_size else True)), bid
+    if action == "buy-no":
+        no_ask = None if bid is None else 100 - bid
+        return (no_ask is not None and no_ask <= price_c - 1
+                and bool(bsz)
+                and (bsz >= count if strict_size else True)), no_ask
+    if action == "sell-no":
+        no_bid = None if ask is None else 100 - ask
+        return (no_bid is not None and no_bid >= price_c + 1
+                and bool(asz)
+                and (asz >= count if strict_size else True)), no_bid
+    raise ValueError(f"unknown action {action!r}")
 
 
 def die(msg):
@@ -254,7 +311,7 @@ def _compute_journal_pnl_events(rows=None):
         price_c = float(e.get("price_c") or 0)
         if not slug or count <= 0 or price_c <= 0:
             continue
-        dq = count if e.get("action") == "buy" else -count
+        dq = ACTIONS.get(e.get("action"), (None, -1, None))[1] * count
         fee_c = float(
             e.get("est_fee_cents")
             if e.get("est_fee_cents") is not None
@@ -411,7 +468,7 @@ def check_sizing(slug, action, count, price_c, thesis, venue_qty=None):
     _, lots_d = _compute_journal_pnl_events(rows)
     lots = {s: (l["qty"], l["avg_px_c"]) for s, l in lots_d.items()}
     q, avg = lots.get(slug, (0.0, 0.0))
-    dq = count if action == "buy" else -count
+    dq, price_c = signed_delta(action, count, price_c)
     if venue_qty is None:
         venue_qty = float(positions_map().get(slug, 0))
     after_ml, venue_after_ml = sz.order_max_losses(q, avg, dq, price_c,
@@ -591,13 +648,13 @@ def place_order(slug, action, count, price_c, marketable=False):
     # leg filled 0.01 of 4 at the ask), while IOC limits fill, NO-side
     # orders needing a 1-tick cross to trigger at the touch price.
     # Marketable mode therefore sends IOC; resting mode sends GTC.
+    _dq, yes_px = signed_delta(action, count, price_c)
     body = {
         "marketSlug": slug,
         "type": "ORDER_TYPE_LIMIT",
-        "price": {"value": f"{price_c / 100:.2f}", "currency": "USD"},
+        "price": {"value": f"{yes_px / 100:.2f}", "currency": "USD"},
         "quantity": count,
-        "intent": ("ORDER_INTENT_BUY_LONG" if action == "buy"
-                   else "ORDER_INTENT_SELL_LONG"),
+        "intent": ACTIONS[action][0],
         "tif": ("TIME_IN_FORCE_IMMEDIATE_OR_CANCEL" if marketable
                 else "TIME_IN_FORCE_GOOD_TILL_CANCEL"),
         "synchronousExecution": True,
@@ -651,7 +708,9 @@ def cmd_trade(slug, action, count, price_c, thesis, live, marketable,
                           venue_qty=pos_before)
     # Risk-based notional (premium at risk on THIS order), kept as a
     # journal field for continuity; the caps above are the gate now.
-    risk_c = price_c if action == "buy" else (100 - price_c)
+    # Premium at risk per contract in the side's own terms: buy and
+    # buy-no pay price_c; sell and sell-no risk 100 - price_c.
+    risk_c = price_c if action in ("buy", "buy-no") else (100 - price_c)
     notional = count * risk_c
     day_pnl = day_realized_pnl_cents()
     if sizing["portfolio_cents"] is not None:
@@ -676,14 +735,8 @@ def cmd_trade(slug, action, count, price_c, thesis, live, marketable,
         # false-refuse -- either way no weaker than price-only, so the
         # comparison stays. Partial fills are contained by the
         # post-placement fill verification in cmd_trade.
-        if action == "buy":
-            ok = (ask is not None and ask <= price_c and asz and
-                  (asz >= count if strict_size else True))
-            contra = ask
-        else:
-            ok = (bid is not None and bid >= price_c and bsz and
-                  (bsz >= count if strict_size else True))
-            contra = bid
+        ok, contra = marketable_ok(action, price_c, bid, ask, bsz,
+                                   asz, count, strict_size)
         if not ok:
             die(f"not marketable: {action} {count}x {slug} @ {price_c}c "
                 f"vs BBO {bid}x{bsz}/{ask}x{asz}")
@@ -696,7 +749,8 @@ def cmd_trade(slug, action, count, price_c, thesis, live, marketable,
                   f"factor {sizing['factor']})")
     else:
         sz_txt = "exit/de-risk (sizing exempt)"
-    desc = (f"{action} {count}x {slug} YES @ {price_c}c "
+    side = ACTIONS[action][2].upper()
+    desc = (f"{action} {count}x {slug} {side} @ {price_c}c "
             f"[thesis {thesis}] {sz_txt} est fee {fee}c"
             + (f" vs contra {contra}c" if contra is not None else ""))
     if not live:
@@ -728,8 +782,11 @@ def cmd_trade(slug, action, count, price_c, thesis, live, marketable,
         return None
 
     journal_oid = _raw("orderId", "order_id", "id")
+    _dq, yes_px = signed_delta(action, count, price_c)
     journal_append({"kind": "order", "slug": slug, "action": action,
-                    "count": count, "price_c": price_c, "thesis": thesis,
+                    "side": ACTIONS[action][2],
+                    "count": count, "price_c": yes_px,
+                    "limit_c": price_c, "thesis": thesis,
                     "notional_cents": notional, "est_fee_cents": fee,
                     "sizing": sizing,
                     "marketable": marketable,
@@ -760,7 +817,7 @@ def cmd_trade(slug, action, count, price_c, thesis, live, marketable,
     except SystemExit:
         filled_delta = None  # order already placed; don't mask it
     if filled_delta is not None:
-        expected = count if action == "buy" else -count
+        expected = ACTIONS[action][1] * count
         # Sign-aware: a buy should increase exposure, a sell decrease it.
         got = filled_delta if expected > 0 else -filled_delta
         if got < count:
@@ -785,6 +842,44 @@ def cmd_journal(pnl=False):
         print(json.dumps(e)[:220])
 
 
+def selftest():
+    """Pure-function checks: NO-side mapping, marketable headroom,
+    journal lot P&L for a NO round trip. No network, no orders."""
+    assert signed_delta("buy", 5, 42) == (5, 42)
+    assert signed_delta("sell", 5, 42) == (-5, 42)
+    assert signed_delta("buy-no", 5, 68) == (-5, 32)
+    assert signed_delta("sell-no", 5, 60) == (5, 40)
+    # Apr hike25 book 32/33: NO ask 68, NO bid 67.
+    assert marketable_ok("buy-no", 76, 32, 33, 100, 100, 3)[0]
+    assert not marketable_ok("buy-no", 68, 32, 33, 100, 100, 3)[0], \
+        "buy-no at touch must refuse (needs 1c headroom to cross)"
+    assert marketable_ok("buy-no", 69, 32, 33, 100, 100, 3)[0]
+    assert marketable_ok("sell-no", 60, 32, 33, 100, 100, 3)[0]
+    assert not marketable_ok("sell-no", 67, 32, 33, 100, 100, 3)[0]
+    assert marketable_ok("buy", 33, 32, 33, 100, 100, 3)[0]
+    assert marketable_ok("sell", 32, 32, 33, 100, 100, 3)[0]
+    # NO round trip: buy-no 3 @68 (YES 32), sell-no 3 @75 (YES 25):
+    # profit 3*(75-68)=21c gross, fees 1c+1c est -> +19c.
+    rows = [
+        {"kind": "order", "slug": "x", "action": "buy-no", "count": 3,
+         "price_c": 32, "est_fee_cents": 1, "thesis": "T-034",
+         "ts": "2026-12-29T15:00:00+00:00"},
+        {"kind": "order", "slug": "x", "action": "sell-no", "count": 3,
+         "price_c": 25, "est_fee_cents": 1, "thesis": "T-034",
+         "ts": "2026-12-30T15:00:00+00:00"},
+    ]
+    events, lots = _compute_journal_pnl_events(rows)
+    assert lots["x"]["qty"] == 0, lots
+    assert events and abs(events[0][2] - 19.0) < 1e-9, events
+    # Open NO lot max loss: 3 @ YES 32 -> 3*68=204c.
+    _e, lots2 = _compute_journal_pnl_events(rows[:1])
+    assert lots2["x"]["qty"] == -3
+    assert sz.lot_max_loss_c(lots2["x"]["qty"],
+                             lots2["x"]["avg_px_c"]) == 204
+    print("SELFTEST OK: NO-side mapping, marketable headroom, "
+          "journal NO round-trip P&L +19c, max-loss 204c")
+
+
 def main():
     ap = argparse.ArgumentParser(description="Polymarket US live harness")
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -793,7 +888,8 @@ def main():
     p = sub.add_parser("bbo")
     p.add_argument("slug")
     p.set_defaults(fn=lambda a: cmd_bbo(a.slug))
-    for name in ("buy", "sell"):
+    sub.add_parser("selftest").set_defaults(fn=lambda a: selftest())
+    for name in ("buy", "sell", "buy-no", "sell-no"):
         p = sub.add_parser(name)
         p.add_argument("slug")
         p.add_argument("count", type=int)

@@ -69,5 +69,21 @@
  "T-030": {
   "factor": "nba-christmas-2026",
   "cap_pct": 2.5
+ },
+ "T-031": {
+  "factor": "fed-jan-2027",
+  "cap_pct": 2.5
+ },
+ "T-032": {
+  "factor": "fed-mar-2027",
+  "cap_pct": 2.5
+ },
+ "T-033": {
+  "factor": "bowl-dec29",
+  "cap_pct": 2.5
+ },
+ "T-034": {
+  "factor": "fed-apr-2027",
+  "cap_pct": 2.5
  }
 }

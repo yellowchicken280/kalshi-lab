@@ -122,6 +122,14 @@ UPDATE 2026-12-18: catalysts.py OK: 30 NFL events (SEA@PHI Dec 19 22:00Z, Dec 20
 - Nov 26: Thanksgiving (markets closed) — CME closed, no Nov 26 ZQ close; the Nov 25 close is the live benchmark.
 - Dec 4: November payrolls (BLS, 8:30am ET — second scored print for H-096/H-109/H-114/H-118; the print-time protocol fix must run — T+2m/T+120m reads)
 - Dec 8–9: FOMC meeting (decision Dec 9 2pm ET; SEP + dot plot)
+- Dec 29: bowl games (ECU vs SC 19:00Z and Dec 29-31 bowl slate)
+- Dec 30: FOMC minutes (Dec 8-9 meeting, 2:00 PM ET)
+- Dec 31: jobless claims (DOL, 8:30 AM ET; last PMUS rebate day)
+- Jan 5, 2027: JOLTS (BLS, 10:00 AM ET)
+- Jan 8, 2027: payrolls (BLS, 8:30 AM ET)
+- Jan 27, 2027: FOMC meeting (decision 2:00 PM ET)
+- Mar 17, 2027: FOMC meeting (decision 2:00 PM ET)
+- Apr 28, 2027: FOMC meeting (decision 2:00 PM ET)
 - Dec 10: November CPI (BLS schedule — the next CPI after the Oct print; H-068/H-077 window runs to Nov 24–25, so this is outside their windows)
 
 ## Politics (curated, verified 2026-10-23)

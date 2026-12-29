@@ -71,8 +71,11 @@ agent runs them:
   only through `live_trade.py`, only inside its coded guardrails.
   The kill switch (`~/.kalshi/kill_switch`) halts both books.
 - Every new code addition gets a Gemini review via
-  `scanner/review_code.py` BEFORE commit. Doc/registry edits commit
-  directly.
+  `scanner/review_code.py` BEFORE commit when Gemini is available.
+  When Gemini is out of budget/unavailable, it does NOT block work
+  (Vinny 2026-12-29): proceed with self-review + tests, commit, and
+  owe the review retroactively when budget returns. Doc/registry
+  edits commit directly.
 - Commit only your own files. Check `git status` first; never sweep
   another agent's staged or untracked files. External agents work on
   a branch, never main.

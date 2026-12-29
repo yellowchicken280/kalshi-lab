@@ -1,0 +1,16 @@
+{
+ "thesis": "T-034 - H-211 PMUS Apr hike25 NO fade vs ZQ direct bucket",
+ "catalyst": "2026-12-30 FOMC minutes + 2026-12-31 claims; trade date 2026-12-29 inside rebate window",
+ "prior": {"mu": 0.0, "sigma": 3.0, "note": "skeptical default N(0,3c)"},
+ "observations": [[10.6, 7.0]],
+ "portfolio_cents": 7755,
+ "positions": [
+  {"name": "BUY NO PMUS rdc-usfed-fomc-2027-04-28-hike25 x3 at 68c NO ask (YES 32/33)",
+   "venue": "pmus", "contracts": 3, "entry_c": 68.0, "fee_c": 0.67,
+   "factors": ["fed-apr-2027"]}
+ ],
+ "notes": {
+  "edge_basis": "Dec 28 ZQ close Apr bucket 22.2%, hike50 mid 1.5c tail-adjusts fair hike25 to ~20.7c, fair NO ~79.3c vs NO ask 68c, rebated fee 0.67c/contract amortised, net +10.6c. Kalshi Apr 33/34 agrees with PMUS: venue agreement vs benchmark is the construction risk.",
+  "sigma_i": "7c, ONE cluster observation; gap persisted/widened Dec 18-29 (H-159 CONFIRMED Kalshi, T-025 Dec 19 +5.9c) but bucket construction vs binary legs (H-098 pattern) dominates."
+ }
+}

@@ -37,6 +37,14 @@ AmbiguousOrder, fill verified via positions, 0.01 dust remains,
 and the Dec 18-31 rebate-banner top-up no longer applies to it.
 (Non-bullet line on purpose: live_armed() arms any bullet mentioning
 a thesis id.)
+- T-034 (armed 2026-12-29, probationary): PMUS Apr hike25 NO fade,
+  buy NO rdc-usfed-fomc-2027-04-28-hike25 at ask <=76c while ZQ Apr
+  bucket <=26%; exit on hike25 mid <=26c, Dec 31 mark, or bucket
+  invalidation. Factor fed-apr-2027, cap_pct 2.5. Armed under
+  red-team-later + Gemini-nice-to-have rules: gate_check
+  --pre-redteam PASS + Bayes PASS, Gemini review/red-team owed
+  retroactively at Jan 1 budget reset; a red-team EXIT then means
+  exit the position.
 - T-024 (armed 2026-12-19, probationary): Dec CPI T0.0 convergence,
   buy YES KXCPI-26DEC-T0.0 at ask ≤20c while nowcast stable ±3bp and
   core T0.1 mid ≥55c; exit on nowcast cliff >10bp, mid ≥40c, or Jan 12.
@@ -3086,3 +3094,14 @@ a thesis id.)
 - **Trade shape:** marketable IOC BUY YES at ask <=16c pre-kickoff only; exit at kickoff mark. Factor bowl-dec28.
 - **Invalidation:** do not arm if consensus falls below 17.5% on a same-method re-read, ask >16c, or kickoff passes.
 - **Bayes plan:** T-033_bayes_plan.json — prior N(0,3c); ONE cluster observation = net edge +1.71c, sigma_i 3.5c declared. Posterior mean +0.72c, sd 2.28c, P(theta>0) = 0.625 — confidence gate FAILS. PROBATIONARY_ARM = false. Draft stands unarmed.
+
+## T-034 — PMUS Apr hike25 NO at 68c vs ZQ direct bucket 22.2% (trade-track, probationary, LIVE-ARMED 2026-12-29, probationary)
+
+- **Status:** LIVE-ARMED 2026-12-29 (parent H-211 TESTING verdict Jan 2, 2027; pre-arm bar MET Dec 29 — Dec 28 ZQ close Apr bucket 22.2% <= 23.5% gate, PMUS Apr mid 32.5c >= 25c; NO route built + preview-verified + dry-run Dec 29 under Vinny's Gemini-nice-to-have rule, review owed retroactively). Graduation: draft + bayes_arm PASS + gate_check --pre-redteam below; arm + trade same day per red-team-later rule, red-team owed when Gemini budget resets Jan 1.
+- **Hypothesis:** Apr tenor prices rich vs ZQ direct bucket on PMUS (H-159 CONFIRMED same gap on Kalshi Dec 18-19; T-025 Dec 19 gap +5.9c, now widened). Dec 29 Apr complex mids: hike25 32.5, nochng 53.5, hike50 1.5, cut25 7.5, cut50 1.5 (sum 96.5). Bucket 22.2 tail-adjusted by hike50 mid gives fair hike25 ~20.7c, fair NO ~79.3c. Counter-consideration: Kalshi Apr 33/34 agrees with PMUS; venue agreement vs benchmark is the H-098 construction dispute, sigma_i 7c carries it.
+- **Mechanism / evidence:** M-10 level-gap, Apr tenor PMUS slot. Counterparty: pause-after-Jan narrative flow + MM pegging PMUS Apr to Kalshi/Mar headlines. Why-it-survives: nobody wires the ZQ Apr direct bucket to the PMUS Apr tab; rebate cuts entry friction.
+- **Economics (Dec 29 PMUS reads; PMUS book $77.55, probationary cap $2.50):** BUY NO PMUS rdc-usfed-fomc-2027-04-28-hike25 ask 68c (YES 32/33, spread 1c), PMUS taker coefficient 0.02085 inside the S-069 rebate window, fee ceil(0.02085*3*0.68*0.32*100) = 2c total (0.67c/contract amortised), size 3 contracts, max loss $2.06. Fair NO 79.3c, net edge: +10.6c/contract; expected dollars +$0.32 at size, construction-contingent.
+- **Trade shape:** marketable IOC BUY NO at ask <=76c, spread <=2c, via pmus_trade.py buy-no (limit 76c, touch 68c gives the 1-tick cross headroom); exit on hike25 mid <=26c, Dec 31 mark, or bucket invalidation. Factor fed-apr-2027.
+- **Invalidation:** do not arm if ZQ Apr bucket rises above 26% on Dec 29 close, NO ask >76c, or Dec 31 passes without fill.
+- **Catalyst:** 2026-12-30 FOMC minutes + 2026-12-31 claims repricing window.
+- **Bayes plan:** T-034_bayes_plan.json — prior N(0,3c); ONE cluster observation = net edge +10.6c, sigma_i 7c declared. Posterior mean +1.64c, sd 2.76c, P(theta>0) = 0.725, MC P(loss > 5%) = 0.0. PROBATIONARY_ARM = true (bayes_arm.py Dec 29).
