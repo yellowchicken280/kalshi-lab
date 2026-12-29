@@ -1,0 +1,31 @@
+{
+ "thesis": "T-032 (DRAFT) - H-209 PMUS Mar hike25 YES vs ZQ direct curve",
+ "catalyst": "2026-12-30 FOMC minutes; trade date 2026-12-29 inside rebate window, exit Dec 31 mark",
+ "prior": {
+  "mu": 0.0,
+  "sigma": 3.0,
+  "note": "skeptical default N(0,3c)"
+ },
+ "observations": [
+  [
+   4.4,
+   8.0
+  ]
+ ],
+ "portfolio_cents": 7755,
+ "positions": [
+  {
+   "contracts": 3,
+   "entry_c": 64.0,
+   "fee_c": 0.49,
+   "factors": [
+    "fed-mar-2027"
+   ],
+   "name": "BUY YES PMUS rdc-usfed-fomc-2027-03-17-hike25 x3 at 64c"
+  }
+ ],
+ "notes": {
+  "edge_basis": "Dec 28 ZQ Mar direct 75.4%, PMUS 63/64 ask 64c, tail legs mids sum 6.5c, tail-adjusted fair ~68.9c, net +4.4c after 0.49c rebated fee. Kalshi Mar 62/63 agrees with PMUS.",
+  "sigma_i": "8c, ONE cluster observation; direct-bucket construction dispute (H-098/H-145) dominates - fair could be venue mid if construction is wrong."
+ }
+}

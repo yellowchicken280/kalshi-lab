@@ -1,0 +1,31 @@
+{
+ "thesis": "T-031 (DRAFT) - H-212 PMUS Jan nochng YES vs ZQ hold bucket",
+ "catalyst": "2026-12-30 FOMC minutes + 2027-01-27 FOMC; trade date 2026-12-29 inside rebate window",
+ "prior": {
+  "mu": 0.0,
+  "sigma": 3.0,
+  "note": "skeptical default N(0,3c)"
+ },
+ "observations": [
+  [
+   5.1,
+   6.0
+  ]
+ ],
+ "portfolio_cents": 7755,
+ "positions": [
+  {
+   "contracts": 8,
+   "entry_c": 12.0,
+   "fee_c": 0.2,
+   "factors": [
+    "fed-jan-2027"
+   ],
+   "name": "BUY YES PMUS rdc-usfed-fomc-2027-01-27-nochng x8 at 12c"
+  }
+ ],
+ "notes": {
+  "edge_basis": "Dec 28 ZQ close hold bucket 17.3%, PMUS nochng 11/12 ask 12c, rebated fee 0.20c, net +5.1c vs bucket. Kalshi H0 also 11/12 - both venues agree against bucket, construction risk.",
+  "sigma_i": "6c, ONE cluster observation; strip assigns zero tail mass while PMUS tails sum ~2c mids, and venue agreement vs benchmark is the H-098 construction-dispute pattern."
+ }
+}

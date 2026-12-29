@@ -1,0 +1,31 @@
+{
+ "thesis": "T-033 (DRAFT) - H-203 PMUS ECU bowl YES vs book consensus",
+ "catalyst": "2026-12-29 ECU @ South Carolina bowl 19:00Z; trade date 2026-12-29 inside rebate window",
+ "prior": {
+  "mu": 0.0,
+  "sigma": 3.0,
+  "note": "skeptical default N(0,3c)"
+ },
+ "observations": [
+  [
+   1.71,
+   3.5
+  ]
+ ],
+ "portfolio_cents": 7755,
+ "positions": [
+  {
+   "contracts": 8,
+   "entry_c": 16.0,
+   "fee_c": 0.29,
+   "factors": [
+    "bowl-dec28"
+   ],
+   "name": "BUY YES PMUS aec-cfb-ecar-sc-2026-12-29 x8 at 16c"
+  }
+ ],
+ "notes": {
+  "edge_basis": "PMUS ECU 15/16 vs Odds devig-median consensus 18.0% Dec 29 morning; cheap on all 3 reads (15/16 vs 16.4 Dec 25, 16/17 vs 17.1 Dec 28, 15/16 vs 18.0 today), net +1.71c after 0.29c rebated fee.",
+  "sigma_i": "3.5c, ONE cluster observation; devig-method error (region set changed vs prior reads), sharp-flow alternative (H-193), opt-out news asymmetry."
+ }
+}

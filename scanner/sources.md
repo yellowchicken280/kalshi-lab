@@ -2029,7 +2029,7 @@ screen in methodology §1.
 
 ### S-133 — Rounding-corrected CPI ladder implied-mu/sigma archive (headline + core, daily)
 - **Proposed:** 2026-12-22
-- **Status:** PROPOSED (supporting source — feeds H-187/H-183/T-024/T-027, TESTING/LIVE; bypasses the PROPOSED cap; disposition deadline Dec 29)
+- **Status:** TRIAL (entered 2026-12-29 at disposition deadline — first fit archived results/s133_cpi_ladder_fits.jsonl: headline T-0.1 48/49 T0.0 9/10, core T0.1 60/61 T0.2 19/20 T0.3 2/3, nowcast 0.0216/0.2407 unchanged; trial bar: daily fits consumed by H-187/H-183 evaluation by Jan 5)
 - **Integration:** SELF — daily public-API reads of KXCPI-26DEC + KXCPICORE-26DEC ladders, fit mu/sigma at BLS 1-decimal rounding cutoffs (T-0.1 at -0.05%, T0.0 at +0.05%, core T0.3 at 0.35%), archive vs Cleveland nowcast vintages in results/s133_cpi_ladder_fits.jsonl. No signup.
 - **Cost:** free; 8 reads/day.
 - **Feeds:** H-187 (T-0.1 convergence needs the implied-mu series, not anecdotes), H-183/T-028 (tail fair is sigma-driven), T-024/T-027 Dec 21 red-team repairs (recomputed fairs at corrected cutoffs). Novel supply: lab archived ladder mids and nowcast vintages (S-122) but never the corrected-cutoff fit — the uncorrected fit fabricated ~19c of phantom edge (T-027 red-team).
@@ -2039,7 +2039,7 @@ screen in methodology §1.
 
 ### S-134 — PMUS placeholder-book census (novelty legs vs Kalshi same-event BBOs)
 - **Proposed:** 2026-12-22
-- **Status:** PROPOSED (supporting source — feeds quoting/weather successor to Dec 22 snow pitch P3; bypasses the PROPOSED cap; disposition deadline Dec 29)
+- **Status:** DEPRECATED 2026-12-29 at disposition deadline — no consumer entered (snow pitch died at viability Dec 28, no quoting successor); census never started
 - **Integration:** SELF — pmus_trade.py bbo on PMUS novelty/event legs (snow-on-Christmas cities today) paired with Kalshi same-event public-API BBOs, archive spread + mid-deviation in results/s134_pmus_placeholder_books.jsonl. No signup.
 - **Cost:** free; ~16 reads/day during event windows.
 - **Feeds:** quoting family successor (P3 Christmas-snow resting bid triaged out Dec 22, 17/35 — adverse selection on a placeholder book) + weather family. Novel supply: S-120 archives PMUS Fed BBOs; nobody censuses PMUS novelty books against Kalshi to find where spreads are placeholder-wide (>30c) vs real.
@@ -2049,7 +2049,7 @@ screen in methodology §1.
 
 ### S-135 — PMUS Mar minutes-response archive (Dec 30 both-venue timestamped reads)
 - **Proposed:** 2026-12-22 evening
-- **Status:** PROPOSED (supporting source — feeds H-190, TESTING; bypasses the PROPOSED cap; disposition deadline Dec 29)
+- **Status:** TRIAL (entered 2026-12-29 at disposition deadline — Dec 29 baseline archived in results/h190_pmus_mar_minutes.jsonl: PMUS Mar 63/64 nochng 32/33, Kalshi Mar 62/63 H0 34/35; Dec 30 pre/T+120m/close reads owed; trial bar: archive consumed by H-190 evaluation by Jan 2)
 - **Integration:** SELF — pmus_trade.py bbo Mar hike25/nochng + Kalshi Mar H25/H0 public reads at Dec 30 pre/T+2m/T+120m/close, archived with pass-through ratio in results/h190_pmus_mar_minutes.jsonl. No signup.
 - **Cost:** free; 1 catalyst day.
 - **Feeds:** H-190 (pass-through ratio needs both venues on one timestamped record) + H-164/H-178 minutes family. Novel supply: S-128 archives Jan hike25 print response; no minutes-day Mar archive exists.
@@ -2275,4 +2275,24 @@ screen in methodology §1.
 - **Feeds:** H-218 (holiday-book pass-through needs the print-time record; S-150 archives reopen buckets, nobody archives a Tier-2 print into Mar). Novel supply: print-time Mar record on a holiday session.
 - **Trial bar:** archive Dec 31 print panel consumed by H-218 evaluation by Jan 3.
 - **Viability:** separates holiday-liquidity lag from flagship wiring. Honest: one print, bucket may not move.
+- **Integration type:** SELF. **Owner:** hypothesis job.
+
+### S-158 — PMUS mirror-sum cross-venue archive (hike25+nochng sums by tenor, both venues)
+- **Proposed:** 2026-12-29
+- **Status:** PROPOSED (supporting source — feeds H-219/H-220, TESTING; bypasses the PROPOSED cap; disposition deadline Jan 2, 2027)
+- **Integration:** SELF — pmus_trade.py bbo + Kalshi public API reads of hike25/nochng pairs Jan/Mar/Apr/Jun at each hypothesis read, sums archived in results/h219_apr_nochng_xvenue.jsonl + h220. No signup.
+- **Cost:** free.
+- **Feeds:** H-219/H-220 mirror-leg convergence verdicts. Novel supply: lab archives single legs vs buckets; nobody archives the mirror sum by tenor across venues, which is the H-219/H-220 claim.
+- **Trial bar:** Dec 30/31 mirror-sum reads consumed by H-219/H-220 evaluation by Jan 2.
+- **Viability:** separates mirror-leg lag from single-leg noise. Honest: two tenors, one week.
+- **Integration type:** SELF. **Owner:** hypothesis job.
+
+### S-159 — NHL goalie-confirmation timestamp archive (Dec 29-31 slate)
+- **Proposed:** 2026-12-29
+- **Status:** PROPOSED (supporting source — feeds H-216, TESTING; bypasses the PROPOSED cap; disposition deadline Jan 2, 2027)
+- **Integration:** SELF — public goalie-confirmation timestamps vs Odds API NHL consensus moves + PMUS BBOs, archived in results/h216_nhl_holiday_panel.jsonl. No signup.
+- **Cost:** free aside from Odds credits already budgeted in H-216.
+- **Feeds:** H-216 pass-through scoring (needs the news timestamp, not just pregame devs). Novel supply: S-154 archives listing + goalie news; nobody archives confirmation timestamps against consensus moves.
+- **Trial bar:** Dec 30/31 timestamps consumed by H-216 evaluation by Jan 2.
+- **Viability:** without timestamps H-216 can only score pregame devs, not lag. Honest: goalie news may not move books >=3pp.
 - **Integration type:** SELF. **Owner:** hypothesis job.
