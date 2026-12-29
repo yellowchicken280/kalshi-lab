@@ -8,20 +8,20 @@ Per-family notes are hand-written commentary in the script's NOTES dict, current
 
 ## Funnel
 
-Funnel: 211 entries → 210 TESTING → 169 closed → 16 CONFIRMED → 5 theses → 0 armed → 0 traded. Bottleneck: theses → armed.
+Funnel: 213 entries → 212 TESTING → 175 closed → 16 CONFIRMED → 5 theses → 0 armed → 0 traded. Bottleneck: theses → armed.
 
 Definitions, all from this same parse: TESTING = entries that entered TESTING (closed + TESTING + BLOCKED); closed = CONFIRMED + REJECTED + INCONCLUSIVE + STALE; theses = distinct theses graduated on an explicit 'Tracking hypothesis' / 'Graduation package' line; armed = graduated theses that reached LIVE-ARMED (a thesis with a live order row counts as ever-armed even if its Status line no longer says so); traded = graduated theses with live order rows in live_trades.jsonl (none). 12 theses overall ever reached LIVE-ARMED (including pre-pipeline theses); 8 distinct theses in live_trades.jsonl overall (T-007, T-009, T-012, T-016, T-023, T-024, T-026, T-027), of which the non-pipeline ones are T-007, T-009, T-012, T-016, T-023, T-024, T-026, T-027 — so the pipeline's own traded count is 0.
 
 | Rank | Family | n | Conf | Rej | Inc | Stale | Testing | Queued | Blocked | Theses | Confirm rate | Status |
 |-----:|--------|---:|-----:|----:|----:|------:|--------:|-------:|--------:|-------:|-------------:|--------|
 | 1 | sums | 11 | 3 | 5 | 2 | 1 | 0 | 0 | 0 | 1 | 30% | dead |
-| 2 | cross-venue | 54 | 4 | 11 | 14 | 1 | 24 | 0 | 0 | 1 | 14% | live |
+| 2 | cross-venue | 55 | 4 | 13 | 16 | 1 | 21 | 0 | 0 | 1 | 12% | live |
 | 3 | cpi-ladder | 19 | 1 | 6 | 6 | 0 | 5 | 1 | 0 | 1 | 8% | live |
-| 4 | btc-vol | 35 | 2 | 8 | 21 | 0 | 4 | 0 | 0 | 1 | 6% | live |
+| 4 | btc-vol | 36 | 2 | 8 | 22 | 0 | 4 | 0 | 0 | 1 | 6% | live |
 | 5 | fed-term-structure | 11 | 0 | 5 | 6 | 0 | 0 | 0 | 0 | 1 | 0% | live |
 | 6 | weather | 19 | 3 | 5 | 9 | 0 | 2 | 0 | 0 | 0 | 18% | live |
 | 7 | print-response | 9 | 1 | 0 | 5 | 2 | 1 | 0 | 0 | 0 | 17% | live |
-| 8 | level-gap | 28 | 2 | 7 | 14 | 0 | 5 | 0 | 0 | 0 | 9% | live |
+| 8 | level-gap | 28 | 2 | 7 | 15 | 0 | 4 | 0 | 0 | 0 | 8% | live |
 | 9 | component-to-aggregate | 4 | 0 | 0 | 4 | 0 | 0 | 0 | 0 | 0 | 0% | live |
 | 10 | awards | 1 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0% | live |
 | 11 | fundamentals | 1 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0% | live |
@@ -39,7 +39,7 @@ Closed by Vinny's direction (2026-10-25, 2026-11-05). Adding-up deviations are s
 
 Graduated theses: T-014.
 
-### cross-venue (54 entries; members: H-025, H-028, H-030, H-031, H-032, H-034, H-035, H-037, H-038, H-039, H-040, H-047, H-049, H-054, H-057, H-075, H-081, H-136, H-148, H-173, H-174, H-176, H-177, H-178, H-179, H-180, H-181, H-182, H-184, H-186, H-188, H-190, H-191, H-192, H-193, H-194, H-196, H-198, H-199, H-200, H-201, H-202, H-203, H-204, H-205, H-206, H-207, H-208, H-209, H-210, H-211, H-212, H-213, H-214)
+### cross-venue (55 entries; members: H-025, H-028, H-030, H-031, H-032, H-034, H-035, H-037, H-038, H-039, H-040, H-047, H-049, H-054, H-057, H-075, H-081, H-136, H-148, H-173, H-174, H-176, H-177, H-178, H-179, H-180, H-181, H-182, H-184, H-186, H-188, H-190, H-191, H-192, H-193, H-194, H-196, H-198, H-199, H-200, H-201, H-202, H-203, H-204, H-205, H-206, H-207, H-208, H-209, H-210, H-211, H-212, H-213, H-214, H-216)
 
 Liquid books agree to the cent (H-030/H-032/H-034: mean |dev| 0.25-0.44c; H-075 Dec decision legs 0.86c, agreeing exactly on 4 of 7 days including the print). Gaps need an illiquidity, timing, or settlement reason; devs between non-equivalent contracts are rules spreads (H-054), not mispricings. The drift-gap idea is closed (H-075 REJECTED Nov 14).
 
@@ -51,7 +51,7 @@ The ladder tracks the nowcast within noise (H-045/H-052: between bars, and the p
 
 Graduated theses: T-018.
 
-### btc-vol (35 entries; members: H-010, H-011, H-072, H-074, H-076, H-078, H-084, H-085, H-086, H-087, H-089, H-093, H-094, H-095, H-097, H-099, H-102, H-104, H-106, H-107, H-108, H-110, H-115, H-120, H-126, H-128, H-130, H-132, H-134, H-137, H-140, H-147, H-150, H-160, H-197)
+### btc-vol (36 entries; members: H-010, H-011, H-072, H-074, H-076, H-078, H-084, H-085, H-086, H-087, H-089, H-093, H-094, H-095, H-097, H-099, H-102, H-104, H-106, H-107, H-108, H-110, H-115, H-120, H-126, H-128, H-130, H-132, H-134, H-137, H-140, H-147, H-150, H-160, H-197, H-215)
 
 Mixed, live. H-072 CONFIRMED on the literal bar but sign-split (2 weekend compressions + 1 crash-day expansion); H-078 INCONCLUSIVE (weekday mean |dev| 10.42% vs weekend 37.6%, bar missed by 0.42pp); the ladder over-responds to IV moves (H-074, ~140%, INCONCLUSIVE); the 5-day gap was horizon-contaminated (H-076, INCONCLUSIVE) and H-087 is the corrected test. T-017 stays DRAFT on the Argon EXIT.
 

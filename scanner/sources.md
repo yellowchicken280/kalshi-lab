@@ -2256,3 +2256,23 @@ screen in methodology §1.
 - **Trial bar:** 4 weekend + 2 weekday reads archived consumed by H-215 evaluation by Jan 11.
 - **Viability:** a weekend-mechanism test without weekend reads is a test of the schedule, not the mechanism. Honest: two weekends is still small n.
 - **Integration type:** SELF. **Owner:** hypothesis job.
+
+### S-156 — EPL confirmed-lineup timestamp archive (Dec 29-30)
+- **Proposed:** 2026-12-28 evening
+- **Status:** PROPOSED (supporting source — feeds H-217, TESTING; bypasses the PROPOSED cap; disposition deadline Jan 2, 2027)
+- **Integration:** SELF — lineup announcement timestamps vs Odds soccer_epl consensus + PMUS atc-epl BBO reads pre-lineup/+15m/pre-kickoff, archived in results/h217_epl_lineup_panel.jsonl. No signup.
+- **Cost:** free; 4 Odds API credits (soccer_epl h2h).
+- **Feeds:** H-217 (pass-through attribution needs news time vs move times on one record; H-198/H-210 lesson). Novel supply: lab archives NFL inactives/NHL goalie slots, never EPL lineup timestamps.
+- **Trial bar:** archive Dec 29-30 lineup windows consumed by H-217 evaluation by Jan 2.
+- **Viability:** without timestamps a dev cannot be attributed to lineup news vs sharp flow. Honest: two matchdays, may be no >=3pp move.
+- **Integration type:** SELF. **Owner:** hypothesis job.
+
+### S-157 — Claims Dec 31 Mar bucket-vs-PMUS print archive
+- **Proposed:** 2026-12-28 evening
+- **Status:** PROPOSED (supporting source — feeds H-218, TESTING; bypasses the PROPOSED cap; disposition deadline Jan 3, 2027)
+- **Integration:** SELF — zq strip Mar bucket + PMUS/Kalshi Mar BBOs at pre-print/+30m/+1h/close Dec 31 and Jan 2 close, archived in results/h218_claims_mar_lag.jsonl. No signup.
+- **Cost:** free.
+- **Feeds:** H-218 (holiday-book pass-through needs the print-time record; S-150 archives reopen buckets, nobody archives a Tier-2 print into Mar). Novel supply: print-time Mar record on a holiday session.
+- **Trial bar:** archive Dec 31 print panel consumed by H-218 evaluation by Jan 3.
+- **Viability:** separates holiday-liquidity lag from flagship wiring. Honest: one print, bucket may not move.
+- **Integration type:** SELF. **Owner:** hypothesis job.
