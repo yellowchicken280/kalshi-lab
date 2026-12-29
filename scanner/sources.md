@@ -2209,7 +2209,7 @@ screen in methodology §1.
 
 ### S-151 — PMUS NO-route verification record (shared gate)
 - **Proposed:** 2026-12-27
-- **Status:** PROPOSED (supporting source — feeds H-202/H-205/H-208/H-211, TESTING; bypasses the PROPOSED cap; disposition deadline Dec 30, 2026)
+- **Status:** ACTIVE 2026-12-29 — NO route built in pmus_trade.py (buy-no/sell-no), preview-verified encoding, selftest + dry-run clean, first live fill T-034 buy NO 3x @68c verified via positions (netPosition -3, outcome No). Gemini code review owed retroactively Jan 1 (budget gate; Vinny Gemini-nice-to-have rule Dec 29).
 - **Integration:** SELF — 1-contract BUY_SHORT verification via pmus_trade.py on a liquid leg, position read-back archived; resolves the NO-side gate blocking four TESTING entries. No signup; ~$0.50 at risk on the check contract.
 - **Cost:** free aside from check contract.
 - **Feeds:** H-202/H-205/H-208/H-211 pre-arm bars (all NO-gated, kill dates Dec 27-30). Novel supply: lab has YES-route fills only; NO execution semantics (BUY_SHORT = buy NO, IOC cross) verified in AGENTS.md Dec 18-19 but never as a recorded harness check.
