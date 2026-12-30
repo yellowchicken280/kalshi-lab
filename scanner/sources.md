@@ -2296,3 +2296,23 @@ screen in methodology §1.
 - **Trial bar:** Dec 30/31 timestamps consumed by H-216 evaluation by Jan 2.
 - **Viability:** without timestamps H-216 can only score pregame devs, not lag. Honest: goalie news may not move books >=3pp.
 - **Integration type:** SELF. **Owner:** hypothesis job.
+
+### S-160 — Bowl opt-out/news timestamp archive (Dec 30-31 slate)
+- **Proposed:** 2026-12-29 evening
+- **Status:** PROPOSED (supporting source — feeds H-221, TESTING; bypasses the PROPOSED cap; disposition deadline Jan 2, 2027)
+- **Integration:** SELF — public opt-out/portal announcement timestamps vs Odds NCAAF consensus moves + PMUS BBOs, archived in results/h221_bowl_dec30_panel.jsonl. No signup.
+- **Cost:** free aside from Odds credits already budgeted in H-221.
+- **Feeds:** H-221 pass-through attribution (SMU baseline dev needs a news timeline to separate lag from sharp flow). Novel supply: lab archives NFL inactives/EPL lineup/NHL goalie slots, never bowl opt-out timestamps.
+- **Trial bar:** Dec 30-31 timestamps consumed by H-221 evaluation by Jan 2.
+- **Viability:** without timestamps a pregame dev cannot be attributed. Honest: 7 games, may be no >=3pp move.
+- **Integration type:** SELF. **Owner:** hypothesis job.
+
+### S-161 — Minutes Jun-tenor pass-through archive (Dec 30)
+- **Proposed:** 2026-12-29 evening
+- **Status:** PROPOSED (supporting source — feeds H-222, TESTING; bypasses the PROPOSED cap; disposition deadline Jan 2, 2027)
+- **Integration:** SELF — PMUS/Kalshi Jun hike25+nochng BBOs pre-minutes/+30m/+1h/close Dec 30 + Dec 31 close, archived in results/h222_minutes_jun_lag.jsonl. No signup.
+- **Cost:** free.
+- **Feeds:** H-222 (outer-tenor communication lag needs the intraday record; H-206 archives Jun print shocks, nobody archives Jun minutes pass-through). Novel supply: tenor-complete minutes record.
+- **Trial bar:** Dec 30 archive consumed by H-222 evaluation by Jan 2.
+- **Viability:** separates Jun lag from flagship wiring. Honest: one catalyst, minutes may not move Jun.
+- **Integration type:** SELF. **Owner:** hypothesis job.
