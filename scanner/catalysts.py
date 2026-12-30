@@ -7,7 +7,10 @@ by the daily hypothesis cron via web search.
 
 Usage: ../.venv/bin/python catalysts.py  -> prints sports events, next 4 weeks
 """
+import http.client
 import json
+import subprocess
+import urllib.error
 import urllib.request
 from datetime import datetime, timezone, timedelta
 from pathlib import Path
@@ -18,7 +21,24 @@ KEY = (Path.home() / ".kalshi" / "odds_api_key").read_text().strip()
 
 def get_json(url, timeout=30):
     req = urllib.request.Request(url, headers={"User-Agent": "kalshi-lab/0.1"})
-    return json.load(urllib.request.urlopen(req, timeout=timeout))
+    try:
+        return json.load(urllib.request.urlopen(req, timeout=timeout))
+    except urllib.error.HTTPError:
+        raise  # 4xx/5xx are answers, never retried via curl
+    except (http.client.IncompleteRead, ConnectionError, TimeoutError,
+            urllib.error.URLError):
+        # urllib intermittently truncates Odds API bodies (2026-12-30:
+        # IncompleteRead 0/9109 on /sports, 4 straight); curl fallback,
+        # bytes captured (cron-locale trap, pmus_markets 2026-11-22).
+        out = subprocess.run(
+            ["curl", "-sS", "--max-time", str(timeout),
+             "-H", "User-Agent: kalshi-lab/0.1", url],
+            capture_output=True, timeout=timeout + 10)
+        if out.returncode != 0:
+            raise RuntimeError(
+                f"curl fallback failed rc={out.returncode}: "
+                f"{out.stderr[:200]!r}")
+        return json.loads(out.stdout)
 
 
 def main():

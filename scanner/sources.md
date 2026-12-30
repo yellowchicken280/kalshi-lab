@@ -2316,3 +2316,23 @@ screen in methodology §1.
 - **Trial bar:** Dec 30 archive consumed by H-222 evaluation by Jan 2.
 - **Viability:** separates Jun lag from flagship wiring. Honest: one catalyst, minutes may not move Jun.
 - **Integration type:** SELF. **Owner:** hypothesis job.
+
+### S-162 — Claims Dec 31 Apr mirror-leg print archive
+- **Proposed:** 2026-12-30
+- **Status:** PROPOSED (supporting source — feeds H-223, TESTING; bypasses the PROPOSED cap; disposition deadline Jan 3, 2027)
+- **Integration:** SELF — PMUS/Kalshi Apr hike25+nochng BBOs pre-print/+30m/+1h/close Dec 31 + Jan 2 close, archived in results/h223_claims_apr_nochng.jsonl. No signup.
+- **Cost:** free.
+- **Feeds:** H-223 (mirror-leg pass-through needs the intraday record; S-157 archives Mar flagship, nobody archives Apr mirror on a print). Novel supply: mirror-tenor print record.
+- **Trial bar:** Dec 31 archive consumed by H-223 evaluation by Jan 3.
+- **Viability:** separates mirror-leg lag from flagship wiring. Honest: one Tier-2 print, may not move Apr.
+- **Integration type:** SELF. **Owner:** hypothesis job.
+
+### S-163 — Dec 31 NFL / Jan 1 bowl news timestamp archive
+- **Proposed:** 2026-12-30
+- **Status:** PROPOSED (supporting source — feeds H-224, TESTING; bypasses the PROPOSED cap; disposition deadline Jan 3, 2027)
+- **Integration:** SELF — public injury/opt-out announcement timestamps vs Odds consensus moves + PMUS BBOs, archived in results/h224_bal_jan1_panel.jsonl. No signup.
+- **Cost:** free aside from Odds credits already budgeted in H-224.
+- **Feeds:** H-224 pass-through attribution (BAL baseline dev needs a news timeline). Novel supply: lab archives bowl opt-out timestamps Dec 30-31 (S-160), never Dec 31 NFL/Jan 1 slate.
+- **Trial bar:** Dec 31-Jan 1 timestamps consumed by H-224 evaluation by Jan 3.
+- **Viability:** without timestamps a dev cannot be attributed. Honest: 4 games, may be no >=3pp move.
+- **Integration type:** SELF. **Owner:** hypothesis job.
