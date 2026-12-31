@@ -2356,3 +2356,23 @@ screen in methodology §1.
 - **Trial bar:** Dec 31 archive consumed by H-226 evaluation by Jan 3.
 - **Viability:** separates thin-book template quoting from tracked pricing. Honest: one slate, family tracked everywhere else.
 - **Integration type:** SELF. **Owner:** hypothesis job.
+
+### S-166 — JOLTS Jan 5 Jun mirror-leg print archive
+- **Proposed:** 2026-12-31
+- **Status:** PROPOSED (supporting source — feeds H-227, TESTING; bypasses the PROPOSED cap; disposition deadline Jan 8, 2027)
+- **Integration:** SELF — PMUS/Kalshi Jun hike25+nochng BBOs pre-print/+1h/close Jan 5 + Jan 7 close, archived in results/h227_jolts_jun_nochng.jsonl. No signup.
+- **Cost:** free.
+- **Feeds:** H-227 (Jun mirror pass-through on a print; S-161 archives Jun minutes, nobody archives Jun mirror on JOLTS). Novel supply: outer-tenor mirror print record.
+- **Trial bar:** Jan 5 archive consumed by H-227 evaluation by Jan 8.
+- **Viability:** separates mirror-leg lag from flagship wiring. Honest: one Tier-2 print, may not move Jun.
+- **Integration type:** SELF. **Owner:** hypothesis job.
+
+### S-167 — NHL Jan 1 goalie/news timestamp archive
+- **Proposed:** 2026-12-31
+- **Status:** PROPOSED (supporting source — feeds H-228, TESTING; bypasses the PROPOSED cap; disposition deadline Jan 4, 2027)
+- **Integration:** SELF — public goalie/lineup confirmation timestamps vs Odds NHL consensus moves + PMUS BBOs, archived in results/h228_nhl_jan1_panel.jsonl. No signup.
+- **Cost:** free aside from Odds credit budgeted in H-228.
+- **Feeds:** H-228 pass-through attribution. Novel supply: lab archives Dec 29-31 NHL slot (H-216), never Jan 1 slate.
+- **Trial bar:** Jan 1 timestamps consumed by H-228 evaluation by Jan 4.
+- **Viability:** without timestamps a dev cannot be attributed. Honest: 5 games, may be no >=3pp move.
+- **Integration type:** SELF. **Owner:** hypothesis job.
