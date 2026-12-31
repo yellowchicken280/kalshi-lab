@@ -2336,3 +2336,23 @@ screen in methodology §1.
 - **Trial bar:** Dec 31-Jan 1 timestamps consumed by H-224 evaluation by Jan 3.
 - **Viability:** without timestamps a dev cannot be attributed. Honest: 4 games, may be no >=3pp move.
 - **Integration type:** SELF. **Owner:** hypothesis job.
+
+### S-164 — Dec 31 NBA rest/injury timestamp archive
+- **Proposed:** 2026-12-30 evening
+- **Status:** PROPOSED (supporting source — feeds H-225, TESTING; bypasses the PROPOSED cap; disposition deadline Jan 3, 2027)
+- **Integration:** SELF — public rest/injury announcement timestamps vs Odds NBA consensus moves + PMUS BBOs, archived in results/h225_nba_dec31_panel.jsonl. No signup.
+- **Cost:** free aside from Odds credits already budgeted in H-225.
+- **Feeds:** H-225 pass-through attribution (MIL baseline dev needs a news timeline). Novel supply: lab archives bowl/NFL/EPL/NHL news timestamps, never Dec 31 NBA slate.
+- **Trial bar:** Dec 31 timestamps consumed by H-225 evaluation by Jan 3.
+- **Viability:** without timestamps a dev cannot be attributed. Honest: 6 games, may be no >=3pp move.
+- **Integration type:** SELF. **Owner:** hypothesis job.
+
+### S-165 — NCAAB mid-major consensus/dev archive (Dec 31 slate)
+- **Proposed:** 2026-12-30 evening
+- **Status:** PROPOSED (supporting source — feeds H-226, TESTING; bypasses the PROPOSED cap; disposition deadline Jan 3, 2027)
+- **Integration:** SELF — Odds basketball_ncaab devig median vs PMUS aec-cbb BBOs Dec 31 pregame, archived in results/h226_ncaab_dec31_panel.jsonl. No signup.
+- **Cost:** 1 Odds credit, budgeted in H-226.
+- **Feeds:** H-226 (first NCAAB slot; no prior college-basketball consensus archive in lab). Novel supply: new sport's book-vs-PMUS record.
+- **Trial bar:** Dec 31 archive consumed by H-226 evaluation by Jan 3.
+- **Viability:** separates thin-book template quoting from tracked pricing. Honest: one slate, family tracked everywhere else.
+- **Integration type:** SELF. **Owner:** hypothesis job.
