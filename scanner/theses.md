@@ -37,14 +37,19 @@ AmbiguousOrder, fill verified via positions, 0.01 dust remains,
 and the Dec 18-31 rebate-banner top-up no longer applies to it.
 (Non-bullet line on purpose: live_armed() arms any bullet mentioning
 a thesis id.)
-- T-034 (armed 2026-12-29, probationary): PMUS Apr hike25 NO fade,
-  buy NO rdc-usfed-fomc-2027-04-28-hike25 at ask <=76c while ZQ Apr
-  bucket <=26%; exit on hike25 mid <=26c, Dec 31 mark, or bucket
-  invalidation. Factor fed-apr-2027, cap_pct 2.5. Armed under
-  red-team-later + Gemini-nice-to-have rules: gate_check
-  --pre-redteam PASS + Bayes PASS, Gemini review/red-team owed
-  retroactively at Jan 1 budget reset; a red-team EXIT then means
-  exit the position.
+T-034 disarmed 2026-12-31: Dec 31 mark exit executed at the 13:12 PT
+watch (first watch after the 4pm ET close; hike25 mid 38.5 never hit
+the <=26c exit, gap widened to +15.7c vs the Dec 30 ZQ Apr bucket
+22.8, catalyst window ended). NO -3 closed via three sell-no IOCs
+(0.1 @~61, 2.1 @~59, 1.0 @~59 touch-inferred; all three responses
+lost — service restart + 2x AmbiguousOrder — fills verified via
+positions after each, no open orders); +0.2 YES dust remains from
+integer-count overshoot. Realized approx -27c price vs the 68c entry
+before exit fees/rebate (venue accounting pending). Thesis CLOSED —
+no re-entry. Gemini review/red-team still owed retroactively at the
+Jan 1 budget reset (position already exited).
+(Non-bullet line on purpose: live_armed() arms any bullet mentioning
+a thesis id.)
 - T-024 (armed 2026-12-19, probationary): Dec CPI T0.0 convergence,
   buy YES KXCPI-26DEC-T0.0 at ask ≤20c while nowcast stable ±3bp and
   core T0.1 mid ≥55c; exit on nowcast cliff >10bp, mid ≥40c, or Jan 12.
@@ -3097,7 +3102,7 @@ a thesis id.)
 
 ## T-034 — PMUS Apr hike25 NO at 68c vs ZQ direct bucket 22.2% (trade-track, probationary, LIVE-ARMED 2026-12-29, probationary)
 
-- **Status:** LIVE-ARMED 2026-12-29 (parent H-211 TESTING verdict Jan 2, 2027; pre-arm bar MET Dec 29 — Dec 28 ZQ close Apr bucket 22.2% <= 23.5% gate, PMUS Apr mid 32.5c >= 25c; NO route built + preview-verified + dry-run Dec 29 under Vinny's Gemini-nice-to-have rule, review owed retroactively). Graduation: draft + bayes_arm PASS + gate_check --pre-redteam below; arm + trade same day per red-team-later rule, red-team owed when Gemini budget resets Jan 1. FILLED Dec 29: buy NO 3x @68c (cost $2.08 incl 4c gross fee, rebate pending; POST response truncated, fill verified via positions netPosition -3 outcome No, journaled manually).
+- **Status:** CLOSED 2026-12-31 — Dec 31 mark exit at the 13:12 PT watch: NO -3 closed via three sell-no IOCs (0.1 @~61, 2.1 @~59, 1.0 @~59, touch-inferred; responses lost, fills position-verified, +0.2 YES dust remains), realized approx -27c price before exit fees/rebate; gap never converged (mid 38.5 vs Dec 30 ZQ Apr bucket 22.8 at exit). Was LIVE-ARMED 2026-12-29 (parent H-211 TESTING verdict Jan 2, 2027; pre-arm bar MET Dec 29 — Dec 28 ZQ close Apr bucket 22.2% <= 23.5% gate, PMUS Apr mid 32.5c >= 25c; NO route built + preview-verified + dry-run Dec 29 under Vinny's Gemini-nice-to-have rule, review owed retroactively). Graduation: draft + bayes_arm PASS + gate_check --pre-redteam below; arm + trade same day per red-team-later rule, red-team owed when Gemini budget resets Jan 1. FILLED Dec 29: buy NO 3x @68c (cost $2.08 incl 4c gross fee, rebate pending; POST response truncated, fill verified via positions netPosition -3 outcome No, journaled manually).
 - **Hypothesis:** Apr tenor prices rich vs ZQ direct bucket on PMUS (H-159 CONFIRMED same gap on Kalshi Dec 18-19; T-025 Dec 19 gap +5.9c, now widened). Dec 29 Apr complex mids: hike25 32.5, nochng 53.5, hike50 1.5, cut25 7.5, cut50 1.5 (sum 96.5). Bucket 22.2 tail-adjusted by hike50 mid gives fair hike25 ~20.7c, fair NO ~79.3c. Counter-consideration: Kalshi Apr 33/34 agrees with PMUS; venue agreement vs benchmark is the H-098 construction dispute, sigma_i 7c carries it.
 - **Mechanism / evidence:** M-10 level-gap, Apr tenor PMUS slot. Counterparty: pause-after-Jan narrative flow + MM pegging PMUS Apr to Kalshi/Mar headlines. Why-it-survives: nobody wires the ZQ Apr direct bucket to the PMUS Apr tab; rebate cuts entry friction.
 - **Economics (Dec 29 PMUS reads; PMUS book $77.55, probationary cap $2.50):** BUY NO PMUS rdc-usfed-fomc-2027-04-28-hike25 ask 68c (YES 32/33, spread 1c), PMUS taker coefficient 0.02085 inside the S-069 rebate window, fee ceil(0.02085*3*0.68*0.32*100) = 2c total (0.67c/contract amortised), size 3 contracts, max loss $2.06. Fair NO 79.3c, net edge: +10.6c/contract; expected dollars +$0.32 at size, construction-contingent.
