@@ -5867,3 +5867,48 @@ Any market counts — sports, awards, weather, Fed, crypto, anything Kalshi list
 - **Source:** pmus_trade.py bbo; S-169 archive proposed this run. Results in results/h230_payrolls_jun_nochng.jsonl.
 - **Result:** 2026-12-31 evening entry baseline above.
 - **Verdict:** —
+
+---
+
+## H-231 — Dec CPI gt-0.1% YES vs nowcast: ladder mu anchored ~15bp below Cleveland Fed nowcast into Jan 13 print (Hydrogen triage winner #1, 2027-01-01; trade-track, PMUS-routable)
+- **Proposed:** 2027-01-01 (Hydrogen triage P1 30/35, winner #1; P2 Mar nochng vs ZQ bucket 20, P5 BTC wing 16, P3 Jan nochng vs ZQ 15, P4 claims->Mar mirror 11 — losers dead, not recycled. Gemini budget reset Jan 1: Hydrogen triage + Neon role-swap resumed after Dec 28-31 self-triage; retroactive reviews of Dec 29-31 self-triaged entries still owed. PMUS rebate ended Dec 31 — fees unrebated from today.)
+- **Status:** TESTING (trade-track, contingent; hard window: Jan 1-13, 2027, verdict Jan 14, 2027; owner hypothesis job — daily ladder+nowcast reads)
+- **Market(s):** PMUS cpic-uscpi-dec-mom-2027-01-13-gtneg0pt1pct 50/51, gt0pt0pct 9/10, gt0pt1pct 1/2 read 2027-01-01; nowcast headline +0.0048% / core +0.2407% (Dec 30-31 unchanged); anomaly b_cpi_mu -0.149pp. Kalshi Dec CPI T-0.1 47/49 Dec 31 (T-024 holds T0.0 YES — factor cpi-dec-2026 shared, never stack).
+- **Hypothesis:** ladder-implied mu ~-0.10% sits ~15bp below nowcast mu ~0.00%; gt-0.1 fair >=60c vs ask 51c. Hydrogen red-team: nowcast is gasoline-heavy, misses seasonal/rounding, implies -0.24pp energy/food drag vs core — market may be right and nowcast the model error; daily nowcast revisions vs ladder mu response separate the two.
+- **Mechanism:** M-06 CPI ladder mu anchoring. **Counterparty:** CPI MM template marking off stale consensus + retail anchoring on last print. **Why-it-survives:** nobody wires nowcast mu to ladder mu daily. **Economics:** BUY YES ask 51c, spread 1c, unrebated fee 1.75c, net +7.25c/contract at 60c fair, size 4 probationary ~+$0.29, ask depth 16k.
+- **Trade shape:** BUY YES ask <=52c, spread <=2c, marketable IOC via pmus_trade.py, YES-side only. Pre-arm bar: net dev >=5c persisting Jan 6 with nowcast headline >=-0.02% -> thesis draft + bayes_arm + gate_check same day (red-team post-trade). Factor cpi-dec-2026.
+- **Test:** daily reads Jan 1-12 (PMUS gt-0.1/gt0.0 BBOs + nowcast) + Jan 13 print. Verdict bar: CONFIRM ladder mu converges >=50% toward nowcast mu by Jan 12 or print >-0.1 with entry dev >=5c net intact Jan 12; REJECT nowcast mu falls to ladder mu (model error ours) or dev <2c net by Jan 6; else INCONCLUSIVE. Sample: 12 daily reads + print.
+- **Catalyst:** Dec CPI Wed Jan 13, 2027, 08:30 ET.
+- **Source:** pmus_trade.py bbo; Cleveland Fed nowcast via thesis watch; S-170 archive proposed this run. Results in results/h231_cpi_gtneg01.jsonl.
+- **Result:** 2027-01-01 entry baseline above; first read attempted at entry (BBOs above).
+- **Verdict:** —
+
+---
+
+## H-232 — Mar FOMC nochng YES vs ZQ 4.25-4.50 bucket: mirror leg 3.2c under bucket mass into Jan macro prints (Hydrogen triage winner #2, 2027-01-01; trade-track, PMUS-routable)
+- **Proposed:** 2027-01-01 (Hydrogen triage P2 20/35, winner #2; losers as H-231. Uncovered-catalyst slot: JOLTS Jan 5 / payrolls Jan 8 / CPI Jan 13 covered for Jun mirror (H-227/H-230) and CPI ladder (H-231), Mar nochng level vs strip uncovered.)
+- **Status:** TESTING (trade-track, contingent; hard window: Jan 1-13, 2027, verdict Jan 14, 2027; owner hypothesis job — strip-close reads Jan 5/8/13)
+- **Market(s):** PMUS rdc-usfed-fomc-2027-03-17-nochng 22/23, hike25 73/74 read 2027-01-01; ZQ strip Dec 31 close Mar27 buckets 2.0/25.7/72.3 (4.00-4.25/4.25-4.50/4.50-4.75), Jan hold 10.4/hike 89.6. Kalshi Mar H0 31/32 Dec 31 evening panel (cross-venue check owed at first strip read — Kalshi H0 above PMUS nochng supports cheapness, definitional check required).
+- **Hypothesis:** nochng ask 23c vs bucket fair 25.7c, net +1.46c after unrebated fee 1.24c; converges >=50% by Jan 13. Hydrogen red-team: bucket != nochng (Jan cut + Mar hike ~2pp mass lands in bucket), ZQ risk premia/convexity — gap may be definitional basis, which is exactly what the Jan prints adjudicate as strip and leg reprice together or apart.
+- **Mechanism:** M-10 leg-vs-bucket, Mar nochng slot. **Counterparty:** PMUS Mar MM marking nochng off hike25 template. **Why-it-survives:** ZQ bucket decomposition nobody wires to mirror leg. **Economics:** BUY YES ask 23c, spread 1c, fee 1.24c, net +1.46c/contract, size 10 probationary ~+$0.15.
+- **Trade shape:** BUY YES ask <=23c, spread <=2c, marketable IOC via pmus_trade.py, YES-side only. Pre-arm bar: net dev >=2c on fresh ZQ close Jan 5 with Kalshi H0 confirming >=26c -> thesis draft + bayes_arm + gate_check same day (red-team post-trade). Factor fed-mar-2027 shared H-188/H-190/H-209/H-218 — never stack beyond bucket cap.
+- **Test:** reads Jan 1 baseline + Jan 5/8/13 strip closes (zq_strip_post_dec9.py) vs PMUS Mar nochng/hike25 + Kalshi H0. Verdict bar: CONFIRM dev converges >=50% toward bucket by Jan 13 with bucket stable +-3pp; REJECT bucket falls to leg (basis was definitional) or dev widens past 4c; else INCONCLUSIVE. Sample: 4 strip reads.
+- **Catalyst:** JOLTS Jan 5, payrolls Jan 8, Dec CPI Jan 13, 2027.
+- **Source:** pmus_trade.py bbo; zq_strip_post_dec9.py; S-171 archive proposed this run. Results in results/h232_mar_nochng_bucket.jsonl.
+- **Result:** 2027-01-01 entry baseline above; zq strip Dec 31 close written this run (jan hold 10.4, mar bucket 25.7).
+- **Verdict:** —
+
+---
+
+## H-233 — BTC daily KXBTCD weekend/low-RV tail fade: event-vol leakage into 24h wings Jan 2-15 (Neon role-swap PASS, 2027-01-01; trade-track)
+- **Proposed:** 2027-01-01 by gemini-4-neon (role-swap experiment, started 2026-11-17). Muse red-team PASS (a3 b4 c3 d3 e3 f3 g3): daily expiry distinct from triage-loser P5 weekly wing; anchored to anomaly FLAG c_btc_5day -73.7%. Neon proposal 2 (Fed Jan/Mar tail fade vs ZQ+SR3 options) KILLED by Muse red-team: Jan H25 is 90/91 not a 6-18c tail, SR3 options density solver does not exist (infrastructure, not TESTING), overlaps H-232 bucket basis — dead, not recycled.
+- **Status:** TESTING (trade-track, contingent; hard window: Jan 2-15, 2027, verdict Jan 16, 2027; owner hypothesis job — daily wing reads, blackout Jan 8 payrolls + Jan 13 CPI)
+- **Market(s):** Kalshi KXBTCD daily above/below series (market_find 2027-01-01: series live, 344 matches); target OTM strikes p_YES 7-15c on Jan 2-3 weekend expiries first. Anomaly screen 2027-01-01: BTC 5d sigma -73.7% vs Deribit IV (FLAG), 5d tail richness 27.04c (NOTE).
+- **Hypothesis:** daily wing YES bids sit >=3.5c above calendar-variance-stripped fair (5d RV blended, fat-tailed kernel) on non-event/weekend days while Deribit IV embeds ETF-reopen + payrolls/CPI event variance; fade via BUY NO. Muse red-team: BTC family confirm 6% (36 closed) — apparent richness is usually model error; CLV verdict bar, not PnL, adjudicates.
+- **Mechanism:** M-04 BTC tail richness, daily-expiry + weekend slot. **Counterparty:** retail lottery wing buyers + MM quoting digitals off raw Deribit front IV. **Why-it-survives:** cash-collateral drag on NO side + variance-stripping infrastructure nobody runs for 24h digitals. **Economics:** representative YES mid 11c, BUY NO ask 90c, spread <=2c, unrebated fee 0.63c, net +2.4-3.9c/contract at 5.5c fair, size 2 probationary ($1.81 max loss).
+- **Trade shape:** BUY NO ask <=90c on qualifying OTM strike, spread <=2c, marketable. Pre-arm bar: RV5/Deribit7dIV <=0.65 AND bid-fair >=3.5c AND depth >=$500 on Jan 2 read -> thesis draft + bayes_arm + gate_check same day (red-team post-trade). Factor btc-daily-tail.
+- **Test:** daily reads Jan 2-15 ex-blackouts: KXBTCD wing BBOs + Deribit IV + RV5. Verdict bar: CONFIRM mean CLV >=+1.5c over N>=10 qualifying days; REJECT mean CLV <+0.5c at N>=8 or >=2 tail hits in N<=12; else INCONCLUSIVE. Sample N=12-16 daily expiries.
+- **Catalyst:** Jan 2-3 weekend expiries; recurring daily to Jan 15.
+- **Source:** market_find.py KXBTCD; anomaly_screen.py 2027-01-01. Results in results/h233_btc_daily_tail.jsonl.
+- **Result:** 2027-01-01 entry; series existence verified, first wing read owed Jan 2 (no Jan 1 expiry read attempted — holiday).
+- **Verdict:** —

@@ -8,14 +8,14 @@ Per-family notes are hand-written commentary in the script's NOTES dict, current
 
 ## Funnel
 
-Funnel: 225 entries → 224 TESTING → 184 closed → 18 CONFIRMED → 5 theses → 0 armed → 0 traded. Bottleneck: theses → armed.
+Funnel: 227 entries → 226 TESTING → 184 closed → 18 CONFIRMED → 5 theses → 0 armed → 0 traded. Bottleneck: theses → armed.
 
 Definitions, all from this same parse: TESTING = entries that entered TESTING (closed + TESTING + BLOCKED); closed = CONFIRMED + REJECTED + INCONCLUSIVE + STALE; theses = distinct theses graduated on an explicit 'Tracking hypothesis' / 'Graduation package' line; armed = graduated theses that reached LIVE-ARMED (a thesis with a live order row counts as ever-armed even if its Status line no longer says so); traded = graduated theses with live order rows in live_trades.jsonl (none). 13 theses overall ever reached LIVE-ARMED (including pre-pipeline theses); 8 distinct theses in live_trades.jsonl overall (T-007, T-009, T-012, T-016, T-023, T-024, T-026, T-027), of which the non-pipeline ones are T-007, T-009, T-012, T-016, T-023, T-024, T-026, T-027 — so the pipeline's own traded count is 0.
 
 | Rank | Family | n | Conf | Rej | Inc | Stale | Testing | Queued | Blocked | Theses | Confirm rate | Status |
 |-----:|--------|---:|-----:|----:|----:|------:|--------:|-------:|--------:|-------:|-------------:|--------|
 | 1 | sums | 11 | 3 | 5 | 2 | 1 | 0 | 0 | 0 | 1 | 30% | dead |
-| 2 | cross-venue | 67 | 6 | 14 | 19 | 1 | 27 | 0 | 0 | 1 | 15% | live |
+| 2 | cross-venue | 69 | 6 | 14 | 19 | 1 | 29 | 0 | 0 | 1 | 15% | live |
 | 3 | cpi-ladder | 19 | 1 | 6 | 7 | 0 | 4 | 1 | 0 | 1 | 7% | live |
 | 4 | btc-vol | 36 | 2 | 8 | 23 | 0 | 3 | 0 | 0 | 1 | 6% | live |
 | 5 | fed-term-structure | 11 | 0 | 5 | 6 | 0 | 0 | 0 | 0 | 1 | 0% | live |
@@ -39,7 +39,7 @@ Closed by Vinny's direction (2026-10-25, 2026-11-05). Adding-up deviations are s
 
 Graduated theses: T-014.
 
-### cross-venue (67 entries; members: H-025, H-028, H-030, H-031, H-032, H-034, H-035, H-037, H-038, H-039, H-040, H-047, H-049, H-054, H-057, H-075, H-081, H-136, H-148, H-173, H-174, H-176, H-177, H-178, H-179, H-180, H-181, H-182, H-184, H-186, H-188, H-190, H-191, H-192, H-193, H-194, H-196, H-198, H-199, H-200, H-201, H-202, H-203, H-204, H-205, H-206, H-207, H-208, H-209, H-210, H-211, H-212, H-213, H-214, H-216, H-217, H-218, H-219, H-220, H-221, H-222, H-223, H-224, H-225, H-226, H-227, H-228)
+### cross-venue (69 entries; members: H-025, H-028, H-030, H-031, H-032, H-034, H-035, H-037, H-038, H-039, H-040, H-047, H-049, H-054, H-057, H-075, H-081, H-136, H-148, H-173, H-174, H-176, H-177, H-178, H-179, H-180, H-181, H-182, H-184, H-186, H-188, H-190, H-191, H-192, H-193, H-194, H-196, H-198, H-199, H-200, H-201, H-202, H-203, H-204, H-205, H-206, H-207, H-208, H-209, H-210, H-211, H-212, H-213, H-214, H-216, H-217, H-218, H-219, H-220, H-221, H-222, H-223, H-224, H-225, H-226, H-227, H-228, H-229, H-230)
 
 Liquid books agree to the cent (H-030/H-032/H-034: mean |dev| 0.25-0.44c; H-075 Dec decision legs 0.86c, agreeing exactly on 4 of 7 days including the print). Gaps need an illiquidity, timing, or settlement reason; devs between non-equivalent contracts are rules spreads (H-054), not mispricings. The drift-gap idea is closed (H-075 REJECTED Nov 14).
 

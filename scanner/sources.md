@@ -2396,3 +2396,23 @@ screen in methodology §1.
 - **Trial bar:** Jan 8 archive consumed by H-230 evaluation by Jan 12.
 - **Viability:** separates mirror-leg lag from flagship wiring. Honest: one print, Jun may not move 3c.
 - **Integration type:** SELF. **Owner:** hypothesis job.
+
+### S-170 — Dec CPI ladder-mu vs nowcast daily archive
+- **Proposed:** 2027-01-01
+- **Status:** PROPOSED (supporting source — feeds H-231, TESTING; bypasses the PROPOSED cap; disposition deadline Jan 14, 2027)
+- **Integration:** SELF — PMUS CPI gt-0.1/gt0.0 BBOs + Cleveland Fed nowcast headline/core daily Jan 1-12, archived in results/h231_cpi_gtneg01.jsonl. No signup.
+- **Cost:** free.
+- **Feeds:** H-231 mu-convergence attribution. Novel supply: daily ladder-mu vs nowcast-mu pair record.
+- **Trial bar:** archive consumed by H-231 evaluation by Jan 14.
+- **Viability:** without paired daily reads convergence cannot be attributed. Honest: nowcast may be the model error.
+- **Integration type:** SELF. **Owner:** hypothesis job.
+
+### S-171 — Mar nochng leg vs ZQ bucket strip archive
+- **Proposed:** 2027-01-01
+- **Status:** PROPOSED (supporting source — feeds H-232, TESTING; bypasses the PROPOSED cap; disposition deadline Jan 14, 2027)
+- **Integration:** SELF — zq_strip_post_dec9.py closes Jan 5/8/13 vs PMUS Mar nochng/hike25 + Kalshi H0 BBOs, archived in results/h232_mar_nochng_bucket.jsonl. No signup.
+- **Cost:** free.
+- **Feeds:** H-232 basis-vs-mispricing adjudication. Novel supply: leg-vs-bucket paired record across three prints.
+- **Trial bar:** archive consumed by H-232 evaluation by Jan 14.
+- **Viability:** separates definitional basis from MM lag. Honest: gap may be pure basis.
+- **Integration type:** SELF. **Owner:** hypothesis job.
