@@ -2376,3 +2376,23 @@ screen in methodology §1.
 - **Trial bar:** Jan 1 timestamps consumed by H-228 evaluation by Jan 4.
 - **Viability:** without timestamps a dev cannot be attributed. Honest: 5 games, may be no >=3pp move.
 - **Integration type:** SELF. **Owner:** hypothesis job.
+
+### S-168 — EPL Jan 1-2 lineup timestamp archive
+- **Proposed:** 2026-12-31 evening
+- **Status:** PROPOSED (supporting source — feeds H-229, TESTING; bypasses the PROPOSED cap; disposition deadline Jan 4, 2027)
+- **Integration:** SELF — public confirmed-lineup timestamps vs Odds EPL consensus moves + PMUS BBOs, archived in results/h229_epl_jan1_panel.jsonl. No signup.
+- **Cost:** free aside from Odds credits budgeted in H-229.
+- **Feeds:** H-229 pass-through attribution. Novel supply: lab archives Dec 29-30 EPL slot (H-217), never Jan 1-2 fixtures.
+- **Trial bar:** Jan 1-2 timestamps consumed by H-229 evaluation by Jan 4.
+- **Viability:** without timestamps a dev cannot be attributed. Honest: 8 fixtures, may be no >=3pp move.
+- **Integration type:** SELF. **Owner:** hypothesis job.
+
+### S-169 — Payrolls Jan 8 Jun mirror-leg print archive
+- **Proposed:** 2026-12-31 evening
+- **Status:** PROPOSED (supporting source — feeds H-230, TESTING; bypasses the PROPOSED cap; disposition deadline Jan 12, 2027)
+- **Integration:** SELF — PMUS Jun hike25+nochng BBOs pre-print/+1h/close Jan 8 + Jan 11 close, archived in results/h230_payrolls_jun_nochng.jsonl. No signup.
+- **Cost:** free.
+- **Feeds:** H-230 (Jun mirror pass-through on a Tier-1 print; S-166 archives Jun mirror on JOLTS, nobody archives it on payrolls). Novel supply: outer-tenor mirror Tier-1 print record.
+- **Trial bar:** Jan 8 archive consumed by H-230 evaluation by Jan 12.
+- **Viability:** separates mirror-leg lag from flagship wiring. Honest: one print, Jun may not move 3c.
+- **Integration type:** SELF. **Owner:** hypothesis job.

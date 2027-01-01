@@ -5837,3 +5837,33 @@ Any market counts — sports, awards, weather, Fed, crypto, anything Kalshi list
 - **Source:** pmus_trade.py bbo; Odds API icehockey_nhl devig median; S-167 archive proposed this run. Results in results/h228_nhl_jan1_panel.jsonl.
 - **Result:** 2026-12-31 entry baseline above.
 - **Verdict:** —
+
+---
+
+## H-229 — EPL Jan 1-2 lineup-news lag panel: PMUS 3-way legs vs book consensus on confirmed lineups (self-triage winner #1, 2026-12-31 evening; trade-track, PMUS-routable)
+- **Proposed:** 2026-12-31 evening (self-triage winner #1 of 5, P1 21/35; P2 payrolls->Jun nochng 20, P3 NBA Jan1-2 panel 18, P4 NCAAB Jan2 panel 17, P5 BTC weekly wing 15 — losers dead, not recycled. Hydrogen triage + Neon role-swap BLOCKED: Gemini Dec spend $9.011 over ~$9 budget gate until Jan 1, Meta fallback egress 403 known — self-triage per Dec 29 Gemini-nice-to-have rule, review owed retroactively Jan 1. Evening slot 1 of 2; day total 4 with H-227/H-228, all PMUS-routable.)
+- **Status:** TESTING (trade-track, contingent; hard window: Jan 1-2, 2027, verdict Jan 4, 2027; owner hypothesis job — lineup-window reads ~1h pre-kickoff each matchday)
+- **Market(s):** PMUS atc-epl-lee-eve-2027-01-01-lee 53/54 vs consensus LEE 52.9, draw 27/28 vs 26.7, eve 19/20 vs 20.5 (Odds soccer_epl devig median, Dec 31 evening, curl fallback after IncompleteRead); Jan 2 slate cons BHA 52.5/MNU 24.1, ARS 81.6, BRE 59.2, LIV 76.7, NFO 50.2, SUN 47.5, BOU 41.3 — PMUS BBOs owed pre-lineup Jan 2. Uncovered catalyst: H-217 covers Dec 29-30 EPL, Jan 1-2 fixtures uncovered.
+- **Hypothesis:** Jan 1-2 confirmed-lineup news moves books >=3pp on >=1 of 8 fixtures and PMUS pass-through <50% in the lineup window, or a pregame dev >=2.5c gross persists. Self red-team: H-217 Dec 29-30 tracked within 1.7c and its lineup-window read was missed once (process, not evidence); sports stale-book family tracked everywhere — Jan 1 holiday + Jan 2 rotation news is the only reason to retest.
+- **Mechanism:** sports news channel, EPL Jan 1-2 slot. **Counterparty:** PMUS MM template quotes + retail favorite flow. **Why-it-survives:** lineup-confirmation timestamps vs devig consensus cross-check. **Economics:** triggered leg target dev >=2.5c gross (unrebated fee ~1.1-1.7c by price), net >0c/contract, size 5/leg probationary.
+- **Trade shape:** triggered cheap YES legs only, spread <=2c, marketable IOC via pmus_trade.py. Pre-arm bar: lineup-window dev >=2.5c gross persisting to kickoff -> thesis draft + bayes_arm + gate_check same day (red-team post-trade). Factor epl-jan1.
+- **Test:** reads Dec 31 baseline (above) + lineup window Jan 1 (1 fixture) and Jan 2 (7 fixtures): Odds EPL consensus (1 credit/day) + PMUS BBOs. Verdict bar: CONFIRM >=1 leg lineup-window dev >=2.5c gross or books move >=3pp with pass-through <50%; REJECT all devs <1.5c and pass-through >=80%; INCONCLUSIVE devs 1.5-2.5c, no >=3pp move. Sample: 8 fixtures, 3 reads. Cost: 2 Odds credits.
+- **Catalyst:** Jan 1-2, 2027 EPL fixtures.
+- **Source:** pmus_trade.py bbo; Odds API soccer_epl devig median; S-168 archive proposed this run. Results in results/h229_epl_jan1_panel.jsonl.
+- **Result:** 2026-12-31 evening entry baseline above. Evening panel: PMUS Fed Jan 89/90 nochng 8/9, Mar 73/74 nochng 22/23, Apr 40/41 nochng 44/45, Jun 42/43 nochng 48/49 — big evening repricing vs morning (Mar 66/67, Apr 35/36, Jun 36/37, Jun nochng 54/55); NBA Jan 1 SA 84/85 vs cons 84.5 tracked. Pair review 0 PROPOSED; anomaly 2 FLAG/4 NOTE stale constructions; tennis null 0 credits; zq Dec 30 close stands (already_recorded). No verdicts due tonight (next Jan 2); no dev cleared pre-arm, no orders.
+- **Verdict:** —
+
+---
+
+## H-230 — Payrolls Jan 8 -> PMUS Jun nochng YES mirror lag: Tier-1 print into the outer-tenor mirror (self-triage winner #2, 2026-12-31 evening; trade-track, PMUS-routable)
+- **Proposed:** 2026-12-31 evening (self-triage winner #2 of 5, P2 20/35; evening slot 2 of 2 — day total 4, 4 of 4 PMUS-routable, floor met. Gemini blocked as H-229.)
+- **Status:** TESTING (trade-track, contingent; hard window: Jan 8-11, 2027, verdict Jan 12, 2027; owner hypothesis job — print-time reads Jan 8)
+- **Market(s):** PMUS rdc-usfed-fomc-2027-06-09-nochng 48/49, hike25 42/43 read 2026-12-31 evening; morning nochng 54/55, hike25 36/37 — Jun repriced 6c today, mirror leg is live. Sibling slots: payrolls->Mar H-172/H-188; JOLTS->Jun nochng H-227 (Tier-2); payrolls->Jun mirror untested.
+- **Hypothesis:** Jan 8 payrolls surprise moves PMUS Jun hike25 >=3c while Jun nochng pass-through <60% by Jan 8 close, converging Jan 11. Self red-team: H-213 REJECTED Dec 31 showed PMUS Jun tracks Kalshi at rest and H-222 minutes Jun was flat — claim is Tier-1 print-window mirror lag only; if H-227 JOLTS read shows >=80% pass-through, this entry's prior drops before Jan 8.
+- **Mechanism:** M-05 Fed term-structure lag, Jun mirror-leg + Tier-1 print slot. **Counterparty:** PMUS Jun MM refreshing hike25 (flow leg) before nochng mirror. **Why-it-survives:** mirror pass-through computation nobody wires. **Economics:** trigger dev >=2.5c gross, BUY YES cheap side ask spread <=2c (nochng ask 49c baseline, unrebated fee ~1.7c), net >0c/contract at trigger, size 4 probationary.
+- **Trade shape:** BUY YES cheap side of Jun nochng/hike25, spread <=2c, marketable IOC via pmus_trade.py, YES-side only. Pre-arm bar: dev >=2.5c gross / >0c net at +1h post-print read Jan 8 -> thesis draft + bayes_arm + gate_check same day (red-team post-trade). Factor fed-jun-2027 shared with H-206/H-222/H-227 — never stack beyond bucket cap.
+- **Test:** reads Jan 8 pre-print, +1h, close + Jan 11 close: PMUS Jun hike25/nochng BBOs. Verdict bar: CONFIRM hike25 mid move >=3c on payrolls with nochng pass-through <60% at close and >=50% convergence by Jan 11; REJECT pass-through >=80% at +1h; INCONCLUSIVE hike25 move <3c. Sample: 1 print, 2 sub-legs, 4 reads. Free.
+- **Catalyst:** Payrolls Fri Jan 8, 2027, 08:30 ET (BLS, verified Dec 17 for H-172).
+- **Source:** pmus_trade.py bbo; S-169 archive proposed this run. Results in results/h230_payrolls_jun_nochng.jsonl.
+- **Result:** 2026-12-31 evening entry baseline above.
+- **Verdict:** —
