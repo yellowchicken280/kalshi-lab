@@ -1800,7 +1800,7 @@ screen in methodology §1.
 
 ### S-109 — Kalshi Fed-leg weekend quote tape (tenor drift panel)
 - **Proposed:** 2026-12-13
-- **Status:** TRIAL (entered 2026-12-20 — weekend window 1 landed: Sun Dec 20 Kalshi Jan 84/85 Mar 60/61 Apr 24/25 + PMUS Jan 82/83 Mar 60/61 Apr 25/26 vs Dec 18 ZQ close, results/s109_weekend_tenor_tape.jsonl, consumed by H-177 read 2; disposition deadline Dec 27)
+- **Status:** DEPRECATED (2027-01-02 — disposition deadline passed; one-off supporting archive landed/consumed by consumer evaluation, consumer closed or verdict landed; retired, archive rows stand in results/. Was: TRIAL (entered 2026-12-20 — weekend window 1 landed: Sun Dec 20 Kalshi Jan 84/85 Mar 60/61 Apr 24/25 + PMUS Jan 82/83 Mar 60/61 Apr 25/26 vs Dec 18 ZQ close, results/s109_weekend_tenor_tape.jsonl, consumed by H-177 read 2; disposition deadline Dec 27))
 - **Integration:** SELF — Sat/Sun/Mon prod reads of Jan/Mar/Apr H25+H0 (existing client, CA egress), stored in results/s109_weekend_tenor_tape.jsonl with ZQ-close dates marked.
 - **Cost:** free; 3 reads/weekend.
 - **Feeds:** H-162 (weekend drift attribution) + H-146/H-161 — the drift panel currently depends on the daily job happening to read on weekends. Novel supply: no standing weekend tenor tape exists.
@@ -1818,7 +1818,7 @@ screen in methodology §1.
 
 ### S-111 — Kalshi Fed-leg Monday-reopening trade tape (flow, not quotes)
 - **Proposed:** 2026-12-14
-- **Status:** TRIAL (entered 2026-12-21 — Dec 19–21 Sun→Mon tape landed via public trades API: Mar Monday +2c was taker-YES flow (2,251 vs NO 26), Jan held 84/85 against taker-NO 39,636 vs YES 3,408; results/s111_monday_tape.jsonl, consumed by H-163 verdict + H-162 window + H-184 entry; disposition deadline Dec 28)
+- **Status:** DEPRECATED (2027-01-02 — disposition deadline passed; one-off supporting archive landed/consumed by consumer evaluation, consumer closed or verdict landed; retired, archive rows stand in results/. Was: TRIAL (entered 2026-12-21 — Dec 19–21 Sun→Mon tape landed via public trades API: Mar Monday +2c was taker-YES flow (2,251 vs NO 26), Jan held 84/85 against taker-NO 39,636 vs YES 3,408; results/s111_monday_tape.jsonl, consumed by H-163 verdict + H-162 window + H-184 entry; disposition deadline Dec 28))
 - **Integration:** SELF — Kalshi prod trade tape for Jan/Mar/Apr H25 Sun→Mon windows (existing client, CA egress): taker side, size, price; store in results/s111_monday_tape.jsonl.
 - **Cost:** free; 2 windows/weekend.
 - **Feeds:** H-163 (is Monday catch-up flow-driven or maker re-mark?) + H-162 attribution. Novel supply: S-109 is quotes; no Fed-leg trade-flow tape exists.
@@ -1865,7 +1865,7 @@ screen in methodology §1.
 
 ### S-116 — DOL initial jobless claims consensus + actual archive (weekly Tier-2 surprise)
 - **Proposed:** 2026-12-17
-- **Status:** TRIAL (entered 2026-12-23 — Dec 23 claims archived: actual 181k vs 190k Reuters consensus, surprise -9k, consumed by H-170 evaluation same run; results/s116_claims_consensus.jsonl; disposition deadline Dec 31)
+- **Status:** DEPRECATED (2027-01-02 — disposition deadline passed; one-off supporting archive landed/consumed by consumer evaluation, consumer closed or verdict landed; retired, archive rows stand in results/. Was: TRIAL (entered 2026-12-23 — Dec 23 claims archived: actual 181k vs 190k Reuters consensus, surprise -9k, consumed by H-170 evaluation same run; results/s116_claims_consensus.jsonl; disposition deadline Dec 31))
 - **Integration:** SELF — DOL weekly release + free calendar consensus route (same as S-099); archive consensus/actual/surprise in results/s116_claims_consensus.jsonl. No signup, no key.
 - **Cost:** free; 1 pull/week.
 - **Feeds:** H-170 (claims Dec 24/31 trigger input). Novel supply: lab archives CPI/PPI/retail consensus (S-049/S-099/S-108), never weekly claims — the only recurring labor print.
@@ -1874,7 +1874,7 @@ screen in methodology §1.
 
 ### S-117 — FRED TIPS breakeven inflation cross-check (market-implied CPI vs nowcast/ladder)
 - **Proposed:** 2026-12-17
-- **Status:** TRIAL (entered 2026-12-24 — breakeven archive landed via FRED fredgraph keyless route: T5YIE 2.11->2.18 and T10YIE 2.13->2.17 Dec 17-23, rising while CPI ladder fell; consumed by H-169/H-195 evaluations same run; results/s117_breakeven.jsonl; disposition deadline Dec 31)
+- **Status:** DEPRECATED (2027-01-02 — disposition deadline passed; one-off supporting archive landed/consumed by consumer evaluation, consumer closed or verdict landed; retired, archive rows stand in results/. Was: TRIAL (entered 2026-12-24 — breakeven archive landed via FRED fredgraph keyless route: T5YIE 2.11->2.18 and T10YIE 2.13->2.17 Dec 17-23, rising while CPI ladder fell; consumed by H-169/H-195 evaluations same run; results/s117_breakeven.jsonl; disposition deadline Dec 31))
 - **Integration:** SELF — FRED API (key in Secure Vault custom.fred): T5YIE/T10YIE daily breakevens archived alongside H-169 reads in results/s117_breakeven.jsonl.
 - **Cost:** free; 1 pull/day.
 - **Feeds:** H-169 (third construction: if breakevens side with ladder mu over nowcast, gap is nowcast error; if with nowcast, ladder lag). Novel supply: lab has nowcast + ladder, no market-implied inflation series.
@@ -1885,7 +1885,7 @@ screen in methodology §1.
 
 ### S-118 — Dec 23 triple-print consensus archive (PCE + GDP third estimate + durable goods surprises)
 - **Proposed:** 2026-12-18
-- **Status:** TRIAL (entered 2026-12-23 — quadruple-print archive landed: core PCE +0.2% m/m 3.4% y/y, headline 3.8% y/y vs 3.7 cons, GDP 3rd 4.3% unrevised, durables -1.6% vs -0.6 cons, claims 181k vs 190k; consumed by H-171/H-158 evaluations; results/s118_triple_print.jsonl; disposition deadline Dec 30)
+- **Status:** DEPRECATED (2027-01-02 — disposition deadline passed; one-off supporting archive landed/consumed by consumer evaluation, consumer closed or verdict landed; retired, archive rows stand in results/. Was: TRIAL (entered 2026-12-23 — quadruple-print archive landed: core PCE +0.2% m/m 3.4% y/y, headline 3.8% y/y vs 3.7 cons, GDP 3rd 4.3% unrevised, durables -1.6% vs -0.6 cons, claims 181k vs 190k; consumed by H-171/H-158 evaluations; results/s118_triple_print.jsonl; disposition deadline Dec 30))
 - **Integration:** SELF — BEA/Census releases + free calendar consensus route (same as S-099); archive consensus/actual/surprise for all three Dec 23 releases in results/s118_triple_print.jsonl. No signup, no key.
 - **Cost:** free; 1 pull.
 - **Feeds:** H-171 (which of the three releases drove any ZQ Apr move — attribution on a confounded morning). Novel supply: lab archives single-print surprises, never a same-morning triple.
@@ -1903,7 +1903,7 @@ screen in methodology §1.
 
 ### S-120 — PMUS Fed-leg BBO daily archive (Jan/Mar/Apr hike25 + nochng, timestamped)
 - **Proposed:** 2026-12-18 evening
-- **Status:** TRIAL (entered 2026-12-19 — day-2 archive landed Dec 20: Jan 82/83, Mar 60/61, Apr 25/26 hike25, nochng Jan 15/16 Mar 35/36 Apr 63/64, results/s120_pmus_fed_bbo.jsonl, consumed by H-173 read 3 + H-177 read 2; disposition deadline Dec 25)
+- **Status:** DEPRECATED (2027-01-02 — disposition deadline passed; one-off supporting archive landed/consumed by consumer evaluation, consumer closed or verdict landed; retired, archive rows stand in results/. Was: TRIAL (entered 2026-12-19 — day-2 archive landed Dec 20: Jan 82/83, Mar 60/61, Apr 25/26 hike25, nochng Jan 15/16 Mar 35/36 Apr 63/64, results/s120_pmus_fed_bbo.jsonl, consumed by H-173 read 3 + H-177 read 2; disposition deadline Dec 25))
 - **Integration:** SELF — pmus_trade.py bbo on the 6 Fed slugs, archived daily alongside Kalshi legs + strip in results/s120_pmus_fed_bbo.jsonl. No signup, no key beyond existing PMUS harness.
 - **Cost:** free; 6 reads/day.
 - **Feeds:** H-173 (2-consecutive-read pre-arm gate needs an owned daily PMUS read, not watch-run leftovers) + H-174 (Dec 23 baseline). Novel supply: lab archives Kalshi legs (snapshot) and pair screens, never a standalone PMUS Fed BBO series.
@@ -1912,7 +1912,7 @@ screen in methodology §1.
 
 ### S-121 — FOMC minutes text + dot/SEP revision archive (Dec 30 minutes vs Dec 9 statement)
 - **Proposed:** 2026-12-18 evening
-- **Status:** PROPOSED (supporting source — feeds H-164/H-168, TESTING; bypasses the PROPOSED cap; disposition deadline Dec 31)
+- **Status:** DEPRECATED (2027-01-02 — disposition deadline passed; one-off supporting archive landed/consumed by consumer evaluation, consumer closed or verdict landed; retired, archive rows stand in results/. Was: PROPOSED (supporting source — feeds H-164/H-168, TESTING; bypasses the PROPOSED cap; disposition deadline Dec 31))
 - **Integration:** SELF — federalreserve.gov minutes release Dec 30, archive text + hawkish/dovish phrase diff vs statement in results/s121_minutes_diff.jsonl. Keyless.
 - **Cost:** free; 1 pull.
 - **Feeds:** H-164/H-168 (minutes Dec 30 Mar/Jan lag — surprise sign needs a text-diff input, not just ZQ move). Novel supply: lab archives print surprises, never Fed communication diffs.
@@ -1921,7 +1921,7 @@ screen in methodology §1.
 
 ### S-122 — Cleveland Fed core nowcast vintage archive (daily core vintage vs ladder mu)
 - **Proposed:** 2026-12-19
-- **Status:** TRIAL (entered 2026-12-20 — vintage 1 archived: core nowcast 0.2407% / headline 0.0526% unchanged, core T0.2 23/24, results/s122_core_nowcast_vintages.jsonl, consumed by H-175 pre-arm graduation to T-027; disposition deadline Dec 27)
+- **Status:** DEPRECATED (2027-01-02 — disposition deadline passed; one-off supporting archive landed/consumed by consumer evaluation, consumer closed or verdict landed; retired, archive rows stand in results/. Was: TRIAL (entered 2026-12-20 — vintage 1 archived: core nowcast 0.2407% / headline 0.0526% unchanged, core T0.2 23/24, results/s122_core_nowcast_vintages.jsonl, consumed by H-175 pre-arm graduation to T-027; disposition deadline Dec 27))
 - **Integration:** SELF — nowcast_watch.py already fetches headline+core; archive every daily vintage (not just change events) in results/s122_core_nowcast_vintages.jsonl alongside core ladder mids. No signup, no key.
 - **Cost:** free; 1 pull/day (rides existing check).
 - **Feeds:** H-175 (core T0.2 pre-arm stability gate needs a vintage series, not a last-seen state file) + T-024 invalidation (nowcast cliff >10bp). Novel supply: lab archives headline change events, never the full core vintage path.
@@ -1930,7 +1930,7 @@ screen in methodology §1.
 
 ### S-123 — PMUS Fed nochng/hike26 leg inventory + conditional-bucket construction
 - **Proposed:** 2026-12-19
-- **Status:** TRIAL (entered 2026-12-20 — nochng inventory day 1: Jan 15/16, Mar 35/36, Apr 63/64; hike26 slug 404 on Apr (RemoteDisconnected Jan/Mar, unverified), results/s123_pmus_nochng.jsonl; disposition deadline Dec 27)
+- **Status:** DEPRECATED (2027-01-02 — disposition deadline passed; one-off supporting archive landed/consumed by consumer evaluation, consumer closed or verdict landed; retired, archive rows stand in results/. Was: TRIAL (entered 2026-12-20 — nochng inventory day 1: Jan 15/16, Mar 35/36, Apr 63/64; hike26 slug 404 on Apr (RemoteDisconnected Jan/Mar, unverified), results/s123_pmus_nochng.jsonl; disposition deadline Dec 27))
 - **Integration:** SELF — enumerate PMUS Fed slugs (hike25/nochng per meeting Jan/Mar/Apr, hike26 if listed) via pmus_trade.py bbo, archive daily with the ZQ strip's conditional nochng construction in results/s123_pmus_nochng.jsonl. No signup.
 - **Cost:** free; ~6 reads/day (rides S-120).
 - **Feeds:** H-173/H-176 (Apr nochng PMUS 63/64 vs Kalshi H0 65/66 on Dec 19 is a 2c cross-venue gap nobody scores; conditional nochng fair is the missing construction). Novel supply: lab archives hike25 legs only, never nochng legs or their conditional fairs.
@@ -1939,7 +1939,7 @@ screen in methodology §1.
 
 ### S-124 — Weekend cross-venue Fed BBO archive (Kalshi vs PMUS Jan/Mar/Apr, Sat/Sun timestamps)
 - **Proposed:** 2026-12-19 evening
-- **Status:** TRIAL (entered 2026-12-20 — weekend read 1 archived: Sun Dec 20 PMUS Jan 82/83 vs Kalshi Jan 84/85, gap −2.0c persists, results/s124_weekend_xvenue_fed.jsonl, consumed by H-177 read 2; disposition deadline Dec 27)
+- **Status:** DEPRECATED (2027-01-02 — disposition deadline passed; one-off supporting archive landed/consumed by consumer evaluation, consumer closed or verdict landed; retired, archive rows stand in results/. Was: TRIAL (entered 2026-12-20 — weekend read 1 archived: Sun Dec 20 PMUS Jan 82/83 vs Kalshi Jan 84/85, gap −2.0c persists, results/s124_weekend_xvenue_fed.jsonl, consumed by H-177 read 2; disposition deadline Dec 27))
 - **Integration:** SELF — pmus_trade.py bbo on the 3 hike25 slugs + Kalshi prod orderbooks via CA egress, archived Sat/Sun alongside the Friday ZQ close in results/s124_weekend_xvenue_fed.jsonl. No signup.
 - **Cost:** free; 6 reads/weekend day (rides S-120).
 - **Feeds:** H-177 (PMUS Jan weekend lag needs a timestamped weekend series, not morning/evening anecdotes) + H-163 (Kalshi Monday-reopen). Novel supply: S-120 archives PMUS daily BBOs without the paired Kalshi weekend leg or move timing.
@@ -1949,7 +1949,7 @@ screen in methodology §1.
 
 ### S-125 — Minutes-day Apr direct-bucket archive (Dec 30 strip vintages + PMUS/Kalshi Apr BBOs)
 - **Proposed:** 2026-12-19 evening
-- **Status:** PROPOSED (supporting source — feeds H-178/H-164, TESTING; bypasses the PROPOSED cap; disposition deadline Dec 31)
+- **Status:** DEPRECATED (2027-01-02 — disposition deadline passed; one-off supporting archive landed/consumed by consumer evaluation, consumer closed or verdict landed; retired, archive rows stand in results/. Was: PROPOSED (supporting source — feeds H-178/H-164, TESTING; bypasses the PROPOSED cap; disposition deadline Dec 31))
 - **Integration:** SELF — zq strip close Dec 29 vs Dec 30 + intraday PMUS/Kalshi Apr BBOs (pre, T+120m, close) archived in results/s125_minutes_apr.jsonl. No signup.
 - **Cost:** free; 1 catalyst day.
 - **Feeds:** H-178 (pass-through ratio needs the Apr bucket move and both venues' Apr legs on one timestamped record) + H-164. Novel supply: S-121 archives minutes text, never the far-tenor bucket response.
@@ -1979,7 +1979,7 @@ screen in methodology §1.
 
 ### S-128 — Triple-print Jan direct-bucket archive (Dec 23 strip vintages + PMUS/Kalshi Jan BBOs)
 - **Proposed:** 2026-12-20 evening
-- **Status:** PROPOSED (supporting source — feeds H-181/H-158, TESTING; bypasses the PROPOSED cap; disposition deadline Dec 27)
+- **Status:** DEPRECATED (2027-01-02 — disposition deadline passed; one-off supporting archive landed/consumed by consumer evaluation, consumer closed or verdict landed; retired, archive rows stand in results/. Was: PROPOSED (supporting source — feeds H-181/H-158, TESTING; bypasses the PROPOSED cap; disposition deadline Dec 27))
 - **Integration:** SELF — zq strip close Dec 22 vs Dec 23 + intraday PMUS/Kalshi Jan BBOs (pre, T+120m, close) archived in results/s128_triple_jan.jsonl. No signup.
 - **Cost:** free; 1 catalyst day.
 - **Feeds:** H-181 (pass-through ratio needs the Jan bucket move and both venues' Jan legs on one timestamped record) + H-158. Novel supply: S-118 archives triple-print consensus, never the front-tenor bucket response on the PMUS leg.
@@ -2059,7 +2059,7 @@ screen in methodology §1.
 
 ### S-136 — PMUS NFL slate BBO archive (all moneyline legs, inactives-window timestamps)
 - **Proposed:** 2026-12-23
-- **Status:** PROPOSED (supporting source — feeds H-192, TESTING; bypasses the PROPOSED cap; disposition deadline Dec 30)
+- **Status:** DEPRECATED (2027-01-02 — disposition deadline passed; one-off supporting archive landed/consumed by consumer evaluation, consumer closed or verdict landed; retired, archive rows stand in results/. Was: PROPOSED (supporting source — feeds H-192, TESTING; bypasses the PROPOSED cap; disposition deadline Dec 30))
 - **Integration:** SELF — pmus_trade.py bbo across Dec 27 slate slugs from market index at 11:00/12:00/13:00 ET, archived in results/h192_sunday_slate_lag.jsonl. No signup.
 - **Cost:** free; ~48 reads one day.
 - **Feeds:** H-192 (pass-through ratio needs every leg on one timestamped record, marquee vs non-marquee split). Novel supply: lab archives PMUS Fed BBOs (S-120), never a full sports slate.
@@ -2069,7 +2069,7 @@ screen in methodology §1.
 
 ### S-137 — Odds API NFL consensus archive (devig median panel, Christmas + Sunday slate)
 - **Proposed:** 2026-12-23
-- **Status:** PROPOSED (supporting source — feeds H-192, TESTING; bypasses the PROPOSED cap; disposition deadline Dec 30)
+- **Status:** DEPRECATED (2027-01-02 — disposition deadline passed; one-off supporting archive landed/consumed by consumer evaluation, consumer closed or verdict landed; retired, archive rows stand in results/. Was: PROPOSED (supporting source — feeds H-192, TESTING; bypasses the PROPOSED cap; disposition deadline Dec 30))
 - **Integration:** SELF — Odds API americanfootball_nfl h2h, american format, devig median across books (curl route, urllib truncates), archived in results/s137_nfl_consensus.jsonl. Key on file, 446 credits remaining Dec 23.
 - **Cost:** 1 credit/read; ~5 reads Dec 24-27.
 - **Feeds:** H-192 trigger (book move >=2pp) + any sports stale-book successor. Novel supply: lab pulls tennis/NBA odds for CLV, never an NFL slate consensus panel.
@@ -2079,7 +2079,7 @@ screen in methodology §1.
 
 ### S-138 — PMUS Christmas NBA slate BBO archive (5 legs, injury-news window)
 - **Proposed:** 2026-12-23 evening
-- **Status:** PROPOSED (supporting source — feeds H-193, TESTING; bypasses the PROPOSED cap; disposition deadline Dec 30)
+- **Status:** DEPRECATED (2027-01-02 — disposition deadline passed; one-off supporting archive landed/consumed by consumer evaluation, consumer closed or verdict landed; retired, archive rows stand in results/. Was: PROPOSED (supporting source — feeds H-193, TESTING; bypasses the PROPOSED cap; disposition deadline Dec 30))
 - **Integration:** SELF — pmus_trade.py bbo across the 5 Dec 25 NBA slugs at Dec 23 evening / Dec 24 / Dec 25 pregame, archived with Odds API consensus devs in results/h193_christmas_nba_stale.jsonl. No signup.
 - **Cost:** free BBO reads; 2 Odds API credits (NBA h2h).
 - **Feeds:** H-193 (dev panel needs every leg on one timestamped record; DEN second rich leg is the corroboration read) + any sports stale-book successor. Novel supply: S-136 archives the NFL Sunday slate; no PMUS NBA slate archive exists, and H-062's Kalshi NBA panel ended Nov 9.
@@ -2089,7 +2089,7 @@ screen in methodology §1.
 
 ### S-139 — Odds API CFB bowl consensus archive (devig median panel, Dec 24-26 bowls)
 - **Proposed:** 2026-12-23 evening
-- **Status:** PROPOSED (supporting source — feeds H-194, TESTING; bypasses the PROPOSED cap; disposition deadline Dec 30)
+- **Status:** DEPRECATED (2027-01-02 — disposition deadline passed; one-off supporting archive landed/consumed by consumer evaluation, consumer closed or verdict landed; retired, archive rows stand in results/. Was: PROPOSED (supporting source — feeds H-194, TESTING; bypasses the PROPOSED cap; disposition deadline Dec 30))
 - **Integration:** SELF — Odds API americanfootball_ncaaf h2h, american format, devig median across books (curl route, urllib truncates), archived in results/h194_bowl_news_lag.jsonl. Key on file.
 - **Cost:** 1 credit/read; ~3 reads Dec 24-26.
 - **Feeds:** H-194 trigger (book move >=3pp) + any CFB stale-book successor. Novel supply: lab archives NFL consensus (S-137) and NBA odds (S-014), never a CFB bowl panel; opt-out news is the bowl-specific trigger no other source captures.
@@ -2099,7 +2099,7 @@ screen in methodology §1.
 
 ### S-140 — PMUS Jan nochng/hike25 mirror-sum + ZQ hold-bucket archive (level-gap panel)
 - **Proposed:** 2026-12-24
-- **Status:** PROPOSED (supporting source — feeds H-196/H-191, TESTING; bypasses the PROPOSED cap; disposition deadline Dec 30)
+- **Status:** DEPRECATED (2027-01-02 — disposition deadline passed; one-off supporting archive landed/consumed by consumer evaluation, consumer closed or verdict landed; retired, archive rows stand in results/. Was: PROPOSED (supporting source — feeds H-196/H-191, TESTING; bypasses the PROPOSED cap; disposition deadline Dec 30))
 - **Integration:** SELF — pmus_trade.py bbo Jan nochng/hike25 + Kalshi Jan H25/H0 public reads + ZQ strip hold bucket, archived daily in results/h196_jan_nochng_level.jsonl. No signup.
 - **Cost:** free; ~5 reads.
 - **Feeds:** H-196 (level gap needs both venues + futures bucket on one timestamped record) + H-191 gate reads. Novel supply: S-120 archives PMUS Fed BBOs, S-132 mirror sums on print days; nobody archives the nochng-vs-hold-bucket level gap daily.
@@ -2119,7 +2119,7 @@ screen in methodology §1.
 
 ### S-142 — PMUS Dec 26 NBA slate BBO archive (listing-time panel)
 - **Proposed:** 2026-12-25
-- **Status:** PROPOSED (supporting source — feeds H-200, TESTING; bypasses the PROPOSED cap; disposition deadline Dec 31)
+- **Status:** DEPRECATED (2027-01-02 — disposition deadline passed; one-off supporting archive landed/consumed by consumer evaluation, consumer closed or verdict landed; retired, archive rows stand in results/. Was: PROPOSED (supporting source — feeds H-200, TESTING; bypasses the PROPOSED cap; disposition deadline Dec 31))
 - **Integration:** SELF — pmus_trade.py bbo across the 8 Dec 26 NBA slugs at Dec 25 baseline / Dec 26 book-open / pregame, archived in results/h200_dec26_nba_panel.jsonl. No signup.
 - **Cost:** free BBO reads; 2 Odds API credits (NBA h2h consensus).
 - **Feeds:** H-200 (pass-through ratio needs every leg on one timestamped record) + any sports stale-book successor. Novel supply: S-138 archives the Christmas NBA slate; no Dec 26 listing-time archive exists, and the books-unpriced-at-entry fact is itself the datum.
@@ -2139,7 +2139,7 @@ screen in methodology §1.
 
 ### S-144 — PMUS Dec 28-29 bowl slate BBO archive (news-lag panel)
 - **Proposed:** 2026-12-25 evening
-- **Status:** PROPOSED (supporting source — feeds H-203, TESTING; bypasses the PROPOSED cap; disposition deadline Dec 31)
+- **Status:** DEPRECATED (2027-01-02 — disposition deadline passed; one-off supporting archive landed/consumed by consumer evaluation, consumer closed or verdict landed; retired, archive rows stand in results/. Was: PROPOSED (supporting source — feeds H-203, TESTING; bypasses the PROPOSED cap; disposition deadline Dec 31))
 - **Integration:** SELF — pmus_trade.py bbo across the 4 Dec 28-29 bowl slugs at Dec 25 evening baseline / Dec 27 / pregame, archived with Odds API consensus devs in results/h203_bowl_dec28_panel.jsonl. No signup.
 - **Cost:** free BBO reads; 2 Odds API credits (NCAAF h2h).
 - **Feeds:** H-203 (pass-through ratio needs every leg on one timestamped record) + any bowl stale-book successor. Novel supply: S-139 archives Dec 24-26 bowls; no Dec 28-29 archive exists.
@@ -2179,7 +2179,7 @@ screen in methodology §1.
 
 ### S-148 — NFL inactives timestamp archive (Dec 27 slate)
 - **Proposed:** 2026-12-26 evening
-- **Status:** PROPOSED (supporting source — feeds H-210, TESTING; bypasses the PROPOSED cap; disposition deadline Dec 29)
+- **Status:** DEPRECATED (2027-01-02 — disposition deadline passed; one-off supporting archive landed/consumed by consumer evaluation, consumer closed or verdict landed; retired, archive rows stand in results/. Was: PROPOSED (supporting source — feeds H-210, TESTING; bypasses the PROPOSED cap; disposition deadline Dec 29))
 - **Integration:** SELF — official inactives lists (11:30 ET Dec 27) timestamped against Odds consensus + PMUS BBO reads at 11:30/12:30/pregame, archived in results/h210_dec27_nfl_inactives.jsonl. No signup.
 - **Cost:** free; 3 Odds API credits (NFL h2h).
 - **Feeds:** H-210 (pass-through attribution needs news time vs move times on one record; H-198 died unscored for lack of exactly this) + any inactives successor. Novel supply: lab archives consensus moves, nobody archives inactives timestamps against PMUS legs.
@@ -2229,7 +2229,7 @@ screen in methodology §1.
 
 ### S-153 — PMUS BTC daily digital listing + impulse shadow log (Dec 28-31)
 - **Proposed:** 2026-12-27 evening
-- **Status:** PROPOSED (supporting source — feeds H-202/H-214, TESTING; bypasses the PROPOSED cap; disposition deadline Dec 31, 2026)
+- **Status:** DEPRECATED (2027-01-02 — disposition deadline passed; one-off supporting archive landed/consumed by consumer evaluation, consumer closed or verdict landed; retired, archive rows stand in results/. Was: PROPOSED (supporting source — feeds H-202/H-214, TESTING; bypasses the PROPOSED cap; disposition deadline Dec 31, 2026))
 - **Integration:** SELF — market_find.py on refreshed index + pmus_trade.py bbo probes for Dec 28-31 daily BTC digitals each morning; log listing/spread/depth in results/s153_btc_daily_listing.jsonl. No signup.
 - **Cost:** free.
 - **Feeds:** H-202 (daily shoulders unlisted Dec 26 — listing check is its gate) + any upward-impulse successor to tonight's killed Neon H2 (needs listed dailies + a shadow log before entry, not after). Novel supply: lab probes weekly legs, never archives daily-listing state.
@@ -2415,4 +2415,24 @@ screen in methodology §1.
 - **Feeds:** H-232 basis-vs-mispricing adjudication. Novel supply: leg-vs-bucket paired record across three prints.
 - **Trial bar:** archive consumed by H-232 evaluation by Jan 14.
 - **Viability:** separates definitional basis from MM lag. Honest: gap may be pure basis.
+- **Integration type:** SELF. **Owner:** hypothesis job.
+
+### S-172 — Mar hike25 tail-adjusted basis strip archive
+- **Proposed:** 2027-01-02
+- **Status:** PROPOSED (supporting source — feeds H-234, TESTING; bypasses the PROPOSED cap; disposition deadline Jan 14, 2027)
+- **Integration:** SELF — zq strip closes Jan 5/8/13 + PMUS/Kalshi Mar hike25 and tail-leg BBOs same day, archived in results/h234_mar_basis_followon.jsonl. No signup.
+- **Cost:** free.
+- **Feeds:** H-234 tail-adjustment adjudication (H-209 died without Dec 31 tail read). Novel supply: same-day tail-leg + strip pairing.
+- **Trial bar:** archive consumed by H-234 evaluation by Jan 14.
+- **Viability:** separates definitional basis from MM lag. Honest: edge may be inside tail error.
+- **Integration type:** SELF. **Owner:** hypothesis job.
+
+### S-173 — Payrolls Apr/Mar beta ratio archive
+- **Proposed:** 2027-01-02
+- **Status:** PROPOSED (supporting source — feeds H-235, TESTING; bypasses the PROPOSED cap; disposition deadline Jan 12, 2027)
+- **Integration:** SELF — PMUS Apr/Mar hike25 BBOs Jan 7/8/11 closes + ZQ Mar step, archived in results/h235_payrolls_apr_beta.jsonl. No signup.
+- **Cost:** free.
+- **Feeds:** H-235 beta-asymmetry attribution. Novel supply: Apr tenor beta record (no Apr step benchmark exists).
+- **Trial bar:** archive consumed by H-235 evaluation by Jan 12.
+- **Viability:** without paired Mar read the ratio is unscoreable. Honest: one print.
 - **Integration type:** SELF. **Owner:** hypothesis job.
